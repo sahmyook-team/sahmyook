@@ -40,6 +40,41 @@
 .ds-dis{background:var(--ai-soft);border:1px dashed var(--ai)}
 .ds-legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
 .ds-legend li{font-size:.88rem;border-radius:999px;padding:3px 10px}
+/* 내 페이지 전용: 오늘 한 일 · 못한 일 표시 칸 (꽃다발 · 상어 상자) */
+.td-wrap{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;margin-top:12px;align-items:start}
+.td-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.td-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.td-row.is-done{border-color:var(--care);background:var(--care-soft)}
+.td-row.is-miss{border-color:var(--ai);background:var(--ai-soft)}
+.td-name{min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.td-name b{font-size:1.5rem;margin-right:4px;vertical-align:middle}
+.td-name small{display:block;font-size:.78rem;opacity:.75}
+.td-btns{display:flex;gap:6px}
+.td-btn{font:inherit;font-size:1.6rem;line-height:1;width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.td-btn span{font-size:.62rem;font-weight:700}
+.td-btn.td-yes{border-color:var(--care)}
+.td-btn.td-no{border-color:var(--ai)}
+.td-btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--care) inset}
+.td-btn.td-no[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ai) inset}
+.td-boxes{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
+.td-box{border-radius:16px;padding:10px;min-height:150px;background:var(--card);border:3px solid var(--care)}
+.td-box.td-box2{border-color:var(--ai)}
+.td-box h3{margin:0 0 6px;font-size:.95rem}
+.td-box .td-count{font-size:.8rem;opacity:.8}
+.td-items{font-size:2rem;line-height:1.2;min-height:44px;overflow-wrap:anywhere;word-break:break-all}
+.td-items span{display:inline-block;animation:tdPop .5s ease-out}
+@keyframes tdPop{0%{transform:scale(0)}70%{transform:scale(1.35)}100%{transform:scale(1)}}
+.td-song{display:inline-block;margin-top:6px;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:inherit;text-decoration:none}
+.td-msg{margin:6px 0 0;font-weight:800;font-size:1rem;min-height:1.4em}
+.td-reset{font:inherit;font-size:.82rem;margin-top:10px;padding:4px 12px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:inherit;cursor:pointer}
+@media (max-width:640px){
+  .td-wrap{grid-template-columns:minmax(0,1fr)}
+  .td-boxes{order:-1;flex-direction:row;position:static}
+  .td-box{flex:1 1 0;min-width:0;min-height:120px;padding:8px}
+  .td-items{font-size:1.6rem}
+  .td-btn{width:46px;height:46px;font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){.td-items span{animation:none}}
 </style>
 </head>
 <body>
@@ -175,6 +210,34 @@
       <p class="imp-note">💡 힘들어할 때(어느 시간이든): 🚫❓ “왜 울어요? 아파요?” 같은 질문을 쏟아내거나 🚫✋ 다가가 만지는 것은 더 힘들게 합니다. 조용히 기다려 주세요.</p>
       <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. 시간은 하루 흐름에 맞춘 대략의 순서입니다. (웹 프롬프트 Wmwxg3cea)</p>
     </article>
+    <article class="sermon imp" aria-labelledby="td-title">
+      <p class="sermon-label">하루 스케줄에서 · 좋아하는 것 / 싫어하는 것</p>
+      <h2 id="td-title">✅ 오늘 한 일 · 못한 일 표시 칸</h2>
+      <p>하루 스케줄의 좋아하는 것·싫어하는 것 중 <b>오늘 해야 할 일</b>입니다. 한 일은 <b>😊 했어요</b>, 못한 일은 <b>😢 못했어요</b>를 눌러 주세요.</p>
+      <ul class="ds-legend" aria-label="누르면 일어나는 일">
+        <li class="ds-like">😊 했어요 → 1번 상자에 💐 꽃다발 + “사랑해요 유바라님” + 🎵 냉면</li>
+        <li class="ds-dis">😢 못했어요 → 2번 상자에 🦈 상어 + “힘내세요 유바라님” + 🎵 아기상어</li>
+      </ul>
+      <div class="td-wrap">
+        <ul class="td-list">
+        <li class="td-row" data-td="0"><div class="td-name"><b aria-hidden="true">🍳</b>아침 먹고 뉴스 보기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="아침 먹고 뉴스 보기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="아침 먹고 뉴스 보기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="1"><div class="td-name"><b aria-hidden="true">🎀</b>머리 짱짱하게 묶기<small>🚫 느슨한 머리를 싫어해요</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="머리 짱짱하게 묶기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="머리 짱짱하게 묶기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="2"><div class="td-name"><b aria-hidden="true">🏦</b>은행·우체국 1천 원 입금<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="은행·우체국 1천 원 입금 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="은행·우체국 1천 원 입금 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="3"><div class="td-name"><b aria-hidden="true">🥢</b>점심 김밥 2줄 먹기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="점심 김밥 2줄 먹기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="점심 김밥 2줄 먹기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="4"><div class="td-name"><b aria-hidden="true">🚌</b>버스 타고 출근해서 일하기<small>🚫 내릴 정류장 놓치지 않기</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="버스 타고 출근해서 일하기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="버스 타고 출근해서 일하기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="5"><div class="td-name"><b aria-hidden="true">🎤</b>노래 「우산 셋이 나란히」 부르기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="노래 「우산 셋이 나란히」 부르기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="노래 「우산 셋이 나란히」 부르기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="6"><div class="td-name"><b aria-hidden="true">🏊</b>곰두리체육센터 수영<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="곰두리체육센터 수영 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="곰두리체육센터 수영 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="7"><div class="td-name"><b aria-hidden="true">💊</b>밤 10시 약 스스로 먹기<small>💖 늘 같은 순서</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="밤 10시 약 스스로 먹기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="밤 10시 약 스스로 먹기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="8"><div class="td-name"><b aria-hidden="true">🪥</b>꼼꼼하게 양치하기<small>🚫 싫어하지만 꼭 해야 해요</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="꼼꼼하게 양치하기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="꼼꼼하게 양치하기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        </ul>
+        <div class="td-boxes">
+          <div class="td-box td-box1" aria-live="polite"><h3>1️⃣ 오늘 한 일 상자 <span class="td-count" id="td-c1">0개</span></h3><div class="td-items" id="td-i1"></div><p class="td-msg" id="td-m1"></p><a class="td-song" id="td-s1" href="https://www.youtube.com/results?search_query=%EB%AA%85%EC%B9%B4%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C+%EB%83%89%EB%A9%B4" target="_blank" rel="noopener" hidden>🎵 명카드라이브 ‘냉면’ 듣기</a></div>
+          <div class="td-box td-box2" aria-live="polite"><h3>2️⃣ 오늘 못한 일 상자 <span class="td-count" id="td-c2">0개</span></h3><div class="td-items" id="td-i2"></div><p class="td-msg" id="td-m2"></p><a class="td-song" id="td-s2" href="https://www.youtube.com/results?search_query=%ED%95%91%ED%81%AC%ED%90%81+%EC%95%84%EA%B8%B0%EC%83%81%EC%96%B4" target="_blank" rel="noopener" hidden>🎵 핑크퐁 ‘아기상어’ 듣기</a></div>
+        </div>
+      </div>
+      <button type="button" class="td-reset" id="td-reset">↺ 오늘 표시 모두 지우기</button>
+      <p class="imp-note">🔊 목소리는 이 기기의 말하기 기능으로 크게 들려줍니다(기기에 따라 목소리가 다를 수 있어요). 노래는 저작권 때문에 페이지에 직접 넣지 못해, 목소리 뒤에 나오는 <b>🎵 노래 듣기</b> 버튼을 누르면 YouTube에서 들을 수 있어요. 표시는 이 기기에만 오늘 하루 저장됩니다. 가명으로 작성되었으며 본인 동의를 받은 자료를 바탕으로 함. (웹 프롬프트 Wmx1ur0dn)</p>
+    </article>
     <a class="back" href="/#people">← 함께 만든 사람으로 돌아가기</a>
   </section>
   <section class="wrap drive-folder" aria-labelledby="drive-title">
@@ -186,7 +249,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-11-26 내 페이지: 하루 스케줄 그림을 크게, 진짜 사진으로 바꿀 수 있게 함 (웹 프롬프트 Wmwxi64k8)</span>
+    <span>현재 사이트 버전 · 2026-11-29 내 페이지: 오늘 한 일·못한 일 표시 칸(꽃다발·상어 상자, 목소리·노래) 추가 (웹 프롬프트 Wmx1ur0dn)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -247,6 +310,78 @@
       r.readAsDataURL(f);input.value='';
     });
   });
+})();
+</script>
+<script>
+/* 내 페이지 전용: 오늘 한 일 · 못한 일 표시 칸 (오늘 하루 이 기기에만 저장) */
+(function(){
+  var KEY='hyunju-td-', day;
+  try{ day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date()); }catch(e){ day=new Date().toISOString().slice(0,10); }
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY+day))||{}; }catch(e){ return {}; } }
+  function save(st){ try{ localStorage.setItem(KEY+day,JSON.stringify(st)); }catch(e){} }
+  var st=load();
+  var rows=document.querySelectorAll('.td-row');
+  var i1=document.getElementById('td-i1'), i2=document.getElementById('td-i2');
+  var c1=document.getElementById('td-c1'), c2=document.getElementById('td-c2');
+  var m1=document.getElementById('td-m1'), m2=document.getElementById('td-m2');
+  var s1=document.getElementById('td-s1'), s2=document.getElementById('td-s2');
+  function koVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    var vs=speechSynthesis.getVoices()||[], best=null;
+    var ko=vs.filter(function(v){ return /^ko/i.test(v.lang); });
+    ko.forEach(function(v){ if(!best && /female|yuna|sunhi|heami|여성/i.test(v.name)) best=v; });
+    return best||ko[0]||null;
+  }
+  function say(text,pitch,rate,done){
+    if(!('speechSynthesis' in window)){ if(done) done(); return; }
+    try{
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang='ko-KR'; u.volume=1; u.pitch=pitch; u.rate=rate;
+      var v=koVoice(); if(v) u.voice=v;
+      var fired=false; function end(){ if(fired) return; fired=true; if(done) done(); }
+      u.onend=end; u.onerror=end; setTimeout(end,4500);
+      speechSynthesis.speak(u);
+    }catch(e){ if(done) done(); }
+  }
+  function render(pop){
+    var d=0,m=0;
+    rows.forEach(function(r){
+      var k=r.getAttribute('data-td'), v=st[k];
+      r.classList.toggle('is-done',v==='y'); r.classList.toggle('is-miss',v==='n');
+      r.querySelector('.td-yes').setAttribute('aria-pressed',v==='y'?'true':'false');
+      r.querySelector('.td-no').setAttribute('aria-pressed',v==='n'?'true':'false');
+      if(v==='y') d++; if(v==='n') m++;
+    });
+    function fill(box,n,emo,isPop){
+      box.textContent='';
+      for(var j=0;j<n;j++){ var sp=document.createElement('span'); sp.textContent=emo; if(!(isPop && j===n-1)) sp.style.animation='none'; box.appendChild(sp); }
+    }
+    fill(i1,d,'💐',pop==='y'); fill(i2,m,'🦈',pop==='n');
+    c1.textContent=d+'개'; c2.textContent=m+'개';
+  }
+  rows.forEach(function(r){
+    var k=r.getAttribute('data-td');
+    r.querySelector('.td-yes').addEventListener('click',function(){
+      if(st[k]==='y'){ delete st[k]; save(st); render(); return; }
+      st[k]='y'; save(st); render('y');
+      m1.textContent='💖 사랑해요 유바라님!'; s1.hidden=true;
+      /* 크고 사랑스럽게: 소리 최대 · 높은 목소리 · 조금 천천히 */
+      say('사랑해요 유바라님!',1.6,0.9,function(){ s1.hidden=false; s1.focus({preventScroll:true}); });
+    });
+    r.querySelector('.td-no').addEventListener('click',function(){
+      if(st[k]==='n'){ delete st[k]; save(st); render(); return; }
+      st[k]='n'; save(st); render('n');
+      m2.textContent='💪 힘내세요 유바라님!'; s2.hidden=true;
+      /* 크고 약간 단호하게: 소리 최대 · 낮은 목소리 · 또박또박 */
+      say('힘내세요, 유바라님!',0.75,0.85,function(){ s2.hidden=false; s2.focus({preventScroll:true}); });
+    });
+  });
+  document.getElementById('td-reset').addEventListener('click',function(){
+    st={}; save(st); m1.textContent=''; m2.textContent=''; s1.hidden=true; s2.hidden=true; render();
+  });
+  if('speechSynthesis' in window){ try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){}; }catch(e){} }
+  render();
 })();
 </script>
 <script src="/app.js" defer></script>
