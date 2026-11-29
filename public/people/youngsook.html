@@ -169,6 +169,7 @@
 .hp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .hp-bar button.main{background:var(--ai);border-color:var(--ai);color:var(--on-accent)}
 .hp-card small{display:block;margin-top:10px;color:var(--muted)}
+  .sp-only{font-size:1.25rem;line-height:1;min-width:44px;padding-left:.6rem;padding-right:.6rem}
 </style>
 </head>
 <body>
@@ -450,11 +451,11 @@
       <p class="ph-who" id="ph-who">— 소크라테스</p>
       <p class="ph-talk" id="ph-talk"></p>
       <div class="ph-bar">
-        <button type="button" class="main" id="ph-say">🔊 소리로 듣기</button>
+        <button type="button" class="main sp-only" id="ph-say" aria-label="소리로 듣기" title="소리로 듣기">🔊</button>
         <button type="button" id="ph-prev">◀ 어제 명언</button>
         <button type="button" id="ph-today">오늘 명언</button>
       </div>
-      <small>한국시간으로 날짜가 바뀌면 매일 하나씩 새 철학 명언이 나옵니다(모두 60개를 차례로 보여 줌). 명언 번역은 널리 알려진 뜻을 쉽게 옮긴 것이고, 명언 바로 아래에 영어 표현(🇬🇧)을 함께 적었습니다. ‘소리로 듣기’는 한국어 다음에 영어로도 읽어 줍니다.</small>
+      <small>한국시간으로 날짜가 바뀌면 매일 하나씩 새 철학 명언이 나옵니다(모두 60개를 차례로 보여 줌). 명언 번역은 널리 알려진 뜻을 쉽게 옮긴 것이고, 명언 바로 아래에 영어 표현(🇬🇧)을 함께 적었습니다. 🔊 스피커 버튼은 한국어 다음에 영어로도 읽어 줍니다.</small>
     </div>
     <script>
     /* 내 페이지 전용: 오늘의 철학이야기 (매일 하루 하나 철학 명언) */
@@ -552,7 +553,7 @@
       </div>
       <ol class="hp-list" id="hp-list" role="tabpanel" aria-live="polite"></ol>
       <div class="hp-bar">
-        <button type="button" class="main" id="hp-say">🔊 소리로 듣기</button>
+        <button type="button" class="main sp-only" id="hp-say" aria-label="소리로 듣기" title="소리로 듣기">🔊</button>
         <button type="button" id="hp-prev">◀ 어제 목록</button>
         <button type="button" id="hp-today">오늘 목록</button>
       </div>
@@ -811,7 +812,7 @@
           <li data-say="GPT. 궁금한 것을 물어보면 인공지능 챗GPT가 답해 줍니다."><a href="https://chatgpt.com/" target="_blank" rel="noopener" title="GPT. 궁금한 것을 물어보면 인공지능 챗GPT가 답해 줍니다."><span class="od-pic" aria-hidden="true">🤖</span>GPT ↗</a></li>
         </ul>
         <div class="od-bar">
-          <button type="button" class="od-main" id="nw-all">🔊 모두 듣기</button>
+          <button type="button" class="od-main sp-only" id="nw-all" aria-label="모두 듣기" title="모두 듣기">🔊</button>
           <button type="button" id="nw-stop">⏹ 멈춤</button>
         </div>
         <p class="od-state" id="nw-state" aria-live="polite">🔊 바람님 소식 듣기 · ↗ 유튜브·GPT 새 창</p>
@@ -832,7 +833,7 @@
         <li data-say="밤 10시. 약 먹고 잠자리. 스스로 약을 챙겨 먹고 씻은 뒤 잘 자요 인사를 하고 잡니다."><span class="od-pic" aria-hidden="true">🌙</span><div><span class="od-when">밤 10시</span><b>약 먹고 잠자리</b><small>스스로 약을 챙겨 먹고 씻은 뒤 잘 자요 인사를 하고 잡니다.</small></div><button type="button" class="od-say" aria-label="약 먹고 잠자리 음성으로 듣기">🔊</button></li>
         </ol>
         <div class="od-bar">
-          <button type="button" class="od-main" id="od-all">🔊 모두 듣기</button>
+          <button type="button" class="od-main sp-only" id="od-all" aria-label="모두 듣기" title="모두 듣기">🔊</button>
           <button type="button" id="od-stop">⏹ 멈춤</button>
         </div>
         <p class="od-state" id="od-state" aria-live="polite">위에서 아래로, 아침부터 밤까지의 하루입니다.</p>
@@ -961,7 +962,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-11-29 내 페이지: 핫플레이스를 best5로 줄이고 🎬 영화 목록 탭을 넣음 (웹 프롬프트 Wmx15pibo)</span>
+    <span>현재 사이트 버전 · 2026-11-29 내 페이지: 소리로 듣기 버튼을 🔊 스피커 그림으로만 표시 (웹 프롬프트 Wmx15tqrh)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
