@@ -221,6 +221,52 @@ article[hidden]{display:none!important}
 .sub+.sub{margin-top:34px;padding-top:28px;border-top:2px dashed var(--line)}
 .sub-h{margin:0 0 12px;font-size:clamp(1.2rem,4.5vw,1.45rem);font-weight:800;line-height:1.35;word-break:keep-all}
 @media (max-width:640px){.quick-btns{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px}.quick-btns button{min-height:100px}}
+/* 내 페이지 전용: 나의 계획·지원자·오늘 일과 듣기·곡 고르기 (웹 프롬프트 Wmx467aqx) */
+.plan-form fieldset{border:2px solid var(--line);border-radius:20px;padding:18px clamp(14px,3vw,22px);margin:18px 0 0;min-width:0;background:var(--card)}
+.plan-form legend{font-size:clamp(1.15rem,4.4vw,1.35rem);font-weight:800;padding:0 8px;word-break:keep-all}
+.plan-form label{display:block;font-weight:700;margin-top:14px}
+.plan-form input[type=text],.plan-form input[type=tel],.plan-form textarea,.sup-form input{display:block;width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:1.1rem;padding:14px 16px;min-height:60px;border:3px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg)}
+.plan-form textarea{min-height:96px;resize:vertical}
+.plan-btns{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plan-btns button{min-height:92px;font-size:1.1rem;word-break:keep-all}
+.plan-new{margin-top:18px;padding:16px;border-radius:16px;background:var(--care-soft)}
+.plan-new[hidden],.plan-view[hidden],.plan-form[hidden],.sup-ask[hidden],.plan-save button[hidden],.wk-say button[hidden],.wish-result[hidden]{display:none!important}
+.plan-new p{margin:16px 0 0!important;font-weight:700}
+.plan-save{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.plan-save button,.plan-view-btns button,.sup-form button,.sup-ask-btns a,.sup-ask-btns button,.wk-say button{font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;min-height:64px;padding:12px 24px;border-radius:16px;border:3px solid var(--ai);background:var(--ai);color:var(--on-accent);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.plan-save button.ghost,.plan-view-btns button.ghost,.sup-ask-btns button,.wk-say button.ghost{background:var(--bg);color:var(--fg);border-color:var(--line)}
+.plan-view{margin-top:18px;padding:20px;border-radius:24px;border:3px solid var(--care);background:linear-gradient(135deg,var(--care-soft),var(--card))}
+.plan-view dl{margin:0;display:grid;gap:14px}
+.plan-view dt{font-weight:800;color:var(--care)}
+.plan-view dd{margin:2px 0 0;font-size:1.2rem;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
+.plan-view-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.sup-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.sup-form label{font-weight:700;min-width:0}
+.sup-form button{grid-column:1/-1}
+.sup-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.sup-list li{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0}
+.sup-name{flex:1 1 220px;min-width:0;font:inherit;font-size:1.3rem;font-weight:800;cursor:pointer;min-height:84px;padding:12px 18px;border:3px solid var(--line);border-radius:20px;background:var(--card);color:var(--fg);text-align:left;overflow-wrap:anywhere}
+.sup-name small{display:block;font-size:.95rem;font-weight:500;color:var(--muted)}
+.sup-del{font:inherit;font-weight:700;cursor:pointer;min-height:56px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--muted)}
+.sup-ask{margin-top:18px;padding:24px 18px;border-radius:24px;border:3px solid var(--ai);background:var(--ai-soft);text-align:center}
+.sup-ask p{margin:0 0 6px!important;font-size:clamp(1.4rem,5.6vw,2rem);font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
+.sup-ask .sup-tel{font-size:1.1rem;font-weight:700;color:var(--muted)}
+.sup-ask-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.sup-ask-btns a{background:#2f8f5b;border-color:#2f8f5b;color:#fff;min-height:80px;font-size:1.25rem}
+.sup-ask-btns button{min-height:80px;font-size:1.25rem}
+.wk-today{margin:6px 0 0;padding:18px;border-radius:20px;border:3px solid var(--care);background:var(--care-soft)}
+.wk-today h3{margin:0 0 8px!important}
+.wk-today ol{margin:0;padding-left:1.4em}
+.wk-today li{margin:4px 0;overflow-wrap:anywhere}
+.wk-today li b{color:var(--care)}
+.wk-say{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.mp-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.mp-pick button{font:inherit;font-weight:800;cursor:pointer;min-height:72px;min-width:0;padding:10px 12px;border:3px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);line-height:1.3;overflow-wrap:anywhere}
+.mp-pick button small{display:block;font-weight:500;font-size:.85rem;color:var(--muted)}
+.mp-pick button[aria-pressed="true"]{background:var(--care);border-color:var(--care);color:var(--on-accent)}
+.mp-pick button[aria-pressed="true"] small{color:var(--on-accent)}
+.plan-form button:focus-visible,.plan-view button:focus-visible,.sup-list button:focus-visible,.sup-ask a:focus-visible,.sup-ask button:focus-visible,.wk-say button:focus-visible,.mp-pick button:focus-visible,.plan-form input:focus-visible,.plan-form textarea:focus-visible,.sup-form input:focus-visible{outline:3px solid var(--ai);outline-offset:3px}
+@media (max-width:640px){.sup-form{grid-template-columns:1fr}.plan-btns{grid-template-columns:1fr!important}.mp-pick{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -335,6 +381,48 @@ article[hidden]{display:none!important}
       <details class="fold" name="sw-fold" id="pick-sec">
       <summary><span class="fold-txt"><span class="sermon-label">오늘</span>
       <h2 id="pick-title">오늘의 선택</h2></span><span class="fold-arrow" aria-hidden="true"></span></summary>
+      <div class="sub" id="plan-part">
+      <h3 class="sub-h" id="plan-title"><span aria-hidden="true">📝</span> 나의 계획</h3>
+      <p>세 가지 물음에 내가 직접 답해 보세요. 저장한 뒤에도 ‘✏️ 바꾸기’를 누르면 언제든 고칠 수 있어요.</p>
+      <form class="plan-form" id="plan-form">
+        <fieldset>
+          <legend>🌟 무엇을 하고 싶나요?</legend>
+          <div class="wish-btns plan-btns" id="plan-want-btns" role="group" aria-label="하고 싶은 일 고르기"></div>
+          <label for="plan-want">직접 적어도 돼요</label>
+          <input type="text" id="plan-want" maxlength="60" placeholder="예: 새로운 곳에 가보고 싶어요" autocomplete="off">
+          <div class="plan-new" id="plan-new" hidden>
+            <label for="plan-place">📍 가고 싶은 장소</label>
+            <input type="text" id="plan-place" maxlength="60" placeholder="예: 한강 공원" autocomplete="off">
+            <label for="plan-do">✨ 그곳에서 하고 싶은 일</label>
+            <input type="text" id="plan-do" maxlength="80" placeholder="예: 자전거 타기" autocomplete="off">
+            <p id="plan-with-q">🧑‍🤝‍🧑 함께 갈 사람이 필요한가요?</p>
+            <div class="wish-btns plan-btns" id="plan-with-btns" role="group" aria-labelledby="plan-with-q"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>👣 먼저 무엇을 해볼까요?</legend>
+          <label for="plan-first">내가 먼저 해 볼 일</label>
+          <textarea id="plan-first" maxlength="200" placeholder="예: 가는 길을 지도에서 찾아보기"></textarea>
+        </fieldset>
+        <fieldset>
+          <legend>🙋 어떤 도움이 필요한가요?</legend>
+          <label for="plan-help">나에게 필요한 도움</label>
+          <textarea id="plan-help" maxlength="200" placeholder="예: 버스 타는 곳까지 함께 가 주세요"></textarea>
+        </fieldset>
+        <div class="plan-save">
+          <button type="submit">💾 저장하기</button>
+          <button type="button" class="ghost" id="plan-cancel" hidden>그대로 두기</button>
+        </div>
+      </form>
+      <div class="plan-view" id="plan-view" aria-live="polite" hidden>
+        <dl id="plan-dl"></dl>
+        <div class="plan-view-btns">
+          <button type="button" id="plan-edit">✏️ 바꾸기</button>
+          <button type="button" class="ghost" id="plan-reset">🗑️ 처음부터 다시 쓰기</button>
+        </div>
+      </div>
+      <details class="note-fold"><summary>ℹ️ 설명 보기</summary><p class="imp-note">적은 계획은 이 기기 브라우저에만 저장되고 다른 사람에게 자동으로 전달되지는 않습니다. 날짜가 바뀌어도 지워지지 않으니, 바꾸고 싶을 때 ‘✏️ 바꾸기’를 눌러 고쳐 주세요. ‘새로운 곳에 가보고 싶어요’를 고르면 장소·하고 싶은 일·함께 갈 사람을 적는 칸이 나옵니다. (웹 프롬프트 Wmx467aqx)</p></details>
+      </div>
       <div class="sub" id="one-part">
       <h3 class="sub-h" id="one-title"><span aria-hidden="true">🌼</span> 오늘의 선택 한 가지</h3>
       <p class="one-q">🌼 오늘 내가 직접 고르고 싶은 것은 무엇인가요?</p>
@@ -361,6 +449,59 @@ article[hidden]{display:none!important}
       </div>
       </details>
     </article>
+    <script>
+    /* 내 페이지 전용: 나의 계획 (웹 프롬프트 Wmx467aqx) */
+    (function(){
+      var KEY='seongwon-plan-v1', NEW='새로운 곳에 가보고 싶어요';
+      var WANT=[['🗺️',NEW],['🏃','운동하고 싶어요'],['🎵','음악을 듣고 싶어요'],['🧑‍🤝‍🧑','친구를 만나고 싶어요']];
+      var WITH=[['🧑‍🤝‍🧑','필요해요'],['🚶','혼자 갈래요']];
+      var st=null;
+      try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'&&typeof o.want==='string')st=o;}catch(e){}
+      function $(i){return document.getElementById(i);}
+      var form=$('plan-form'),view=$('plan-view'),dl=$('plan-dl'),want=$('plan-want'),nw=$('plan-new'),
+          place=$('plan-place'),doit=$('plan-do'),first=$('plan-first'),help=$('plan-help'),cancel=$('plan-cancel');
+      var withv='';
+      function clean(v,n){return String(v||'').replace(/[ \t]+/g,' ').trim().slice(0,n);}
+      function isNew(){return want.value.indexOf('새로운 곳')>=0;}
+      function mk(box,ico,name,on,fn){
+        var b=document.createElement('button');b.type='button';
+        var i=document.createElement('span');i.className='wish-ico';i.setAttribute('aria-hidden','true');i.textContent=ico;
+        var t=document.createElement('span');t.textContent=name;b.appendChild(i);b.appendChild(t);
+        b.setAttribute('aria-pressed',on?'true':'false');b.addEventListener('click',fn);box.appendChild(b);
+      }
+      function drawBtns(){
+        var a=$('plan-want-btns'),w=$('plan-with-btns');a.textContent='';w.textContent='';
+        WANT.forEach(function(x){mk(a,x[0],x[1],clean(want.value,60)===x[1],function(){want.value=clean(want.value,60)===x[1]?'':x[1];drawBtns();if(isNew())place.focus();});});
+        WITH.forEach(function(x){mk(w,x[0],x[1],withv===x[1],function(){withv=withv===x[1]?'':x[1];drawBtns();});});
+        nw.hidden=!isNew();
+      }
+      want.addEventListener('input',drawBtns);
+      function fill(){
+        var s=st||{};want.value=s.want||'';place.value=s.place||'';doit.value=s.doit||'';withv=s.withv||'';first.value=s.first||'';help.value=s.help||'';drawBtns();
+      }
+      function show(){
+        dl.textContent='';
+        function row(k,v){if(!v)return;var t=document.createElement('dt');t.textContent=k;var d=document.createElement('dd');d.textContent=v;dl.appendChild(t);dl.appendChild(d);}
+        row('🌟 하고 싶은 것',st.want||'아직 적지 않았어요');
+        if(st.want.indexOf('새로운 곳')>=0){row('📍 가고 싶은 장소',st.place);row('✨ 그곳에서 하고 싶은 일',st.doit);row('🧑‍🤝‍🧑 함께 갈 사람',st.withv==='필요해요'?'함께 갈 사람이 필요해요':st.withv);}
+        row('👣 먼저 해 볼 일',st.first||'아직 적지 않았어요');
+        row('🙋 필요한 도움',st.help||'아직 적지 않았어요');
+        form.hidden=true;view.hidden=false;
+      }
+      form.addEventListener('submit',function(ev){
+        ev.preventDefault();
+        st={want:clean(want.value,60),place:clean(place.value,60),doit:clean(doit.value,80),withv:withv,first:clean(first.value,200),help:clean(help.value,200),saved:Date.now()};
+        if(!isNew()){st.place='';st.doit='';st.withv='';}
+        try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
+        show();
+      });
+      $('plan-edit').addEventListener('click',function(){fill();view.hidden=true;form.hidden=false;cancel.hidden=false;want.focus();});
+      cancel.addEventListener('click',function(){if(st)show();});
+      $('plan-reset').addEventListener('click',function(){if(!confirm('적은 계획을 모두 지우고 처음부터 다시 쓸까요?'))return;st=null;try{localStorage.removeItem(KEY);}catch(e){}fill();view.hidden=true;form.hidden=false;cancel.hidden=true;});
+      fill();
+      if(st&&(st.want||st.first||st.help))show();
+    })();
+    </script>
     <script>
     (function(){
       var BASE=[['🍚','식사'],['🚶','외출'],['🛋️','휴식']];
@@ -475,8 +616,64 @@ article[hidden]{display:none!important}
       <button type="button" class="wish-clear" id="how-clear">지우기</button>
       <details class="note-fold"><summary>ℹ️ 설명 보기</summary><p class="imp-note">고른 말은 이 기기 브라우저에만 저장되고 다른 사람에게 자동으로 전달되지는 않습니다. 화면을 옆 사람에게 보여 주세요. 다른 버튼을 누르면 바뀌고, 날짜(한국시간)가 바뀌면 비워집니다. (웹 프롬프트 Wmwstjujm)</p></details>
       </div>
+      <div class="sub" id="sup-part">
+      <h3 class="sub-h" id="sup-title"><span aria-hidden="true">📞</span> 나의 지원자에게 전화하기</h3>
+      <p>도와주는 사람(지원자)의 이름과 전화번호를 등록해 두세요. 이름을 누르면 전화를 걸지, 취소할지 고를 수 있어요.</p>
+      <ul class="sup-list" id="sup-list" aria-label="등록한 지원자"></ul>
+      <p class="wish-result" id="sup-empty">아직 등록한 지원자가 없어요. 아래에서 등록해 주세요.</p>
+      <div class="sup-ask" id="sup-ask" role="dialog" aria-labelledby="sup-ask-name" hidden>
+        <p id="sup-ask-name"></p>
+        <p class="sup-tel" id="sup-ask-tel"></p>
+        <div class="sup-ask-btns">
+          <a id="sup-call" href="#">📞 전화 걸기</a>
+          <button type="button" id="sup-cancel">✖ 취소</button>
+        </div>
+      </div>
+      <form class="sup-form" id="sup-form">
+        <label>지원자 이름<input type="text" id="sup-name" maxlength="20" placeholder="예: 김도움 선생님" autocomplete="off" required></label>
+        <label>전화번호<input type="tel" id="sup-tel" maxlength="20" placeholder="예: 010-1234-5678" inputmode="tel" autocomplete="off" required></label>
+        <button type="submit">＋ 지원자 등록하기</button>
+      </form>
+      <details class="note-fold"><summary>ℹ️ 설명 보기</summary><p class="imp-note">등록한 이름과 전화번호는 이 기기 브라우저에만 저장되고 사이트나 다른 사람에게 보내지지 않습니다. ‘📞 전화 걸기’는 휴대폰에서 누르면 바로 전화 앱이 열립니다(컴퓨터에서는 전화 앱이 없으면 걸리지 않을 수 있어요). 더 이상 필요 없는 지원자는 ‘빼기’로 지울 수 있어요. (웹 프롬프트 Wmx467aqx)</p></details>
+      </div>
       </details>
     </article>
+    <script>
+    /* 내 페이지 전용: 나의 지원자에게 전화하기 (웹 프롬프트 Wmx467aqx) */
+    (function(){
+      var KEY='seongwon-sup-v1',L=[];
+      try{var o=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(o))L=o.filter(function(x){return x&&typeof x.n==='string'&&typeof x.t==='string';}).slice(0,20);}catch(e){}
+      function $(i){return document.getElementById(i);}
+      var list=$('sup-list'),empty=$('sup-empty'),ask=$('sup-ask'),call=$('sup-call');
+      function save(){try{localStorage.setItem(KEY,JSON.stringify(L));}catch(e){}}
+      function digits(t){return t.replace(/[^0-9+]/g,'');}
+      function close(){ask.hidden=true;}
+      function draw(){
+        list.textContent='';
+        L.forEach(function(x,i){
+          var li=document.createElement('li');
+          var b=document.createElement('button');b.type='button';b.className='sup-name';
+          b.appendChild(document.createTextNode('👤 '+x.n));
+          var sm=document.createElement('small');sm.textContent=x.t+' · 누르면 전화하기';b.appendChild(sm);
+          b.addEventListener('click',function(){$('sup-ask-name').textContent=x.n+'님께 전화할까요?';$('sup-ask-tel').textContent=x.t;call.href='tel:'+digits(x.t);ask.hidden=false;call.focus();});
+          var d=document.createElement('button');d.type='button';d.className='sup-del';d.textContent='빼기';d.setAttribute('aria-label',x.n+' 지원자 빼기');
+          d.addEventListener('click',function(){if(!confirm(x.n+'님을 지원자 목록에서 뺄까요?'))return;L.splice(i,1);save();close();draw();});
+          li.appendChild(b);li.appendChild(d);list.appendChild(li);
+        });
+        empty.hidden=L.length>0;
+      }
+      $('sup-cancel').addEventListener('click',close);
+      call.addEventListener('click',function(){setTimeout(close,500);});
+      $('sup-form').addEventListener('submit',function(ev){
+        ev.preventDefault();
+        var n=$('sup-name').value.replace(/\s+/g,' ').trim().slice(0,20),t=$('sup-tel').value.trim().slice(0,20);
+        if(!n||digits(t).length<3){alert('이름과 전화번호를 적어 주세요.');return;}
+        if(L.length>=20){alert('지원자는 20명까지 등록할 수 있어요.');return;}
+        L.push({n:n,t:t});save();$('sup-name').value='';$('sup-tel').value='';draw();
+      });
+      draw();
+    })();
+    </script>
     <script>
     (function(){
       var BASE=[['🔄','자세 바꾸기'],['💧','물 마시기'],['🍚','식사하기'],['🧥','외출 준비하기']];
@@ -614,12 +811,22 @@ article[hidden]{display:none!important}
       <summary><span class="fold-txt"><span class="sermon-label">학습일지를 바탕으로 정리 · 가명</span>
       <h2 id="week-title">유바람님의 요일별 스케줄 (월~일)</h2></span><span class="fold-arrow" aria-hidden="true"></span></summary>
       <p>요일을 누르면 그날의 스케줄이 보입니다. 요일마다 이번 주(월~일)의 날짜가 함께 나옵니다(예: 금요일 11월 20일). 처음에는 오늘 요일(한국시간)이 열립니다. 시각은 학습일지에 적힌 대략의 시간입니다.</p>
+      <div class="wk-today" id="wk-today" aria-labelledby="wk-today-title">
+        <h3 class="sub-h" id="wk-today-title"><span aria-hidden="true">🔔</span> 오늘 일과</h3>
+        <ol id="wk-today-list"></ol>
+        <div class="wk-say">
+          <button type="button" id="wk-say-today">🔊 오늘 일과 듣기</button>
+          <button type="button" class="ghost" id="wk-say-stop" hidden>⏹ 그만 듣기</button>
+        </div>
+      </div>
+      <p>다른 요일을 보려면 아래 요일을 눌러 주세요.</p>
       <div class="wk-tabs" id="wk-tabs" role="tablist" aria-label="요일 고르기"></div>
       <div id="wk-panel" role="tabpanel" aria-live="polite">
         <p class="wk-head" id="wk-head"></p>
         <p class="wk-sum" id="wk-sum"></p>
         <ol class="wk-list" id="wk-list"></ol>
         <p class="wk-tip" id="wk-tip"></p>
+        <div class="wk-say"><button type="button" class="ghost" id="wk-say-day">🔊 이 요일 듣기</button></div>
       </div>
       <details class="note-fold"><summary>ℹ️ 설명 보기</summary><p class="imp-note">평일(월~금)은 내 집에서 일하러 다니는 날, 금요일 수영 뒤부터 주말은 본가에서 가족과 지내는 날로 정리했습니다. 주말은 학습일지에 시간별 기록이 적어, 기록된 내용만 넣었습니다. 스케줄이 갑자기 바뀌면 힘들어하므로 바뀌는 날에는 미리 알려 주세요. 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmwo8a90t · Wmwo8qz9d)</p></details>
       </details>
@@ -691,6 +898,22 @@ article[hidden]{display:none!important}
         tabs.appendChild(b);
       });
       show(today);
+      /* 오늘 일과 먼저 보여 주고 소리로 듣기 (웹 프롬프트 Wmx467aqx) */
+      var tl=document.getElementById('wk-today-list'),cur=today;
+      document.getElementById('wk-today-title').lastChild.textContent=' 오늘 일과 · '+D[today].n+' '+DT[today].m+'월 '+DT[today].d+'일';
+      D[today].l.forEach(function(r){var li=el('li');li.appendChild(el('b',null,r[1]+' '));li.appendChild(document.createTextNode(r[0]+' '+r[2]));tl.appendChild(li);});
+      Array.prototype.forEach.call(tabs.children,function(b,j){b.addEventListener('click',function(){cur=j;});b.addEventListener('keydown',function(){setTimeout(function(){Array.prototype.forEach.call(tabs.children,function(x,k){if(x.getAttribute('aria-selected')==='true')cur=k;});},0);});});
+      var SS=window.speechSynthesis,stopB=document.getElementById('wk-say-stop'),sayT=document.getElementById('wk-say-today'),sayD=document.getElementById('wk-say-day');
+      function txt(i){var d=D[i];return (i===today?'오늘은 ':'')+d.n+' '+DT[i].m+'월 '+DT[i].d+'일입니다. '+d.s+' '+d.l.map(function(r){return r[1]+', '+r[2]+'.';}).join(' ');}
+      function speak(t){
+        if(!SS||!window.SpeechSynthesisUtterance){alert('이 브라우저에서는 소리로 듣기를 지원하지 않아요.');return;}
+        SS.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.9;
+        var v=(SS.getVoices()||[]).filter(function(x){return /^ko/i.test(x.lang);})[0];if(v)u.voice=v;
+        u.onend=u.onerror=function(){stopB.hidden=true;};stopB.hidden=false;SS.speak(u);
+      }
+      sayT.addEventListener('click',function(){speak(txt(today));});
+      sayD.addEventListener('click',function(){speak(txt(cur));});
+      stopB.addEventListener('click',function(){if(SS)SS.cancel();stopB.hidden=true;});
     })();
     </script>
     <article class="sermon imp" aria-labelledby="mc-title">
@@ -710,8 +933,10 @@ article[hidden]{display:none!important}
           <button type="button" id="mp-next" aria-label="다음 곡">다음 ⏭</button>
           <label>🔊 소리 <input type="range" id="mp-vol" min="0" max="100" value="60" aria-label="소리 크기"></label>
         </div>
+        <p class="mp-state" id="mp-pick-k" style="margin-top:16px">🎶 듣고 싶은 곡을 눌러 고르세요. 고른 곡이 바로 나오고, ⏸ 멈춤을 누르면 멈춥니다.</p>
+        <div class="mp-pick" id="mp-pick" role="group" aria-labelledby="mp-pick-k"></div>
       </div>
-      <details class="note-fold"><summary>ℹ️ 설명 보기</summary><p class="imp-note">노래 목록은 지우고 재생 중인 노래 제목만 보여 줍니다(다른 곡은 ⏮ 이전 · 다음 ⏭ 으로 넘깁니다). 다섯 곡은 모두 이 페이지가 그 자리에서 직접 만들어 연주하는 자체 제작 곡이라 저작권 걱정이 없습니다(음악 파일 없음, 곡마다 3분쯤). 다섯 곡은 매주 월요일(한국시간)에 새 곡으로 자동으로 바뀝니다. 자동 재생은 브라우저가 막으므로 ▶ 틀기를 눌러야 소리가 납니다. (웹 프롬프트 Wmwngk3a0 · Wmwnhtmes · Wmwnieibh)</p></details>
+      <details class="note-fold"><summary>ℹ️ 설명 보기</summary><p class="imp-note">아래 곡 버튼을 눌러 원하는 곡을 골라 바로 틀 수 있고(웹 프롬프트 Wmx467aqx), ⏮ 이전 · 다음 ⏭ 으로도 넘길 수 있습니다. 다섯 곡은 모두 이 페이지가 그 자리에서 직접 만들어 연주하는 자체 제작 곡이라 저작권 걱정이 없습니다(음악 파일 없음, 곡마다 3분쯤). 다섯 곡은 매주 월요일(한국시간)에 새 곡으로 자동으로 바뀝니다. 자동 재생은 브라우저가 막으므로 ▶ 틀기를 눌러야 소리가 납니다. (웹 프롬프트 Wmwngk3a0 · Wmwnhtmes · Wmwnieibh)</p></details>
       </div>
       <div class="sub" id="culture-part">
       <h3 class="sub-h" id="culture-title"><span aria-hidden="true">🎭</span> 유바람님이 좋아하는 문화 목록</h3>
@@ -782,7 +1007,7 @@ article[hidden]{display:none!important}
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-11-25 내 페이지: 메뉴를 6개로 합쳐 정리 (웹 프롬프트 Wmwvlbdxe)</span>
+    <span>현재 사이트 버전 · 2026-12-01 내 페이지: 오늘의 선택에 나의 계획, 지원자 전화, 오늘 일과 듣기, 곡 고르기 추가 (웹 프롬프트 Wmx467aqx)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -881,9 +1106,17 @@ article[hidden]{display:none!important}
   function start(){ setup(); if(ctx.state==='suspended') ctx.resume(); seed=(WK%100000)*31+cur*977+13; step=0; nextT=ctx.currentTime+0.1; t0=ctx.currentTime; playing=true; clearInterval(timer); timer=setInterval(sched,200); sched(); draw(); }
   function stop(){ playing=false; clearInterval(timer); if(ctx) ctx.suspend(); state.textContent='멈춤'; draw(); }
   function go(i,auto){ cur=(i+TR.length)%TR.length; if(playing||auto){ start(); } else draw(); }
+  var pk=$('mp-pick');
+  TR.forEach(function(tr,i){
+    var b=document.createElement('button');b.type='button';b.textContent='🎵 '+tr.t;
+    var sm=document.createElement('small');sm.textContent=tr.d;b.appendChild(sm);
+    b.addEventListener('click',function(){ if(playing&&cur===i){ stop(); } else { cur=i; if(AC) start(); else draw(); } });
+    pk.appendChild(b);
+  });
   function draw(){
     now.textContent='🎵 '+TR[cur].t;
     playB.textContent=playing?'⏸ 멈춤':'▶ 틀기';
+    Array.prototype.forEach.call(pk.children,function(b,i){ b.setAttribute('aria-pressed',playing&&i===cur?'true':'false'); b.setAttribute('aria-label',TR[i].t+(playing&&i===cur?' — 연주 중, 누르면 멈춤':' — 누르면 틀기')); });
   }
   if(!AC){ state.textContent='이 브라우저에서는 연주를 지원하지 않아요.'; playB.disabled=true; }
   playB.addEventListener('click',function(){ if(playing) stop(); else start(); });
