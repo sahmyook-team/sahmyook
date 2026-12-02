@@ -67,6 +67,133 @@
       <p>아직 소개 글이 없습니다. 소개 글은 Google 문서 <b>sahm_all</b>에 적어 주시면 이 페이지에 반영됩니다.</p>
       <a class="btn primary" href="https://docs.google.com/document/d/1tJDne4SayMP-kPmeWIrXVFBN_VoGfY7hZAsKZJZHMSY/edit" target="_blank" rel="noopener">sahm_all 문서 열기 →</a>
     </div>
+    <article class="sermon myday" id="myday" aria-labelledby="myday-title">
+      <style>
+        .myday .md-date{margin:-8px 0 18px;color:var(--muted);font-weight:700}
+        .myday .md-step{margin-top:22px;padding:18px clamp(14px,3vw,22px);border:2px solid var(--line);border-radius:18px;background:var(--bg)}
+        .myday .md-step>h3{margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--fg);font-size:1.3rem}
+        .myday .md-num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--care);color:var(--on-accent);font-weight:800;flex:none}
+        .myday .md-q{margin:18px 0 8px;font-weight:800;font-size:1.1rem}
+        .myday .md-opts{display:flex;flex-wrap:wrap;gap:8px}
+        .myday .md-opt{min-width:96px;min-height:64px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+        .myday .md-opt .em{font-size:1.7rem;line-height:1.2}
+        .myday .md-opt:hover{border-color:var(--ai)}
+        .myday .md-opt[aria-pressed="true"]{border-color:var(--care);background:var(--care-soft);box-shadow:0 0 0 2px var(--care) inset}
+        .myday .md-opt:focus-visible,.myday .md-btn:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+        .myday .md-btn{min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid var(--ai);background:var(--ai);color:var(--on-accent);font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+        .myday .md-btn.ghost{background:var(--card);color:var(--ai)}
+        .myday .md-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+        .myday input[type=text]{flex:1 1 200px;min-width:0;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font:inherit;font-size:1.05rem}
+        .myday .md-sum{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--ai-soft);font-weight:700}
+        .myday .md-plan{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+        .myday .md-plan li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+        .myday .md-plan .t{flex:1 1 160px;min-width:0;font-weight:800;font-size:1.1rem;overflow-wrap:anywhere}
+        .myday .md-plan .md-opt{min-width:0;min-height:48px;flex-direction:row;gap:6px}
+        .myday .md-plan .md-opt .em{font-size:1.3rem}
+        .myday .md-x{min-width:48px;min-height:48px;border:none;border-radius:12px;background:var(--bg2);color:var(--muted);font-size:1.2rem;cursor:pointer}
+        .myday .md-empty{color:var(--muted);margin:10px 0 0}
+        .myday .md-done{margin-top:16px;padding:16px;border-radius:14px;background:var(--care-soft);font-size:1.1rem;font-weight:800;text-align:center}
+      </style>
+      <p class="sermon-label">당사자가 직접 쓰는 페이지 · 쉬운 말</p>
+      <h2 id="myday-title">나의 하루 체크</h2>
+      <p class="md-date" id="md-date"></p>
+      <p>천천히 하나씩 골라요. 그림을 누르면 돼요. 🔊 버튼을 누르면 소리로 들려줘요.</p>
+
+      <section class="md-step" aria-labelledby="md-s1">
+        <h3 id="md-s1"><span class="md-num">1</span>오늘 내 몸은 어때요?</h3>
+        <div id="md-cond"></div>
+        <div class="md-sum" id="md-cond-sum" aria-live="polite"></div>
+        <div class="md-row"><button type="button" class="md-btn ghost" data-say="cond">🔊 다시 듣기</button></div>
+      </section>
+
+      <section class="md-step" aria-labelledby="md-s2">
+        <h3 id="md-s2"><span class="md-num">2</span>오늘 무엇을 할까요?</h3>
+        <p class="md-q">언제 할까요?</p>
+        <div class="md-opts" id="md-when"></div>
+        <p class="md-q">무엇을 할까요?</p>
+        <div class="md-opts" id="md-acts"></div>
+        <div class="md-row">
+          <input type="text" id="md-own" maxlength="40" placeholder="다른 것을 직접 써요" aria-label="하고 싶은 일 직접 쓰기">
+          <button type="button" class="md-btn" id="md-add">더하기</button>
+        </div>
+        <p class="md-q">오늘 할 일</p>
+        <ul class="md-plan" id="md-plan"></ul>
+        <div class="md-row"><button type="button" class="md-btn ghost" data-say="plan">🔊 할 일 듣기</button></div>
+      </section>
+
+      <section class="md-step" aria-labelledby="md-s3">
+        <h3 id="md-s3"><span class="md-num">3</span>오늘 하루 마무리</h3>
+        <p class="md-q">할 일을 했나요?</p>
+        <ul class="md-plan" id="md-check"></ul>
+        <p class="md-q">오늘 기분은 어땠어요?</p>
+        <div class="md-opts" id="md-feel"></div>
+        <p class="md-q">오늘 제일 좋았던 것은?</p>
+        <div class="md-row"><input type="text" id="md-best" maxlength="60" placeholder="한 줄로 써요" aria-label="오늘 제일 좋았던 것"></div>
+        <div class="md-done" id="md-done" aria-live="polite"></div>
+        <div class="md-row">
+          <button type="button" class="md-btn ghost" data-say="end">🔊 마무리 듣기</button>
+          <button type="button" class="md-btn ghost" id="md-reset">🗑 오늘 것 지우기</button>
+        </div>
+      </section>
+      <p class="imp-note">적은 것은 이 기기(브라우저)에만 날짜별로 저장돼요. 다음 날이 되면 새로 시작해요. (웹 프롬프트 Wmx61x2bc)</p>
+      <script>
+      (function(){
+        var COND=[
+          {k:'sleep',q:'어젯밤 잠은 얼마나 잤어요?',o:[['😴','많이 잤어요'],['🙂','보통이에요'],['🥱','조금 잤어요']]},
+          {k:'sq',q:'잠은 푹 잤어요?',o:[['😊','푹 잤어요'],['😐','자다 깼어요'],['😣','잘 못 잤어요']]},
+          {k:'meal',q:'아침밥 먹었어요?',o:[['🍚','다 먹었어요'],['🥄','조금 먹었어요'],['🚫','안 먹었어요']]},
+          {k:'tummy',q:'배는 괜찮아요?',o:[['👍','괜찮아요'],['🤢','속이 안 좋아요'],['🚽','화장실 문제가 있어요']]},
+          {k:'med',q:'약 먹었어요?',o:[['💊','먹었어요'],['⏰','아직이에요'],['➖','오늘은 약이 없어요']]},
+          {k:'weather',q:'오늘 날씨는 어때요?',o:[['☀️','맑아요'],['☁️','흐려요'],['🌧️','비가 와요'],['❄️','눈이 와요'],['🥵','더워요'],['🥶','추워요']]}
+        ];
+        var WHEN=[['🌅','아침'],['🌞','점심'],['🌙','저녁']];
+        var ACTS=[['🚶','산책'],['🏊','수영'],['💼','일하기'],['🎤','노래'],['💻','컴퓨터'],['🛒','장보기'],['🍳','요리'],['🧹','청소'],['📚','공부'],['☕','카페'],['🏀','운동'],['📞','전화하기']];
+        var FEEL=[['😄','아주 좋았어요'],['🙂','좋았어요'],['😐','보통이에요'],['😟','힘들었어요'],['😢','슬펐어요']];
+        var d=new Date(),key='areum-myday-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+        var S={cond:{},when:'아침',plan:[],feel:'',best:''};
+        try{var raw=localStorage.getItem(key);if(raw){var o=JSON.parse(raw);for(var p in o)S[p]=o[p];}}catch(e){}
+        function save(){try{localStorage.setItem(key,JSON.stringify(S));}catch(e){}}
+        var $=function(id){return document.getElementById(id)};
+        var days=['일','월','화','수','목','금','토'];
+        $('md-date').textContent='오늘은 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+days[d.getDay()]+'요일이에요';
+        function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.9;speechSynthesis.speak(u);}catch(e){}}
+        function opt(em,label,on,fn){var b=document.createElement('button');b.type='button';b.className='md-opt';b.setAttribute('aria-pressed',on?'true':'false');
+          var s=document.createElement('span');s.className='em';s.setAttribute('aria-hidden','true');s.textContent=em;b.appendChild(s);b.appendChild(document.createTextNode(label));b.onclick=fn;return b;}
+        function condText(){var parts=[];COND.forEach(function(c){if(S.cond[c.k])parts.push(c.q.replace(/\?$/,'')+' — '+S.cond[c.k]);});
+          return parts.length?parts.join('. ')+'.':'아직 고르지 않았어요. 하나씩 눌러 보세요.';}
+        function renderCond(){var box=$('md-cond');box.innerHTML='';
+          COND.forEach(function(c){var q=document.createElement('p');q.className='md-q';q.textContent=c.q;box.appendChild(q);
+            var w=document.createElement('div');w.className='md-opts';w.setAttribute('role','group');w.setAttribute('aria-label',c.q);
+            c.o.forEach(function(x){w.appendChild(opt(x[0],x[1],S.cond[c.k]===x[1],function(){S.cond[c.k]=x[1];save();renderCond();say(x[1]);}));});box.appendChild(w);});
+          var n=Object.keys(S.cond).length;$('md-cond-sum').textContent=n>=COND.length?'✅ 몸 체크 끝! 잘했어요.':'체크한 것: '+n+' / '+COND.length;}
+        function renderWhen(){var w=$('md-when');w.innerHTML='';WHEN.forEach(function(x){w.appendChild(opt(x[0],x[1],S.when===x[1],function(){S.when=x[1];save();renderWhen();}));});}
+        function addAct(em,t){t=(t||'').trim();if(!t)return;S.plan.push({em:em,t:t,w:S.when,done:''});save();renderPlan();say(S.when+'에 '+t+', 더했어요');}
+        function renderActs(){var w=$('md-acts');w.innerHTML='';ACTS.forEach(function(x){w.appendChild(opt(x[0],x[1],false,function(){addAct(x[0],x[1]);}));});}
+        function li(a){var l=document.createElement('li');var t=document.createElement('span');t.className='t';t.textContent=a.em+' '+a.w+' · '+a.t;l.appendChild(t);return l;}
+        function renderPlan(){var ul=$('md-plan');ul.innerHTML='';
+          if(!S.plan.length){var e=document.createElement('p');e.className='md-empty';e.textContent='아직 할 일이 없어요. 위에서 골라요.';ul.appendChild(e);}
+          S.plan.forEach(function(a,i){var l=li(a);var x=document.createElement('button');x.type='button';x.className='md-x';x.textContent='✖';x.setAttribute('aria-label',a.t+' 빼기');
+            x.onclick=function(){S.plan.splice(i,1);save();renderPlan();};l.appendChild(x);ul.appendChild(l);});renderCheck();}
+        function renderCheck(){var ul=$('md-check');ul.innerHTML='';
+          if(!S.plan.length){var e=document.createElement('p');e.className='md-empty';e.textContent='2번에서 할 일을 먼저 정해요.';ul.appendChild(e);}
+          S.plan.forEach(function(a){var l=li(a);[['⭕','했어요'],['🔜','다음에 할래요']].forEach(function(x){l.appendChild(opt(x[0],x[1],a.done===x[1],function(){a.done=x[1];save();renderCheck();say(a.t+', '+x[1]);}));});ul.appendChild(l);});
+          renderDone();}
+        function renderFeel(){var w=$('md-feel');w.innerHTML='';FEEL.forEach(function(x){w.appendChild(opt(x[0],x[1],S.feel===x[1],function(){S.feel=x[1];save();renderFeel();renderDone();say(x[1]);}));});}
+        function doneText(){var n=S.plan.filter(function(a){return a.done==='했어요'}).length;
+          if(!S.plan.length&&!S.feel)return '오늘 하루를 마치면 여기서 마무리해요.';
+          var s='오늘 할 일 '+S.plan.length+'개 중 '+n+'개를 했어요.';if(S.feel)s+=' 기분은 '+S.feel+'.';if(S.best)s+=' 제일 좋았던 것은 '+S.best+'.';return s+' 오늘도 수고했어요!';}
+        function renderDone(){$('md-done').textContent=doneText();}
+        $('md-add').onclick=function(){addAct('✏️',$('md-own').value);$('md-own').value='';};
+        $('md-own').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('md-add').click();}});
+        $('md-best').value=S.best||'';$('md-best').addEventListener('input',function(){S.best=this.value;save();renderDone();});
+        $('md-reset').onclick=function(){if(!confirm('오늘 적은 것을 모두 지울까요?'))return;S={cond:{},when:'아침',plan:[],feel:'',best:''};$('md-best').value='';save();renderAll();};
+        document.querySelectorAll('#myday [data-say]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-say');
+          if(k==='cond')say(condText());else if(k==='plan')say(S.plan.length?'오늘 할 일. '+S.plan.map(function(a){return a.w+'에 '+a.t}).join(', '):'아직 할 일이 없어요');else say(doneText());};});
+        function renderAll(){renderCond();renderWhen();renderActs();renderPlan();renderFeel();}
+        renderAll();
+      })();
+      </script>
+    </article>
     <article class="sermon imp" aria-labelledby="impto-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
       <h2 id="impto-title">유바람님의 Important to · Important for, 그리고 균형</h2>
@@ -153,7 +280,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-11-19 내 페이지: 유바람님의 나쁜 하루 추가 (웹 프롬프트 Wmwnfa9qk)</span>
+    <span>현재 사이트 버전 · 2026-12-02 내 페이지: 나의 하루 체크(컨디션·활동 계획·마무리) 추가 (웹 프롬프트 Wmx61x2bc)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
