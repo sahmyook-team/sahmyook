@@ -561,10 +561,10 @@
       <ol class="hp-list" id="hp-list" role="tabpanel" aria-live="polite"></ol>
       <div class="hp-bar">
         <button type="button" class="main sp-only" id="hp-say" aria-label="소리로 듣기" title="소리로 듣기">🔊</button>
-        <button type="button" id="hp-prev">◀ 어제 목록</button>
+        <button type="button" id="hp-prev" title="누를 때마다 하루씩 이전 목록(일주일 전까지)">◀ 어제 목록</button>
         <button type="button" id="hp-today">오늘 목록</button>
       </div>
-      <small>장소·놀이·맛집·카페·연극은 한국시간으로 날짜가 바뀌면 매일 새 best5로 바뀝니다. 장소·놀이·맛집·카페는 장애인 방문이 가능한 곳(휠체어 대여, 엘리베이터, 장애인 화장실, 평지 산책길 등)을 기본으로 골랐지만, 시설은 바뀔 수 있으니 가기 전에 ‘지도’에서 전화로 휠체어 출입·주차·휴무일을 꼭 확인하세요. 장애인 여행 정보는 <a href="https://www.seouldanurim.net" target="_blank" rel="noopener">서울다누림관광</a>에서도 찾을 수 있어요. 🎬 영화는 2026년 11월 기준 최근 개봉한 영화를 최신순으로 보여 주고(<a href="https://search.naver.com/search.naver?query=%ED%98%84%EC%9E%AC%EC%83%81%EC%98%81%EC%98%81%ED%99%94" target="_blank" rel="noopener">지금 상영 중인 영화 전체 보기</a>), 🎭 연극은 대학로 등에서 오래 사랑받는 연극이에요. 소극장은 계단만 있는 곳이 있으니 예매할 때 휠체어석을 꼭 물어보세요.</small>
+      <small>장소·놀이·맛집·카페·연극은 한국시간으로 날짜가 바뀌면 매일 새 best5로 바뀝니다. ‘◀ 어제 목록’을 누를 때마다 하루씩 이전 목록을 일주일 전(7일 전)까지 볼 수 있고, ‘오늘 목록’을 누르면 오늘로 돌아와요. 장소·놀이·맛집·카페는 장애인 방문이 가능한 곳(휠체어 대여, 엘리베이터, 장애인 화장실, 평지 산책길 등)을 기본으로 골랐지만, 시설은 바뀔 수 있으니 가기 전에 ‘지도’에서 전화로 휠체어 출입·주차·휴무일을 꼭 확인하세요. 장애인 여행 정보는 <a href="https://www.seouldanurim.net" target="_blank" rel="noopener">서울다누림관광</a>에서도 찾을 수 있어요. 🎬 영화는 2026년 11월 기준 최근 개봉한 영화를 최신순으로 보여 주고(<a href="https://search.naver.com/search.naver?query=%ED%98%84%EC%9E%AC%EC%83%81%EC%98%81%EC%98%81%ED%99%94" target="_blank" rel="noopener">지금 상영 중인 영화 전체 보기</a>), 🎭 연극은 대학로 등에서 오래 사랑받는 연극이에요. 소극장은 계단만 있는 곳이 있으니 예매할 때 휠체어석을 꼭 물어보세요.</small>
     </div>
     <script>
     /* 내 페이지 전용: 오늘의 핫플레이스 best5 (매일 자동으로 바뀜) */
@@ -591,11 +591,12 @@
           var mv=(k>=4); a.href=mv?'https://search.naver.com/search.naver?query='+encodeURIComponent((k===4?'영화 ':'연극 ')+x[0]):'https://map.naver.com/p/search/'+encodeURIComponent(x[0]); a.target='_blank'; a.rel='noopener'; a.textContent=mv?'정보':'지도'; a.setAttribute('aria-label',x[0]+(mv?(k===4?' 영화':' 연극')+' 정보 보기':' 지도에서 보기'));
           d.appendChild(b); d.appendChild(s); li.appendChild(d); li.appendChild(a); ul.appendChild(li);
         });
-        dt.textContent=(k===4)?'최신 개봉 영화 best5 (2026년 11월 기준, 최신순)':(off===0?'오늘':'어제')+' · '+label(off)+'의 '+NM[k]+' best5';
+        dt.textContent=(k===4)?'최신 개봉 영화 best5 (2026년 11월 기준, 최신순)':(off===0?'오늘':off===-1?'어제':(-off)+'일 전')+' · '+label(off)+'의 '+NM[k]+' best5';
+        var pv=document.getElementById('hp-prev'); pv.disabled=(off<=-7); pv.textContent=(off<=-7)?'일주일 전까지 볼 수 있어요':'◀ '+(off===0?'어제':(1-off)+'일 전')+' 목록';
         tabs.forEach(function(t,i){ t.setAttribute('aria-selected',i===k?'true':'false'); });
       }
       tabs.forEach(function(t,i){ t.addEventListener('click',function(){ k=i; show(); }); });
-      document.getElementById('hp-prev').addEventListener('click',function(){ off=-1; show(); });
+      document.getElementById('hp-prev').addEventListener('click',function(){ if(off>-7) off--; show(); });
       document.getElementById('hp-today').addEventListener('click',function(){ off=0; show(); });
       document.getElementById('hp-say').addEventListener('click',function(){
         var S=window.speechSynthesis,U=window.SpeechSynthesisUtterance;
@@ -937,7 +938,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 노래 플레이·검색하기를 오늘의 뉴스처럼 오른쪽 아래에 고정 (웹 프롬프트 Wmx7g3m1l)</span>
+    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 핫플레이스 best5 이전 목록을 일주일 전까지 보기 (웹 프롬프트 Wmx7gcdhz)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
