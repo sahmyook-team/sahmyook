@@ -671,9 +671,15 @@
     .pa-view[hidden]{display:none}
     .pa-view img{max-width:100%;max-height:100%;border-radius:8px}
     .pa-card small{display:block;margin-top:10px;color:var(--muted)}
+    /* 사진 기록 제목 옆 ➕ 사진 넣기 버튼 (웹 프롬프트 Wmx7fn8c9) */
+    .pa-head{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+    .pa-head h2{margin:0}
+    .pa-plus{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.25rem;line-height:1;background:var(--ai);color:var(--on-accent);flex:none}
+    .pa-plus:hover{filter:brightness(1.08)}
+    .pa-plus:focus-visible{outline:2px solid var(--care);outline-offset:2px}
     </style>
     <div class="pa-card" aria-labelledby="pa-title">
-      <h2 id="pa-title">📷 사진 기록</h2>
+      <div class="pa-head"><h2 id="pa-title">📷 사진 기록</h2><label class="pa-plus" for="pa-file" title="사진 넣기" role="button" tabindex="0" aria-label="사진 넣기">➕</label></div>
       <p class="pa-state">사진만 넣는 칸이에요. 사진을 고르면 아래에 올라가고, 사진 밑에 그날의 기록을 쓸 수 있어요.</p>
       <div class="pa-bar">
         <label class="pa-add">➕ 사진 넣기<input type="file" id="pa-file" accept="image/*" multiple></label>
@@ -735,6 +741,7 @@
           });
         });
       }
+      (function(){ var pl=document.querySelector('.pa-plus'); if(pl) pl.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); file.click(); } }); })();
       file.addEventListener('change',function(){
         var fs=[].slice.call(file.files||[]).filter(function(f){ return /^image\//.test(f.type); }),skip=(file.files||[]).length-fs.length,n=0;
         file.value='';
@@ -966,7 +973,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-11-29 내 페이지: 핫플레이스 장애인 방문 가능 장소 기준·연극 탭·최신 영화 (웹 프롬프트 Wmx16xcgr)</span>
+    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 사진 기록 제목 옆 ➕ 사진 넣기 버튼 (웹 프롬프트 Wmx7fn8c9)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
