@@ -447,3 +447,4 @@
 [done] Wmx7fn8c9 | 2026-12-03 | 김영숙 페이지 '📷 사진 기록' 제목 바로 옆에 동그란 ➕ 사진 넣기 버튼을 만들었습니다(누르면 사진 고르는 창이 열림, 기존 '➕ 사진 넣기' 버튼도 그대로 둠). (https://sahmyook-social-316000002578.asia-northeast3.run.app/people/youngsook)
 [todo] Wmx7fq86d | 2026-12-03 19:51 | 김영숙 | 유바람님의 보통하루 키맵을 삭제해줘. 실행해줘
 [running] Wmx7fq86d | 19:52 | 처리 중 — 김영숙 페이지의 '유바람님의 보통 하루' 창(키맵)을 지우는 중
+[done] Wmx7fq86d | 2026-12-03 | 김영숙 페이지 오른쪽 아래의 '🗓 유바람님의 보통 하루' 창(일과 7가지·음성 안내)을 지웠습니다. 바로 위 '📰 오늘의 뉴스' 창과 노래·검색 창은 그대로 둡니다. (https://sahmyook-social-316000002578.asia-northeast3.run.app/people/youngsook)
