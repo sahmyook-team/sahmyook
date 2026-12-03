@@ -135,6 +135,21 @@
 .od-fab .mp-fab,.od-fab .sr-fab{position:static;top:auto;right:auto;max-width:100%}
 .od-fab .sr-fab{flex-direction:column-reverse}
 .od-fab .sr-panel{max-height:min(36vh,300px)}
+/* 내 페이지 전용: 검색하기·노래 플레이를 오늘의 철학이야기 박스 오른쪽 위에 작게 가로로 (웹 프롬프트 Wmx7gekp7) */
+.ph-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 0 8px}
+.ph-head h2{margin:0}
+.ph-tools{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto;max-width:100%}
+#ph-tools .mp-fab,#ph-tools .sr-fab{position:static;top:auto;right:auto;max-width:100%;box-shadow:none}
+#ph-tools .mp-fab{padding:2px 3px;gap:0;box-shadow:none}
+#ph-tools .mp-fab .mp-title,#ph-tools .mp-fab #mp-play-txt .mp-word{display:none}
+#ph-tools .mp-fab button{min-width:32px;height:32px;padding:0 7px;font-size:.92rem}
+#ph-tools .mp-fab .dg-grip{height:32px;min-width:18px;font-size:.85rem}
+#ph-tools .sr-form{padding:2px 3px;box-shadow:none}
+#ph-tools .sr-form input{width:6.5em;height:32px;font-size:.85rem;padding:0 10px}
+#ph-tools .sr-form button{min-width:32px;height:32px;padding:0 7px;font-size:.92rem}
+#ph-tools .sr-form .dg-grip{height:32px;min-width:18px;font-size:.85rem}
+#ph-tools .sr-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:58;max-height:min(50vh,400px)}
+#ph-tools .dg-moved{z-index:61}
 /* 내 페이지 전용: 오늘의 철학이야기 · 메모장 */
 .ph-card,.memo-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
 .ph-card h2,.memo-card h2{margin:0 0 8px;font-size:1.15rem}
@@ -449,7 +464,11 @@
     })();
     </script>
     <div class="ph-card" aria-labelledby="ph-title">
+      <div class="ph-head">
       <h2 id="ph-title">📜 오늘의 철학이야기</h2>
+      <!-- 내 페이지 전용: 검색하기·노래 플레이 자리 — 박스 오른쪽 위에 작게 가로로 (웹 프롬프트 Wmx7gekp7) -->
+      <div class="ph-tools" id="ph-tools"></div>
+      </div>
       <p class="ph-date" id="ph-date">오늘의 명언</p>
       <blockquote class="ph-quote" id="ph-quote">너 자신을 알라.</blockquote>
       <p class="ph-en" id="ph-en" lang="en">Know thyself.</p>
@@ -869,10 +888,10 @@
     })();
     </script>
     <script>
-    /* 내 페이지 전용: 노래 플레이·검색하기 창을 오늘의 뉴스 바로 위칸(오른쪽 아래)에 고정 (웹 프롬프트 Wmx7g3m1l) */
+    /* 내 페이지 전용: 검색하기·노래 플레이를 오늘의 철학이야기 박스 오른쪽 위에 작게 가로로 놓기 (웹 프롬프트 Wmx7gekp7, 이전 Wmx7g3m1l 의 오른쪽 아래 고정 대신) */
     (function(){
-      var od=document.getElementById('od-fab'),nb=document.getElementById('nw-box'),mp=document.getElementById('mp-fab'),sf=document.getElementById('sr-fab');
-      if(od&&nb){ if(mp) od.insertBefore(mp,nb); if(sf) od.insertBefore(sf,nb); }
+      var pt=document.getElementById('ph-tools'),mp=document.getElementById('mp-fab'),sf=document.getElementById('sr-fab');
+      if(pt){ if(sf) pt.appendChild(sf); if(mp) pt.appendChild(mp); }
     })();
     </script>
     <button type="button" class="dg-reset" id="dg-reset" hidden title="옮긴 창들을 처음 자리로 되돌립니다">↺ 창 자리 되돌리기</button>
@@ -894,7 +913,7 @@
       function moved(id){return !!pos[id];}
       function fixOd(){var pn=el('od-panel');if(!pn)return;var h=window.innerHeight;
         if(moved('od-box')){pn.style.maxHeight=Math.max(160,Math.round(Math.min(640,h*0.72,h-24)))+'px';}
-        else{var sf=el('sr-fab'),nb=el('nw-box'),top=moved('sr-fab')||!sf?8:sf.getBoundingClientRect().bottom,nh=moved('nw-box')||!nb?0:nb.offsetHeight+8;
+        else{var sf=el('sr-fab'),nb=el('nw-box'),top=moved('sr-fab')||!sf||!sf.closest('#od-fab')?8:sf.getBoundingClientRect().bottom,nh=moved('nw-box')||!nb?0:nb.offsetHeight+8;
           pn.style.maxHeight=Math.max(160,Math.round(h-top-nh-24))+'px';}}
       var orig=window.odFit;window.odFit=function(){if(orig)orig();fixOd();};
       function refresh(){rb.hidden=!W.some(function(w){return moved(w.id);});
@@ -938,7 +957,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 핫플레이스 best5 이전 목록을 일주일 전까지 보기 (웹 프롬프트 Wmx7gcdhz)</span>
+    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 검색하기·노래 플레이를 철학이야기 박스 오른쪽 위에 작게 가로로 (웹 프롬프트 Wmx7gekp7)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
