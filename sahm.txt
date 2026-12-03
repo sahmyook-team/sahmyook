@@ -475,3 +475,4 @@
 [todo] Wmx7ikpuo | 2026-12-03 21:11 | 김영숙 | 사진을 저장후 다시 수정시 사진을 추가할 수 있게 해줘. 노래플레이에 플로에 연결된 노래제목이 표시되게해줘.실행해줘.
 [running] Wmx7ikpuo | 21:11 | 처리 중 — 김영숙 페이지 사진 기록 수정 시 사진 추가, 노래 플레이에 FLO 노래 제목 표시 중
 [done] Wmx7ikpuo | 2026-12-03 | 김영숙 페이지 '📷 사진 기록'에서 저장한 기록을 ✏️ 고치기로 열면 '➕ 사진 추가' 단추로 그 기록에 사진을 더 넣을 수 있게 했습니다(한 기록에 20장까지, 고치기 중 ✕로 빼기). 노래 플레이 🎧 창에 FLO 에서 듣는 노래 제목을 적으면 'FLO · 제목'으로 표시됩니다 — FLO 앱이 트는 곡을 웹페이지가 직접 읽어 올 수는 없어 직접 적는 방식입니다. (https://sahmyook-social-316000002578.asia-northeast3.run.app/people/youngsook)
+[done] 60 | 2026-12-03 | [2026-12-03] 전경철 | [careworld-in] 메인페이지의 ‘슬라이드’ 카드(돌봄과 인공지능 — 사람 중심 검증 기준 12개 항목)를 ‘돌봄과 인공지능 설문지’ 카드로 바꿔줘: 카드를 누르면 구글 드라이브의 PDF(https://drive.google.com/file/d/1Wvf5Pt0KftfEuyL-X6ypj1osL2i5Db-U/view)가 새 창으로 열리고, 카드 안에 ‘다운로드’ 버튼(https://drive.google.com/uc?export=download&id=1Wvf5Pt0KftfEuyL-X6ypj1osL2i5Db-U)도 둬. 카드 설명은 ‘3축 12개 항목 평가 설문지 (PDF)’. 실행해줘!
