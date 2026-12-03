@@ -14,6 +14,36 @@
 .term-clock-below{margin:12px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-variant-numeric:tabular-nums}
 .term-clock-below small{opacity:.7;font-size:.85rem}
 .term-clock-below b{font-size:1.25rem;font-weight:700}
+/* 내 페이지 전용: 유바람님의 오늘 하루 일기장 (웹 프롬프트 Wmx77yvbq) */
+.diary{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,36px);box-shadow:var(--shadow)}
+.diary h2{margin:0 0 4px;font-size:clamp(1.4rem,4vw,1.9rem)}
+.diary .dy-sub{margin:0 0 14px;color:var(--muted)}
+.dy-date{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.dy-date b{font-size:1.15rem}
+.dy-step{border-top:2px dashed var(--line);padding:18px 0 6px}
+.dy-step h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:1.2rem}
+.dy-num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--care);color:#fff;font-weight:800;flex:none}
+.dy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.dy-pick{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:3px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);font:inherit;font-size:1rem;cursor:pointer;line-height:1.3;overflow-wrap:anywhere}
+.dy-pick span{font-size:2.4rem;line-height:1}
+.dy-pick[aria-pressed="true"]{border-color:var(--care);background:var(--care-soft,#fde9e3);font-weight:700}
+.dy-pick:focus-visible,.dy-say:focus-visible,.dy-feel button:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.dy-say{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font:inherit;font-size:.95rem;cursor:pointer}
+.dy-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dy-add input,.dy-text{min-width:0;flex:1 1 180px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;font-size:1rem}
+.dy-text{width:100%;box-sizing:border-box;min-height:90px;resize:vertical}
+.dy-feels{display:grid;gap:12px;margin-top:4px}
+.dy-feelrow{border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--bg)}
+.dy-feelrow > b{display:block;font-size:1.1rem;margin-bottom:8px;overflow-wrap:anywhere}
+.dy-feel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.dy-feel button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.dy-feel button span{font-size:2.1rem;line-height:1}
+.dy-feel button[aria-pressed="true"]{border-color:var(--care);background:var(--care-soft,#fde9e3);font-weight:700}
+.dy-empty{color:var(--muted);margin:0}
+.dy-summary{margin-top:18px;padding:16px;border-radius:16px;background:var(--ai-soft,#e3f1f0);line-height:1.8;overflow-wrap:anywhere}
+.dy-summary h3{margin:0 0 8px}
+.dy-summary p{margin:0 0 4px}
+.dy-note{margin:14px 0 0;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -73,6 +103,50 @@
       <p>아직 소개 글이 없습니다. 소개 글은 Google 문서 <b>sahm_all</b>에 적어 주시면 이 페이지에 반영됩니다.</p>
       <a class="btn primary" href="https://docs.google.com/document/d/1tJDne4SayMP-kPmeWIrXVFBN_VoGfY7hZAsKZJZHMSY/edit" target="_blank" rel="noopener">sahm_all 문서 열기 →</a>
     </div>
+    <section class="diary" id="diary" aria-labelledby="diary-title">
+      <h2 id="diary-title">📔 유바람님의 오늘 하루 일기장</h2>
+      <p class="dy-sub">그림을 누르면 골라져요. 다시 누르면 지워져요. 🔊 를 누르면 소리로 들려줘요.</p>
+      <div class="dy-date"><b id="dy-today"></b><button type="button" class="dy-say" id="dy-say-all">🔊 오늘 일기 모두 듣기</button></div>
+
+      <div class="dy-step">
+        <h3><span class="dy-num">1</span>오늘 날씨는 어때요? <button type="button" class="dy-say" data-say="오늘 날씨는 어때요? 그림을 눌러 주세요.">🔊</button></h3>
+        <div class="dy-grid" id="dy-weather" role="group" aria-label="오늘의 날씨"></div>
+      </div>
+
+      <div class="dy-step">
+        <h3><span class="dy-num">2</span>내 마음 날씨는 어때요? <button type="button" class="dy-say" data-say="내 마음 날씨는 어때요? 내 기분과 닮은 그림을 눌러 주세요.">🔊</button></h3>
+        <div class="dy-grid" id="dy-mood" role="group" aria-label="나의 마음 날씨"></div>
+      </div>
+
+      <div class="dy-step">
+        <h3><span class="dy-num">3</span>오늘 무엇을 했어요? <button type="button" class="dy-say" data-say="오늘 무엇을 했어요? 한 일을 모두 눌러 주세요.">🔊</button></h3>
+        <div class="dy-grid" id="dy-acts" role="group" aria-label="오늘 한 활동"></div>
+        <div class="dy-add"><input id="dy-act-input" type="text" maxlength="20" placeholder="다른 활동 직접 쓰기" aria-label="다른 활동 직접 쓰기"><button type="button" class="btn ghost" id="dy-act-add">➕ 더하기</button></div>
+      </div>
+
+      <div class="dy-step">
+        <h3><span class="dy-num">4</span>해 보니 어땠어요? <button type="button" class="dy-say" data-say="활동을 해 보니 어땠어요? 좋아요, 보통이에요, 싫어요 중에 골라 주세요.">🔊</button></h3>
+        <div class="dy-feels" id="dy-feels"></div>
+      </div>
+
+      <div class="dy-step">
+        <h3><span class="dy-num">5</span>다음에 또 하고 싶은 일이 있나요? <button type="button" class="dy-say" data-say="다음에 또 하고 싶은 일이 있나요?">🔊</button></h3>
+        <div class="dy-grid" id="dy-again" role="group" aria-label="다음에 또 하고 싶은 일"></div>
+        <div class="dy-add"><input id="dy-again-input" type="text" maxlength="30" placeholder="또 하고 싶은 일 직접 쓰기" aria-label="또 하고 싶은 일 직접 쓰기"></div>
+      </div>
+
+      <div class="dy-step">
+        <h3><span class="dy-num">6</span>더 이야기하고 싶은 것이 있나요? <button type="button" class="dy-say" data-say="더 이야기하고 싶은 것이 있나요? 이야기하고 싶어요, 또는 이야기를 원하지 않아요를 눌러 주세요.">🔊</button></h3>
+        <div class="dy-grid" id="dy-talk" role="group" aria-label="추가 이야기"></div>
+        <div id="dy-talk-box" hidden><textarea class="dy-text" id="dy-talk-text" maxlength="500" placeholder="하고 싶은 이야기를 써 주세요" aria-label="하고 싶은 이야기"></textarea></div>
+      </div>
+
+      <div class="dy-summary" aria-live="polite">
+        <h3>📝 오늘의 일기</h3>
+        <div id="dy-summary"></div>
+      </div>
+      <p class="dy-note">적은 내용은 이 기기 브라우저에만 날짜별로 저장됩니다. 이 일기장은 가명(유바람)으로 작성되었으며 본인 동의를 받은 자료를 바탕으로 함. (웹 프롬프트 Wmx77yvbq)</p>
+    </section>
     <article class="sermon imp" aria-labelledby="food-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
       <h2 id="food-title">유바람님이 좋아하는 음식과 싫어하는 음식</h2>
@@ -112,7 +186,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-11-19 내 페이지: 프롬프트 창 · 터미널 밑에 현재 시각 표시 (웹 프롬프트 Wmwnezgf8)</span>
+    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 유바람님의 오늘 하루 일기장 (웹 프롬프트 Wmx77yvbq)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -134,6 +208,80 @@
     (function tick(){ b.textContent=now(); setTimeout(tick,1000-(Date.now()%1000)); })();
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',hook); } else { hook(); }
+})();
+</script>
+<script>
+/* 내 페이지 전용: 유바람님의 오늘 하루 일기장 (웹 프롬프트 Wmx77yvbq) */
+(function(){
+  var WEATHER=[['☀️','맑아요'],['⛅','구름 조금'],['☁️','흐려요'],['🌧️','비가 와요'],['❄️','눈이 와요'],['🌬️','바람이 불어요']];
+  var MOOD=[['☀️','기뻐요'],['🌤️','좋아요'],['☁️','그저 그래요'],['🌧️','슬퍼요'],['⛈️','화가 나요'],['😴','피곤해요']];
+  var ACTS=[['🏊','수영'],['🏀','농구 보기'],['🎤','노래하기'],['🐠','수족관 구경'],['🛍️','다이소 쇼핑'],['☕','카페 가기'],['🍙','김밥 먹기'],['📺','뉴스 보기'],['💻','컴퓨터 하기'],['🚶','산책하기']];
+  var FEEL=[['😊','좋아요'],['😐','보통이에요'],['😞','싫어요']];
+  var TALK=[['💬','이야기하고 싶어요'],['🙅','이야기를 원하지 않아요']];
+  var key='kyunghee-diary-'+(function(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}})();
+  var st={weather:'',mood:'',acts:[],custom:[],feel:{},note:{},again:[],againText:'',talk:'',talkText:''};
+  try{var raw=localStorage.getItem(key); if(raw){var o=JSON.parse(raw); for(var k in st){ if(o&&o[k]!==undefined) st[k]=o[k]; }}}catch(e){}
+  function save(){try{localStorage.setItem(key,JSON.stringify(st));}catch(e){}}
+  function $(id){return document.getElementById(id);}
+  function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;speechSynthesis.speak(u);}catch(e){}}
+  function emojiOf(name){for(var i=0;i<ACTS.length;i++){if(ACTS[i][1]===name)return ACTS[i][0];}return '⭐';}
+  function allActs(){return ACTS.concat(st.custom.map(function(n){return ['⭐',n];}));}
+  function pick(e,label,on,fn){var b=document.createElement('button');b.type='button';b.className='dy-pick';b.setAttribute('aria-pressed',on?'true':'false');
+    var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=e;b.appendChild(s);b.appendChild(document.createTextNode(label));
+    b.addEventListener('click',function(){fn();save();render();say(label);});return b;}
+  function fill(box,list){box.textContent='';list.forEach(function(x){box.appendChild(x);});}
+  function toggle(arr,v){var i=arr.indexOf(v);if(i<0)arr.push(v);else arr.splice(i,1);}
+  function render(){
+    fill($('dy-weather'),WEATHER.map(function(w){return pick(w[0],w[1],st.weather===w[1],function(){st.weather=st.weather===w[1]?'':w[1];});}));
+    fill($('dy-mood'),MOOD.map(function(w){return pick(w[0],w[1],st.mood===w[1],function(){st.mood=st.mood===w[1]?'':w[1];});}));
+    fill($('dy-acts'),allActs().map(function(a){return pick(a[0],a[1],st.acts.indexOf(a[1])>=0,function(){toggle(st.acts,a[1]);});}));
+    var fb=$('dy-feels');fb.textContent='';
+    if(!st.acts.length){var p=document.createElement('p');p.className='dy-empty';p.textContent='3번에서 오늘 한 일을 먼저 골라 주세요.';fb.appendChild(p);}
+    st.acts.forEach(function(name){
+      var row=document.createElement('div');row.className='dy-feelrow';
+      var t=document.createElement('b');t.textContent=emojiOf(name)+' '+name;row.appendChild(t);
+      var g=document.createElement('div');g.className='dy-feel';g.setAttribute('role','group');g.setAttribute('aria-label',name+' 느낌');
+      FEEL.forEach(function(f){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',st.feel[name]===f[1]?'true':'false');
+        var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=f[0];b.appendChild(s);b.appendChild(document.createTextNode(f[1]));
+        b.addEventListener('click',function(){st.feel[name]=st.feel[name]===f[1]?'':f[1];save();render();say(name+', '+f[1]);});g.appendChild(b);});
+      row.appendChild(g);
+      var inp=document.createElement('input');inp.type='text';inp.className='dy-text';inp.style.minHeight='0';inp.maxLength=100;inp.placeholder='느낌을 한 줄로 남겨요 (안 써도 돼요)';inp.setAttribute('aria-label',name+' 느낌 쓰기');inp.value=st.note[name]||'';
+      inp.addEventListener('input',function(){st.note[name]=inp.value;save();summary();});row.appendChild(inp);
+      fb.appendChild(row);});
+    var ag=allActs().map(function(a){return pick(a[0],a[1],st.again.indexOf(a[1])>=0,function(){var i=st.again.indexOf('없어요');if(i>=0)st.again.splice(i,1);toggle(st.again,a[1]);});});
+    ag.push(pick('🙂','없어요',st.again.indexOf('없어요')>=0,function(){st.again=st.again.indexOf('없어요')>=0?[]:['없어요'];}));
+    fill($('dy-again'),ag);
+    fill($('dy-talk'),TALK.map(function(w){return pick(w[0],w[1],st.talk===w[1],function(){st.talk=st.talk===w[1]?'':w[1];});}));
+    $('dy-talk-box').hidden=st.talk!=='이야기하고 싶어요';
+    summary();
+  }
+  function lines(){
+    var L=[];
+    if(st.weather)L.push('오늘 날씨는 '+st.weather+'.');
+    if(st.mood)L.push('내 마음 날씨는 '+st.mood+'.');
+    st.acts.forEach(function(n){var s='오늘 한 일: '+n+(st.feel[n]?' — '+st.feel[n]:'')+'.';if(st.note[n])s+=' '+st.note[n];L.push(s);});
+    var a=st.again.filter(function(x){return x!=='없어요';});
+    if(st.againText)a.push(st.againText);
+    if(a.length)L.push('다음에 또 하고 싶은 일은 '+a.join(', ')+'이에요.');else if(st.again.indexOf('없어요')>=0)L.push('다음에 또 하고 싶은 일은 아직 없어요.');
+    if(st.talk==='이야기하고 싶어요')L.push(st.talkText?'하고 싶은 이야기: '+st.talkText:'이야기하고 싶어요.');
+    else if(st.talk)L.push('오늘은 이야기를 원하지 않아요.');
+    return L;
+  }
+  function summary(){var b=$('dy-summary'),L=lines();b.textContent='';
+    if(!L.length){var p=document.createElement('p');p.className='dy-empty';p.textContent='위에서 그림을 누르면 여기에 오늘의 일기가 써져요.';b.appendChild(p);return;}
+    L.forEach(function(t){var p=document.createElement('p');p.textContent=t;b.appendChild(p);});}
+  function init(){
+    try{$('dy-today').textContent='📅 '+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'long'}).format(new Date());}catch(e){}
+    $('dy-act-add').addEventListener('click',function(){var i=$('dy-act-input'),v=i.value.trim();if(!v)return;
+      if(st.custom.indexOf(v)<0&&!ACTS.some(function(a){return a[1]===v;}))st.custom.push(v);if(st.acts.indexOf(v)<0)st.acts.push(v);i.value='';save();render();say(v);});
+    $('dy-act-input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('dy-act-add').click();}});
+    var ai=$('dy-again-input');ai.value=st.againText;ai.addEventListener('input',function(){st.againText=ai.value.trim();save();summary();});
+    var tt=$('dy-talk-text');tt.value=st.talkText;tt.addEventListener('input',function(){st.talkText=tt.value.trim();save();summary();});
+    Array.prototype.forEach.call(document.querySelectorAll('#diary [data-say]'),function(b){b.setAttribute('aria-label','소리로 듣기');b.addEventListener('click',function(){say(b.getAttribute('data-say'));});});
+    $('dy-say-all').addEventListener('click',function(){var L=lines();say(L.length?'오늘의 일기. '+L.join(' '):'아직 쓴 일기가 없어요.');});
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 <script src="/app.js" defer></script>
