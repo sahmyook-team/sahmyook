@@ -652,6 +652,7 @@
     .pa-add{display:inline-flex;align-items:center;gap:6px;cursor:pointer;border-radius:999px;padding:8px 18px;font-weight:700;background:var(--ai);color:var(--on-accent)}
     .pa-add:focus-within{outline:2px solid var(--care);outline-offset:2px}
     .pa-add input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+    .pa-hidden-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none} /* 글씨 버튼 삭제, 제목 옆 ➕만 사용 (웹 프롬프트 Wmx7fsrrb) */
     .pa-state{color:var(--muted);font-size:.9rem}
     .pa-grid{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
     .pa-item{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-width:0}
@@ -682,7 +683,7 @@
       <div class="pa-head"><h2 id="pa-title">📷 사진 기록</h2><label class="pa-plus" for="pa-file" title="사진 넣기" role="button" tabindex="0" aria-label="사진 넣기">➕</label></div>
       <p class="pa-state">사진만 넣는 칸이에요. 사진을 고르면 아래에 올라가고, 사진 밑에 그날의 기록을 쓸 수 있어요.</p>
       <div class="pa-bar">
-        <label class="pa-add">➕ 사진 넣기<input type="file" id="pa-file" accept="image/*" multiple></label>
+        <input type="file" id="pa-file" class="pa-hidden-file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
         <span class="pa-state" id="pa-state" aria-live="polite"></span>
       </div>
       <ul class="pa-grid" id="pa-grid" aria-label="넣은 사진과 기록"></ul>
@@ -720,7 +721,7 @@
         all(function(v){
           urls.forEach(function(u){ URL.revokeObjectURL(u); }); urls=[]; grid.textContent='';
           if(v===null){ var n=document.createElement('li'); n.className='pa-empty'; n.textContent='이 브라우저에서는 사진을 저장할 수 없어요(개인정보 보호 창이면 일반 창으로 열어 주세요).'; grid.appendChild(n); return; }
-          if(!v.length){ var e=document.createElement('li'); e.className='pa-empty'; e.textContent='아직 넣은 사진이 없어요. ‘사진 넣기’를 눌러 보세요.'; grid.appendChild(e); return; }
+          if(!v.length){ var e=document.createElement('li'); e.className='pa-empty'; e.textContent='아직 넣은 사진이 없어요. 제목 옆 ➕를 눌러 보세요.'; grid.appendChild(e); return; }
           v.sort(function(a,b){ return b.id-a.id; });
           v.forEach(function(o){
             var li=document.createElement('li'),img=document.createElement('img'),bd=document.createElement('div'),s=document.createElement('span'),ta=document.createElement('textarea'),nt=document.createElement('p'),bt=document.createElement('div'),sv=document.createElement('button'),ed=document.createElement('button'),rm=document.createElement('button'),u=URL.createObjectURL(o.img),d=new Date(o.id);
@@ -923,7 +924,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 유바람님의 보통 하루 창 삭제 (웹 프롬프트 Wmx7fq86d)</span>
+    <span>현재 사이트 버전 · 2026-12-03 내 페이지: ‘➕ 사진 넣기’ 글씨 버튼 삭제 (웹 프롬프트 Wmx7fsrrb)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>

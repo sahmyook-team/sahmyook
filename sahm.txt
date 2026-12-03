@@ -450,3 +450,4 @@
 [done] Wmx7fq86d | 2026-12-03 | 김영숙 페이지 오른쪽 아래의 '🗓 유바람님의 보통 하루' 창(일과 7가지·음성 안내)을 지웠습니다. 바로 위 '📰 오늘의 뉴스' 창과 노래·검색 창은 그대로 둡니다. (https://sahmyook-social-316000002578.asia-northeast3.run.app/people/youngsook)
 [todo] Wmx7fsrrb | 2026-12-03 19:53 | 김영숙 | '사진넣기' 이 키맵 글씨는 삭제해줘.실행해줘
 [running] Wmx7fsrrb | 19:54 | 처리 중 — 김영숙 페이지의 '사진 넣기' 버튼 글씨를 지우는 중
+[done] Wmx7fsrrb | 2026-12-03 | 김영숙 페이지 '📷 사진 기록' 아래의 '➕ 사진 넣기' 글씨 버튼을 지웠습니다. 사진은 제목 옆 동그란 ➕ 버튼으로 넣습니다. (https://sahmyook-social-316000002578.asia-northeast3.run.app/people/youngsook)
