@@ -162,6 +162,13 @@
 .mp-apps[hidden]{display:none}
 .mp-apps a{display:block;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:.9rem;text-decoration:none;text-align:center}
 .mp-apps small{color:var(--muted);font-size:.78rem;line-height:1.4}
+/* FLO 에서 듣는 노래 제목 표시 (웹 프롬프트 Wmx7ikpuo) */
+.mp-flo{display:flex;flex-direction:column;gap:4px;font-size:.8rem}
+.mp-flo label{font-weight:700}
+.mp-flo input{box-sizing:border-box;width:100%;font:inherit;font-size:.9rem;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.mp-flo span{display:flex;gap:6px}
+.mp-fab .mp-flo button{min-width:0;height:30px;padding:0 10px;font-size:.82rem;border:1px solid var(--line)}
+.mp-title.flo{color:var(--ai)}
 /* 내 페이지 전용: 오늘의 철학이야기 · 메모장 */
 .ph-card,.memo-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
 .ph-card h2,.memo-card h2{margin:0 0 8px;font-size:1.15rem}
@@ -258,7 +265,8 @@
       <a href="https://www.melon.com/" target="_blank" rel="noopener">멜론</a>
       <a href="https://www.music-flo.com/" target="_blank" rel="noopener">FLO</a>
       <a href="https://music.youtube.com/" target="_blank" rel="noopener">유튜브 뮤직</a>
-      <small>폰에서는 앱이 열려 그 앱의 노래를 듣습니다. 폰 앱의 소리를 이 페이지로 가져올 수는 없어요.</small>
+      <form class="mp-flo" id="mp-flo"><label for="mp-flo-q">FLO 에서 듣는 노래 제목</label><input id="mp-flo-q" maxlength="60" placeholder="예: 봄날 - 방탄소년단" autocomplete="off"><span><button type="submit">표시</button><button type="button" id="mp-flo-x">지우기</button></span></form>
+      <small>FLO 에서 트는 노래 제목을 적으면 여기에 'FLO ·제목'으로 보여요(이 기기에만 저장). FLO 앱이 지금 트는 곡을 웹페이지가 스스로 읽어 올 수는 없어서 직접 적는 방식입니다. 폰에서는 앱이 열려 그 앱의 노래를 듣습니다.</small>
     </div>
   </div>
   <script>
@@ -279,7 +287,8 @@
       {t:'환희의 송가',bpm:112,n:'E4 1,E4 1,F4 1,G4 1,G4 1,F4 1,E4 1,D4 1,C4 1,C4 1,D4 1,E4 1,E4 1.5,D4 .5,D4 2,E4 1,E4 1,F4 1,G4 1,G4 1,F4 1,E4 1,D4 1,C4 1,C4 1,D4 1,E4 1,D4 1.5,C4 .5,C4 2'}
     ];
     var AC=window.AudioContext||window.webkitAudioContext,ctx=null,gain=null,idx=0,playing=false,timer=null,gen=0;
-    function show(){tt.textContent=songs[idx].t;bt.innerHTML=playing?'⏸<span class="mp-word"> 멈춤</span>':'▶<span class="mp-word"> 노래</span>';bp.title=songs[idx].t;bp.setAttribute('aria-pressed',playing?'true':'false');
+    var flo='';try{flo=localStorage.getItem('youngsook-flo-title')||'';}catch(e){}
+    function show(){tt.textContent=(flo&&!playing)?('FLO · '+flo):songs[idx].t;tt.classList.toggle('flo',!!(flo&&!playing));tt.title=tt.textContent;bt.innerHTML=playing?'⏸<span class="mp-word"> 멈춤</span>':'▶<span class="mp-word"> 노래</span>';bp.title=songs[idx].t;bp.setAttribute('aria-pressed',playing?'true':'false');
       bp.setAttribute('aria-label',playing?'노래 멈추기':'노래 틀기');fab.classList.toggle('on',playing);}
     function tone(midi,at,len){var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=440*Math.pow(2,(midi-69)/12);
       g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(0.9,at+0.03);g.gain.exponentialRampToValueAtTime(0.0001,at+len*0.95);
@@ -296,6 +305,9 @@
     bn.addEventListener('click',function(){idx=(idx+1)%songs.length;if(playing){stop();run();}show();});
     var ba=document.getElementById('mp-app'),pa=document.getElementById('mp-apps');
     ba.addEventListener('click',function(e){e.stopPropagation();var o=pa.hidden;pa.hidden=!o;ba.setAttribute('aria-expanded',o?'true':'false');});
+    var ff=document.getElementById('mp-flo'),fq=document.getElementById('mp-flo-q');fq.value=flo;
+    ff.addEventListener('submit',function(e){e.preventDefault();flo=fq.value.trim().slice(0,60);try{if(flo)localStorage.setItem('youngsook-flo-title',flo);else localStorage.removeItem('youngsook-flo-title');}catch(x){}show();pa.hidden=true;ba.setAttribute('aria-expanded','false');});
+    document.getElementById('mp-flo-x').addEventListener('click',function(){flo='';fq.value='';try{localStorage.removeItem('youngsook-flo-title');}catch(x){}show();});
     document.addEventListener('click',function(e){if(!pa.hidden&&!fab.contains(e.target)){pa.hidden=true;ba.setAttribute('aria-expanded','false');}});
     show();
   })();
@@ -723,6 +735,13 @@
     .pa-plus{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.8rem;line-height:1;background:var(--ai);color:var(--on-accent);flex:none}
     .pa-plus:hover{filter:brightness(1.08)}
     .pa-plus:focus-visible{outline:2px solid var(--care);outline-offset:2px}
+    /* 저장 후 고치기에서 사진 더 넣기 (웹 프롬프트 Wmx7ikpuo) */
+    .pa-more{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+    .pa-more:empty{display:none}
+    .pa-more li{position:relative;width:56px;height:56px;flex:none}
+    .pa-more img{display:block;width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--line);cursor:zoom-in}
+    .pa-more button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;min-width:0;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.7rem;line-height:1;cursor:pointer}
+    .pa-btns button.pa-addmore{font-size:.8rem;padding:4px 10px}
     </style>
     <div class="pa-card" aria-labelledby="pa-title">
       <div class="pa-head"><h2 id="pa-title">📷 사진 기록</h2><label class="pa-plus" for="pa-file" title="사진 넣기 (한 번에 20장까지)" role="button" tabindex="0" aria-label="사진 넣기, 한 번에 20장까지">➕</label></div>
@@ -738,7 +757,7 @@
     <script>
     /* 내 페이지 전용: 사진 기록 (IndexedDB, 이 기기에만 저장) */
     (function(){
-      var grid=document.getElementById('pa-grid'),st=document.getElementById('pa-state'),file=document.getElementById('pa-file'),view=document.getElementById('pa-view'),big=document.getElementById('pa-big'),db=null,urls=[],fmt;
+      var grid=document.getElementById('pa-grid'),st=document.getElementById('pa-state'),file=document.getElementById('pa-file'),view=document.getElementById('pa-view'),big=document.getElementById('pa-big'),db=null,urls=[],fmt,moreFor=null;
       try{ fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}); }catch(e){}
       function open(cb){
         if(db) return cb(db);
@@ -777,18 +796,31 @@
             nt.className='pa-note';
             bt.className='pa-btns'; sv.type='button'; sv.className='main'; sv.textContent='💾'; sv.title='기록 저장'; sv.setAttribute('aria-label','기록 저장'); ed.type='button'; ed.className='pa-edit'; ed.textContent='✏️ 고치기'; rm.type='button'; rm.textContent='🗑️'; rm.title='사진 삭제'; rm.setAttribute('aria-label','사진 삭제');
             /* 저장된 기록은 작은 글씨로만 보여 주고, 쓰는 칸은 저장 전·고치기 때만 보임 (웹 프롬프트 Wmwxgtmv6) */
-            function mode(edit){ var has=!!(o.note&&o.note.length); if(!has) edit=true; nt.textContent=o.note||''; nt.hidden=edit; ta.hidden=!edit; sv.hidden=!edit; ed.hidden=edit; }
+            var mode=function(edit){ var has=!!(o.note&&o.note.length); if(!has) edit=true; nt.textContent=o.note||''; nt.hidden=edit; ta.hidden=!edit; sv.hidden=!edit; ed.hidden=edit; };
             sv.addEventListener('click',function(){ o.note=ta.value.trim(); put(o,function(ok){ st.textContent=ok?'기록을 저장했어요.':'저장하지 못했어요.'; if(ok){ img.alt=o.note?('사진: '+o.note.slice(0,40)):'넣은 사진'; mode(false); } }); });
             ed.addEventListener('click',function(){ ta.value=o.note||''; mode(true); ta.focus(); });
             rm.addEventListener('click',function(){ if(!confirm('이 사진과 기록을 지울까요?')) return; del(o.id,function(){ st.textContent='사진을 지웠어요.'; show(); }); });
-            bt.appendChild(sv); bt.appendChild(ed); bt.appendChild(rm); bd.appendChild(s); bd.appendChild(nt); bd.appendChild(ta); bd.appendChild(bt);
-            mode(false);
+            /* 고치기 때 이 기록에 사진 더 넣기 (웹 프롬프트 Wmx7ikpuo) */
+            var mr=document.createElement('ul'),am=document.createElement('button'),editing=false; mr.className='pa-more'; mr.setAttribute('aria-label','이 기록에 더 넣은 사진');
+            am.type='button'; am.className='pa-addmore'; am.textContent='➕ 사진 추가'; am.title='이 기록에 사진 더 넣기 (한 번에 20장까지)';
+            function more(){ mr.textContent=''; (o.more||[]).forEach(function(b,k){ var x=document.createElement('li'),mi=document.createElement('img'),mu=URL.createObjectURL(b),xb=document.createElement('button'); urls.push(mu); mi.src=mu; mi.alt='더 넣은 사진 '+(k+1); mi.loading='lazy';
+                mi.addEventListener('click',function(){ big.src=mu; big.alt=mi.alt; view.hidden=false; });
+                xb.type='button'; xb.textContent='✕'; xb.title='이 사진 빼기'; xb.setAttribute('aria-label','더 넣은 사진 '+(k+1)+' 빼기'); xb.hidden=!editing;
+                xb.addEventListener('click',function(){ if(!confirm('이 사진을 뺄까요?')) return; o.more.splice(k,1); put(o,function(ok){ st.textContent=ok?'사진을 뺐어요.':'저장하지 못했어요.'; more(); }); });
+                x.appendChild(mi); x.appendChild(xb); mr.appendChild(x); }); }
+            am.addEventListener('click',function(){ moreFor=function(fs){ var room=20-((o.more||[]).length); if(room<=0){ st.textContent='한 기록에는 사진을 20장까지 더 넣을 수 있어요.'; return; } var cut=fs.length>room?fs.length-room:0; fs=fs.slice(0,room); o.more=o.more||[]; st.textContent='사진 '+fs.length+'장을 더 넣는 중…';
+                (function nx(i){ if(i>=fs.length){ put(o,function(ok){ st.textContent=ok?(fs.length+'장을 이 기록에 더 넣었어요.'+(cut?' 한 기록에 20장까지라 '+cut+'장은 넣지 않았어요.':'')):'저장하지 못했어요.'; more(); }); return; }
+                  shrink(fs[i],function(b){ if(b) o.more.push(b); nx(i+1); }); })(0); }; file.click(); });
+            var mode0=mode; mode=function(edit){ mode0(edit); editing=!nt.hidden?false:true; am.hidden=!editing; [].forEach.call(mr.querySelectorAll('button'),function(b){ b.hidden=!editing; }); };
+            bt.appendChild(sv); bt.appendChild(am); bt.appendChild(ed); bt.appendChild(rm); bd.appendChild(s); bd.appendChild(mr); bd.appendChild(nt); bd.appendChild(ta); bd.appendChild(bt);
+            more(); mode(false);
             li.appendChild(img); li.appendChild(bd); grid.appendChild(li);
           });
         });
       }
-      (function(){ var pl=document.querySelector('.pa-plus'); if(pl) pl.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); file.click(); } }); })();
+      (function(){ var pl=document.querySelector('.pa-plus'); if(pl) pl.addEventListener('click',function(){ moreFor=null; }); if(pl) pl.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); moreFor=null; file.click(); } }); })();
       file.addEventListener('change',function(){
+        if(moreFor){ var mf=moreFor; moreFor=null; var ms=[].slice.call(file.files||[]).filter(function(f){ return /^image\//.test(f.type); }); file.value=''; if(!ms.length){ st.textContent='사진 파일만 넣을 수 있어요.'; return; } if(ms.length>20) ms=ms.slice(0,20); mf(ms); return; }
         var fs=[].slice.call(file.files||[]).filter(function(f){ return /^image\//.test(f.type); }),skip=(file.files||[]).length-fs.length,n=0,over=0;
         /* 한 번에 20장까지 (웹 프롬프트 Wmx7ifklf) */
         if(fs.length>20){ over=fs.length-20; fs=fs.slice(0,20); }
@@ -979,7 +1011,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 사진 기록 한 번에 20장까지 넣기 (웹 프롬프트 Wmx7ifklf)</span>
+    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 사진 기록 고치기에서 사진 추가, 노래 플레이에 FLO 노래 제목 표시 (웹 프롬프트 Wmx7ikpuo)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
