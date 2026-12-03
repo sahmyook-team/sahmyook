@@ -153,6 +153,15 @@
 /* 검색창 오른쪽 돋보기 삭제(Enter 로 검색), 검색하기·노래 플레이 고정·흔들림 없음 (웹 프롬프트 Wmx7i33hq) */
 #ph-tools .sr-form{padding:2px 3px}
 #ph-tools .mp-fab.on .mp-note{animation:none}
+/* 검색창은 돋보기만, 노래 제목 보이기, 멜론·FLO 연결 단추 (웹 프롬프트 Wmx7iaxhk) */
+#ph-tools .sr-form input{width:5.2em}
+#ph-tools .sr-form input::placeholder{text-align:center}
+#ph-tools .mp-fab{position:relative}
+#ph-tools .mp-fab .mp-title,#ph-tools .mp-fab.mini .mp-title{display:inline-block;max-width:7.5em;font-size:.8rem;padding:0 4px}
+.mp-apps{position:absolute;top:calc(100% + 6px);right:0;z-index:63;display:flex;flex-direction:column;gap:6px;width:min(220px,calc(100vw - 32px));box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.mp-apps[hidden]{display:none}
+.mp-apps a{display:block;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:.9rem;text-decoration:none;text-align:center}
+.mp-apps small{color:var(--muted);font-size:.78rem;line-height:1.4}
 /* 내 페이지 전용: 오늘의 철학이야기 · 메모장 */
 .ph-card,.memo-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
 .ph-card h2,.memo-card h2{margin:0 0 8px;font-size:1.15rem}
@@ -244,6 +253,13 @@
     <button type="button" class="mp-play" id="mp-play" aria-pressed="false" aria-label="노래 틀기"><span class="mp-note" aria-hidden="true">♪</span> <span id="mp-play-txt">▶<span class="mp-word"> 노래</span></span></button>
     <span class="mp-title" id="mp-title" aria-live="polite">아리랑</span>
     <button type="button" id="mp-next" aria-label="다음 노래" title="다음 노래">⏭</button>
+    <button type="button" id="mp-app" aria-expanded="false" aria-controls="mp-apps" aria-label="멜론·FLO 같은 음악 앱으로 듣기" title="멜론·FLO 로 듣기">🎧</button>
+    <div class="mp-apps" id="mp-apps" hidden>
+      <a href="https://www.melon.com/" target="_blank" rel="noopener">멜론</a>
+      <a href="https://www.music-flo.com/" target="_blank" rel="noopener">FLO</a>
+      <a href="https://music.youtube.com/" target="_blank" rel="noopener">유튜브 뮤직</a>
+      <small>폰에서는 앱이 열려 그 앱의 노래를 듣습니다. 폰 앱의 소리를 이 페이지로 가져올 수는 없어요.</small>
+    </div>
   </div>
   <script>
   /* 오른쪽 위 노래 플레이: 페이지가 직접 연주하는 가락(저작권 없는 옛 노래). 버튼을 눌러야 소리가 납니다. */
@@ -278,12 +294,15 @@
       if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();
       playing=!playing;if(playing)run();else stop();show();});
     bn.addEventListener('click',function(){idx=(idx+1)%songs.length;if(playing){stop();run();}show();});
+    var ba=document.getElementById('mp-app'),pa=document.getElementById('mp-apps');
+    ba.addEventListener('click',function(e){e.stopPropagation();var o=pa.hidden;pa.hidden=!o;ba.setAttribute('aria-expanded',o?'true':'false');});
+    document.addEventListener('click',function(e){if(!pa.hidden&&!fab.contains(e.target)){pa.hidden=true;ba.setAttribute('aria-expanded','false');}});
     show();
   })();
   </script>
   <div class="sr-card sr-fab" id="sr-fab" role="search" aria-label="검색하기">
     <form class="sr-form" id="sr-form">
-      <input type="search" id="sr-q" placeholder="🔍 검색하기" enterkeyhint="search" aria-label="검색할 키워드를 넣고 Enter (예: 수영, 합창, 날씨)" title="키워드를 넣고 Enter 를 누르세요 (예: 수영, 합창, 날씨)" autocomplete="off" maxlength="60">
+      <input type="search" id="sr-q" placeholder="🔍" enterkeyhint="search" aria-label="검색할 키워드를 넣고 Enter (예: 수영, 합창, 날씨)" title="키워드를 넣고 Enter 를 누르세요 (예: 수영, 합창, 날씨)" autocomplete="off" maxlength="60">
     </form>
     <div class="sr-panel" id="sr-panel" hidden>
       <div class="sr-bar"><button type="button" id="sr-clear">지우기</button><button type="button" id="sr-close">닫기 ✕</button></div>
@@ -958,7 +977,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 사진 ➕ 작게, 검색창 돋보기 하나로, 검색하기·노래 플레이 고정 (웹 프롬프트 Wmx7i33hq)</span>
+    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 검색창 돋보기만, 노래 제목 보이기, 멜론·FLO 연결 (웹 프롬프트 Wmx7iaxhk)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
