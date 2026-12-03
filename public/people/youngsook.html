@@ -131,6 +131,10 @@
 .dg-reset{position:fixed;left:10px;bottom:12px;z-index:62;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .dg-reset[hidden]{display:none}
 @media print{.dg-reset{display:none}}
+/* 내 페이지 전용: 노래 플레이·검색하기를 오늘의 뉴스처럼 오른쪽 아래 창 묶음에 고정 (웹 프롬프트 Wmx7g3m1l) */
+.od-fab .mp-fab,.od-fab .sr-fab{position:static;top:auto;right:auto;max-width:100%}
+.od-fab .sr-fab{flex-direction:column-reverse}
+.od-fab .sr-panel{max-height:min(36vh,300px)}
 /* 내 페이지 전용: 오늘의 철학이야기 · 메모장 */
 .ph-card,.memo-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
 .ph-card h2,.memo-card h2{margin:0 0 8px;font-size:1.15rem}
@@ -863,6 +867,13 @@
       window.addEventListener('pagehide',function(){ if(S) S.cancel(); });
     })();
     </script>
+    <script>
+    /* 내 페이지 전용: 노래 플레이·검색하기 창을 오늘의 뉴스 바로 위칸(오른쪽 아래)에 고정 (웹 프롬프트 Wmx7g3m1l) */
+    (function(){
+      var od=document.getElementById('od-fab'),nb=document.getElementById('nw-box'),mp=document.getElementById('mp-fab'),sf=document.getElementById('sr-fab');
+      if(od&&nb){ if(mp) od.insertBefore(mp,nb); if(sf) od.insertBefore(sf,nb); }
+    })();
+    </script>
     <button type="button" class="dg-reset" id="dg-reset" hidden title="옮긴 창들을 처음 자리로 되돌립니다">↺ 창 자리 되돌리기</button>
     <script>
     /* 내 페이지 전용: 노래·검색하기·오늘의 뉴스·보통 하루 창을 마우스나 손가락으로 끌어서 어디든 옮기기 (웹 프롬프트 Wmwxh165b)
@@ -926,7 +937,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 저장·지우기·사진 삭제 버튼을 이모티콘으로 (웹 프롬프트 Wmx7g27vm)</span>
+    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 노래 플레이·검색하기를 오늘의 뉴스처럼 오른쪽 아래에 고정 (웹 프롬프트 Wmx7g3m1l)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
