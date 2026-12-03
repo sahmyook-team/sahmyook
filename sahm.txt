@@ -453,3 +453,4 @@
 [done] Wmx7fsrrb | 2026-12-03 | 김영숙 페이지 '📷 사진 기록' 아래의 '➕ 사진 넣기' 글씨 버튼을 지웠습니다. 사진은 제목 옆 동그란 ➕ 버튼으로 넣습니다. (https://sahmyook-social-316000002578.asia-northeast3.run.app/people/youngsook)
 [todo] Wmx7g27vm | 2026-12-03 20:01 | 김영숙 | 저장.지우기.사진삭제 이 글자는 이모티콘으로 생성해줘.실행해줘
 [running] Wmx7g27vm | 20:03 | 처리 중 — 김영숙 페이지의 '저장'·'지우기'·'사진 삭제' 글자 버튼을 이모티콘으로 바꾸는 중
+[done] Wmx7g27vm | 2026-12-03 | 김영숙 페이지 메모장의 '저장'을 💾, '지우기'를 🧹, 사진 기록의 '기록 저장'을 💾, '사진 삭제'를 🗑️ 이모티콘 버튼으로 바꿨습니다(손가락을 대거나 화면 읽기를 쓰면 원래 이름이 나옴). (https://sahmyook-social-316000002578.asia-northeast3.run.app/people/youngsook)
