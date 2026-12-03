@@ -150,6 +150,9 @@
 #ph-tools .sr-form .dg-grip{height:32px;min-width:18px;font-size:.85rem}
 #ph-tools .sr-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:58;max-height:min(50vh,400px)}
 #ph-tools .dg-moved{z-index:61}
+/* 검색창 오른쪽 돋보기 삭제(Enter 로 검색), 검색하기·노래 플레이 고정·흔들림 없음 (웹 프롬프트 Wmx7i33hq) */
+#ph-tools .sr-form{padding:2px 3px}
+#ph-tools .mp-fab.on .mp-note{animation:none}
 /* 내 페이지 전용: 오늘의 철학이야기 · 메모장 */
 .ph-card,.memo-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
 .ph-card h2,.memo-card h2{margin:0 0 8px;font-size:1.15rem}
@@ -238,7 +241,6 @@
 
 <main>
   <div class="mp-fab" id="mp-fab" role="group" aria-label="노래 플레이">
-    <span class="dg-grip" aria-hidden="true" title="끌어서 옮기기">⠿</span>
     <button type="button" class="mp-play" id="mp-play" aria-pressed="false" aria-label="노래 틀기"><span class="mp-note" aria-hidden="true">♪</span> <span id="mp-play-txt">▶<span class="mp-word"> 노래</span></span></button>
     <span class="mp-title" id="mp-title" aria-live="polite">아리랑</span>
     <button type="button" id="mp-next" aria-label="다음 노래" title="다음 노래">⏭</button>
@@ -281,9 +283,7 @@
   </script>
   <div class="sr-card sr-fab" id="sr-fab" role="search" aria-label="검색하기">
     <form class="sr-form" id="sr-form">
-      <span class="dg-grip" aria-hidden="true" title="끌어서 옮기기">⠿</span>
-      <input type="search" id="sr-q" placeholder="🔍 검색하기" aria-label="검색할 키워드 (예: 수영, 합창, 날씨)" title="키워드를 넣어 보세요 (예: 수영, 합창, 날씨)" autocomplete="off" maxlength="60">
-      <button type="submit" aria-label="검색" title="검색">🔍</button>
+      <input type="search" id="sr-q" placeholder="🔍 검색하기" enterkeyhint="search" aria-label="검색할 키워드를 넣고 Enter (예: 수영, 합창, 날씨)" title="키워드를 넣고 Enter 를 누르세요 (예: 수영, 합창, 날씨)" autocomplete="off" maxlength="60">
     </form>
     <div class="sr-panel" id="sr-panel" hidden>
       <div class="sr-bar"><button type="button" id="sr-clear">지우기</button><button type="button" id="sr-close">닫기 ✕</button></div>
@@ -701,7 +701,7 @@
     /* 사진 기록 제목 옆 ➕ 사진 넣기 버튼 (웹 프롬프트 Wmx7fn8c9) */
     .pa-head{display:flex;align-items:center;gap:10px;margin:0 0 8px}
     .pa-head h2{margin:0}
-    .pa-plus{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.25rem;line-height:1;background:var(--ai);color:var(--on-accent);flex:none}
+    .pa-plus{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.8rem;line-height:1;background:var(--ai);color:var(--on-accent);flex:none}
     .pa-plus:hover{filter:brightness(1.08)}
     .pa-plus:focus-visible{outline:2px solid var(--care);outline-offset:2px}
     </style>
@@ -903,7 +903,8 @@
       var KEY='youngsook-drag-v1',pos={},rb=document.getElementById('dg-reset');
       try{pos=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){pos={};}
       function save(){try{localStorage.setItem(KEY,JSON.stringify(pos));}catch(e){}}
-      var W=[{id:'mp-fab',h:'#mp-fab'},{id:'sr-fab',h:'#sr-form'},{id:'nw-box',h:'#nw-toggle,#nw-panel .od-head'}];
+      var W=[{id:'nw-box',h:'#nw-toggle,#nw-panel .od-head'}]; /* 검색하기·노래 플레이는 끌어 옮기지 않고 그 자리에 고정 (웹 프롬프트 Wmx7i33hq) */
+      if(pos['mp-fab']||pos['sr-fab']){delete pos['mp-fab'];delete pos['sr-fab'];save();}
       function el(id){return document.getElementById(id);}
       function clamp(e){var r=e.getBoundingClientRect(),x=r.left,y=r.top,w=window.innerWidth,h=window.innerHeight;
         x=Math.min(Math.max(4,x),Math.max(4,w-r.width-4));y=Math.min(Math.max(4,y),Math.max(4,h-r.height-4));
@@ -957,7 +958,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 검색하기·노래 플레이를 철학이야기 박스 오른쪽 위에 작게 가로로 (웹 프롬프트 Wmx7gekp7)</span>
+    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 사진 ➕ 작게, 검색창 돋보기 하나로, 검색하기·노래 플레이 고정 (웹 프롬프트 Wmx7i33hq)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
