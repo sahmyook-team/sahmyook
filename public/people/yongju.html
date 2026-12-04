@@ -77,6 +77,21 @@
 #db-sub-del{margin:10px 0 0}#db-sub-edit,#db-sub-reset{margin-top:4px}
 /* 글을 못 읽는 당사자를 위한 그림 함께 보기 (웹 프롬프트 Wmx90o1g9) */
 .db-pic{display:inline-block;margin-right:.25em;font-size:1.25em;line-height:1;vertical-align:-.12em}
+/* 가요 노래 제목 · 따라 부르기 (웹 프롬프트 Wmx92fcq1) */
+.db-song{margin-top:14px;padding:14px;border-radius:14px;border:2px solid var(--ai);background:var(--bg)}
+.db-song .db-q{margin-top:0}
+.db-song-now{margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.db-song-now h4{margin:0 0 8px;font-size:1.2rem;overflow-wrap:anywhere}
+.db-song-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.db-song-ctl .db-big{flex:1 1 140px}
+.db-yt{position:relative;width:100%;padding-top:56.25%;margin:10px 0;border-radius:12px;overflow:hidden;background:#000}
+.db-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.db-lyrics{margin:12px 0 4px;padding:14px;border-radius:12px;background:var(--bg);font-size:1.35rem;line-height:2;overflow-wrap:anywhere}
+.db-lyrics p{margin:0;padding:2px 8px;border-radius:10px}
+.db-lyrics p.on{background:var(--care);color:#fff;font-weight:800}
+.db-lyrics span.on{text-decoration:underline;text-decoration-thickness:3px}
+.db-song textarea{width:100%;min-height:120px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;box-sizing:border-box}
+.db-song .db-add input{min-width:0}
 .db-today li .db-pic{font-size:1.35em}
 .db-check li{margin-bottom:4px}
 .db-pichint{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
@@ -180,6 +195,38 @@
           <button type="button" class="btn ghost" id="db-sub-edit" aria-pressed="false">✏️ 종류 고치기</button>
           <div class="db-mydel" id="db-sub-del" aria-label="종류 지우기" hidden></div>
           <button type="button" class="btn ghost" id="db-sub-reset" hidden>↩ 처음 종류 되돌리기</button>
+        </section>
+        <section class="db-song" id="db-song" aria-labelledby="db-song-q" hidden>
+          <p class="db-q" id="db-song-q">🎵 가요 — 🎤 어떤 노래를 부를까요? 노래 제목을 골라요. 👆</p>
+          <button type="button" class="btn ghost db-listen" data-l="song">🔈 노래 제목 듣기</button>
+          <div class="db-cards small" id="db-song-cards"></div>
+          <form class="db-add" id="db-song-add">
+            <label for="db-song-new">➕ 🎵 부르고 싶은 노래 제목 넣기</label>
+            <div><input id="db-song-new" maxlength="30" autocomplete="off" placeholder="예) 노래 제목"><button type="submit" class="btn ghost">➕ 넣기</button></div>
+          </form>
+          <div class="db-mydel" id="db-song-del" aria-label="내가 넣은 노래 지우기"></div>
+          <div class="db-song-now" id="db-song-now" hidden>
+            <h4 id="db-song-title"></h4>
+            <div class="db-song-ctl">
+              <button type="button" class="db-big" id="db-song-play">▶ 노래 틀기</button>
+              <button type="button" class="db-big" id="db-song-stop">⏹ 노래 멈추기</button>
+              <button type="button" class="db-big" id="db-song-slow" aria-pressed="false">🐢 천천히</button>
+            </div>
+            <p class="db-note" id="db-song-how"></p>
+            <div class="db-yt" id="db-song-yt" hidden></div>
+            <p class="db-q">🎤 가사 — 👀 보면서 따라 불러요</p>
+            <div class="db-lyrics" id="db-song-ly" aria-live="off"></div>
+            <details>
+              <summary>👩‍🏫 지원인과 함께: 🔗 노래 영상 주소 · 📝 가사 넣기</summary>
+              <form class="db-add" id="db-song-link">
+                <label for="db-song-url">🔗 유튜브 노래 주소를 넣으면 이 칸에서 바로 노래가 나와요</label>
+                <div><input id="db-song-url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…"><button type="submit" class="btn ghost">💾 넣기</button></div>
+              </form>
+              <label for="db-song-text"><b>📝 가사 넣기</b> <span class="db-note">(한 줄에 한 소절씩 적어요. 노래를 틀면 한 줄씩 밝게 보여 줘요)</span></label>
+              <textarea id="db-song-text" maxlength="4000"></textarea>
+              <div class="db-song-ctl"><button type="button" class="btn ghost" id="db-song-save">💾 가사 넣기</button><button type="button" class="btn ghost" id="db-song-clear">🗑 넣은 주소·가사 지우기</button></div>
+            </details>
+          </div>
         </section>
         <div class="db-suggest" id="db-suggest" aria-live="polite"></div>
         <form class="db-add" id="db-add">
@@ -290,10 +337,10 @@
       function subIc(m,x){if(st&&st.ic&&st.ic[x])return st.ic[x];if(m===EAT){var a=F.filter(function(f){return f[1]===x;});if(a.length)return a[0][0];}return SUBI[x]||pic(x);}
       function whoIc(w){var a=W.filter(function(x){return x[1]===w;});return a.length?a[0][0]:'👤';}
       var SN={morning:'아침',noon:'낮',evening:'저녁'};
-      var st={slot:'morning',pick:{},who:{},sp:{},sa:{},sh:{},extra:{morning:[],noon:[],evening:[]},ic:{},voice:false,keep:false,edit:false};
+      var st={slot:'morning',pick:{},who:{},sp:{},sa:{},sh:{},extra:{morning:[],noon:[],evening:[]},ic:{},songs:{add:[],yt:{},ly:{},pick:''},voice:false,keep:false,edit:false};
       function ls(f){try{return f();}catch(e){return null;}}
       var saved=ls(function(){return JSON.parse(localStorage.getItem(KEY)||'null');});
-      if(saved&&saved.keep){st.pick=saved.pick||{};st.who=saved.who||{};st.extra=saved.extra||st.extra;st.sp=saved.sp||{};st.sa=saved.sa||{};st.sh=saved.sh||{};st.ic=saved.ic||{};st.keep=true;
+      if(saved&&saved.keep){st.pick=saved.pick||{};st.who=saved.who||{};st.extra=saved.extra||st.extra;st.sp=saved.sp||{};st.sa=saved.sa||{};st.sh=saved.sh||{};st.ic=saved.ic||{};if(saved.songs){st.songs.add=saved.songs.add||[];st.songs.yt=saved.songs.yt||{};st.songs.ly=saved.songs.ly||{};st.songs.pick=saved.songs.pick||'';}st.keep=true;
         if(saved.foodExtra&&saved.foodExtra.length&&!st.sa['noon|'+EAT])st.sa['noon|'+EAT]=saved.foodExtra;if(saved.food&&!st.sp.noon&&st.pick.noon===EAT)st.sp.noon=saved.food;}
       var BAD=/실행\s*해\s*줘|넣어\s*줘/;
       function clean(a){return (a||[]).filter(function(x){return !BAD.test(x);});}
@@ -303,7 +350,7 @@
       function subs(s){var m=st.pick[s];if(!m)return[];var k=sk(s),h=st.sh[k]||[];var base=m===EAT?F:(SUB[m]||[]).map(function(x){return[subIc(m,x),x];});return base.filter(function(x){return h.indexOf(x[1])<0;}).concat((st.sa[k]||[]).map(function(x){return[subIc(m,x),x];}));}
       function hasBase(s){var m=st.pick[s];return m===EAT||!!SUB[m];}
       function subTxt(o,k){return o.sp&&o.sp[k]&&o.pick[k]?' ('+subIc(o.pick[k],o.sp[k])+' '+o.sp[k]+')':'';}
-      function save(){if(st.keep)ls(function(){localStorage.setItem(KEY,JSON.stringify({keep:true,pick:st.pick,who:st.who,extra:st.extra,sp:st.sp,sa:st.sa,sh:st.sh,ic:st.ic}));});}
+      function save(){if(st.keep)ls(function(){localStorage.setItem(KEY,JSON.stringify({keep:true,pick:st.pick,who:st.who,extra:st.extra,sp:st.sp,sa:st.sa,sh:st.sh,ic:st.ic,songs:st.songs}));});}
       /* 아래 메뉴 글자 읽어 주기 (웹 프롬프트 Wmx90vg1i) — 그림 기호는 빼고 글자만 읽음 */
       function plain(t){return String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{2460}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu,' ').replace(/\s+/g,' ').trim();}
       function speak(t){if(!window.speechSynthesis){alert('🔇 이 기기에서는 소리로 읽기를 쓸 수 없어요.');return;}ls(function(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(plain(t));u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);});}
@@ -311,6 +358,7 @@
       function listText(a){return a.map(function(x){return x[1];}).join(', ');}
       function listen(w){var s=st.slot;
         if(w==='food'){var m=st.pick[s];if(!m)return'먼저 위에서 메뉴를 골라요.';var l=subs(s);return $('db-food-q').textContent+' '+(l.length?'고를 수 있는 것은 '+listText(l)+' 이에요.':'아직 종류가 없어요. 아래 칸에 적고 더하기를 눌러요.')+(st.sp[s]?' 지금 고른 것은 '+st.sp[s]+' 이에요.':'');}
+        if(w==='song')return $('db-song-q').textContent+' '+songList().join(', ')+' 이 있어요.'+(st.songs.pick?' 지금 고른 노래는 '+st.songs.pick+' 이에요.':'');
         if(w==='who')return'누구랑 할까요? '+listText(W)+' 중에서 골라요.'+(st.who[s]?' 지금 고른 것은 '+st.who[s]+' 이에요.':'');
         if(w==='today')return'오늘 내 하루. '+Array.prototype.map.call(document.querySelectorAll('#db-today li'),function(li){return li.textContent;}).join('. ');
         if(w==='consent'){var c=document.querySelector('.db-consent p');return'내 선택 기억하기. '+c.textContent+' 기억해도 돼요, 또는 기억하지 마세요 중에서 골라요.';}
@@ -343,6 +391,7 @@
         var ol=$('db-today');ol.textContent='';
         ['morning','noon','evening'].forEach(function(k){var li=document.createElement('li');li.textContent=SI[k]+' '+SN[k]+': '+(st.pick[k]?menuIc(k,st.pick[k])+' '+st.pick[k]:'❔ 아직 안 골랐어요')+subTxt(st,k)+(st.who[k]?' · '+whoIc(st.who[k])+' '+st.who[k]:'');ol.appendChild(li);});
         $('db-yes').setAttribute('aria-pressed',st.keep?'true':'false');$('db-no').setAttribute('aria-pressed',st.keep?'false':'true');
+        songRender();
       }
       Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.addEventListener('click',function(){st.slot=b.getAttribute('data-s');delete $('db-suggest').dataset.no;say(Q[st.slot]);render();});});
       $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-new').value='';return;}if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);if(st.pick[st.slot]!==v)delete st.sp[st.slot];st.pick[st.slot]=v;st.edit=false;$('db-new').value='';preview('db-new','db-prev');say(v+'를 더했어요.');save();render();if(pic(v)==='⭐')picker('db-pick',v);else picker('db-pick','');});
@@ -362,7 +411,51 @@
       $('db-yes').addEventListener('click',function(){st.keep=true;save();say('기억할게요.');render();});
       $('db-no').addEventListener('click',function(){st.keep=false;ls(function(){localStorage.removeItem(KEY);});$('db-data').hidden=true;say('기억하지 않을게요. 지웠어요.');render();});
       $('db-mine').addEventListener('click',function(){var d=$('db-data');var v=ls(function(){return localStorage.getItem(KEY);});var o=v?JSON.parse(v):null;d.textContent=o?['morning','noon','evening'].map(function(k){return SI[k]+' '+SN[k]+': '+(o.pick[k]?menuIc(k,o.pick[k])+' '+o.pick[k]:'-')+subTxt(o,k)+(o.who[k]?' / '+whoIc(o.who[k])+' '+o.who[k]:'');}).join('\n')+'\n⭐ 내가 더한 카드: '+([].concat(o.extra.morning,o.extra.noon,o.extra.evening).join(', ')||'없음')+'\n📂 내가 더한 종류: '+(Object.keys(o.sa||{}).map(function(k){return (o.sa[k]||[]).length?k.split('|')[1]+' → '+o.sa[k].join(', '):'';}).filter(Boolean).join(' / ')||'없음'):'📭 이 기기에 기억한 내용이 없어요.';d.hidden=false;});
-      $('db-del').addEventListener('click',function(){ls(function(){localStorage.removeItem(KEY);});st.pick={};st.who={};st.sp={};st.sa={};st.sh={};st.extra={morning:[],noon:[],evening:[]};$('db-data').hidden=true;$('db-staff').hidden=true;say('모두 지웠어요.');render();});
+      $('db-del').addEventListener('click',function(){ls(function(){localStorage.removeItem(KEY);});st.pick={};st.who={};st.sp={};st.sa={};st.sh={};st.extra={morning:[],noon:[],evening:[]};st.songs={add:[],yt:{},ly:{},pick:''};$('db-data').hidden=true;$('db-staff').hidden=true;say('모두 지웠어요.');render();});
+      /* 가요 → 노래 제목 → 노래 틀기·가사 보며 따라 부르기 (웹 프롬프트 Wmx92fcq1) */
+      var GAYO='가요';
+      var G=67,A=69,C5=72,D5=74,E5=76,E4=64;
+      var ARIRANG=[{t:'아리랑 아리랑 아라리요',n:[[G,1.5],[A,.5],[G,1],[C5,1.5],[D5,.5],[C5,1],[D5,1],[E5,1],[D5,1],[C5,3]]},
+        {t:'아리랑 고개로 넘어간다',n:[[A,1.5],[C5,.5],[A,1],[G,1.5],[A,.5],[G,1],[E4,1],[G,1],[A,1],[G,3]]},
+        {t:'나를 버리고 가시는 님은',n:[[G,1.5],[A,.5],[G,1],[C5,1.5],[D5,.5],[C5,1],[D5,1],[E5,1],[D5,1],[C5,3]]},
+        {t:'십 리도 못 가서 발병 난다',n:[[A,1.5],[C5,.5],[A,1],[G,1.5],[A,.5],[G,1],[E4,1],[G,1],[A,1],[G,3]]}];
+      var SONGS=[['🎶','아리랑'],['🚂','남행열차'],['🌇','붉은 노을'],['💃','아모르 파티'],['🤗','걱정 말아요 그대'],['🍃','바람의 노래']];
+      function songList(){return SONGS.map(function(x){return x[1];}).concat(st.songs.add);}
+      function songIc(t){var a=SONGS.filter(function(x){return x[1]===t;});return a.length?a[0][0]:'🎵';}
+      function ytId(u){var m=String(u||'').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:'';}
+      function lyLines(t){if(t==='아리랑')return ARIRANG.map(function(x){return x.t;});return String(st.songs.ly[t]||'').split(/\n/).map(function(x){return x.trim();}).filter(Boolean);}
+      var sg2={timer:null,ctx:null,idx:-1,slow:false};
+      function songStop(){if(sg2.timer){clearTimeout(sg2.timer);sg2.timer=null;}if(sg2.ctx){ls(function(){sg2.ctx.close();});sg2.ctx=null;}var y=$('db-song-yt');if(y.firstChild&&y.dataset.on){y.textContent='';delete y.dataset.on;drawYt();}hi(-1,-1);}
+      function hi(li,si){Array.prototype.forEach.call(document.querySelectorAll('#db-song-ly p'),function(p,i){p.className=i===li?'on':'';Array.prototype.forEach.call(p.querySelectorAll('span'),function(sp,j){sp.className=i===li&&j===si?'on':'';});});if(li>=0){var c=document.querySelector('#db-song-ly p.on');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest'});}}
+      function drawLy(){var t=st.songs.pick,box=$('db-song-ly');box.textContent='';var L=lyLines(t);
+        if(!L.length){var e=document.createElement('p');e.className='db-note';e.textContent='📝 아직 가사가 없어요. 🔗 노래방 영상에는 가사가 함께 나와요. 👩‍🏫 지원인과 함께 아래 「📝 가사 넣기」에 가사를 적으면 여기에 크게 보여 줘요.';box.appendChild(e);return;}
+        L.forEach(function(l){var p=document.createElement('p');if(t==='아리랑'){Array.from(l.replace(/\s/g,'')).forEach(function(ch){var sp=document.createElement('span');sp.textContent=ch;p.appendChild(sp);});}else p.textContent=l;box.appendChild(p);});}
+      function drawYt(){var t=st.songs.pick,id=ytId(st.songs.yt[t]),y=$('db-song-yt');y.hidden=!id;if(!id){y.textContent='';return;}if(y.dataset.id===id&&y.firstChild)return;y.dataset.id=id;y.textContent='';var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1';f.title=t+' 노래 영상';f.allow='autoplay; encrypted-media; picture-in-picture';f.setAttribute('allowfullscreen','');f.loading='lazy';y.appendChild(f);}
+      function songRender(){var on=st.sp[st.slot]===GAYO,box=$('db-song');box.hidden=!on;if(!on){if(sg2.timer||sg2.ctx)songStop();return;}
+        var c=$('db-song-cards');c.textContent='';songList().forEach(function(t){c.appendChild(card(songIc(t),t,st.songs.pick===t,function(){if(st.songs.pick!==t)songStop();st.songs.pick=t;say(t+'. 노래 틀기를 누르면 노래가 나와요.');save();render();}));});
+        var d=$('db-song-del');d.textContent='';st.songs.add.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ 🎵 '+t;b.setAttribute('aria-label',t+' 노래 지우기');b.onclick=function(){st.songs.add=st.songs.add.filter(function(y){return y!==t;});delete st.songs.yt[t];delete st.songs.ly[t];if(st.songs.pick===t){songStop();st.songs.pick='';}save();render();};d.appendChild(b);});
+        var t=st.songs.pick,nw=$('db-song-now');nw.hidden=!t;if(!t)return;
+        $('db-song-title').textContent=songIc(t)+' '+t;
+        var id=ytId(st.songs.yt[t]);
+        $('db-song-how').textContent=t==='아리랑'?'🎹 ▶ 노래 틀기를 누르면 아리랑 가락(쉽게 옮긴 반주)이 흘러나오고, 👇 부를 글자가 한 글자씩 밝게 보여요.'+(id?' 📺 아래 영상으로도 들을 수 있어요.':''):id?'📺 ▶ 노래 틀기를 누르면 아래 영상에서 노래가 흘러나와요. 👇 가사를 보며 따라 불러요.':'📺 ▶ 노래 틀기를 누르면 유튜브에서 \''+t+' 노래방\' 영상을 찾아 새 창으로 열어요(노래방 영상에는 가사가 함께 나와요). 🔗 영상 주소를 넣어 두면 이 칸에서 바로 나와요.';
+        $('db-song-url').value=st.songs.yt[t]||'';$('db-song-text').value=t==='아리랑'?ARIRANG.map(function(x){return x.t;}).join('\n'):(st.songs.ly[t]||'');$('db-song-text').disabled=t==='아리랑';
+        drawYt();drawLy();$('db-song-slow').setAttribute('aria-pressed',sg2.slow?'true':'false');}
+      function playArirang(){songStop();var AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('🔇 이 기기에서는 노래를 틀 수 없어요.');return;}var ctx=new AC();sg2.ctx=ctx;var beat=sg2.slow?.75:.55,t0=ctx.currentTime+.15,ev=[],tt=0;
+        ARIRANG.forEach(function(line,li){line.n.forEach(function(n,si){var st0=t0+tt,du=n[1]*beat,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=440*Math.pow(2,(n[0]-69)/12);g.gain.setValueAtTime(0,st0);g.gain.linearRampToValueAtTime(.25,st0+.03);g.gain.setValueAtTime(.25,st0+du*.8);g.gain.linearRampToValueAtTime(0,st0+du*.97);o.connect(g);g.connect(ctx.destination);o.start(st0);o.stop(st0+du);ev.push([tt,li,si]);tt+=n[1]*beat;});tt+=beat*.5;});
+        var i=0,start=Date.now()+150;(function step(){if(sg2.ctx!==ctx)return;var now=(Date.now()-start)/1000;while(i<ev.length&&ev[i][0]<=now){hi(ev[i][1],ev[i][2]);i++;}if(i>=ev.length&&now>tt){hi(-1,-1);ls(function(){ctx.close();});sg2.ctx=null;sg2.timer=null;return;}sg2.timer=setTimeout(step,50);})();}
+      function playLines(){var L=document.querySelectorAll('#db-song-ly p');if(!L.length||L[0].classList.contains('db-note'))return;var i=0,gap=sg2.slow?6000:4000;(function step(){hi(i,-1);i++;if(i<=L.length)sg2.timer=setTimeout(step,gap);else{hi(-1,-1);sg2.timer=null;}})();}
+      $('db-song-play').addEventListener('click',function(){var t=st.songs.pick;if(!t)return;if(st.voice&&window.speechSynthesis)ls(function(){speechSynthesis.cancel();});
+        if(t==='아리랑'&&!ytId(st.songs.yt[t])){playArirang();return;}
+        songStop();var id=ytId(st.songs.yt[t]),y=$('db-song-yt');
+        if(id){y.textContent='';y.dataset.on='1';y.dataset.id=id;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';f.title=t+' 노래 영상';f.allow='autoplay; encrypted-media; picture-in-picture';f.setAttribute('allowfullscreen','');y.appendChild(f);y.hidden=false;}
+        else window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(t+' 노래방'),'_blank','noopener');
+        playLines();});
+      $('db-song-stop').addEventListener('click',function(){songStop();say('노래를 멈췄어요.');});
+      $('db-song-slow').addEventListener('click',function(){sg2.slow=!sg2.slow;this.setAttribute('aria-pressed',sg2.slow?'true':'false');this.textContent=sg2.slow?'🐇 보통 빠르기':'🐢 천천히';});
+      $('db-song-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-song-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-song-new').value='';return;}if(songList().indexOf(v)<0&&st.songs.add.length<30)st.songs.add.push(v);songStop();st.songs.pick=v;$('db-song-new').value='';say(v+' 노래를 넣었어요.');save();render();});
+      $('db-song-link').addEventListener('submit',function(e){e.preventDefault();var t=st.songs.pick,v=$('db-song-url').value.trim();if(!t)return;if(v&&!ytId(v)){alert('🔗 유튜브 노래 주소를 넣어 주세요.');return;}if(v)st.songs.yt[t]=v;else delete st.songs.yt[t];songStop();save();render();say('노래 주소를 넣었어요.');});
+      $('db-song-save').addEventListener('click',function(){var t=st.songs.pick;if(!t||t==='아리랑')return;var v=$('db-song-text').value.trim();if(v)st.songs.ly[t]=v;else delete st.songs.ly[t];save();render();say('가사를 넣었어요.');});
+      $('db-song-clear').addEventListener('click',function(){var t=st.songs.pick;if(!t)return;delete st.songs.yt[t];delete st.songs.ly[t];songStop();save();render();});
       render();
     })();
     </script>
@@ -552,7 +645,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 새로 더한 메뉴·종류에도 단어에 맞는 그림 자동 넣기 (웹 프롬프트 Wmx91ayh3)</span>
+    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 가요 노래 제목 고르기·노래 틀기·가사 보며 따라 부르기 (웹 프롬프트 Wmx92fcq1)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
