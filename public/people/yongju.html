@@ -446,11 +446,26 @@
     <p>김용주님의 자료 폴더입니다. 링크가 있으면 누구나 파일을 올리고 고칠 수 있어요(편집 권한).</p>
     <a class="btn ghost" href="https://drive.google.com/drive/folders/1djPSNPQUmuEv_jHwFs0K4qv-WT5-HyPR" target="_blank" rel="noopener">김용주 폴더 열기 →</a>
   </section>
+  <script>
+    /* 프롬프트 창 · 터미널을 이 페이지 맨 위로 올림 (웹 프롬프트 Wmx8zfqq1) */
+    (function(){
+      var main=document.querySelector('main'); if(!main) return;
+      function lift(){
+        var t=main.querySelector(':scope > section.term:not(.join)');
+        if(!t) return false;
+        if(main.firstElementChild!==t) main.insertBefore(t, main.firstElementChild);
+        return true;
+      }
+      if(lift()) return;
+      var mo=new MutationObserver(function(){ if(lift()) mo.disconnect(); });
+      mo.observe(main,{childList:true});
+    })();
+  </script>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 내 하루 선택 보드에 잘못 더해진 '…실행해줘' 카드 지우기·내가 더한 카드 ✕ 지우기 추가 (웹 프롬프트 Wmx8zarq6)</span>
+    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 프롬프트 창·터미널을 페이지 맨 위로 올림 (웹 프롬프트 Wmx8zfqq1)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
