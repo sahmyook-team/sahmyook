@@ -53,6 +53,7 @@
 .db-add{margin:14px 0}
 .db-add label{display:block;font-weight:700;margin-bottom:6px}
 .db-add div{display:flex;flex-wrap:wrap;gap:8px}
+.db-mydel{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 12px}.db-mydel:empty{display:none}.db-mydel .btn{font-size:.9rem;padding:4px 10px}
 .db-add input{flex:1 1 180px;min-width:0;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;box-sizing:border-box}
 .db-today,.db-consent{margin-top:18px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
 .db-today h3,.db-consent h3{margin-top:0}
@@ -165,6 +166,7 @@
           <label for="db-new">✏️ 내가 원하는 것 더하기</label>
           <div><input id="db-new" maxlength="20" autocomplete="off" placeholder="예) 산책하기"><button type="submit" class="btn ghost">더하기</button></div>
         </form>
+        <div class="db-mydel" id="db-mydel" aria-label="내가 더한 카드 지우기"></div>
         <div class="db-who">
           <p class="db-q">누구랑 할까요?</p>
           <div class="db-cards small" id="db-who"></div>
@@ -230,6 +232,10 @@
       function ls(f){try{return f();}catch(e){return null;}}
       var saved=ls(function(){return JSON.parse(localStorage.getItem(KEY)||'null');});
       if(saved&&saved.keep){st.pick=saved.pick||{};st.who=saved.who||{};st.extra=saved.extra||st.extra;st.food=saved.food||'';st.foodExtra=saved.foodExtra||[];st.keep=true;}
+      var BAD=/실행\s*해\s*줘|넣어\s*줘/;
+      function clean(a){return (a||[]).filter(function(x){return !BAD.test(x);});}
+      ['morning','noon','evening'].forEach(function(k){st.extra[k]=clean(st.extra[k]);if(st.pick[k]&&BAD.test(st.pick[k]))delete st.pick[k];});
+      st.foodExtra=clean(st.foodExtra);if(BAD.test(st.food))st.food='';
       function save(){if(st.keep)ls(function(){localStorage.setItem(KEY,JSON.stringify({keep:true,pick:st.pick,who:st.who,extra:st.extra,food:st.food,foodExtra:st.foodExtra}));});}
       function say(t){if(!st.voice||!window.speechSynthesis)return;ls(function(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);});}
       var $=function(i){return document.getElementById(i);};
@@ -241,6 +247,8 @@
         C[s].concat(st.extra[s].map(function(x){return['⭐',x];})).forEach(function(c){box.appendChild(card(c[0],c[1],st.pick[s]===c[1],function(){st.pick[s]=c[1];if(s==='noon'&&c[1]!==EAT)st.food='';say(SN[s]+'에 '+c[1]+'. 좋아요.'+(c[1]===EAT?' 무엇을 먹을지 골라요.':''));$('db-suggest').textContent='';save();render();}));});
         var fd=$('db-food'),showFood=(s==='noon'&&st.pick.noon===EAT);fd.hidden=!showFood;
         if(showFood){var fc=$('db-food-cards');fc.textContent='';F.concat(st.foodExtra.map(function(x){return['⭐',x];})).forEach(function(f){fc.appendChild(card(f[0],f[1],st.food===f[1],function(){st.food=f[1];say(f[1]+' 먹으러 가요. 맛있겠어요.');save();render();}));});}
+        var md=$('db-mydel');md.textContent='';
+        st.extra[s].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ '+x;b.setAttribute('aria-label',x+' 카드 지우기');b.onclick=function(){st.extra[s]=st.extra[s].filter(function(y){return y!==x;});if(st.pick[s]===x)delete st.pick[s];say(x+' 카드를 지웠어요.');save();render();};md.appendChild(b);});
         var wb=$('db-who');wb.textContent='';
         W.forEach(function(w){wb.appendChild(card(w[0],w[1],st.who[s]===w[1],function(){st.who[s]=w[1];say(w[1]+'랑 해요.');save();render();}));});
         var sg=$('db-suggest');
@@ -254,8 +262,8 @@
         $('db-yes').setAttribute('aria-pressed',st.keep?'true':'false');$('db-no').setAttribute('aria-pressed',st.keep?'false':'true');
       }
       Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.addEventListener('click',function(){st.slot=b.getAttribute('data-s');delete $('db-suggest').dataset.no;say(Q[st.slot]);render();});});
-      $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);st.pick[st.slot]=v;$('db-new').value='';say(v+'를 더했어요.');save();render();});
-      $('db-food-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-food-new').value.trim();if(!v)return;if(st.foodExtra.indexOf(v)<0&&st.foodExtra.length<10)st.foodExtra.push(v);st.food=v;$('db-food-new').value='';say(v+'를 더했어요.');save();render();});
+      $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-new').value='';return;}if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);st.pick[st.slot]=v;$('db-new').value='';say(v+'를 더했어요.');save();render();});
+      $('db-food-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-food-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-food-new').value='';return;}if(st.foodExtra.indexOf(v)<0&&st.foodExtra.length<10)st.foodExtra.push(v);st.food=v;$('db-food-new').value='';say(v+'를 더했어요.');save();render();});
       $('db-power').addEventListener('click',function(){var on=this.getAttribute('aria-pressed')==='true';on=!on;this.setAttribute('aria-pressed',on?'true':'false');this.textContent=on?'⏹ 그만하기':'▶ 다시 하기';$('db-body').hidden=!on;$('db-off').hidden=on;if(!on&&window.speechSynthesis)ls(function(){speechSynthesis.cancel();});});
       $('db-voice').addEventListener('click',function(){st.voice=!st.voice;this.setAttribute('aria-pressed',st.voice?'true':'false');this.textContent=st.voice?'🔇 읽어 주기 끄기':'🔈 읽어 주기 켜기';if(st.voice)say('읽어 주기를 켰어요.');else ls(function(){speechSynthesis.cancel();});});
       function staff(help){var d=$('db-staff');d.hidden=false;d.textContent='';var h=document.createElement('b');h.textContent=help?'🙋 도움 요청 — 지원인님, 지금 곁으로 와서 "무엇을 도와줄까요?" 하고 말을 걸어 주세요.':'👀 본인이 보여 준 오늘 하루';d.appendChild(h);
@@ -442,7 +450,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 내 하루 선택 보드 낮 '외식하기'에 음식 고르기 칸 추가 (웹 프롬프트 Wmx8z6004)</span>
+    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 내 하루 선택 보드에 잘못 더해진 '…실행해줘' 카드 지우기·내가 더한 카드 ✕ 지우기 추가 (웹 프롬프트 Wmx8zarq6)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
