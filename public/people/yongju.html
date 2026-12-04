@@ -70,6 +70,7 @@
 #day-title{scroll-margin-top:130px}
 .db-food{margin-top:14px;padding:14px;border-radius:14px;border:2px dashed var(--care);background:var(--bg)}
 .db-food .db-q{margin-top:0}
+#db-sub-del{margin:10px 0 0}#db-sub-edit,#db-sub-reset{margin-top:4px}
 </style>
 </head>
 <body>
@@ -154,16 +155,19 @@
         <p class="db-q" id="db-q">아침에 무엇을 할까요? 하나를 골라요.</p>
         <div class="db-cards" id="db-cards"></div>
         <section class="db-food" id="db-food" aria-labelledby="db-food-q" hidden>
-          <p class="db-q" id="db-food-q">🍽 무엇을 먹으러 갈까요? 하나를 골라요.</p>
+          <p class="db-q" id="db-food-q">무엇으로 할까요? 하나를 골라요.</p>
           <div class="db-cards small" id="db-food-cards"></div>
           <form class="db-add" id="db-food-add">
-            <label for="db-food-new">✏️ 먹고 싶은 음식 더하기</label>
-            <div><input id="db-food-new" maxlength="20" autocomplete="off" placeholder="예) 비빔국수"><button type="submit" class="btn ghost">더하기</button></div>
+            <label for="db-food-new" id="db-food-lb">✏️ 종류 더하기</label>
+            <div><input id="db-food-new" maxlength="20" autocomplete="off" placeholder="예) 새로운 종류"><button type="submit" class="btn ghost">더하기</button></div>
           </form>
+          <button type="button" class="btn ghost" id="db-sub-edit" aria-pressed="false">✏️ 종류 고치기</button>
+          <div class="db-mydel" id="db-sub-del" aria-label="종류 지우기" hidden></div>
+          <button type="button" class="btn ghost" id="db-sub-reset" hidden>↩ 처음 종류 되돌리기</button>
         </section>
         <div class="db-suggest" id="db-suggest" aria-live="polite"></div>
         <form class="db-add" id="db-add">
-          <label for="db-new">✏️ 내가 원하는 것 더하기</label>
+          <label for="db-new">✏️ 내가 원하는 메뉴 더하기 (더한 메뉴를 누르면 아래에 종류도 넣을 수 있어요)</label>
           <div><input id="db-new" maxlength="20" autocomplete="off" placeholder="예) 산책하기"><button type="submit" class="btn ghost">더하기</button></div>
         </form>
         <div class="db-mydel" id="db-mydel" aria-label="내가 더한 카드 지우기"></div>
@@ -195,7 +199,7 @@
         <summary>이 보드가 지키는 12가지 (돌봄과 인공지능 3축 12개 항목)</summary>
         <h4>제1축 자기결정 — 내가 주인이에요</h4>
         <ol start="1">
-          <li><b>선택지의 방향</b> — 시간마다 고를 것이 여러 개이고, 낮에 '외식하기'를 고르면 먹을 음식도 여러 가지 중에서 골라요. 내가 원하는 것을 더할 수 있어요.</li>
+          <li><b>선택지의 방향</b> — 시간마다 고를 것이 여러 개이고, 메뉴를 누르면 그 안의 여러 종류(예: 외식하기 → 피자·떡볶이…)를 아래에서 골라요. 메뉴와 종류를 내가 더하고 고칠 수 있어요.</li>
           <li><b>통제의 소재 ★</b> — "그만하기"로 언제든지 끄고, 읽어 주기도 켜고 끌 수 있어요.</li>
           <li><b>인식과 이의</b> — 보드가 추천하면 이유를 보여 주고, "싫어요, 다른 거"를 누를 수 있어요.</li>
           <li><b>설계의 참여</b> — 내가 더한 그림 카드가 보드의 한 부분이 돼요. 고칠 점은 지원인과 함께 sahm_all 에 적어요.</li>
@@ -224,19 +228,27 @@
         noon:[['🏊','수영하기'],['🍽','외식하기'],['🎵','노래 부르기'],['🛍','쇼핑하기'],['📷','사진 찍기'],['🏀','농구 보기']],
         evening:[['🍱','저녁 먹기'],['💻','컴퓨터 보기'],['🐟','물고기 보기'],['🛁','목욕하기'],['😴','일찍 자기']]};
       var EAT='외식하기';
+      var SUB={'아침 먹기':['밥과 국','빵','시리얼','죽','과일'],'뉴스 보기':['TV 뉴스','유튜브 뉴스','신문'],'씻기':['세수','양치','샤워'],'옷 고르기':['티셔츠','셔츠','운동복','바지'],'산책하기':['동네 한 바퀴','공원','강변'],
+        '수영하기':['자유형','물놀이','물속 걷기'],'노래 부르기':['노래방','트로트','동요','가요'],'쇼핑하기':['마트','옷 가게','편의점','시장'],'사진 찍기':['꽃','하늘','친구','셀카'],'농구 보기':['TV 중계','경기장','유튜브'],
+        '저녁 먹기':['밥과 국','고기','생선','국수'],'컴퓨터 보기':['유튜브','게임','음악 듣기'],'물고기 보기':['어항','아쿠아리움','물고기 영상'],'목욕하기':['샤워','반신욕'],'일찍 자기':['9시','10시','음악 들으며']};
       var F=[['🍕','피자'],['🌶️','떡볶이'],['🍜','라면'],['🥘','된장찌개'],['🍲','김치찌개'],['🍢','어묵'],['🍝','스파게티'],['🥡','짜장면'],['🍙','김밥'],['🍔','햄버거'],['🍗','치킨'],['🥟','만두'],['🍚','비빔밥'],['🍖','돈가스'],['🍣','초밥'],['🥢','국수']];
       var W=[['🙋','혼자'],['🧑‍🤝‍🧑','친구'],['👩‍🏫','지원인'],['👨‍👩‍👦','가족']];
       var Q={morning:'아침에 무엇을 할까요? 하나를 골라요.',noon:'낮에 무엇을 할까요? 하나를 골라요.',evening:'저녁에 무엇을 할까요? 하나를 골라요.'};
       var SN={morning:'아침',noon:'낮',evening:'저녁'};
-      var st={slot:'morning',pick:{},who:{},food:'',foodExtra:[],extra:{morning:[],noon:[],evening:[]},voice:false,keep:false};
+      var st={slot:'morning',pick:{},who:{},sp:{},sa:{},sh:{},extra:{morning:[],noon:[],evening:[]},voice:false,keep:false,edit:false};
       function ls(f){try{return f();}catch(e){return null;}}
       var saved=ls(function(){return JSON.parse(localStorage.getItem(KEY)||'null');});
-      if(saved&&saved.keep){st.pick=saved.pick||{};st.who=saved.who||{};st.extra=saved.extra||st.extra;st.food=saved.food||'';st.foodExtra=saved.foodExtra||[];st.keep=true;}
+      if(saved&&saved.keep){st.pick=saved.pick||{};st.who=saved.who||{};st.extra=saved.extra||st.extra;st.sp=saved.sp||{};st.sa=saved.sa||{};st.sh=saved.sh||{};st.keep=true;
+        if(saved.foodExtra&&saved.foodExtra.length&&!st.sa['noon|'+EAT])st.sa['noon|'+EAT]=saved.foodExtra;if(saved.food&&!st.sp.noon&&st.pick.noon===EAT)st.sp.noon=saved.food;}
       var BAD=/실행\s*해\s*줘|넣어\s*줘/;
       function clean(a){return (a||[]).filter(function(x){return !BAD.test(x);});}
       ['morning','noon','evening'].forEach(function(k){st.extra[k]=clean(st.extra[k]);if(st.pick[k]&&BAD.test(st.pick[k]))delete st.pick[k];});
-      st.foodExtra=clean(st.foodExtra);if(BAD.test(st.food))st.food='';
-      function save(){if(st.keep)ls(function(){localStorage.setItem(KEY,JSON.stringify({keep:true,pick:st.pick,who:st.who,extra:st.extra,food:st.food,foodExtra:st.foodExtra}));});}
+      Object.keys(st.sa).forEach(function(k){st.sa[k]=clean(st.sa[k]);});Object.keys(st.sp).forEach(function(k){if(BAD.test(st.sp[k]))delete st.sp[k];});
+      function sk(s){return s+'|'+st.pick[s];}
+      function subs(s){var m=st.pick[s];if(!m)return[];var k=sk(s),h=st.sh[k]||[];var base=m===EAT?F:(SUB[m]||[]).map(function(x){return['🔹',x];});return base.filter(function(x){return h.indexOf(x[1])<0;}).concat((st.sa[k]||[]).map(function(x){return['⭐',x];}));}
+      function hasBase(s){var m=st.pick[s];return m===EAT||!!SUB[m];}
+      function subTxt(o,k){return o.sp&&o.sp[k]&&o.pick[k]?' ('+o.sp[k]+')':'';}
+      function save(){if(st.keep)ls(function(){localStorage.setItem(KEY,JSON.stringify({keep:true,pick:st.pick,who:st.who,extra:st.extra,sp:st.sp,sa:st.sa,sh:st.sh}));});}
       function say(t){if(!st.voice||!window.speechSynthesis)return;ls(function(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);});}
       var $=function(i){return document.getElementById(i);};
       function card(ic,tx,on,fn){var b=document.createElement('button');b.type='button';b.className='db-card';b.setAttribute('aria-pressed',on?'true':'false');var s=document.createElement('span');s.className='db-ic';s.setAttribute('aria-hidden','true');s.textContent=ic;b.appendChild(s);b.appendChild(document.createTextNode(tx));b.addEventListener('click',fn);return b;}
@@ -244,38 +256,46 @@
         var s=st.slot;$('db-q').textContent=Q[s];
         Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-s')===s?'true':'false');});
         var box=$('db-cards');box.textContent='';
-        C[s].concat(st.extra[s].map(function(x){return['⭐',x];})).forEach(function(c){box.appendChild(card(c[0],c[1],st.pick[s]===c[1],function(){st.pick[s]=c[1];if(s==='noon'&&c[1]!==EAT)st.food='';say(SN[s]+'에 '+c[1]+'. 좋아요.'+(c[1]===EAT?' 무엇을 먹을지 골라요.':''));$('db-suggest').textContent='';save();render();}));});
-        var fd=$('db-food'),showFood=(s==='noon'&&st.pick.noon===EAT);fd.hidden=!showFood;
-        if(showFood){var fc=$('db-food-cards');fc.textContent='';F.concat(st.foodExtra.map(function(x){return['⭐',x];})).forEach(function(f){fc.appendChild(card(f[0],f[1],st.food===f[1],function(){st.food=f[1];say(f[1]+' 먹으러 가요. 맛있겠어요.');save();render();}));});}
+        C[s].concat(st.extra[s].map(function(x){return['⭐',x];})).forEach(function(c){box.appendChild(card(c[0],c[1],st.pick[s]===c[1],function(){if(st.pick[s]!==c[1])delete st.sp[s];st.pick[s]=c[1];st.edit=false;say(SN[s]+'에 '+c[1]+'. 좋아요. 아래에서 종류도 골라요.');$('db-suggest').textContent='';save();render();}));});
+        var fd=$('db-food'),m=st.pick[s];fd.hidden=!m;
+        if(m){var eat=m===EAT,k=sk(s),list=subs(s);$('db-food-q').textContent=eat?'🍽 무엇을 먹으러 갈까요? 하나를 골라요.':'📂 '+m+' — 어떤 종류로 할까요? 하나를 골라요.';
+          $('db-food-lb').textContent=eat?'✏️ 먹고 싶은 음식 더하기':"✏️ '"+m+"'에 종류 더하기";$('db-food-new').placeholder=eat?'예) 비빔국수':'예) 새로운 종류';
+          var fc=$('db-food-cards');fc.textContent='';if(!list.length){var e0=document.createElement('p');e0.className='db-note';e0.textContent='아직 종류가 없어요. 아래 칸에 적고 더하기를 눌러요.';fc.appendChild(e0);}
+          list.forEach(function(f){fc.appendChild(card(f[0],f[1],st.sp[s]===f[1],function(){st.sp[s]=f[1];say(eat?f[1]+' 먹으러 가요. 맛있겠어요.':m+', '+f[1]+'. 좋아요.');save();render();}));});
+          var eb=$('db-sub-edit'),dl=$('db-sub-del');eb.hidden=!list.length;eb.setAttribute('aria-pressed',st.edit?'true':'false');eb.textContent=st.edit?'✔ 고치기 끝':'✏️ 종류 고치기';dl.hidden=!st.edit||!list.length;dl.textContent='';
+          if(st.edit)list.forEach(function(f){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ '+f[1];b.setAttribute('aria-label',f[1]+' 종류 지우기');b.onclick=function(){var a=st.sa[k]||[];if(a.indexOf(f[1])>=0)st.sa[k]=a.filter(function(y){return y!==f[1];});else{st.sh[k]=(st.sh[k]||[]).concat([f[1]]);}if(st.sp[s]===f[1])delete st.sp[s];say(f[1]+'를 지웠어요.');save();render();};dl.appendChild(b);});
+          $('db-sub-reset').hidden=!(st.edit&&hasBase(s)&&(st.sh[k]||[]).length);}
         var md=$('db-mydel');md.textContent='';
-        st.extra[s].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ '+x;b.setAttribute('aria-label',x+' 카드 지우기');b.onclick=function(){st.extra[s]=st.extra[s].filter(function(y){return y!==x;});if(st.pick[s]===x)delete st.pick[s];say(x+' 카드를 지웠어요.');save();render();};md.appendChild(b);});
+        st.extra[s].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ '+x;b.setAttribute('aria-label',x+' 카드 지우기');b.onclick=function(){st.extra[s]=st.extra[s].filter(function(y){return y!==x;});if(st.pick[s]===x){delete st.pick[s];delete st.sp[s];}delete st.sa[s+'|'+x];delete st.sh[s+'|'+x];say(x+' 카드를 지웠어요.');save();render();};md.appendChild(b);});
         var wb=$('db-who');wb.textContent='';
         W.forEach(function(w){wb.appendChild(card(w[0],w[1],st.who[s]===w[1],function(){st.who[s]=w[1];say(w[1]+'랑 해요.');save();render();}));});
         var sg=$('db-suggest');
         if(!st.pick[s]&&!sg.dataset.no){var rec=C[s][0];sg.textContent='';var p=document.createElement('p');p.textContent='💡 보드의 추천: '+rec[0]+' '+rec[1]+' — 이유: 매일 '+SN[s]+'에 많이 하는 일이라서요.';sg.appendChild(p);
-          var ok=document.createElement('button');ok.type='button';ok.className='btn primary';ok.textContent='👍 좋아요';ok.onclick=function(){st.pick[s]=rec[1];save();render();};
+          var ok=document.createElement('button');ok.type='button';ok.className='btn primary';ok.textContent='👍 좋아요';ok.onclick=function(){if(st.pick[s]!==rec[1])delete st.sp[s];st.pick[s]=rec[1];save();render();};
           var no=document.createElement('button');no.type='button';no.className='btn ghost';no.textContent='🙅 싫어요, 다른 거';no.onclick=function(){sg.dataset.no='1';sg.textContent='알겠어요. 위에서 내가 골라요.';say('알겠어요. 내가 골라요.');};
           sg.appendChild(ok);sg.appendChild(document.createTextNode(' '));sg.appendChild(no);}
         else if(st.pick[s])sg.textContent='';
         var ol=$('db-today');ol.textContent='';
-        ['morning','noon','evening'].forEach(function(k){var li=document.createElement('li');li.textContent=SN[k]+': '+(st.pick[k]||'아직 안 골랐어요')+(k==='noon'&&st.pick.noon===EAT&&st.food?' ('+st.food+')':'')+(st.who[k]?' · '+st.who[k]:'');ol.appendChild(li);});
+        ['morning','noon','evening'].forEach(function(k){var li=document.createElement('li');li.textContent=SN[k]+': '+(st.pick[k]||'아직 안 골랐어요')+subTxt(st,k)+(st.who[k]?' · '+st.who[k]:'');ol.appendChild(li);});
         $('db-yes').setAttribute('aria-pressed',st.keep?'true':'false');$('db-no').setAttribute('aria-pressed',st.keep?'false':'true');
       }
       Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.addEventListener('click',function(){st.slot=b.getAttribute('data-s');delete $('db-suggest').dataset.no;say(Q[st.slot]);render();});});
-      $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-new').value='';return;}if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);st.pick[st.slot]=v;$('db-new').value='';say(v+'를 더했어요.');save();render();});
-      $('db-food-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-food-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-food-new').value='';return;}if(st.foodExtra.indexOf(v)<0&&st.foodExtra.length<10)st.foodExtra.push(v);st.food=v;$('db-food-new').value='';say(v+'를 더했어요.');save();render();});
+      $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-new').value='';return;}if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);if(st.pick[st.slot]!==v)delete st.sp[st.slot];st.pick[st.slot]=v;st.edit=false;$('db-new').value='';say(v+'를 더했어요.');save();render();});
+      $('db-food-add').addEventListener('submit',function(e){e.preventDefault();var s=st.slot,v=$('db-food-new').value.trim();if(!v||!st.pick[s])return;if(BAD.test(v)){$('db-food-new').value='';return;}var k=sk(s),a=st.sa[k]||(st.sa[k]=[]);if(st.sh[k])st.sh[k]=st.sh[k].filter(function(y){return y!==v;});if(subs(s).every(function(x){return x[1]!==v;})&&a.length<20)a.push(v);st.sp[s]=v;$('db-food-new').value='';say(v+'를 더했어요.');save();render();});
+      $('db-sub-edit').addEventListener('click',function(){st.edit=!st.edit;render();});
+      $('db-sub-reset').addEventListener('click',function(){delete st.sh[sk(st.slot)];say('처음 종류를 되돌렸어요.');save();render();});
       $('db-power').addEventListener('click',function(){var on=this.getAttribute('aria-pressed')==='true';on=!on;this.setAttribute('aria-pressed',on?'true':'false');this.textContent=on?'⏹ 그만하기':'▶ 다시 하기';$('db-body').hidden=!on;$('db-off').hidden=on;if(!on&&window.speechSynthesis)ls(function(){speechSynthesis.cancel();});});
       $('db-voice').addEventListener('click',function(){st.voice=!st.voice;this.setAttribute('aria-pressed',st.voice?'true':'false');this.textContent=st.voice?'🔇 읽어 주기 끄기':'🔈 읽어 주기 켜기';if(st.voice)say('읽어 주기를 켰어요.');else ls(function(){speechSynthesis.cancel();});});
       function staff(help){var d=$('db-staff');d.hidden=false;d.textContent='';var h=document.createElement('b');h.textContent=help?'🙋 도움 요청 — 지원인님, 지금 곁으로 와서 "무엇을 도와줄까요?" 하고 말을 걸어 주세요.':'👀 본인이 보여 준 오늘 하루';d.appendChild(h);
-        var ul=document.createElement('ul');['morning','noon','evening'].forEach(function(k){if(st.pick[k]){var li=document.createElement('li');li.textContent=SN[k]+': '+st.pick[k]+(k==='noon'&&st.pick.noon===EAT&&st.food?' — '+st.food:'')+(st.who[k]?' ('+st.who[k]+'와 함께)':'');ul.appendChild(li);}});d.appendChild(ul);
+        var ul=document.createElement('ul');['morning','noon','evening'].forEach(function(k){if(st.pick[k]){var li=document.createElement('li');li.textContent=SN[k]+': '+st.pick[k]+(st.sp[k]?' — '+st.sp[k]:'')+(st.who[k]?' ('+st.who[k]+'와 함께)':'');ul.appendChild(li);}});d.appendChild(ul);
         var g=document.createElement('p');g.className='db-guide';g.textContent='지원인 안내(참고): 본인이 고른 것을 먼저 존중하고, 바꿔야 하면 두 가지 중에 다시 고르게 물어봐 주세요. 이 안내가 맞지 않으면 접고 지원인의 판단을 따릅니다.';d.appendChild(g);
         var x=document.createElement('button');x.type='button';x.className='btn ghost';x.textContent='이 안내 접기';x.onclick=function(){g.remove();x.remove();};d.appendChild(x);}
       $('db-show').addEventListener('click',function(){staff(false);say('지원인에게 보여 줘요.');});
       $('db-help').addEventListener('click',function(){if($('db-body').hidden){$('db-power').click();}staff(true);say('도와주세요. 지원인을 불렀어요.');$('db-staff').scrollIntoView({behavior:'smooth',block:'center'});});
       $('db-yes').addEventListener('click',function(){st.keep=true;save();say('기억할게요.');render();});
       $('db-no').addEventListener('click',function(){st.keep=false;ls(function(){localStorage.removeItem(KEY);});$('db-data').hidden=true;say('기억하지 않을게요. 지웠어요.');render();});
-      $('db-mine').addEventListener('click',function(){var d=$('db-data');var v=ls(function(){return localStorage.getItem(KEY);});var o=v?JSON.parse(v):null;d.textContent=o?['morning','noon','evening'].map(function(k){return SN[k]+': '+(o.pick[k]||'-')+(k==='noon'&&o.food?' ('+o.food+')':'')+(o.who[k]?' / '+o.who[k]:'');}).join('\n')+'\n내가 더한 카드: '+([].concat(o.extra.morning,o.extra.noon,o.extra.evening,o.foodExtra||[]).join(', ')||'없음'):'이 기기에 기억한 내용이 없어요.';d.hidden=false;});
-      $('db-del').addEventListener('click',function(){ls(function(){localStorage.removeItem(KEY);});st.pick={};st.who={};st.food='';st.foodExtra=[];st.extra={morning:[],noon:[],evening:[]};$('db-data').hidden=true;$('db-staff').hidden=true;say('모두 지웠어요.');render();});
+      $('db-mine').addEventListener('click',function(){var d=$('db-data');var v=ls(function(){return localStorage.getItem(KEY);});var o=v?JSON.parse(v):null;d.textContent=o?['morning','noon','evening'].map(function(k){return SN[k]+': '+(o.pick[k]||'-')+subTxt(o,k)+(o.who[k]?' / '+o.who[k]:'');}).join('\n')+'\n내가 더한 카드: '+([].concat(o.extra.morning,o.extra.noon,o.extra.evening).join(', ')||'없음')+'\n내가 더한 종류: '+(Object.keys(o.sa||{}).map(function(k){return (o.sa[k]||[]).length?k.split('|')[1]+' → '+o.sa[k].join(', '):'';}).filter(Boolean).join(' / ')||'없음'):'이 기기에 기억한 내용이 없어요.';d.hidden=false;});
+      $('db-del').addEventListener('click',function(){ls(function(){localStorage.removeItem(KEY);});st.pick={};st.who={};st.sp={};st.sa={};st.sh={};st.extra={morning:[],noon:[],evening:[]};$('db-data').hidden=true;$('db-staff').hidden=true;say('모두 지웠어요.');render();});
       render();
     })();
     </script>
@@ -465,7 +485,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 프롬프트 창·터미널을 페이지 맨 위로 올림 (웹 프롬프트 Wmx8zfqq1)</span>
+    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 하루 선택 보드의 모든 메뉴에 종류 고르기·더하기·고치기 추가 (웹 프롬프트 Wmx8zpghl)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
