@@ -32,6 +32,41 @@
 .made-links .btn{padding:8px 14px;font-size:.92rem}
 #heart-title,#enjoy-title,#unwind-title,#rest-title{scroll-margin-top:130px}
 @media (max-width:640px){.made-links{margin-left:0;width:100%}}
+/* 내 하루 선택 보드 (웹 프롬프트 Wmx8xwi71) */
+.db-easy{font-size:1.15rem;line-height:1.7}
+.db-bar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.db-big{flex:1 1 150px;min-height:56px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:1.08rem;font-weight:700;cursor:pointer}
+.db-big[aria-pressed="true"]{border-color:var(--care)}
+.db-help{border-color:var(--care);background:var(--care);color:#fff}
+.db-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
+.db-slots button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer}
+.db-slots button[aria-selected="true"]{border-color:var(--ai);background:var(--bg)}
+.db-q{font-size:1.12rem;font-weight:700;margin:12px 0 8px}
+.db-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.db-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:116px;padding:10px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.db-cards.small .db-card{min-height:92px}
+.db-card .db-ic{font-size:2.4rem;line-height:1}
+.db-card[aria-pressed="true"]{border-color:var(--care);box-shadow:0 0 0 3px var(--care) inset}
+.db-card:focus-visible,.db-big:focus-visible,.db-slots button:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.db-suggest{margin:10px 0;line-height:1.7}
+.db-suggest p{margin:0 0 8px}
+.db-add{margin:14px 0}
+.db-add label{display:block;font-weight:700;margin-bottom:6px}
+.db-add div{display:flex;flex-wrap:wrap;gap:8px}
+.db-add input{flex:1 1 180px;min-width:0;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;box-sizing:border-box}
+.db-today,.db-consent{margin-top:18px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.db-today h3,.db-consent h3{margin-top:0}
+.db-today ol{font-size:1.1rem;line-height:1.9;padding-left:1.4em}
+.db-note{color:var(--muted,inherit);font-size:.95rem}
+.db-staff{margin-top:12px;padding:14px;border-radius:12px;border:2px solid var(--care);background:var(--card);line-height:1.7}
+.db-guide{font-size:.95rem}
+.db-data{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:inherit}
+.db-consent .btn{margin:4px 4px 0 0}
+.db-check{margin-top:18px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);line-height:1.7}
+.db-check summary{font-weight:700;cursor:pointer}
+.db-check h4{margin:12px 0 4px}
+.db-check ol{padding-left:1.6em;margin:0}
+#day-title{scroll-margin-top:130px}
 </style>
 </head>
 <body>
@@ -87,6 +122,7 @@
         <p class="profile-role">sahmyook 함께 만든 사람</p>
       </div>
       <nav class="made-links" aria-label="이 페이지에 만든 코너 바로가기">
+        <a class="btn ghost" href="#day-title">내 하루 선택 보드</a>
         <a class="btn ghost" href="#heart-title">속마음 창</a>
         <a class="btn ghost" href="#enjoy-title">좋아할 만한 것</a>
         <a class="btn ghost" href="#unwind-title">기분 전환</a>
@@ -97,6 +133,129 @@
       <p>아직 소개 글이 없습니다. 소개 글은 Google 문서 <b>sahm_all</b>에 적어 주시면 이 페이지에 반영됩니다.</p>
       <a class="btn primary" href="https://docs.google.com/document/d/1tJDne4SayMP-kPmeWIrXVFBN_VoGfY7hZAsKZJZHMSY/edit" target="_blank" rel="noopener">sahm_all 문서 열기 →</a>
     </div>
+    <article class="chat db" id="db" aria-labelledby="day-title">
+      <p class="sermon-label">장애인을 위한 페이지 · 쉬운 사용</p>
+      <h2 id="day-title">내 하루 선택 보드</h2>
+      <p class="db-easy">오늘 무엇을 할지 <b>내가 골라요.</b> 큰 그림을 누르면 돼요. 언제든지 <b>그만할 수 있어요.</b></p>
+      <div class="db-bar" role="group" aria-label="보드 켜고 끄기">
+        <button type="button" class="db-big" id="db-power" aria-pressed="true">⏹ 그만하기</button>
+        <button type="button" class="db-big" id="db-voice" aria-pressed="false">🔈 읽어 주기 켜기</button>
+        <button type="button" class="db-big db-help" id="db-help">🙋 도와주세요</button>
+      </div>
+      <div id="db-body">
+        <div class="db-slots" role="tablist" aria-label="하루 시간">
+          <button type="button" role="tab" data-s="morning" aria-selected="true">🌅 아침</button>
+          <button type="button" role="tab" data-s="noon" aria-selected="false">☀️ 낮</button>
+          <button type="button" role="tab" data-s="evening" aria-selected="false">🌙 저녁</button>
+        </div>
+        <p class="db-q" id="db-q">아침에 무엇을 할까요? 하나를 골라요.</p>
+        <div class="db-cards" id="db-cards"></div>
+        <div class="db-suggest" id="db-suggest" aria-live="polite"></div>
+        <form class="db-add" id="db-add">
+          <label for="db-new">✏️ 내가 원하는 것 더하기</label>
+          <div><input id="db-new" maxlength="20" autocomplete="off" placeholder="예) 산책하기"><button type="submit" class="btn ghost">더하기</button></div>
+        </form>
+        <div class="db-who">
+          <p class="db-q">누구랑 할까요?</p>
+          <div class="db-cards small" id="db-who"></div>
+        </div>
+        <section class="db-today" aria-labelledby="db-today-title">
+          <h3 id="db-today-title">📋 오늘 내 하루</h3>
+          <ol id="db-today"></ol>
+          <p class="db-note">이 보드는 나에게 먼저 보여 줘요. 지원인에게 보여 줄지는 내가 정해요.</p>
+          <button type="button" class="btn ghost" id="db-show">👀 지원인에게 보여 주기</button>
+          <div class="db-staff" id="db-staff" hidden></div>
+        </section>
+        <section class="db-consent" aria-labelledby="db-consent-title">
+          <h3 id="db-consent-title">🔒 내 선택 기억하기</h3>
+          <p>이 기기에 <b>오늘 고른 것만</b> 기억해도 될까요? 다른 곳으로 보내지 않아요. 언제든지 바꿀 수 있어요.</p>
+          <div class="db-bar">
+            <button type="button" class="db-big" id="db-yes" aria-pressed="false">👍 기억해도 돼요</button>
+            <button type="button" class="db-big" id="db-no" aria-pressed="true">✋ 기억하지 마세요</button>
+          </div>
+          <button type="button" class="btn ghost" id="db-mine">📂 기억한 내용 보기</button>
+          <button type="button" class="btn ghost" id="db-del">🗑 모두 지우기</button>
+          <pre class="db-data" id="db-data" hidden></pre>
+        </section>
+      </div>
+      <p class="unwind-out" id="db-off" hidden>보드를 껐어요. 다시 하고 싶으면 <b>▶ 다시 하기</b>를 눌러요.</p>
+      <details class="db-check">
+        <summary>이 보드가 지키는 12가지 (돌봄과 인공지능 3축 12개 항목)</summary>
+        <h4>제1축 자기결정 — 내가 주인이에요</h4>
+        <ol start="1">
+          <li><b>선택지의 방향</b> — 시간마다 고를 것이 여러 개이고, 내가 원하는 것을 더할 수 있어요.</li>
+          <li><b>통제의 소재 ★</b> — "그만하기"로 언제든지 끄고, 읽어 주기도 켜고 끌 수 있어요.</li>
+          <li><b>인식과 이의</b> — 보드가 추천하면 이유를 보여 주고, "싫어요, 다른 거"를 누를 수 있어요.</li>
+          <li><b>설계의 참여</b> — 내가 더한 그림 카드가 보드의 한 부분이 돼요. 고칠 점은 지원인과 함께 sahm_all 에 적어요.</li>
+        </ol>
+        <h4>제2축 권리와 사생활 — 지켜보기가 아니라 돌봄이에요</h4>
+        <ol start="5">
+          <li><b>목적 제한</b> — 오늘 고른 활동과 함께할 사람만 다뤄요. 이름·위치·사진은 모으지 않아요.</li>
+          <li><b>진행형 동의 ★</b> — 기억해도 되는지 내가 정하고, "기억하지 마세요"를 누르면 바로 지워져요.</li>
+          <li><b>데이터 주권</b> — "기억한 내용 보기"로 무엇이 남았는지 직접 보고, 지울 수 있어요. 서버로 보내지 않아요.</li>
+          <li><b>시선의 대칭</b> — "오늘 내 하루"는 나에게 먼저 보이고, 지원인에게 보여 줄지는 내가 정해요.</li>
+          <li><b>관계로의 귀결</b> — "도와주세요"는 경고음이 아니라 지원인이 와서 말을 거는 일로 이어져요.</li>
+        </ol>
+        <h4>제3축 전문성 — 사람의 판단을 돕는 도구예요</h4>
+        <ol start="10">
+          <li><b>판단의 지원</b> — 지원인 화면의 안내는 참고일 뿐, 지원인이 "이 안내 접기"로 기각할 수 있어요.</li>
+          <li><b>시간의 재배치</b> — 일정을 묻고 답하는 시간을 줄여, "누구랑 할까요?"처럼 함께하는 시간으로 돌려요.</li>
+          <li><b>공동 책무</b> — 고르기는 본인, 도와주기는 지원인, 안전한 보관과 고치기는 기관(sahmyook)이 맡아요.</li>
+        </ol>
+      </details>
+      <p class="imp-note">쉬운 말·큰 그림 버튼·읽어 주기로 만들었습니다. 고른 내용은 본인이 허락할 때만 이 기기에 남고, 어디로도 보내지 않습니다. 위급한 상황에서는 바로 지원인과 보호자에게 연락합니다. (웹 프롬프트 Wmx8xwi71)</p>
+    </article>
+    <script>
+    (function(){
+      var KEY='sahm-yongju-dayboard';
+      var C={morning:[['🥣','아침 먹기'],['📺','뉴스 보기'],['🚿','씻기'],['👕','옷 고르기'],['🚶','산책하기']],
+        noon:[['🏊','수영하기'],['🎵','노래 부르기'],['🛍','쇼핑하기'],['📷','사진 찍기'],['🏀','농구 보기']],
+        evening:[['🍱','저녁 먹기'],['💻','컴퓨터 보기'],['🐟','물고기 보기'],['🛁','목욕하기'],['😴','일찍 자기']]};
+      var W=[['🙋','혼자'],['🧑‍🤝‍🧑','친구'],['👩‍🏫','지원인'],['👨‍👩‍👦','가족']];
+      var Q={morning:'아침에 무엇을 할까요? 하나를 골라요.',noon:'낮에 무엇을 할까요? 하나를 골라요.',evening:'저녁에 무엇을 할까요? 하나를 골라요.'};
+      var SN={morning:'아침',noon:'낮',evening:'저녁'};
+      var st={slot:'morning',pick:{},who:{},extra:{morning:[],noon:[],evening:[]},voice:false,keep:false};
+      function ls(f){try{return f();}catch(e){return null;}}
+      var saved=ls(function(){return JSON.parse(localStorage.getItem(KEY)||'null');});
+      if(saved&&saved.keep){st.pick=saved.pick||{};st.who=saved.who||{};st.extra=saved.extra||st.extra;st.keep=true;}
+      function save(){if(st.keep)ls(function(){localStorage.setItem(KEY,JSON.stringify({keep:true,pick:st.pick,who:st.who,extra:st.extra}));});}
+      function say(t){if(!st.voice||!window.speechSynthesis)return;ls(function(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);});}
+      var $=function(i){return document.getElementById(i);};
+      function card(ic,tx,on,fn){var b=document.createElement('button');b.type='button';b.className='db-card';b.setAttribute('aria-pressed',on?'true':'false');var s=document.createElement('span');s.className='db-ic';s.setAttribute('aria-hidden','true');s.textContent=ic;b.appendChild(s);b.appendChild(document.createTextNode(tx));b.addEventListener('click',fn);return b;}
+      function render(){
+        var s=st.slot;$('db-q').textContent=Q[s];
+        Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-s')===s?'true':'false');});
+        var box=$('db-cards');box.textContent='';
+        C[s].concat(st.extra[s].map(function(x){return['⭐',x];})).forEach(function(c){box.appendChild(card(c[0],c[1],st.pick[s]===c[1],function(){st.pick[s]=c[1];say(SN[s]+'에 '+c[1]+'. 좋아요.');$('db-suggest').textContent='';save();render();}));});
+        var wb=$('db-who');wb.textContent='';
+        W.forEach(function(w){wb.appendChild(card(w[0],w[1],st.who[s]===w[1],function(){st.who[s]=w[1];say(w[1]+'랑 해요.');save();render();}));});
+        var sg=$('db-suggest');
+        if(!st.pick[s]&&!sg.dataset.no){var rec=C[s][0];sg.textContent='';var p=document.createElement('p');p.textContent='💡 보드의 추천: '+rec[0]+' '+rec[1]+' — 이유: 매일 '+SN[s]+'에 많이 하는 일이라서요.';sg.appendChild(p);
+          var ok=document.createElement('button');ok.type='button';ok.className='btn primary';ok.textContent='👍 좋아요';ok.onclick=function(){st.pick[s]=rec[1];save();render();};
+          var no=document.createElement('button');no.type='button';no.className='btn ghost';no.textContent='🙅 싫어요, 다른 거';no.onclick=function(){sg.dataset.no='1';sg.textContent='알겠어요. 위에서 내가 골라요.';say('알겠어요. 내가 골라요.');};
+          sg.appendChild(ok);sg.appendChild(document.createTextNode(' '));sg.appendChild(no);}
+        else if(st.pick[s])sg.textContent='';
+        var ol=$('db-today');ol.textContent='';
+        ['morning','noon','evening'].forEach(function(k){var li=document.createElement('li');li.textContent=SN[k]+': '+(st.pick[k]||'아직 안 골랐어요')+(st.who[k]?' · '+st.who[k]:'');ol.appendChild(li);});
+        $('db-yes').setAttribute('aria-pressed',st.keep?'true':'false');$('db-no').setAttribute('aria-pressed',st.keep?'false':'true');
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.addEventListener('click',function(){st.slot=b.getAttribute('data-s');delete $('db-suggest').dataset.no;say(Q[st.slot]);render();});});
+      $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);st.pick[st.slot]=v;$('db-new').value='';say(v+'를 더했어요.');save();render();});
+      $('db-power').addEventListener('click',function(){var on=this.getAttribute('aria-pressed')==='true';on=!on;this.setAttribute('aria-pressed',on?'true':'false');this.textContent=on?'⏹ 그만하기':'▶ 다시 하기';$('db-body').hidden=!on;$('db-off').hidden=on;if(!on&&window.speechSynthesis)ls(function(){speechSynthesis.cancel();});});
+      $('db-voice').addEventListener('click',function(){st.voice=!st.voice;this.setAttribute('aria-pressed',st.voice?'true':'false');this.textContent=st.voice?'🔇 읽어 주기 끄기':'🔈 읽어 주기 켜기';if(st.voice)say('읽어 주기를 켰어요.');else ls(function(){speechSynthesis.cancel();});});
+      function staff(help){var d=$('db-staff');d.hidden=false;d.textContent='';var h=document.createElement('b');h.textContent=help?'🙋 도움 요청 — 지원인님, 지금 곁으로 와서 "무엇을 도와줄까요?" 하고 말을 걸어 주세요.':'👀 본인이 보여 준 오늘 하루';d.appendChild(h);
+        var ul=document.createElement('ul');['morning','noon','evening'].forEach(function(k){if(st.pick[k]){var li=document.createElement('li');li.textContent=SN[k]+': '+st.pick[k]+(st.who[k]?' ('+st.who[k]+'와 함께)':'');ul.appendChild(li);}});d.appendChild(ul);
+        var g=document.createElement('p');g.className='db-guide';g.textContent='지원인 안내(참고): 본인이 고른 것을 먼저 존중하고, 바꿔야 하면 두 가지 중에 다시 고르게 물어봐 주세요. 이 안내가 맞지 않으면 접고 지원인의 판단을 따릅니다.';d.appendChild(g);
+        var x=document.createElement('button');x.type='button';x.className='btn ghost';x.textContent='이 안내 접기';x.onclick=function(){g.remove();x.remove();};d.appendChild(x);}
+      $('db-show').addEventListener('click',function(){staff(false);say('지원인에게 보여 줘요.');});
+      $('db-help').addEventListener('click',function(){if($('db-body').hidden){$('db-power').click();}staff(true);say('도와주세요. 지원인을 불렀어요.');$('db-staff').scrollIntoView({behavior:'smooth',block:'center'});});
+      $('db-yes').addEventListener('click',function(){st.keep=true;save();say('기억할게요.');render();});
+      $('db-no').addEventListener('click',function(){st.keep=false;ls(function(){localStorage.removeItem(KEY);});$('db-data').hidden=true;say('기억하지 않을게요. 지웠어요.');render();});
+      $('db-mine').addEventListener('click',function(){var d=$('db-data');var v=ls(function(){return localStorage.getItem(KEY);});var o=v?JSON.parse(v):null;d.textContent=o?['morning','noon','evening'].map(function(k){return SN[k]+': '+(o.pick[k]||'-')+(o.who[k]?' / '+o.who[k]:'');}).join('\n')+'\n내가 더한 카드: '+([].concat(o.extra.morning,o.extra.noon,o.extra.evening).join(', ')||'없음'):'이 기기에 기억한 내용이 없어요.';d.hidden=false;});
+      $('db-del').addEventListener('click',function(){ls(function(){localStorage.removeItem(KEY);});st.pick={};st.who={};st.extra={morning:[],noon:[],evening:[]};$('db-data').hidden=true;$('db-staff').hidden=true;say('모두 지웠어요.');render();});
+      render();
+    })();
+    </script>
     <article class="chat" aria-labelledby="heart-title">
       <p class="sermon-label">속마음 창</p>
       <h2 id="heart-title">바람님의 속마음 들어 주기</h2>
@@ -268,7 +427,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-11-19 내 페이지: 이름 옆에 아래 코너 바로가기 링크 추가 (웹 프롬프트 Wmwnf945r)</span>
+    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 장애인을 위한 '내 하루 선택 보드'(돌봄과 인공지능 12개 항목 반영) 추가 (웹 프롬프트 Wmx8xwi71)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
