@@ -70,6 +70,8 @@
 #day-title{scroll-margin-top:130px}
 .db-food{margin-top:14px;padding:14px;border-radius:14px;border:2px dashed var(--care);background:var(--bg)}
 .db-food .db-q{margin-top:0}
+.db-listen{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:6px 0;font-weight:700}
+.db-listen[aria-pressed="true"]{outline:3px solid var(--care)}
 #db-sub-del{margin:10px 0 0}#db-sub-edit,#db-sub-reset{margin-top:4px}
 /* 글을 못 읽는 당사자를 위한 그림 함께 보기 (웹 프롬프트 Wmx90o1g9) */
 .db-pic{display:inline-block;margin-right:.25em;font-size:1.25em;line-height:1;vertical-align:-.12em}
@@ -148,7 +150,7 @@
       <h2 id="day-title">📅 내 하루 선택 보드</h2>
       <p class="db-easy"><span class="db-pic" aria-hidden="true">🙋</span>오늘 무엇을 할지 <b>내가 골라요.</b> <span class="db-pic" aria-hidden="true">👆</span>큰 그림을 누르면 돼요. <span class="db-pic" aria-hidden="true">⏹</span>언제든지 <b>그만할 수 있어요.</b></p>
       <ul class="db-pichint" aria-label="그림 뜻">
-        <li>👆 누르기</li><li>➕ 더하기</li><li>✕ 지우기</li><li>✏️ 고치기</li><li>🔈 소리로 듣기</li><li>🙋 도움 부르기</li>
+        <li>👆 누르기</li><li>➕ 더하기</li><li>✕ 지우기</li><li>✏️ 고치기</li><li>🔈 소리로 듣기 (아래 메뉴마다 🔈 단추를 누르면 글자를 읽어 줘요)</li><li>🙋 도움 부르기</li>
       </ul>
       <div class="db-bar" role="group" aria-label="보드 켜고 끄기">
         <button type="button" class="db-big" id="db-power" aria-pressed="true">⏹ 그만하기</button>
@@ -165,6 +167,7 @@
         <div class="db-cards" id="db-cards"></div>
         <section class="db-food" id="db-food" aria-labelledby="db-food-q" hidden>
           <p class="db-q" id="db-food-q">무엇으로 할까요? 하나를 골라요.</p>
+          <button type="button" class="btn ghost db-listen" data-l="food">🔈 아래 글자 모두 듣기</button>
           <div class="db-cards small" id="db-food-cards"></div>
           <form class="db-add" id="db-food-add">
             <label for="db-food-new" id="db-food-lb">➕ 종류 더하기</label>
@@ -182,10 +185,12 @@
         <div class="db-mydel" id="db-mydel" aria-label="내가 더한 카드 지우기"></div>
         <div class="db-who">
           <p class="db-q"><span class="db-pic" aria-hidden="true">👥</span>누구랑 할까요?</p>
+          <button type="button" class="btn ghost db-listen" data-l="who">🔈 글자 듣기</button>
           <div class="db-cards small" id="db-who"></div>
         </div>
         <section class="db-today" aria-labelledby="db-today-title">
           <h3 id="db-today-title">📋 오늘 내 하루</h3>
+          <button type="button" class="btn ghost db-listen" data-l="today">🔈 오늘 내 하루 듣기</button>
           <ol id="db-today"></ol>
           <p class="db-note"><span class="db-pic" aria-hidden="true">🙋</span>이 보드는 나에게 먼저 보여 줘요. <span class="db-pic" aria-hidden="true">👩‍🏫</span>지원인에게 보여 줄지는 내가 정해요.</p>
           <button type="button" class="btn ghost" id="db-show">👀 지원인에게 보여 주기</button>
@@ -193,6 +198,7 @@
         </section>
         <section class="db-consent" aria-labelledby="db-consent-title">
           <h3 id="db-consent-title">🔒 내 선택 기억하기</h3>
+          <button type="button" class="btn ghost db-listen" data-l="consent">🔈 글자 듣기</button>
           <p><span class="db-pic" aria-hidden="true">📱</span>이 기기에 <b>오늘 고른 것만</b> 기억해도 될까요? <span class="db-pic" aria-hidden="true">🚫</span>다른 곳으로 보내지 않아요. <span class="db-pic" aria-hidden="true">🔄</span>언제든지 바꿀 수 있어요.</p>
           <div class="db-bar">
             <button type="button" class="db-big" id="db-yes" aria-pressed="false">👍 기억해도 돼요</button>
@@ -272,14 +278,24 @@
       function hasBase(s){var m=st.pick[s];return m===EAT||!!SUB[m];}
       function subTxt(o,k){return o.sp&&o.sp[k]&&o.pick[k]?' ('+subIc(o.pick[k],o.sp[k])+' '+o.sp[k]+')':'';}
       function save(){if(st.keep)ls(function(){localStorage.setItem(KEY,JSON.stringify({keep:true,pick:st.pick,who:st.who,extra:st.extra,sp:st.sp,sa:st.sa,sh:st.sh}));});}
-      function say(t){if(!st.voice||!window.speechSynthesis)return;ls(function(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);});}
+      /* 아래 메뉴 글자 읽어 주기 (웹 프롬프트 Wmx90vg1i) — 그림 기호는 빼고 글자만 읽음 */
+      function plain(t){return String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{2460}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu,' ').replace(/\s+/g,' ').trim();}
+      function speak(t){if(!window.speechSynthesis){alert('🔇 이 기기에서는 소리로 읽기를 쓸 수 없어요.');return;}ls(function(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(plain(t));u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);});}
+      function say(t){if(!st.voice)return;speak(t);}
+      function listText(a){return a.map(function(x){return x[1];}).join(', ');}
+      function listen(w){var s=st.slot;
+        if(w==='food'){var m=st.pick[s];if(!m)return'먼저 위에서 메뉴를 골라요.';var l=subs(s);return $('db-food-q').textContent+' '+(l.length?'고를 수 있는 것은 '+listText(l)+' 이에요.':'아직 종류가 없어요. 아래 칸에 적고 더하기를 눌러요.')+(st.sp[s]?' 지금 고른 것은 '+st.sp[s]+' 이에요.':'');}
+        if(w==='who')return'누구랑 할까요? '+listText(W)+' 중에서 골라요.'+(st.who[s]?' 지금 고른 것은 '+st.who[s]+' 이에요.':'');
+        if(w==='today')return'오늘 내 하루. '+Array.prototype.map.call(document.querySelectorAll('#db-today li'),function(li){return li.textContent;}).join('. ');
+        if(w==='consent'){var c=document.querySelector('.db-consent p');return'내 선택 기억하기. '+c.textContent+' 기억해도 돼요, 또는 기억하지 마세요 중에서 골라요.';}
+        return'';}
       var $=function(i){return document.getElementById(i);};
       function card(ic,tx,on,fn){var b=document.createElement('button');b.type='button';b.className='db-card';b.setAttribute('aria-pressed',on?'true':'false');var s=document.createElement('span');s.className='db-ic';s.setAttribute('aria-hidden','true');s.textContent=ic;b.appendChild(s);b.appendChild(document.createTextNode(tx));b.addEventListener('click',fn);return b;}
       function render(){
         var s=st.slot;$('db-q').textContent=SI[s]+' '+Q[s]+' 👆';
         Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-s')===s?'true':'false');});
         var box=$('db-cards');box.textContent='';
-        C[s].concat(st.extra[s].map(function(x){return[pic(x),x];})).forEach(function(c){box.appendChild(card(c[0],c[1],st.pick[s]===c[1],function(){if(st.pick[s]!==c[1])delete st.sp[s];st.pick[s]=c[1];st.edit=false;say(SN[s]+'에 '+c[1]+'. 좋아요. 아래에서 종류도 골라요.');$('db-suggest').textContent='';save();render();}));});
+        C[s].concat(st.extra[s].map(function(x){return[pic(x),x];})).forEach(function(c){box.appendChild(card(c[0],c[1],st.pick[s]===c[1],function(){if(st.pick[s]!==c[1])delete st.sp[s];st.pick[s]=c[1];st.edit=false;$('db-suggest').textContent='';save();render();var l0=subs(s);say(SN[s]+'에 '+c[1]+'. 좋아요. 아래에서 종류도 골라요. '+(l0.length?listText(l0)+' 이 있어요.':''));}));});
         var fd=$('db-food'),m=st.pick[s];fd.hidden=!m;
         if(m){var eat=m===EAT,k=sk(s),list=subs(s);$('db-food-q').textContent=eat?'🍽 무엇을 먹으러 갈까요? 하나를 골라요. 👆':menuIc(s,m)+' '+m+' — 어떤 종류로 할까요? 하나를 골라요. 👆';
           $('db-food-lb').textContent=eat?'➕ 🍴 먹고 싶은 음식 더하기':'➕ '+menuIc(s,m)+" '"+m+"'에 종류 더하기";$('db-food-new').placeholder=eat?'예) 비빔국수':'예) 새로운 종류';
@@ -305,6 +321,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.addEventListener('click',function(){st.slot=b.getAttribute('data-s');delete $('db-suggest').dataset.no;say(Q[st.slot]);render();});});
       $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-new').value='';return;}if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);if(st.pick[st.slot]!==v)delete st.sp[st.slot];st.pick[st.slot]=v;st.edit=false;$('db-new').value='';say(v+'를 더했어요.');save();render();});
       $('db-food-add').addEventListener('submit',function(e){e.preventDefault();var s=st.slot,v=$('db-food-new').value.trim();if(!v||!st.pick[s])return;if(BAD.test(v)){$('db-food-new').value='';return;}var k=sk(s),a=st.sa[k]||(st.sa[k]=[]);if(st.sh[k])st.sh[k]=st.sh[k].filter(function(y){return y!==v;});if(subs(s).every(function(x){return x[1]!==v;})&&a.length<20)a.push(v);st.sp[s]=v;$('db-food-new').value='';say(v+'를 더했어요.');save();render();});
+      Array.prototype.forEach.call(document.querySelectorAll('.db-listen'),function(b){b.addEventListener('click',function(){var t=listen(b.getAttribute('data-l'));if(t)speak(t);});});
       $('db-sub-edit').addEventListener('click',function(){st.edit=!st.edit;render();});
       $('db-sub-reset').addEventListener('click',function(){delete st.sh[sk(st.slot)];say('처음 종류를 되돌렸어요.');save();render();});
       $('db-power').addEventListener('click',function(){var on=this.getAttribute('aria-pressed')==='true';on=!on;this.setAttribute('aria-pressed',on?'true':'false');this.textContent=on?'⏹ 그만하기':'▶ 다시 하기';$('db-body').hidden=!on;$('db-off').hidden=on;if(!on&&window.speechSynthesis)ls(function(){speechSynthesis.cancel();});});
@@ -508,7 +525,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 하루 선택 보드의 모든 글자에 알맞은 그림 함께 넣기 (웹 프롬프트 Wmx90o1g9)</span>
+    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 하루 선택 보드 아래쪽 메뉴 글자를 소리로 읽어 주기 (웹 프롬프트 Wmx90vg1i)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
