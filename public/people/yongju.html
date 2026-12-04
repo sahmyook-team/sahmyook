@@ -51,6 +51,7 @@
 .db-suggest{margin:10px 0;line-height:1.7}
 .db-suggest p{margin:0 0 8px}
 .db-add{margin:14px 0}
+.db-addcard{border-style:dashed}
 .db-add label{display:block;font-weight:700;margin-bottom:6px}
 .db-add div{display:flex;flex-wrap:wrap;gap:8px}
 .db-prev{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin:6px 0 0}.db-prev .db-ic{font-size:2rem;line-height:1}
@@ -182,6 +183,13 @@
         </div>
         <p class="db-q" id="db-q">아침에 무엇을 할까요? 하나를 골라요.</p>
         <div class="db-cards" id="db-cards"></div>
+        <form class="db-add" id="db-add">
+          <label for="db-new"><span id="db-add-lb">➕ 🌅 아침에 내가 원하는 메뉴 더하기</span> <span class="db-note">(👆 더한 메뉴를 누르면 👇 아래에 종류도 넣을 수 있어요. 🖼 그림은 이름에 맞춰 알아서 붙고, 맞는 그림이 없으면 내가 골라요)</span></label>
+          <div><input id="db-new" maxlength="20" autocomplete="off" placeholder="예) 산책하기"><button type="submit" class="btn ghost">➕ 더하기</button></div>
+          <p class="db-prev" id="db-prev" aria-live="polite" hidden></p>
+        </form>
+        <div class="db-pick" id="db-pick" hidden></div>
+        <div class="db-mydel" id="db-mydel" aria-label="내가 더한 카드 지우기"></div>
         <section class="db-food" id="db-food" aria-labelledby="db-food-q" hidden>
           <p class="db-q" id="db-food-q">무엇으로 할까요? 하나를 골라요.</p>
           <button type="button" class="btn ghost db-listen" data-l="food">🔈 아래 글자 모두 듣기</button>
@@ -229,13 +237,6 @@
           </div>
         </section>
         <div class="db-suggest" id="db-suggest" aria-live="polite"></div>
-        <form class="db-add" id="db-add">
-          <label for="db-new">➕ 내가 원하는 메뉴 더하기 <span class="db-note">(👆 더한 메뉴를 누르면 👇 아래에 종류도 넣을 수 있어요. 🖼 그림은 이름에 맞춰 알아서 붙고, 맞는 그림이 없으면 내가 골라요)</span></label>
-          <div><input id="db-new" maxlength="20" autocomplete="off" placeholder="예) 산책하기"><button type="submit" class="btn ghost">➕ 더하기</button></div>
-          <p class="db-prev" id="db-prev" aria-live="polite" hidden></p>
-        </form>
-        <div class="db-pick" id="db-pick" hidden></div>
-        <div class="db-mydel" id="db-mydel" aria-label="내가 더한 카드 지우기"></div>
         <div class="db-who">
           <p class="db-q"><span class="db-pic" aria-hidden="true">👥</span>누구랑 할까요?</p>
           <button type="button" class="btn ghost db-listen" data-l="who">🔈 글자 듣기</button>
@@ -370,6 +371,8 @@
         Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-s')===s?'true':'false');});
         var box=$('db-cards');box.textContent='';
         C[s].concat(st.extra[s].map(function(x){return[pic(x),x];})).forEach(function(c){box.appendChild(card(c[0],c[1],st.pick[s]===c[1],function(){if(st.pick[s]!==c[1])delete st.sp[s];st.pick[s]=c[1];st.edit=false;$('db-suggest').textContent='';save();render();var l0=subs(s);say(SN[s]+'에 '+c[1]+'. 좋아요. 아래에서 종류도 골라요. '+(l0.length?listText(l0)+' 이 있어요.':''));}));});
+        var at=document.createElement('button');at.type='button';at.className='db-card db-addcard';var ai=document.createElement('span');ai.className='db-ic';ai.setAttribute('aria-hidden','true');ai.textContent='➕';at.appendChild(ai);at.appendChild(document.createTextNode(SN[s]+'에 더하기'));at.addEventListener('click',function(){var i=$('db-new');i.scrollIntoView({behavior:'smooth',block:'center'});i.focus();say(SN[s]+'에 하고 싶은 것을 적고 더하기를 눌러요.');});box.appendChild(at);
+        $('db-add-lb').textContent='➕ '+SI[s]+' '+SN[s]+'에 내가 원하는 메뉴 더하기';$('db-new').placeholder=s==='noon'?'예) 탁구 치기':s==='evening'?'예) 일기 쓰기':'예) 산책하기';
         var fd=$('db-food'),m=st.pick[s];fd.hidden=!m;
         if(m){var eat=m===EAT,k=sk(s),list=subs(s);$('db-food-q').textContent=eat?'🍽 무엇을 먹으러 갈까요? 하나를 골라요. 👆':menuIc(s,m)+' '+m+' — 어떤 종류로 할까요? 하나를 골라요. 👆';
           $('db-food-lb').textContent=eat?'➕ 🍴 먹고 싶은 음식 더하기':'➕ '+menuIc(s,m)+" '"+m+"'에 종류 더하기";$('db-food-new').placeholder=eat?'예) 비빔국수':'예) 새로운 종류';
@@ -645,7 +648,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 가요 노래 제목 고르기·노래 틀기·가사 보며 따라 부르기 (웹 프롬프트 Wmx92fcq1)</span>
+    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 아침·낮·저녁 모두 카드 바로 아래에 ➕ 더하기 칸 (웹 프롬프트 Wmx92psvr)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
