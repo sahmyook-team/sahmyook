@@ -97,6 +97,76 @@
 .db-check li{margin-bottom:4px}
 .db-pichint{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
 .db-pichint li{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+/* 춤추기 · 움직이는 춤동작 · 동요 율동 (웹 프롬프트 Wmx92x5ad) */
+.db-dance{margin-top:14px;padding:14px;border-radius:14px;border:2px solid var(--care);background:var(--bg)}
+.db-dance>.db-q:first-child{margin-top:0}
+.db-stage{text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);scroll-margin-top:130px}
+.db-fig{display:block;width:min(220px,62vw);height:auto;margin:0 auto;overflow:visible}
+.db-fig line,.db-fig path{stroke:var(--fg);stroke-width:6;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
+.db-fig .f-body{stroke-width:8}.db-fig .f-smile{stroke-width:2.2}
+.db-fig .f-head{fill:#ffd9a8;stroke:var(--fg);stroke-width:3}.db-fig .f-eye{fill:#2b2622}
+.db-fig .f-hand{fill:var(--care)}.db-fig .f-floor{fill:var(--line)}
+.db-fig .f-sp{opacity:0;font-size:16px}
+.db-fig .f-al{transform-origin:55px 50px}.db-fig .f-ar{transform-origin:65px 50px}
+.db-fig .f-ll,.db-fig .f-lr{transform-origin:60px 95px}
+.db-fig .f-all{transform-origin:60px 140px}
+.db-fig .f-al{transform:rotate(20deg)}.db-fig .f-ar{transform:rotate(-20deg)}
+.db-fig .f-ll{transform:rotate(12deg)}.db-fig .f-lr{transform:rotate(-12deg)}
+.db-fig g{animation-duration:var(--b,600ms);animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+.mv-wave .f-ar{animation-name:dWave}
+@keyframes dWave{from{transform:rotate(-100deg)}to{transform:rotate(-145deg)}}
+.mv-clap .f-al{animation-name:dClapL}.mv-clap .f-ar{animation-name:dClapR}
+@keyframes dClapL{from{transform:rotate(90deg)}to{transform:rotate(150deg)}}
+@keyframes dClapR{from{transform:rotate(-90deg)}to{transform:rotate(-150deg)}}
+.db-fig.mv-up .f-al,.db-fig.mv-spin .f-al{transform:rotate(145deg)}.db-fig.mv-up .f-ar,.db-fig.mv-spin .f-ar{transform:rotate(-145deg)}
+.mv-up .f-all{animation-name:dHop}
+@keyframes dHop{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.db-fig.mv-side .f-al{transform:rotate(60deg)}.db-fig.mv-side .f-ar{transform:rotate(-60deg)}
+.db-fig.mv-side .f-all{animation-name:dSide;animation-duration:calc(var(--b,600ms)*2)}
+@keyframes dSide{0%{transform:translate(-14px,0)}25%{transform:translate(-7px,-8px)}50%{transform:translate(0,0)}75%{transform:translate(7px,-8px)}100%{transform:translate(14px,0)}}
+.db-fig.mv-sway .f-al{transform:rotate(135deg)}.db-fig.mv-sway .f-ar{transform:rotate(-135deg)}
+.mv-sway .f-all{animation-name:dSway}
+@keyframes dSway{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.db-fig.mv-spin .f-all{animation-name:dSpin;animation-direction:normal;animation-timing-function:linear;animation-duration:calc(var(--b,600ms)*2)}
+@keyframes dSpin{0%{transform:scaleX(1)}25%{transform:scaleX(.1)}50%{transform:scaleX(-1)}75%{transform:scaleX(.1)}100%{transform:scaleX(1)}}
+.db-fig.mv-kick .f-al{transform:rotate(80deg)}.db-fig.mv-kick .f-ar{transform:rotate(-80deg)}
+.mv-kick .f-ll{animation-name:dKickL}.db-fig.mv-kick .f-lr{animation-name:dKickR;animation-delay:var(--b,600ms)}
+@keyframes dKickL{from{transform:rotate(12deg)}to{transform:rotate(62deg)}}
+@keyframes dKickR{from{transform:rotate(-12deg)}to{transform:rotate(-62deg)}}
+.mv-fly .f-al{animation-name:dFlyL}.mv-fly .f-ar{animation-name:dFlyR}.mv-fly .f-all{animation-name:dHop}
+@keyframes dFlyL{from{transform:rotate(65deg)}to{transform:rotate(135deg)}}
+@keyframes dFlyR{from{transform:rotate(-65deg)}to{transform:rotate(-135deg)}}
+.db-fig.mv-bunny .f-al{transform:rotate(160deg) scaleY(.8)}.db-fig.mv-bunny .f-ar{transform:rotate(-160deg) scaleY(.8)}
+.db-fig.mv-bunny .f-ll{transform:rotate(4deg)}.db-fig.mv-bunny .f-lr{transform:rotate(-4deg)}
+.mv-bunny .f-all{animation-name:dJump;animation-timing-function:ease-out}
+@keyframes dJump{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+.db-fig.mv-bear .f-al{transform:rotate(75deg)}.db-fig.mv-bear .f-ar{transform:rotate(-75deg)}
+.mv-bear .f-all{animation-name:dBear}.mv-bear .f-ll{animation-name:dStepL}
+@keyframes dBear{from{transform:translateX(-6px) rotate(-6deg)}to{transform:translateX(6px) rotate(6deg)}}
+@keyframes dStepL{from{transform:rotate(12deg)}to{transform:rotate(30deg)}}
+.mv-star .f-al{animation-name:dStarL;animation-duration:calc(var(--b,600ms)/2)}.mv-star .f-ar{animation-name:dStarR;animation-duration:calc(var(--b,600ms)/2)}
+.db-fig.mv-star .f-sp{animation-name:dBlink;animation-duration:calc(var(--b,600ms)/2)}
+@keyframes dStarL{from{transform:rotate(125deg)}to{transform:rotate(158deg)}}
+@keyframes dStarR{from{transform:rotate(-125deg)}to{transform:rotate(-158deg)}}
+@keyframes dBlink{from{opacity:.15}to{opacity:1}}
+.mv-hskf .f-al,.mv-hskf .f-ar{animation-direction:normal;animation-timing-function:linear;animation-duration:calc(var(--b,600ms)*4)}
+.mv-hskf .f-al{animation-name:dHskfL}.mv-hskf .f-ar{animation-name:dHskfR}
+@keyframes dHskfL{0%,20%{transform:rotate(160deg) scaleY(.85)}25%,45%{transform:rotate(120deg) scaleY(.3)}50%,70%{transform:rotate(10deg) scaleY(1.9)}75%,95%{transform:rotate(6deg) scaleY(2.6)}100%{transform:rotate(160deg) scaleY(.85)}}
+@keyframes dHskfR{0%,20%{transform:rotate(-160deg) scaleY(.85)}25%,45%{transform:rotate(-120deg) scaleY(.3)}50%,70%{transform:rotate(-10deg) scaleY(1.9)}75%,95%{transform:rotate(-6deg) scaleY(2.6)}100%{transform:rotate(-160deg) scaleY(.85)}}
+.db-fig.mv-fat .f-al{transform:rotate(60deg)}.db-fig.mv-fat .f-ar{transform:rotate(-60deg)}.mv-fat .f-all{animation-name:dFat}
+@keyframes dFat{from{transform:scaleX(1)}to{transform:scaleX(1.28)}}
+.db-fig.mv-thin .f-al{transform:rotate(3deg)}.db-fig.mv-thin .f-ar{transform:rotate(-3deg)}.mv-thin .f-all{animation-name:dThin}
+@keyframes dThin{from{transform:scaleX(1)}to{transform:scaleX(.78)}}
+.db-mv-name{margin:6px 0 2px;font-size:1.45rem;font-weight:800;overflow-wrap:anywhere}
+.db-mv-ly{margin:4px 0;min-height:1.5em;font-size:1.3rem;font-weight:800;color:var(--care);overflow-wrap:anywhere}
+.db-count{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0;min-height:2em}
+.db-count span{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-weight:700}
+.db-count span.on{background:var(--care);border-color:var(--care);color:#fff}
+.db-dance textarea{width:100%;min-height:96px;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;box-sizing:border-box}
+.db-kid{margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)}
+.db-kid .db-lyrics{font-size:1.15rem;line-height:1.8}
+.db-kid .db-lyrics small{font-weight:600;opacity:.85}
+.db-dance .db-add input{min-width:0}
 </style>
 </head>
 <body>
@@ -236,6 +306,72 @@
             </details>
           </div>
         </section>
+        <section class="db-dance" id="db-dance" aria-labelledby="db-dance-q" hidden>
+          <p class="db-q" id="db-dance-q">💃 춤추기 — 👀 움직이는 사람을 보고 👯 따라 춰요!</p>
+          <button type="button" class="btn ghost db-listen" data-l="dance">🔈 춤추기 글자 듣기</button>
+          <div class="db-stage" id="db-stage">
+            <svg class="db-fig mv-wave" id="db-fig" viewBox="0 0 120 160" role="img" aria-label="춤추는 사람 그림 — 고른 춤동작을 움직여 보여 줘요">
+              <ellipse class="f-floor" cx="60" cy="147" rx="36" ry="6"/>
+              <g class="f-all">
+                <g class="f-ll"><line x1="60" y1="95" x2="60" y2="132"/><ellipse class="f-hand" cx="60" cy="137" rx="7" ry="4"/></g>
+                <g class="f-lr"><line x1="60" y1="95" x2="60" y2="132"/><ellipse class="f-hand" cx="60" cy="137" rx="7" ry="4"/></g>
+                <line class="f-body" x1="60" y1="40" x2="60" y2="96"/>
+                <circle class="f-head" cx="60" cy="26" r="14"/>
+                <circle class="f-eye" cx="55" cy="24" r="1.8"/><circle class="f-eye" cx="65" cy="24" r="1.8"/>
+                <path class="f-smile" d="M54 30 Q60 35 66 30"/>
+                <g class="f-al"><line x1="55" y1="50" x2="55" y2="79"/><circle class="f-hand" cx="55" cy="84" r="5"/></g>
+                <g class="f-ar"><line x1="65" y1="50" x2="65" y2="79"/><circle class="f-hand" cx="65" cy="84" r="5"/></g>
+                <g class="f-sp"><text x="14" y="24">✨</text><text x="90" y="24">✨</text><text x="52" y="6">⭐</text></g>
+              </g>
+            </svg>
+            <p class="db-mv-name" id="db-mv-name"></p>
+            <p class="db-mv-ly" id="db-mv-ly" aria-live="polite"></p>
+            <p class="db-count" id="db-count" aria-hidden="true"></p>
+            <p class="db-note" id="db-mv-how"></p>
+          </div>
+          <div class="db-song-ctl">
+            <button type="button" class="db-big" id="db-dance-all">▶ 춤동작 모두 따라 추기</button>
+            <button type="button" class="db-big" id="db-dance-stop" disabled>⏹ 멈추기</button>
+            <button type="button" class="db-big" id="db-dance-slow" aria-pressed="false">🐢 천천히</button>
+          </div>
+          <p class="db-q">🕺 춤동작 — 하나를 누르면 👆 위 사람이 그 춤을 춰요.</p>
+          <div class="db-cards small" id="db-moves"></div>
+          <div class="db-kid">
+            <p class="db-q" id="db-kid-q">🧸 동요 율동 — 동요를 고르면 그 노래에 맞는 율동을 🎬 움직이는 영상으로 보여 줘요. 👆</p>
+            <button type="button" class="btn ghost db-listen" data-l="kid">🔈 동요 제목 듣기</button>
+            <div class="db-cards small" id="db-kids"></div>
+            <form class="db-add" id="db-kid-add">
+              <label for="db-kid-new">➕ 🧸 동요 만들기 <span class="db-note">(제목과 가사를 적으면 낱말에 맞는 율동이 알아서 붙어요. 예) 곰 → 🐻 곰 걸음, 나비 → 🦋 날갯짓, 별 → ⭐ 반짝반짝 손, 토끼 → 🐰 깡충)</span></label>
+              <div><input id="db-kid-new" maxlength="30" autocomplete="off" placeholder="예) 우리 집 강아지"></div>
+              <textarea id="db-kid-text" maxlength="2000" aria-label="새 동요 가사" placeholder="📝 가사 (한 줄에 한 소절씩, 안 적어도 돼요)"></textarea>
+              <div><button type="submit" class="btn ghost">➕ 동요 만들기</button></div>
+            </form>
+            <div class="db-mydel" id="db-kid-del" aria-label="내가 만든 동요 지우기"></div>
+            <div class="db-song-now" id="db-kid-now" hidden>
+              <h4 id="db-kid-title"></h4>
+              <div class="db-song-ctl">
+                <button type="button" class="db-big" id="db-kid-play">🎬 ▶ 율동 영상 보기</button>
+                <button type="button" class="db-big" id="db-kid-find">📺 유튜브 율동 영상 찾기</button>
+              </div>
+              <p class="db-note" id="db-kid-how"></p>
+              <div class="db-yt" id="db-kid-yt" hidden></div>
+              <p class="db-q">🎵 가사와 율동 — 👀 위 사람을 보며 따라 춰요</p>
+              <div class="db-lyrics" id="db-kid-ly" aria-live="off"></div>
+              <details>
+                <summary>👩‍🏫 지원인과 함께: 🔗 율동 영상 주소 · 📝 가사 고치기</summary>
+                <form class="db-add" id="db-kid-link">
+                  <label for="db-kid-url">🔗 유튜브 율동 영상 주소를 넣으면 이 칸에서 바로 영상이 나와요</label>
+                  <div><input id="db-kid-url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…"><button type="submit" class="btn ghost">💾 넣기</button></div>
+                </form>
+                <div id="db-kid-edit">
+                  <label for="db-kid-text2"><b>📝 가사 고치기</b> <span class="db-note">(한 줄에 한 소절. 줄마다 낱말에 맞는 율동이 붙어요)</span></label>
+                  <textarea id="db-kid-text2" maxlength="2000"></textarea>
+                  <div class="db-song-ctl"><button type="button" class="btn ghost" id="db-kid-save">💾 가사 넣기</button><button type="button" class="btn ghost" id="db-kid-clear">🗑 넣은 주소·가사 지우기</button></div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
         <div class="db-suggest" id="db-suggest" aria-live="polite"></div>
         <div class="db-who">
           <p class="db-q"><span class="db-pic" aria-hidden="true">👥</span>누구랑 할까요?</p>
@@ -294,11 +430,11 @@
     (function(){
       var KEY='sahm-yongju-dayboard';
       var C={morning:[['🥣','아침 먹기'],['📺','뉴스 보기'],['🚿','씻기'],['👕','옷 고르기'],['🚶','산책하기']],
-        noon:[['🏊','수영하기'],['🍽','외식하기'],['🎵','노래 부르기'],['🛍','쇼핑하기'],['📷','사진 찍기'],['🏀','농구 보기']],
+        noon:[['🏊','수영하기'],['🍽','외식하기'],['🎵','노래 부르기'],['🛍','쇼핑하기'],['📷','사진 찍기'],['🏀','농구 보기'],['💃','춤추기']],
         evening:[['🍱','저녁 먹기'],['💻','컴퓨터 보기'],['🐟','물고기 보기'],['🛁','목욕하기'],['😴','일찍 자기']]};
       var EAT='외식하기';
       var SUB={'아침 먹기':['밥과 국','빵','시리얼','죽','과일'],'뉴스 보기':['TV 뉴스','유튜브 뉴스','신문'],'씻기':['세수','양치','샤워'],'옷 고르기':['티셔츠','셔츠','운동복','바지'],'산책하기':['동네 한 바퀴','공원','강변'],
-        '수영하기':['자유형','물놀이','물속 걷기'],'노래 부르기':['노래방','트로트','동요','가요'],'쇼핑하기':['마트','옷 가게','편의점','시장'],'사진 찍기':['꽃','하늘','친구','셀카'],'농구 보기':['TV 중계','경기장','유튜브'],
+        '수영하기':['자유형','물놀이','물속 걷기'],'노래 부르기':['노래방','트로트','동요','가요'],'쇼핑하기':['마트','옷 가게','편의점','시장'],'사진 찍기':['꽃','하늘','친구','셀카'],'농구 보기':['TV 중계','경기장','유튜브'],'춤추기':['따라 춤추기','동요 율동','신나는 음악 춤'],
         '저녁 먹기':['밥과 국','고기','생선','국수'],'컴퓨터 보기':['유튜브','게임','음악 듣기'],'물고기 보기':['어항','아쿠아리움','물고기 영상'],'목욕하기':['샤워','반신욕'],'일찍 자기':['9시','10시','음악 들으며']};
       var F=[['🍕','피자'],['🌶️','떡볶이'],['🍜','라면'],['🥘','된장찌개'],['🍲','김치찌개'],['🍢','어묵'],['🍝','스파게티'],['🥡','짜장면'],['🍙','김밥'],['🍔','햄버거'],['🍗','치킨'],['🥟','만두'],['🍚','비빔밥'],['🍖','돈가스'],['🍣','초밥'],['🥢','국수']];
       var W=[['🙋','혼자'],['🧑‍🤝‍🧑','친구'],['👩‍🏫','지원인'],['👨‍👩‍👦','가족']];
@@ -307,7 +443,7 @@
       /* 세부 종류마다 알맞은 그림 (웹 프롬프트 Wmx90o1g9) */
       var SUBI={'밥과 국':'🍚','빵':'🍞','시리얼':'🥣','죽':'🍲','과일':'🍎','TV 뉴스':'📺','유튜브 뉴스':'📱','신문':'📰','세수':'🧼','양치':'🪥','샤워':'🚿','티셔츠':'👕','셔츠':'👔','운동복':'🎽','바지':'👖','동네 한 바퀴':'🏘️','공원':'🌳','강변':'🏞️',
         '자유형':'🏊','물놀이':'💦','물속 걷기':'🌊','노래방':'🎤','트로트':'🎶','동요':'🧸','가요':'🎵','마트':'🛒','옷 가게':'👗','편의점':'🏪','시장':'🧺','꽃':'🌸','하늘':'☁️','친구':'🧑‍🤝‍🧑','셀카':'🤳','TV 중계':'📺','경기장':'🏟️','유튜브':'▶️',
-        '고기':'🥩','생선':'🐟','국수':'🍜','게임':'🎮','음악 듣기':'🎧','어항':'🐠','아쿠아리움':'🐬','물고기 영상':'🎬','반신욕':'🛀','9시':'🕘','10시':'🕙','음악 들으며':'🎶'};
+        '고기':'🥩','생선':'🐟','국수':'🍜','게임':'🎮','음악 듣기':'🎧','어항':'🐠','아쿠아리움':'🐬','물고기 영상':'🎬','반신욕':'🛀','9시':'🕘','10시':'🕙','음악 들으며':'🎶','따라 춤추기':'🕺','동요 율동':'🧸','신나는 음악 춤':'🪩'};
       /* 내가 더한 메뉴·종류는 이름에 맞는 그림을 찾아 붙임(못 찾으면 ⭐) */
       var GUESS=[[/커피|카페/,'☕'],[/녹차|차 마시/,'🍵'],[/우유/,'🥛'],[/주스|음료/,'🧃'],[/케이크/,'🍰'],[/아이스크림/,'🍦'],[/과자|쿠키/,'🍪'],[/빵/,'🍞'],[/피자/,'🍕'],[/햄버거/,'🍔'],[/라면|국수|면/,'🍜'],[/떡/,'🍡'],[/치킨|닭/,'🍗'],[/고기|삼겹|불고기/,'🥩'],[/김밥/,'🍙'],[/밥|식사|먹/,'🍚'],[/과일|사과/,'🍎'],[/바나나/,'🍌'],[/딸기/,'🍓'],
         [/산책|걷/,'🚶'],[/자전거/,'🚲'],[/축구/,'⚽'],[/야구/,'⚾'],[/농구/,'🏀'],[/볼링/,'🎳'],[/수영/,'🏊'],[/운동|체조|헬스/,'🏃'],[/노래|합창/,'🎤'],[/음악/,'🎧'],[/춤|댄스/,'💃'],[/그림|미술/,'🎨'],[/책|도서관|읽/,'📚'],[/영화|영상/,'🎬'],[/TV|티비|텔레비전|뉴스/,'📺'],[/유튜브/,'▶️'],[/게임/,'🎮'],[/컴퓨터/,'💻'],[/전화|통화/,'📞'],[/사진/,'📷'],
@@ -338,10 +474,10 @@
       function subIc(m,x){if(st&&st.ic&&st.ic[x])return st.ic[x];if(m===EAT){var a=F.filter(function(f){return f[1]===x;});if(a.length)return a[0][0];}return SUBI[x]||pic(x);}
       function whoIc(w){var a=W.filter(function(x){return x[1]===w;});return a.length?a[0][0]:'👤';}
       var SN={morning:'아침',noon:'낮',evening:'저녁'};
-      var st={slot:'morning',pick:{},who:{},sp:{},sa:{},sh:{},extra:{morning:[],noon:[],evening:[]},ic:{},songs:{add:[],yt:{},ly:{},pick:''},voice:false,keep:false,edit:false};
+      var st={slot:'morning',pick:{},who:{},sp:{},sa:{},sh:{},extra:{morning:[],noon:[],evening:[]},ic:{},songs:{add:[],yt:{},ly:{},pick:''},dance:{add:[],ly:{},yt:{},pick:''},voice:false,keep:false,edit:false};
       function ls(f){try{return f();}catch(e){return null;}}
       var saved=ls(function(){return JSON.parse(localStorage.getItem(KEY)||'null');});
-      if(saved&&saved.keep){st.pick=saved.pick||{};st.who=saved.who||{};st.extra=saved.extra||st.extra;st.sp=saved.sp||{};st.sa=saved.sa||{};st.sh=saved.sh||{};st.ic=saved.ic||{};if(saved.songs){st.songs.add=saved.songs.add||[];st.songs.yt=saved.songs.yt||{};st.songs.ly=saved.songs.ly||{};st.songs.pick=saved.songs.pick||'';}st.keep=true;
+      if(saved&&saved.keep){st.pick=saved.pick||{};st.who=saved.who||{};st.extra=saved.extra||st.extra;st.sp=saved.sp||{};st.sa=saved.sa||{};st.sh=saved.sh||{};st.ic=saved.ic||{};if(saved.songs){st.songs.add=saved.songs.add||[];st.songs.yt=saved.songs.yt||{};st.songs.ly=saved.songs.ly||{};st.songs.pick=saved.songs.pick||'';}if(saved.dance){st.dance.add=saved.dance.add||[];st.dance.ly=saved.dance.ly||{};st.dance.yt=saved.dance.yt||{};st.dance.pick=saved.dance.pick||'';}st.keep=true;
         if(saved.foodExtra&&saved.foodExtra.length&&!st.sa['noon|'+EAT])st.sa['noon|'+EAT]=saved.foodExtra;if(saved.food&&!st.sp.noon&&st.pick.noon===EAT)st.sp.noon=saved.food;}
       var BAD=/실행\s*해\s*줘|넣어\s*줘/;
       function clean(a){return (a||[]).filter(function(x){return !BAD.test(x);});}
@@ -351,7 +487,7 @@
       function subs(s){var m=st.pick[s];if(!m)return[];var k=sk(s),h=st.sh[k]||[];var base=m===EAT?F:(SUB[m]||[]).map(function(x){return[subIc(m,x),x];});return base.filter(function(x){return h.indexOf(x[1])<0;}).concat((st.sa[k]||[]).map(function(x){return[subIc(m,x),x];}));}
       function hasBase(s){var m=st.pick[s];return m===EAT||!!SUB[m];}
       function subTxt(o,k){return o.sp&&o.sp[k]&&o.pick[k]?' ('+subIc(o.pick[k],o.sp[k])+' '+o.sp[k]+')':'';}
-      function save(){if(st.keep)ls(function(){localStorage.setItem(KEY,JSON.stringify({keep:true,pick:st.pick,who:st.who,extra:st.extra,sp:st.sp,sa:st.sa,sh:st.sh,ic:st.ic,songs:st.songs}));});}
+      function save(){if(st.keep)ls(function(){localStorage.setItem(KEY,JSON.stringify({keep:true,pick:st.pick,who:st.who,extra:st.extra,sp:st.sp,sa:st.sa,sh:st.sh,ic:st.ic,songs:st.songs,dance:st.dance}));});}
       /* 아래 메뉴 글자 읽어 주기 (웹 프롬프트 Wmx90vg1i) — 그림 기호는 빼고 글자만 읽음 */
       function plain(t){return String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{2460}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu,' ').replace(/\s+/g,' ').trim();}
       function speak(t){if(!window.speechSynthesis){alert('🔇 이 기기에서는 소리로 읽기를 쓸 수 없어요.');return;}ls(function(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(plain(t));u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);});}
@@ -360,6 +496,8 @@
       function listen(w){var s=st.slot;
         if(w==='food'){var m=st.pick[s];if(!m)return'먼저 위에서 메뉴를 골라요.';var l=subs(s);return $('db-food-q').textContent+' '+(l.length?'고를 수 있는 것은 '+listText(l)+' 이에요.':'아직 종류가 없어요. 아래 칸에 적고 더하기를 눌러요.')+(st.sp[s]?' 지금 고른 것은 '+st.sp[s]+' 이에요.':'');}
         if(w==='song')return $('db-song-q').textContent+' '+songList().join(', ')+' 이 있어요.'+(st.songs.pick?' 지금 고른 노래는 '+st.songs.pick+' 이에요.':'');
+        if(w==='dance')return'춤추기. 움직이는 사람을 보고 따라 춰요. 춤동작은 '+MV_ORDER.map(function(k){return MOVES[k][1];}).join(', ')+' 이 있어요.';
+        if(w==='kid')return $('db-kid-q').textContent+' '+kidList().join(', ')+' 이 있어요.'+(st.dance.pick?' 지금 고른 동요는 '+st.dance.pick+' 이에요.':'');
         if(w==='who')return'누구랑 할까요? '+listText(W)+' 중에서 골라요.'+(st.who[s]?' 지금 고른 것은 '+st.who[s]+' 이에요.':'');
         if(w==='today')return'오늘 내 하루. '+Array.prototype.map.call(document.querySelectorAll('#db-today li'),function(li){return li.textContent;}).join('. ');
         if(w==='consent'){var c=document.querySelector('.db-consent p');return'내 선택 기억하기. '+c.textContent+' 기억해도 돼요, 또는 기억하지 마세요 중에서 골라요.';}
@@ -395,6 +533,7 @@
         ['morning','noon','evening'].forEach(function(k){var li=document.createElement('li');li.textContent=SI[k]+' '+SN[k]+': '+(st.pick[k]?menuIc(k,st.pick[k])+' '+st.pick[k]:'❔ 아직 안 골랐어요')+subTxt(st,k)+(st.who[k]?' · '+whoIc(st.who[k])+' '+st.who[k]:'');ol.appendChild(li);});
         $('db-yes').setAttribute('aria-pressed',st.keep?'true':'false');$('db-no').setAttribute('aria-pressed',st.keep?'false':'true');
         songRender();
+        danceRender();
       }
       Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.addEventListener('click',function(){st.slot=b.getAttribute('data-s');delete $('db-suggest').dataset.no;say(Q[st.slot]);render();});});
       $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-new').value='';return;}if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);if(st.pick[st.slot]!==v)delete st.sp[st.slot];st.pick[st.slot]=v;st.edit=false;$('db-new').value='';preview('db-new','db-prev');say(v+'를 더했어요.');save();render();if(pic(v)==='⭐')picker('db-pick',v);else picker('db-pick','');});
@@ -414,7 +553,7 @@
       $('db-yes').addEventListener('click',function(){st.keep=true;save();say('기억할게요.');render();});
       $('db-no').addEventListener('click',function(){st.keep=false;ls(function(){localStorage.removeItem(KEY);});$('db-data').hidden=true;say('기억하지 않을게요. 지웠어요.');render();});
       $('db-mine').addEventListener('click',function(){var d=$('db-data');var v=ls(function(){return localStorage.getItem(KEY);});var o=v?JSON.parse(v):null;d.textContent=o?['morning','noon','evening'].map(function(k){return SI[k]+' '+SN[k]+': '+(o.pick[k]?menuIc(k,o.pick[k])+' '+o.pick[k]:'-')+subTxt(o,k)+(o.who[k]?' / '+whoIc(o.who[k])+' '+o.who[k]:'');}).join('\n')+'\n⭐ 내가 더한 카드: '+([].concat(o.extra.morning,o.extra.noon,o.extra.evening).join(', ')||'없음')+'\n📂 내가 더한 종류: '+(Object.keys(o.sa||{}).map(function(k){return (o.sa[k]||[]).length?k.split('|')[1]+' → '+o.sa[k].join(', '):'';}).filter(Boolean).join(' / ')||'없음'):'📭 이 기기에 기억한 내용이 없어요.';d.hidden=false;});
-      $('db-del').addEventListener('click',function(){ls(function(){localStorage.removeItem(KEY);});st.pick={};st.who={};st.sp={};st.sa={};st.sh={};st.extra={morning:[],noon:[],evening:[]};st.songs={add:[],yt:{},ly:{},pick:''};$('db-data').hidden=true;$('db-staff').hidden=true;say('모두 지웠어요.');render();});
+      $('db-del').addEventListener('click',function(){ls(function(){localStorage.removeItem(KEY);});st.pick={};st.who={};st.sp={};st.sa={};st.sh={};st.extra={morning:[],noon:[],evening:[]};st.songs={add:[],yt:{},ly:{},pick:''};st.dance={add:[],ly:{},yt:{},pick:''};if(dz.run)dStop();$('db-data').hidden=true;$('db-staff').hidden=true;say('모두 지웠어요.');render();});
       /* 가요 → 노래 제목 → 노래 틀기·가사 보며 따라 부르기 (웹 프롬프트 Wmx92fcq1) */
       var GAYO='가요';
       var G=67,A=69,C5=72,D5=74,E5=76,E4=64;
@@ -459,6 +598,59 @@
       $('db-song-link').addEventListener('submit',function(e){e.preventDefault();var t=st.songs.pick,v=$('db-song-url').value.trim();if(!t)return;if(v&&!ytId(v)){alert('🔗 유튜브 노래 주소를 넣어 주세요.');return;}if(v)st.songs.yt[t]=v;else delete st.songs.yt[t];songStop();save();render();say('노래 주소를 넣었어요.');});
       $('db-song-save').addEventListener('click',function(){var t=st.songs.pick;if(!t||t==='아리랑')return;var v=$('db-song-text').value.trim();if(v)st.songs.ly[t]=v;else delete st.songs.ly[t];save();render();say('가사를 넣었어요.');});
       $('db-song-clear').addEventListener('click',function(){var t=st.songs.pick;if(!t)return;delete st.songs.yt[t];delete st.songs.ly[t];songStop();save();render();});
+      /* 춤추기 → 움직이는 춤동작 따라 추기 · 동요 율동 영상 (웹 프롬프트 Wmx92x5ad) */
+      var MOVES={wave:['👋','손 흔들기','오른손을 높이 들고 좌우로 흔들어요.'],clap:['👏','머리 위 박수','두 팔을 위로 올려 짝짝 손뼉 쳐요.'],up:['🙌','만세','두 팔을 하늘로 쭉 뻗고 콩콩 뛰어요.'],side:['↔️','옆으로 콩콩','옆으로 한 발씩 콩콩 뛰며 가요.'],sway:['🌊','몸 흔들기','팔을 들고 몸을 왼쪽 오른쪽으로 흔들어요.'],spin:['🔄','빙글 돌기','팔을 들고 제자리에서 빙글 돌아요.'],kick:['🦵','발 차기','팔을 벌리고 한 발씩 톡톡 차요.'],fly:['🦋','나비 날갯짓','두 팔을 날개처럼 위아래로 펄럭여요.'],bunny:['🐰','토끼 깡충','두 손을 머리 위 토끼 귀처럼 하고 깡충 뛰어요.'],bear:['🐻','곰 걸음','팔을 벌리고 몸을 흔들며 쿵쿵 걸어요.'],star:['⭐','반짝반짝 손','두 손을 위로 들고 반짝반짝 흔들어요.'],hskf:['🙆','머리 어깨 무릎 발','머리, 어깨, 무릎, 발을 차례로 짚어요.'],fat:['🫶','뚱뚱 흉내','두 팔을 크게 둥글게 벌려요.'],thin:['🧍','날씬 흉내','두 팔을 몸에 딱 붙이고 쭉 서요.']};
+      var MV_ORDER=['wave','clap','up','side','sway','spin','kick','fly','bunny','bear','star','hskf'];
+      var KIDS=[{t:'곰 세 마리',ic:'🐻',ly:[['곰 세 마리가 한 집에 있어','bear'],['아빠 곰 엄마 곰 애기 곰','clap'],['아빠 곰은 뚱뚱해','fat'],['엄마 곰은 날씬해','thin'],['애기 곰은 너무 귀여워','sway'],['으쓱 으쓱 잘한다','side']]},
+        {t:'머리 어깨 무릎 발',ic:'🙆',ly:[['머리 어깨 무릎 발 무릎 발','hskf'],['머리 어깨 무릎 발 무릎 발','hskf'],['머리 어깨 무릎 발','hskf'],['귀 코 귀','wave']]},
+        {t:'나비야',ic:'🦋',ly:[['나비야 나비야 이리 날아 오너라','fly'],['노랑나비 흰나비 춤을 추며 오너라','sway'],['봄바람에 꽃잎도 방긋방긋 웃으며','star'],['참새도 짹짹짹 노래하며 춤춘다','clap']]},
+        {t:'산토끼',ic:'🐰'},{t:'반짝반짝 작은 별',ic:'⭐'},{t:'올챙이와 개구리',ic:'🐸'}];
+      var MKW=[[/곰/,'bear'],[/나비|날개|날아|훨훨|참새|새가|비행기/,'fly'],[/별|반짝/,'star'],[/토끼|깡충|개구리|폴짝|뛰어|뛴/,'bunny'],[/머리|어깨|무릎|발/,'hskf'],[/박수|손뼉|짝짝|손바닥/,'clap'],[/안녕|흔들|손/,'wave'],[/돌아|빙글|빙빙|바퀴|돌고/,'spin'],[/하늘|위로|만세|해님|높이|구름/,'up'],[/걸어|걷|으쓱|옆으로|콩콩|기차|칙칙/,'side'],[/차요|톡톡|공/,'kick'],[/춤|바람|물결|헤엄|꼬리|올챙이|물고기|흔들/,'sway'],[/뚱뚱|커다란|크게|둥글/,'fat'],[/날씬|작은|조그만/,'thin']];
+      var DFILL=['clap','sway','side','spin','wave','up'];
+      function mvOf(t,i){for(var k=0;k<MKW.length;k++)if(MKW[k][0].test(t))return MKW[k][1];return DFILL[i%DFILL.length];}
+      function isDance(m){return !!m&&/춤|댄스|율동/.test(m);}
+      function kidList(){return KIDS.map(function(k){return k.t;}).concat(st.dance.add);}
+      function kidOf(t){return KIDS.filter(function(k){return k.t===t;})[0];}
+      function kidIc(t){var a=kidOf(t);if(a)return a.ic;var e=pic(t);return e==='⭐'?'🧸':e;}
+      function kidLy(t){return String(st.dance.ly[t]||'').split(/\n/).map(function(x){return x.trim();}).filter(Boolean).slice(0,40);}
+      function kidSteps(t){var a=kidOf(t);if(a&&a.ly)return a.ly.map(function(x){return{t:x[0],m:x[1]};});
+        var L=kidLy(t);if(L.length)return L.map(function(l,i){return{t:l,m:mvOf(l,i)};});
+        var m0=mvOf(t,0);return[{t:t+' — '+MOVES[m0][1],m:m0},{t:'짝짝 손뼉 쳐요',m:'clap'},{t:'몸을 흔들어요',m:'sway'},{t:'다시 한 번 '+MOVES[m0][1],m:m0},{t:'빙글 돌아요',m:'spin'},{t:'만세!',m:'up'}];}
+      var dz={timer:null,ctx:null,slow:false,run:null,cur:'wave'};
+      var CNT=['하나','둘','셋','넷'];
+      function beatMs(){return dz.slow?900:600;}
+      function setMove(k){var m=MOVES[k]||MOVES.wave,f=$('db-fig');f.setAttribute('class','db-fig mv-'+k);f.style.setProperty('--b',beatMs()+'ms');$('db-mv-name').textContent=m[0]+' '+m[1];$('db-mv-how').textContent='👀 '+m[2];}
+      function dHi(i){Array.prototype.forEach.call(document.querySelectorAll('#db-kid-ly p'),function(p,j){p.className=j===i?'on':'';});}
+      function dStop(msg){if(dz.timer){clearTimeout(dz.timer);dz.timer=null;}if(dz.ctx){var c=dz.ctx;ls(function(){c.close();});dz.ctx=null;}dz.run=null;$('db-count').textContent=msg||'';$('db-mv-ly').textContent='';dHi(-1);$('db-dance-stop').disabled=true;}
+      function tick(strong){var c=dz.ctx;if(!c)return;ls(function(){var o=c.createOscillator(),g=c.createGain(),t0=c.currentTime;o.type='triangle';o.frequency.value=strong?880:587;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.22,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+.13);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+.16);});}
+      function dPlay(steps,kind){dStop();var AC=window.AudioContext||window.webkitAudioContext;if(AC)dz.ctx=ls(function(){return new AC();});dz.run=kind;$('db-dance-stop').disabled=false;var i=0,b=0;
+        function next(){if(!dz.run)return;if(i>=steps.length){dStop('👏 잘했어요! 다시 하려면 ▶ 를 눌러요.');setMove(dz.cur);say('잘했어요.');return;}var s=steps[i];
+          if(b===0){setMove(s.m);$('db-mv-ly').textContent=s.t||'';if(kind==='kid')dHi(i);if(s.t)say(s.t);}
+          var c=$('db-count');c.textContent='';CNT.forEach(function(w,j){var sp=document.createElement('span');sp.textContent=w;if(j===b)sp.className='on';c.appendChild(sp);});
+          tick(b===0);b++;if(b>=4){b=0;i++;}dz.timer=setTimeout(next,beatMs());}
+        next();}
+      function drawKidYt(){var t=st.dance.pick,id=ytId(st.dance.yt[t]),y=$('db-kid-yt');y.hidden=!id;if(!id){y.textContent='';delete y.dataset.id;return;}if(y.dataset.id===id&&y.firstChild)return;y.dataset.id=id;y.textContent='';var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1';f.title=t+' 율동 영상';f.allow='autoplay; encrypted-media; picture-in-picture';f.setAttribute('allowfullscreen','');f.loading='lazy';y.appendChild(f);}
+      function danceRender(){var on=isDance(st.pick[st.slot]),box=$('db-dance');box.hidden=!on;if(!on){if(dz.run)dStop();return;}
+        if(!dz.run)setMove(dz.cur);
+        var mc=$('db-moves');mc.textContent='';MV_ORDER.forEach(function(k){mc.appendChild(card(MOVES[k][0],MOVES[k][1],dz.cur===k,function(){dStop();dz.cur=k;setMove(k);say(MOVES[k][1]+'. '+MOVES[k][2]);danceRender();var sg=$('db-stage');if(sg.scrollIntoView)sg.scrollIntoView({behavior:'smooth',block:'nearest'});}));});
+        var kc=$('db-kids');kc.textContent='';kidList().forEach(function(t){kc.appendChild(card(kidIc(t),t,st.dance.pick===t,function(){if(st.dance.pick!==t)dStop();st.dance.pick=t;say(t+'. 율동 영상 보기를 누르면 따라 출 수 있어요.');save();danceRender();}));});
+        var d=$('db-kid-del');d.textContent='';st.dance.add.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ '+kidIc(t)+' '+t;b.setAttribute('aria-label',t+' 동요 지우기');b.onclick=function(){st.dance.add=st.dance.add.filter(function(y){return y!==t;});delete st.dance.ly[t];delete st.dance.yt[t];if(st.dance.pick===t){st.dance.pick='';dStop();}say(t+' 동요를 지웠어요.');save();danceRender();};d.appendChild(b);});
+        var t=st.dance.pick,nw=$('db-kid-now');nw.hidden=!t;if(!t)return;
+        var a=kidOf(t),own=!!(a&&a.ly),steps=kidSteps(t);
+        $('db-kid-title').textContent=kidIc(t)+' '+t+' 율동';
+        $('db-kid-how').textContent=own?'📜 전해 오는 노래 가사에 맞춘 율동이 들어 있어요. 🎬 ▶ 율동 영상 보기를 누르면 위 사람이 한 줄씩 율동을 하고, 🔢 하나 둘 셋 넷 박자에 맞춰 따라 춰요.':kidLy(t).length?'📝 넣은 가사의 낱말에 맞춰 율동을 붙였어요. 🎬 ▶ 율동 영상 보기를 누르면 위 사람이 한 줄씩 율동을 해요.':'📝 아직 가사가 없어서 제목에 맞춘 율동을 보여 줘요. 👩‍🏫 지원인과 함께 아래에 가사를 넣으면 줄마다 낱말에 맞는 율동이 붙어요. 📺 유튜브 율동 영상도 찾아볼 수 있어요.';
+        var ly=$('db-kid-ly');ly.textContent='';steps.forEach(function(s){var p=document.createElement('p');p.appendChild(document.createTextNode(s.t+' '));var m=document.createElement('small');m.textContent='→ '+MOVES[s.m][0]+' '+MOVES[s.m][1];p.appendChild(m);ly.appendChild(p);});
+        $('db-kid-edit').hidden=own;var ta=$('db-kid-text2');if(document.activeElement!==ta)ta.value=st.dance.ly[t]||'';
+        var u=$('db-kid-url');if(document.activeElement!==u)u.value=st.dance.yt[t]||'';drawKidYt();}
+      $('db-dance-all').addEventListener('click',function(){say('춤동작을 모두 따라 춰요.');dPlay(MV_ORDER.map(function(k){return{t:MOVES[k][1],m:k};}),'all');var sg=$('db-stage');if(sg.scrollIntoView)sg.scrollIntoView({behavior:'smooth',block:'start'});});
+      $('db-dance-stop').addEventListener('click',function(){dStop();setMove(dz.cur);say('멈췄어요.');});
+      $('db-dance-slow').addEventListener('click',function(){dz.slow=!dz.slow;this.setAttribute('aria-pressed',dz.slow?'true':'false');this.textContent=dz.slow?'🐇 보통 빠르기':'🐢 천천히';$('db-fig').style.setProperty('--b',beatMs()+'ms');});
+      $('db-kid-play').addEventListener('click',function(){var t=st.dance.pick;if(!t)return;dPlay(kidSteps(t),'kid');var sg=$('db-stage');if(sg.scrollIntoView)sg.scrollIntoView({behavior:'smooth',block:'start'});});
+      $('db-kid-find').addEventListener('click',function(){var t=st.dance.pick;if(!t)return;window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(t+' 율동'),'_blank','noopener');});
+      $('db-kid-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-kid-new').value.trim(),l=$('db-kid-text').value.trim();if(!v)return;if(BAD.test(v)){$('db-kid-new').value='';return;}if(kidList().indexOf(v)<0){if(st.dance.add.length>=30)return;st.dance.add.push(v);}var a=kidOf(v);if(l&&!(a&&a.ly))st.dance.ly[v]=l;dStop();st.dance.pick=v;$('db-kid-new').value='';$('db-kid-text').value='';say(v+' 동요를 만들었어요. 율동 영상 보기를 눌러요.');save();danceRender();});
+      $('db-kid-link').addEventListener('submit',function(e){e.preventDefault();var t=st.dance.pick,v=$('db-kid-url').value.trim();if(!t)return;if(v&&!ytId(v)){alert('🔗 유튜브 영상 주소를 넣어 주세요.');return;}if(v)st.dance.yt[t]=v;else delete st.dance.yt[t];save();danceRender();say('율동 영상 주소를 넣었어요.');});
+      $('db-kid-save').addEventListener('click',function(){var t=st.dance.pick,a=kidOf(t);if(!t||(a&&a.ly))return;var v=$('db-kid-text2').value.trim();if(v)st.dance.ly[t]=v;else delete st.dance.ly[t];dStop();save();$('db-kid-text2').blur();danceRender();say('가사를 넣었어요.');});
+      $('db-kid-clear').addEventListener('click',function(){var t=st.dance.pick;if(!t)return;delete st.dance.yt[t];delete st.dance.ly[t];dStop();$('db-kid-text2').value='';$('db-kid-url').value='';save();danceRender();});
       render();
     })();
     </script>
@@ -648,7 +840,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 아침·낮·저녁 모두 카드 바로 아래에 ➕ 더하기 칸 (웹 프롬프트 Wmx92psvr)</span>
+    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 춤추기 — 움직이는 춤동작 따라 추기·동요 율동 영상 (웹 프롬프트 Wmx92x5ad)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
