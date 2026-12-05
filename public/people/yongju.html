@@ -52,6 +52,10 @@
 .db-suggest p{margin:0 0 8px}
 .db-add{margin:14px 0}
 .db-addcard{border-style:dashed}
+.db-addcard.minus{border-color:#c0392b;color:#c0392b}
+.db-card.db-rm{position:relative;border-color:#c0392b;border-style:dashed}.db-card.db-rm::after{content:'➖';position:absolute;top:4px;right:6px;font-size:1.1rem}
+.db-card.db-keep{opacity:.45}
+.db-mnote{margin:8px 0 0;font-weight:700;color:#c0392b}
 .db-add label{display:block;font-weight:700;margin-bottom:6px}
 .db-add div{display:flex;flex-wrap:wrap;gap:8px}
 .db-prev{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin:6px 0 0}.db-prev .db-ic{font-size:2rem;line-height:1}
@@ -261,7 +265,7 @@
       <h2 id="day-title">📅 내 하루 선택 보드</h2>
       <p class="db-easy"><span class="db-pic" aria-hidden="true">🙋</span>오늘 무엇을 할지 <b>내가 골라요.</b> <span class="db-pic" aria-hidden="true">👆</span>큰 그림을 누르면 돼요. <span class="db-pic" aria-hidden="true">⏹</span>언제든지 <b>그만할 수 있어요.</b></p>
       <ul class="db-pichint" aria-label="그림 뜻">
-        <li>👆 누르기</li><li>➕ 더하기</li><li>✕ 지우기</li><li>✏️ 고치기</li><li>🔈 소리로 듣기 (아래 메뉴마다 🔈 단추를 누르면 글자를 읽어 줘요)</li><li>🙋 도움 부르기</li><li>🖼 그림 고르기</li>
+        <li>👆 누르기</li><li>➕ 더하기 ↔ ➖ 빼기 (➕ 카드를 한 번 누르면 ➖ 빼기, 다시 누르면 ➕ 더하기)</li><li>✕ 지우기</li><li>✏️ 고치기</li><li>🔈 소리로 듣기 (아래 메뉴마다 🔈 단추를 누르면 글자를 읽어 줘요)</li><li>🙋 도움 부르기</li><li>🖼 그림 고르기</li>
       </ul>
       <div class="db-bar" role="group" aria-label="보드 켜고 끄기">
         <button type="button" class="db-big" id="db-power" aria-pressed="true">⏹ 그만하기</button>
@@ -522,7 +526,7 @@
       function subIc(m,x){if(st&&st.ic&&st.ic[x])return st.ic[x];if(m===EAT){var a=F.filter(function(f){return f[1]===x;});if(a.length)return a[0][0];}return SUBI[x]||pic(x);}
       function whoIc(w){var a=W.filter(function(x){return x[1]===w;});return a.length?a[0][0]:'👤';}
       var SN={morning:'아침',noon:'낮',evening:'저녁'};
-      var st={slot:'morning',pick:{},who:{},sp:{},sa:{},sh:{},extra:{morning:[],noon:[],evening:[]},ic:{},songs:{add:[],yt:{},ly:{},pick:''},dance:{add:[],ly:{},yt:{},pick:''},voice:false,keep:false,edit:false};
+      var st={slot:'morning',pick:{},who:{},sp:{},sa:{},sh:{},extra:{morning:[],noon:[],evening:[]},ic:{},songs:{add:[],yt:{},ly:{},pick:''},dance:{add:[],ly:{},yt:{},pick:''},voice:false,keep:false,edit:false,minus:false,subMinus:false};
       function ls(f){try{return f();}catch(e){return null;}}
       var saved=ls(function(){return JSON.parse(localStorage.getItem(KEY)||'null');});
       if(saved&&saved.keep){st.pick=saved.pick||{};st.who=saved.who||{};st.extra=saved.extra||st.extra;st.sp=saved.sp||{};st.sa=saved.sa||{};st.sh=saved.sh||{};st.ic=saved.ic||{};if(saved.songs){st.songs.add=saved.songs.add||[];st.songs.yt=saved.songs.yt||{};st.songs.ly=saved.songs.ly||{};st.songs.pick=saved.songs.pick||'';}if(saved.dance){st.dance.add=saved.dance.add||[];st.dance.ly=saved.dance.ly||{};st.dance.yt=saved.dance.yt||{};st.dance.pick=saved.dance.pick||'';}st.keep=true;
@@ -553,23 +557,31 @@
         return'';}
       var $=function(i){return document.getElementById(i);};
       function card(ic,tx,on,fn){var b=document.createElement('button');b.type='button';b.className='db-card';b.setAttribute('aria-pressed',on?'true':'false');var s=document.createElement('span');s.className='db-ic';s.setAttribute('aria-hidden','true');s.textContent=ic;b.appendChild(s);b.appendChild(document.createTextNode(tx));b.addEventListener('click',fn);return b;}
+      function removeExtra(s,x){st.extra[s]=st.extra[s].filter(function(y){return y!==x;});if(st.pick[s]===x){delete st.pick[s];delete st.sp[s];}delete st.sa[s+'|'+x];delete st.sh[s+'|'+x];say(x+' 카드를 뺐어요.');save();render();}
+      function removeSub(s,k,x){var a=st.sa[k]||[];if(a.indexOf(x)>=0)st.sa[k]=a.filter(function(y){return y!==x;});else{st.sh[k]=(st.sh[k]||[]).concat([x]);}if(st.sp[s]===x)delete st.sp[s];say(x+'를 뺐어요.');save();render();}
       function render(){
         var s=st.slot;$('db-q').textContent=SI[s]+' '+Q[s]+' 👆';
         Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-s')===s?'true':'false');});
         var box=$('db-cards');box.textContent='';
-        C[s].concat(st.extra[s].map(function(x){return[pic(x),x];})).forEach(function(c){box.appendChild(card(c[0],c[1],st.pick[s]===c[1],function(){if(st.pick[s]!==c[1])delete st.sp[s];st.pick[s]=c[1];st.edit=false;$('db-suggest').textContent='';save();render();var l0=subs(s);say(SN[s]+'에 '+c[1]+'. 좋아요. 아래에서 종류도 골라요. '+(l0.length?listText(l0)+' 이 있어요.':''));}));});
-        var at=document.createElement('button');at.type='button';at.className='db-card db-addcard';var ai=document.createElement('span');ai.className='db-ic';ai.setAttribute('aria-hidden','true');ai.textContent='➕';at.appendChild(ai);at.appendChild(document.createTextNode(SN[s]+'에 더하기'));at.addEventListener('click',function(){var i=$('db-new');i.scrollIntoView({behavior:'smooth',block:'center'});i.focus();say(SN[s]+'에 하고 싶은 것을 적고 더하기를 눌러요.');});box.appendChild(at);
+        /* ➕ 더하기 ↔ ➖ 빼기 바꾸기 (웹 프롬프트 Wmxaeiv8e): ➕ 카드를 한 번 누르면 ➖ 빼기로, 다시 누르면 ➕ 더하기로 — 빼기일 때 내가 더한 카드를 누르면 빠져요 */
+        if(st.minus){C[s].forEach(function(c){var b=card(c[0],c[1],false,function(){say(c[1]+'는 처음부터 있던 카드라서 뺄 수 없어요.');});b.classList.add('db-keep');b.setAttribute('aria-label',c[1]+' — 처음부터 있던 카드, 뺄 수 없어요');box.appendChild(b);});
+          st.extra[s].forEach(function(x){var b=card(pic(x),x,false,function(){removeExtra(s,x);});b.classList.add('db-rm');b.setAttribute('aria-label',x+' 빼기');box.appendChild(b);});}
+        else C[s].concat(st.extra[s].map(function(x){return[pic(x),x];})).forEach(function(c){box.appendChild(card(c[0],c[1],st.pick[s]===c[1],function(){if(st.pick[s]!==c[1])delete st.sp[s];st.pick[s]=c[1];st.edit=false;st.subMinus=false;$('db-suggest').textContent='';save();render();var l0=subs(s);say(SN[s]+'에 '+c[1]+'. 좋아요. 아래에서 종류도 골라요. '+(l0.length?listText(l0)+' 이 있어요.':''));}));});
+        var at=document.createElement('button');at.type='button';at.className='db-card db-addcard';var ai=document.createElement('span');ai.className='db-ic';ai.setAttribute('aria-hidden','true');ai.textContent=st.minus?'➖':'➕';at.appendChild(ai);at.appendChild(document.createTextNode(st.minus?SN[s]+'에서 빼기':SN[s]+'에 더하기'));if(st.minus)at.classList.add('minus');at.setAttribute('aria-pressed',st.minus?'true':'false');at.setAttribute('aria-label',st.minus?'지금은 빼기예요. 누르면 더하기로 바뀌어요':'지금은 더하기예요. 누르면 빼기로 바뀌어요');at.addEventListener('click',function(){st.minus=!st.minus;render();if(st.minus)say(st.extra[s].length?'빼기로 바뀌었어요. 잘못 올린 카드를 누르면 빠져요.':'빼기로 바뀌었어요. 아직 내가 더한 카드가 없어요.');else{say('더하기로 바뀌었어요. 아래 칸에 하고 싶은 것을 적고 더하기를 눌러요.');var i=$('db-new');i.scrollIntoView({behavior:'smooth',block:'center'});}});box.appendChild(at);
+        if(st.minus){var mn=document.createElement('p');mn.className='db-mnote';mn.style.gridColumn='1/-1';mn.textContent=st.extra[s].length?'➖ 빼기예요: 잘못 올린 카드(➖ 표시)를 누르면 빠져요. 다 했으면 ➖ 카드를 다시 눌러 ➕ 더하기로 돌아가요.':'➖ 빼기예요: 아직 내가 더한 카드가 없어요. ➖ 카드를 다시 누르면 ➕ 더하기로 돌아가요.';box.appendChild(mn);}
         $('db-add-lb').textContent='➕ '+SI[s]+' '+SN[s]+'에 내가 원하는 메뉴 더하기';$('db-new').placeholder=s==='noon'?'예) 탁구 치기':s==='evening'?'예) 일기 쓰기':'예) 산책하기';
         var fd=$('db-food'),m=st.pick[s];fd.hidden=!m;
         if(m){var eat=m===EAT,k=sk(s),list=subs(s);$('db-food-q').textContent=eat?'🍽 무엇을 먹으러 갈까요? 하나를 골라요. 👆':menuIc(s,m)+' '+m+' — 어떤 종류로 할까요? 하나를 골라요. 👆';
           $('db-food-lb').textContent=eat?'➕ 🍴 먹고 싶은 음식 더하기':'➕ '+menuIc(s,m)+" '"+m+"'에 종류 더하기";$('db-food-new').placeholder=eat?'예) 비빔국수':'예) 새로운 종류';
           var fc=$('db-food-cards');fc.textContent='';if(!list.length){var e0=document.createElement('p');e0.className='db-note';e0.textContent='📝 아직 종류가 없어요. 👇 아래 칸에 적고 ➕ 더하기를 눌러요.';fc.appendChild(e0);}
-          list.forEach(function(f){fc.appendChild(card(f[0],f[1],st.sp[s]===f[1],function(){st.sp[s]=f[1];say(eat?f[1]+' 먹으러 가요. 맛있겠어요.':m+', '+f[1]+'. 좋아요.');save();render();}));});
+          list.forEach(function(f){if(st.subMinus){var rb=card(f[0],f[1],false,function(){removeSub(s,k,f[1]);});rb.classList.add('db-rm');rb.setAttribute('aria-label',f[1]+' 빼기');fc.appendChild(rb);return;}fc.appendChild(card(f[0],f[1],st.sp[s]===f[1],function(){st.sp[s]=f[1];say(eat?f[1]+' 먹으러 가요. 맛있겠어요.':m+', '+f[1]+'. 좋아요.');save();render();}));});
+          var sa2=document.createElement('button');sa2.type='button';sa2.className='db-card db-addcard'+(st.subMinus?' minus':'');var si2=document.createElement('span');si2.className='db-ic';si2.setAttribute('aria-hidden','true');si2.textContent=st.subMinus?'➖':'➕';sa2.appendChild(si2);sa2.appendChild(document.createTextNode(st.subMinus?'종류 빼기':'종류 더하기'));sa2.setAttribute('aria-pressed',st.subMinus?'true':'false');sa2.setAttribute('aria-label',st.subMinus?'지금은 종류 빼기예요. 누르면 더하기로 바뀌어요':'지금은 종류 더하기예요. 누르면 빼기로 바뀌어요');sa2.addEventListener('click',function(){st.subMinus=!st.subMinus;render();if(st.subMinus)say('빼기로 바뀌었어요. 잘못 올린 종류를 누르면 빠져요.');else{say('더하기로 바뀌었어요. 아래 칸에 적고 더하기를 눌러요.');$('db-food-new').scrollIntoView({behavior:'smooth',block:'center'});}});fc.appendChild(sa2);
+          if(st.subMinus){var sn2=document.createElement('p');sn2.className='db-mnote';sn2.style.gridColumn='1/-1';sn2.textContent=list.length?'➖ 빼기예요: 잘못 올린 종류(➖ 표시)를 누르면 빠져요. 다 했으면 ➖ 카드를 다시 눌러 ➕ 더하기로 돌아가요.':'➖ 빼기예요: 뺄 종류가 없어요. ➖ 카드를 다시 누르면 ➕ 더하기로 돌아가요.';fc.appendChild(sn2);}
           var eb=$('db-sub-edit'),dl=$('db-sub-del');eb.hidden=!list.length;eb.setAttribute('aria-pressed',st.edit?'true':'false');eb.textContent=st.edit?'✔ 고치기 끝':'✏️ 종류 고치기';dl.hidden=!st.edit||!list.length;dl.textContent='';
           if(st.edit)list.forEach(function(f){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ '+f[0]+' '+f[1];b.setAttribute('aria-label',f[1]+' 종류 지우기');b.onclick=function(){var a=st.sa[k]||[];if(a.indexOf(f[1])>=0)st.sa[k]=a.filter(function(y){return y!==f[1];});else{st.sh[k]=(st.sh[k]||[]).concat([f[1]]);}if(st.sp[s]===f[1])delete st.sp[s];say(f[1]+'를 지웠어요.');save();render();};dl.appendChild(b);});
           $('db-sub-reset').hidden=!(st.edit&&hasBase(s)&&(st.sh[k]||[]).length);}
         var md=$('db-mydel');md.textContent='';
-        st.extra[s].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ '+pic(x)+' '+x;b.setAttribute('aria-label',x+' 카드 지우기');b.onclick=function(){st.extra[s]=st.extra[s].filter(function(y){return y!==x;});if(st.pick[s]===x){delete st.pick[s];delete st.sp[s];}delete st.sa[s+'|'+x];delete st.sh[s+'|'+x];say(x+' 카드를 지웠어요.');save();render();};md.appendChild(b);var g=document.createElement('button');g.type='button';g.className='btn ghost';g.textContent='🖼 '+x+' 그림 바꾸기';g.onclick=function(){picker('db-pick',x);};md.appendChild(g);});
+        st.extra[s].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ '+pic(x)+' '+x;b.setAttribute('aria-label',x+' 카드 지우기');b.onclick=function(){removeExtra(s,x);};md.appendChild(b);var g=document.createElement('button');g.type='button';g.className='btn ghost';g.textContent='🖼 '+x+' 그림 바꾸기';g.onclick=function(){picker('db-pick',x);};md.appendChild(g);});
         var wb=$('db-who');wb.textContent='';
         W.forEach(function(w){wb.appendChild(card(w[0],w[1],st.who[s]===w[1],function(){st.who[s]=w[1];say(w[1]+'랑 해요.');save();render();}));});
         var sg=$('db-suggest');
@@ -585,9 +597,9 @@
         danceRender();
         routeRender();
       }
-      Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.addEventListener('click',function(){st.slot=b.getAttribute('data-s');delete $('db-suggest').dataset.no;say(Q[st.slot]);render();});});
-      $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-new').value='';return;}if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);if(st.pick[st.slot]!==v)delete st.sp[st.slot];st.pick[st.slot]=v;st.edit=false;$('db-new').value='';preview('db-new','db-prev');say(v+'를 더했어요.');save();render();if(pic(v)==='⭐')picker('db-pick',v);else picker('db-pick','');});
-      $('db-food-add').addEventListener('submit',function(e){e.preventDefault();var s=st.slot,v=$('db-food-new').value.trim();if(!v||!st.pick[s])return;if(BAD.test(v)){$('db-food-new').value='';return;}var k=sk(s),a=st.sa[k]||(st.sa[k]=[]);if(st.sh[k])st.sh[k]=st.sh[k].filter(function(y){return y!==v;});if(subs(s).every(function(x){return x[1]!==v;})&&a.length<20)a.push(v);st.sp[s]=v;$('db-food-new').value='';preview('db-food-new','db-food-prev');say(v+'를 더했어요.');save();render();if(subIc(st.pick[s],v)==='⭐')picker('db-food-pick',v);else picker('db-food-pick','');});
+      Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.addEventListener('click',function(){st.slot=b.getAttribute('data-s');st.minus=false;st.subMinus=false;delete $('db-suggest').dataset.no;say(Q[st.slot]);render();});});
+      $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-new').value='';return;}if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);if(st.pick[st.slot]!==v)delete st.sp[st.slot];st.pick[st.slot]=v;st.edit=false;st.minus=false;$('db-new').value='';preview('db-new','db-prev');say(v+'를 더했어요.');save();render();if(pic(v)==='⭐')picker('db-pick',v);else picker('db-pick','');});
+      $('db-food-add').addEventListener('submit',function(e){e.preventDefault();var s=st.slot,v=$('db-food-new').value.trim();if(!v||!st.pick[s])return;if(BAD.test(v)){$('db-food-new').value='';return;}var k=sk(s),a=st.sa[k]||(st.sa[k]=[]);if(st.sh[k])st.sh[k]=st.sh[k].filter(function(y){return y!==v;});if(subs(s).every(function(x){return x[1]!==v;})&&a.length<20)a.push(v);st.sp[s]=v;st.subMinus=false;$('db-food-new').value='';preview('db-food-new','db-food-prev');say(v+'를 더했어요.');save();render();if(subIc(st.pick[s],v)==='⭐')picker('db-food-pick',v);else picker('db-food-pick','');});
       $('db-new').addEventListener('input',function(){preview('db-new','db-prev');});$('db-food-new').addEventListener('input',function(){preview('db-food-new','db-food-prev');});
       Array.prototype.forEach.call(document.querySelectorAll('.db-listen'),function(b){b.addEventListener('click',function(){var t=listen(b.getAttribute('data-l'));if(t)speak(t);});});
       $('db-sub-edit').addEventListener('click',function(){st.edit=!st.edit;render();});
@@ -980,7 +992,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-05 내 페이지: 학교·교회 가는 길 — 내가 걸어가는 그림 지도와 길 안내 (웹 프롬프트 Wmxabna5t)</span>
+    <span>현재 사이트 버전 · 2026-12-05 내 페이지: ➕ 더하기 ↔ ➖ 빼기 — 잘못 올린 메뉴·종류 빼기 (웹 프롬프트 Wmxaeiv8e)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
