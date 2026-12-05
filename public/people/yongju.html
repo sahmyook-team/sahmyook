@@ -167,6 +167,29 @@
 .db-kid .db-lyrics{font-size:1.15rem;line-height:1.8}
 .db-kid .db-lyrics small{font-weight:600;opacity:.85}
 .db-dance .db-add input{min-width:0}
+/* 학교·교회 가는 길 지도 (웹 프롬프트 Wmxabna5t) */
+.db-route{margin:16px 0;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.rt-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rt-map{display:block;width:100%;max-width:680px;height:auto;margin:10px auto;border-radius:14px;border:1px solid var(--line);background:#e9f3e1}
+.rt-map .road{stroke:#9aa3ab;stroke-linecap:round;fill:none}
+.rt-map .lane{stroke:#fff;stroke-width:1.2;stroke-dasharray:6 6;fill:none}
+.rt-map .zebra{fill:#fff}
+.rt-map .way{fill:none;stroke:#1e88e5;stroke-width:3;stroke-dasharray:2 5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.rt-map .way.bus{stroke:#ef6c00}
+.rt-map .done{fill:none;stroke:#1565c0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rt-map .ic{font-size:19px;text-anchor:middle;dominant-baseline:central}
+.rt-map .ic.big{font-size:30px}
+.rt-map .lb{font-size:8.5px;font-weight:700;fill:#263238;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
+.rt-map .stop{fill:#ef6c00;stroke:#fff;stroke-width:1.5}
+.rt-map .stop.love{fill:#e91e63}
+.rt-map .tag{font-size:8px;font-weight:800;fill:#0d47a1;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
+.rt-now{display:flex;align-items:center;gap:12px;margin:8px 0;padding:12px 14px;border-radius:12px;background:#0d47a1;color:#fff;font-weight:700;font-size:1.1rem;line-height:1.5;min-height:58px;overflow-wrap:anywhere}
+.rt-now .rt-arrow{font-size:2rem;flex:0 0 auto}
+.rt-left{margin:4px 0;font-weight:700}
+.rt-steps{margin:10px 0;padding-left:1.4em;line-height:1.7}
+.rt-steps li{padding:2px 6px;border-radius:8px}
+.rt-steps li.on{background:#fff3c4;color:#222;font-weight:800}
+.rt-steps li.past{opacity:.55}
 </style>
 </head>
 <body>
@@ -372,6 +395,31 @@
             </div>
           </div>
         </section>
+        <section class="db-route" id="db-route" aria-labelledby="db-route-q" hidden>
+          <p class="db-q" id="db-route-q">🗺️ 가는 길 — 👀 지도에서 내가 걸어가는 모습을 보고 🚶 같이 걸어 봐요.</p>
+          <button type="button" class="btn ghost db-listen" data-l="route">🔈 가는 길 듣기</button>
+          <div class="rt-tabs" role="group" aria-label="어디로 가는 길">
+            <button type="button" class="db-big" id="rt-school" aria-pressed="true">🏫 학교 가는 길</button>
+            <button type="button" class="db-big" id="rt-church" aria-pressed="false">⛪ 교회 가는 길</button>
+          </div>
+          <div id="rt-mapbox"></div>
+          <div class="rt-now" aria-live="polite"><span class="rt-arrow" id="rt-arrow" aria-hidden="true">🧭</span><span id="rt-now">▶ 출발하기를 누르면 내가 걸어가요.</span></div>
+          <p class="rt-left" id="rt-left"></p>
+          <div class="db-song-ctl">
+            <button type="button" class="db-big" id="rt-go">▶ 출발하기</button>
+            <button type="button" class="db-big" id="rt-stop" disabled>⏸ 잠깐 멈추기</button>
+            <button type="button" class="db-big" id="rt-again">↺ 처음부터</button>
+          </div>
+          <p class="db-q">👣 같이 걷는 빠르기 — 나에게 맞게 골라요.</p>
+          <div class="rt-tabs" role="group" aria-label="걷는 빠르기">
+            <button type="button" class="db-big" data-sp="slow" aria-pressed="false">🐢 천천히</button>
+            <button type="button" class="db-big" data-sp="mid" aria-pressed="true">🚶 보통</button>
+            <button type="button" class="db-big" data-sp="fast" aria-pressed="false">🏃 조금 빨리</button>
+          </div>
+          <p class="db-q">🧭 길 안내 — 차례대로 가요.</p>
+          <ol class="rt-steps" id="rt-steps"></ol>
+          <p class="db-note">🗺️ 실제 동네 지도가 아니라 길 순서를 익히는 그림 지도예요. 🚦 길을 건널 때는 꼭 초록불에, 👩‍🏫 처음에는 지원인과 함께 걸어요.</p>
+        </section>
         <div class="db-suggest" id="db-suggest" aria-live="polite"></div>
         <div class="db-who">
           <p class="db-q"><span class="db-pic" aria-hidden="true">👥</span>누구랑 할까요?</p>
@@ -429,11 +477,11 @@
     <script>
     (function(){
       var KEY='sahm-yongju-dayboard';
-      var C={morning:[['🥣','아침 먹기'],['📺','뉴스 보기'],['🚿','씻기'],['👕','옷 고르기'],['🚶','산책하기']],
+      var C={morning:[['🥣','아침 먹기'],['📺','뉴스 보기'],['🚿','씻기'],['👕','옷 고르기'],['🚶','산책하기'],['🏫','학교 가기'],['⛪','교회 가기']],
         noon:[['🏊','수영하기'],['🍽','외식하기'],['🎵','노래 부르기'],['🛍','쇼핑하기'],['📷','사진 찍기'],['🏀','농구 보기'],['💃','춤추기']],
         evening:[['🍱','저녁 먹기'],['💻','컴퓨터 보기'],['🐟','물고기 보기'],['🛁','목욕하기'],['😴','일찍 자기']]};
       var EAT='외식하기';
-      var SUB={'아침 먹기':['밥과 국','빵','시리얼','죽','과일'],'뉴스 보기':['TV 뉴스','유튜브 뉴스','신문'],'씻기':['세수','양치','샤워'],'옷 고르기':['티셔츠','셔츠','운동복','바지'],'산책하기':['동네 한 바퀴','공원','강변'],
+      var SUB={'아침 먹기':['밥과 국','빵','시리얼','죽','과일'],'뉴스 보기':['TV 뉴스','유튜브 뉴스','신문'],'씻기':['세수','양치','샤워'],'옷 고르기':['티셔츠','셔츠','운동복','바지'],'산책하기':['동네 한 바퀴','공원','강변'],'학교 가기':['학교 가는 길','준비물 챙기기'],'교회 가기':['교회 가는 길','예배 드리기'],
         '수영하기':['자유형','물놀이','물속 걷기'],'노래 부르기':['노래방','트로트','동요','가요'],'쇼핑하기':['마트','옷 가게','편의점','시장'],'사진 찍기':['꽃','하늘','친구','셀카'],'농구 보기':['TV 중계','경기장','유튜브'],'춤추기':['따라 춤추기','동요 율동','신나는 음악 춤'],
         '저녁 먹기':['밥과 국','고기','생선','국수'],'컴퓨터 보기':['유튜브','게임','음악 듣기'],'물고기 보기':['어항','아쿠아리움','물고기 영상'],'목욕하기':['샤워','반신욕'],'일찍 자기':['9시','10시','음악 들으며']};
       var F=[['🍕','피자'],['🌶️','떡볶이'],['🍜','라면'],['🥘','된장찌개'],['🍲','김치찌개'],['🍢','어묵'],['🍝','스파게티'],['🥡','짜장면'],['🍙','김밥'],['🍔','햄버거'],['🍗','치킨'],['🥟','만두'],['🍚','비빔밥'],['🍖','돈가스'],['🍣','초밥'],['🥢','국수']];
@@ -443,7 +491,7 @@
       /* 세부 종류마다 알맞은 그림 (웹 프롬프트 Wmx90o1g9) */
       var SUBI={'밥과 국':'🍚','빵':'🍞','시리얼':'🥣','죽':'🍲','과일':'🍎','TV 뉴스':'📺','유튜브 뉴스':'📱','신문':'📰','세수':'🧼','양치':'🪥','샤워':'🚿','티셔츠':'👕','셔츠':'👔','운동복':'🎽','바지':'👖','동네 한 바퀴':'🏘️','공원':'🌳','강변':'🏞️',
         '자유형':'🏊','물놀이':'💦','물속 걷기':'🌊','노래방':'🎤','트로트':'🎶','동요':'🧸','가요':'🎵','마트':'🛒','옷 가게':'👗','편의점':'🏪','시장':'🧺','꽃':'🌸','하늘':'☁️','친구':'🧑‍🤝‍🧑','셀카':'🤳','TV 중계':'📺','경기장':'🏟️','유튜브':'▶️',
-        '고기':'🥩','생선':'🐟','국수':'🍜','게임':'🎮','음악 듣기':'🎧','어항':'🐠','아쿠아리움':'🐬','물고기 영상':'🎬','반신욕':'🛀','9시':'🕘','10시':'🕙','음악 들으며':'🎶','따라 춤추기':'🕺','동요 율동':'🧸','신나는 음악 춤':'🪩'};
+        '고기':'🥩','생선':'🐟','국수':'🍜','게임':'🎮','음악 듣기':'🎧','어항':'🐠','아쿠아리움':'🐬','물고기 영상':'🎬','반신욕':'🛀','9시':'🕘','10시':'🕙','음악 들으며':'🎶','따라 춤추기':'🕺','동요 율동':'🧸','신나는 음악 춤':'🪩','학교 가는 길':'🗺️','준비물 챙기기':'🎒','교회 가는 길':'🧭','예배 드리기':'🙏'};
       /* 내가 더한 메뉴·종류는 이름에 맞는 그림을 찾아 붙임(못 찾으면 ⭐) */
       var GUESS=[[/커피|카페/,'☕'],[/녹차|차 마시/,'🍵'],[/우유/,'🥛'],[/주스|음료/,'🧃'],[/케이크/,'🍰'],[/아이스크림/,'🍦'],[/과자|쿠키/,'🍪'],[/빵/,'🍞'],[/피자/,'🍕'],[/햄버거/,'🍔'],[/라면|국수|면/,'🍜'],[/떡/,'🍡'],[/치킨|닭/,'🍗'],[/고기|삼겹|불고기/,'🥩'],[/김밥/,'🍙'],[/밥|식사|먹/,'🍚'],[/과일|사과/,'🍎'],[/바나나/,'🍌'],[/딸기/,'🍓'],
         [/산책|걷/,'🚶'],[/자전거/,'🚲'],[/축구/,'⚽'],[/야구/,'⚾'],[/농구/,'🏀'],[/볼링/,'🎳'],[/수영/,'🏊'],[/운동|체조|헬스/,'🏃'],[/노래|합창/,'🎤'],[/음악/,'🎧'],[/춤|댄스/,'💃'],[/그림|미술/,'🎨'],[/책|도서관|읽/,'📚'],[/영화|영상/,'🎬'],[/TV|티비|텔레비전|뉴스/,'📺'],[/유튜브/,'▶️'],[/게임/,'🎮'],[/컴퓨터/,'💻'],[/전화|통화/,'📞'],[/사진/,'📷'],
@@ -498,6 +546,7 @@
         if(w==='song')return $('db-song-q').textContent+' '+songList().join(', ')+' 이 있어요.'+(st.songs.pick?' 지금 고른 노래는 '+st.songs.pick+' 이에요.':'');
         if(w==='dance')return'춤추기. 움직이는 사람을 보고 따라 춰요. 춤동작은 '+MV_ORDER.map(function(k){return MOVES[k][1];}).join(', ')+' 이 있어요.';
         if(w==='kid')return $('db-kid-q').textContent+' '+kidList().join(', ')+' 이 있어요.'+(st.dance.pick?' 지금 고른 동요는 '+st.dance.pick+' 이에요.':'');
+        if(w==='route'){var R=RT[rz.map];return R.name+' 가는 길. '+R.legs.map(function(L){return L.t;}).join('. ')+'. '+R.end;}
         if(w==='who')return'누구랑 할까요? '+listText(W)+' 중에서 골라요.'+(st.who[s]?' 지금 고른 것은 '+st.who[s]+' 이에요.':'');
         if(w==='today')return'오늘 내 하루. '+Array.prototype.map.call(document.querySelectorAll('#db-today li'),function(li){return li.textContent;}).join('. ');
         if(w==='consent'){var c=document.querySelector('.db-consent p');return'내 선택 기억하기. '+c.textContent+' 기억해도 돼요, 또는 기억하지 마세요 중에서 골라요.';}
@@ -534,6 +583,7 @@
         $('db-yes').setAttribute('aria-pressed',st.keep?'true':'false');$('db-no').setAttribute('aria-pressed',st.keep?'false':'true');
         songRender();
         danceRender();
+        routeRender();
       }
       Array.prototype.forEach.call(document.querySelectorAll('.db-slots button'),function(b){b.addEventListener('click',function(){st.slot=b.getAttribute('data-s');delete $('db-suggest').dataset.no;say(Q[st.slot]);render();});});
       $('db-add').addEventListener('submit',function(e){e.preventDefault();var v=$('db-new').value.trim();if(!v)return;if(BAD.test(v)){$('db-new').value='';return;}if(st.extra[st.slot].indexOf(v)<0&&st.extra[st.slot].length<10)st.extra[st.slot].push(v);if(st.pick[st.slot]!==v)delete st.sp[st.slot];st.pick[st.slot]=v;st.edit=false;$('db-new').value='';preview('db-new','db-prev');say(v+'를 더했어요.');save();render();if(pic(v)==='⭐')picker('db-pick',v);else picker('db-pick','');});
@@ -573,6 +623,96 @@
         if(!L.length){var e=document.createElement('p');e.className='db-note';e.textContent='📝 아직 가사가 없어요. 🔗 노래방 영상에는 가사가 함께 나와요. 👩‍🏫 지원인과 함께 아래 「📝 가사 넣기」에 가사를 적으면 여기에 크게 보여 줘요.';box.appendChild(e);return;}
         L.forEach(function(l){var p=document.createElement('p');if(t==='아리랑'){Array.from(l.replace(/\s/g,'')).forEach(function(ch){var sp=document.createElement('span');sp.textContent=ch;p.appendChild(sp);});}else p.textContent=l;box.appendChild(p);});}
       function drawYt(){var t=st.songs.pick,id=ytId(st.songs.yt[t]),y=$('db-song-yt');y.hidden=!id;if(!id){y.textContent='';return;}if(y.dataset.id===id&&y.firstChild)return;y.dataset.id=id;y.textContent='';var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1';f.title=t+' 노래 영상';f.allow='autoplay; encrypted-media; picture-in-picture';f.setAttribute('allowfullscreen','');f.loading='lazy';y.appendChild(f);}
+      /* 학교 가는 길·교회 가는 길: 내가 걸어가는 그림 지도와 길 안내 (웹 프롬프트 Wmxabna5t) */
+      var RT={school:{name:'학교',light:[232,206],
+        roads:'<path class="road" stroke-width="24" d="M0 240H360"/><path class="road" stroke-width="22" d="M216 180V280"/><path class="road" stroke-width="22" d="M282 240V20"/><path class="road" stroke-width="14" d="M282 140H360"/><path class="road" stroke-width="14" d="M282 62H360"/><path class="lane" d="M0 240H204M228 240H360"/><path class="lane" d="M282 230V30"/>'+
+          '<g class="zebra"><rect x="206" y="219" width="3" height="14"/><rect x="211" y="219" width="3" height="14"/><rect x="216" y="219" width="3" height="14"/><rect x="221" y="219" width="3" height="14"/><rect x="226" y="219" width="3" height="14"/></g>',
+        marks:[['🏠','우리 집',30,200,1],['🛒','마트',105,202],['🥐','빵집',60,266],['💇','미용실',150,202],['🐶','동물병원',190,202],['🏪','편의점',256,204],['💊','약국',318,268],['🍜','분식집',150,266],['☕','카페',250,166],['🌸','꽃집',250,110],['📚','문구점',318,170],['🏫','학교',332,108,1],['🌳','',350,30],['🌳','',245,40]],
+        legs:[{m:'walk',p:[[40,226],[105,226]],a:'⬆️',t:'🏠 집에서 나와요. 앞으로 쭉 걸어요'},
+          {m:'walk',p:[[105,226],[196,226]],a:'⬆️',t:'🛒 마트를 지나요. 미용실도 지나요'},
+          {m:'stay',at:[196,226],ms:3000,light:1,a:'🚦',t:'🐶 동물병원 앞 횡단보도예요. 🔴 빨간불이면 멈춰서 🟢 초록불을 기다려요'},
+          {m:'walk',p:[[196,226],[236,226]],a:'🚶',t:'🟢 초록불! 좌우를 살피고 횡단보도를 건너요'},
+          {m:'walk',p:[[236,226],[268,226]],a:'⬆️',t:'🏪 편의점이 있는 곳까지 걸어요'},
+          {m:'walk',p:[[268,226],[268,152]],a:'⬅️',t:'🏪 편의점에서 왼쪽으로 돌아요. ☕ 카페를 지나요'},
+          {m:'walk',p:[[268,152],[338,152]],a:'➡️',t:'첫 번째 골목에서 오른쪽으로 돌아요. 📚 문구점을 지나 쭉 들어가요'}],
+        end:'🎉 🏫 학교에 왔어요! 잘 걸었어요 👏'},
+       church:{name:'교회',light:[128,122],
+        roads:'<path class="road" stroke-width="24" d="M0 240H360"/><path class="road" stroke-width="24" d="M330 252V58"/><path class="road" stroke-width="24" d="M90 70H342"/><path class="road" stroke-width="22" d="M150 70V190"/><path class="lane" d="M0 240H318M330 228V82M318 70H100M150 82V180"/>'+
+          '<g class="zebra"><rect x="140" y="102" width="20" height="3"/><rect x="140" y="107" width="20" height="3"/><rect x="140" y="112" width="20" height="3"/></g>',
+        marks:[['🏠','우리 집',30,200,1],['🛒','마트',100,202],['🥐','빵집',60,266],['🏦','은행',230,266],['🍜','식당',260,202],['🏥','병원',300,150],['📮','우체국',295,40],['🏪','편의점',220,40],['☕','카페',190,110],['⛪','교회',108,118,1],['🌳','',40,120],['🌳','',60,30]],
+        stops:[[165,226,'🚏 정류장'],[252,226,'1'],[344,170,'2'],[344,104,'3'],[262,56,'4'],[186,56,'사랑정류장',1]],
+        legs:[{m:'walk',p:[[40,226],[100,226]],a:'⬆️',t:'🏠 집에서 나와요. 앞으로 걸어요'},
+          {m:'walk',p:[[100,226],[160,226]],a:'⬆️',t:'🛒 마트를 지나서 조금 더 가요'},
+          {m:'stay',at:[160,226],ms:2600,bus:[165,240],a:'🚏',t:'🚏 버스정류장이에요. 🚌 160번 버스를 기다렸다가 타요'},
+          {m:'bus',p:[[165,240],[252,240]],a:'🚌',t:'🚌 160번 버스를 탔어요. 자리에 앉거나 손잡이를 잡아요'},
+          {m:'stay',ms:900,a:'1️⃣',t:'1️⃣ 1번째 정거장 — 아직 안 내려요'},
+          {m:'bus',p:[[252,240],[330,240],[330,170]],a:'🚌',t:'🚌 다음 정거장으로 가요'},
+          {m:'stay',ms:900,a:'2️⃣',t:'2️⃣ 2번째 정거장 — 아직 안 내려요'},
+          {m:'bus',p:[[330,170],[330,104]],a:'🚌',t:'🚌 다음 정거장으로 가요'},
+          {m:'stay',ms:900,a:'3️⃣',t:'3️⃣ 3번째 정거장 — 아직 안 내려요'},
+          {m:'bus',p:[[330,104],[330,70],[262,70]],a:'🚌',t:'🚌 다음 정거장으로 가요'},
+          {m:'stay',ms:900,a:'4️⃣',t:'4️⃣ 4번째 정거장 — 다음이 사랑정류장이에요. 🔔 벨을 눌러요'},
+          {m:'bus',p:[[262,70],[186,70]],a:'🔔',t:'🚌 사랑정류장으로 가요. 내릴 준비를 해요'},
+          {m:'stay',at:[186,84],ms:1800,a:'🚏',t:'🚏 사랑정류장에서 내려요. 버스가 떠날 때까지 기다려요'},
+          {m:'walk',p:[[186,84],[163,84],[163,114]],a:'⬅️',t:'⬅️ 왼쪽으로 돌아요'},
+          {m:'stay',at:[163,114],ms:2600,light:1,a:'🚦',t:'🚦 돌자마자 횡단보도예요. 🟢 초록불을 기다려요'},
+          {m:'walk',p:[[163,114],[137,114],[122,114]],a:'🚶',t:'🟢 초록불! 길을 건너요. 건너면 바로 교회예요'}],
+        end:'🎉 ⛪ 교회에 왔어요! 잘 왔어요 👏'}};
+      var RSP={slow:16,mid:26,fast:38},BUSV=60;
+      var rz={map:'school',sp:'mid',leg:0,d:0,run:false,raf:0,last:0,lit:false};
+      function rLen(p){var s=0;for(var i=1;i<p.length;i++)s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return s;}
+      function rAt(p,d){for(var i=1;i<p.length;i++){var a=p[i-1],b=p[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l||i===p.length-1){var k=l?Math.min(1,d/l):1;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,b[0]-a[0]];}d-=l;}return[p[0][0],p[0][1],0];}
+      function rPart(p,d){var o=[p[0]];for(var i=1;i<p.length;i++){var a=p[i-1],b=p[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>=l){o.push(b);d-=l;}else{o.push([a[0]+(b[0]-a[0])*d/l,a[1]+(b[1]-a[1])*d/l]);break;}}return o;}
+      function pts(p){return p.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ');}
+      function rDraw(){var R=RT[rz.map],h='<svg class="rt-map" id="rt-svg" viewBox="0 0 360 280" role="img" aria-label="'+R.name+' 가는 길 그림 지도 — 내가 걸어가는 모습이 길을 따라 움직여요">'+R.roads;
+        R.legs.forEach(function(L){if(L.p)h+='<polyline class="way'+(L.m==='bus'?' bus':'')+'" points="'+pts(L.p)+'"/>';});
+        h+='<polyline class="done" id="rt-done" points=""/>';
+        (R.stops||[]).forEach(function(s){h+='<circle class="stop'+(s[3]?' love':'')+'" cx="'+s[0]+'" cy="'+s[1]+'" r="5"/><text class="lb" x="'+s[0]+'" y="'+(s[1]-9)+'">'+(s[2].length<2?s[2]+'번째':s[2])+'</text>';});
+        R.marks.forEach(function(m){h+='<text class="ic'+(m[4]?' big':'')+'" x="'+m[2]+'" y="'+m[3]+'">'+m[0]+'</text>'+(m[1]?'<text class="lb" x="'+m[2]+'" y="'+(m[3]+(m[4]?24:17))+'">'+m[1]+'</text>':'');});
+        h+='<text class="ic" id="rt-light" x="'+R.light[0]+'" y="'+R.light[1]+'">🚦</text>';
+        h+='<g id="rt-bus" style="display:none"><rect x="-17" y="-10" width="34" height="20" rx="5" fill="#ef6c00" stroke="#fff" stroke-width="1.5"/><rect x="-13" y="-6" width="7" height="6" fill="#e3f2fd"/><rect x="-4" y="-6" width="7" height="6" fill="#e3f2fd"/><rect x="5" y="-6" width="7" height="6" fill="#e3f2fd"/><circle cx="-0.5" cy="-3.5" r="2" fill="#ffcc80"/><text x="0" y="7.5" font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle">160</text><text class="tag" x="0" y="-14">🙂 나도 타요</text></g>';
+        h+='<g id="rt-me"><ellipse cx="0" cy="1" rx="7" ry="2.2" fill="#000" opacity=".18"/><g id="rt-fig">'+
+          '<g><line x1="0" y1="-10" x2="0" y2="0" stroke="#1a237e" stroke-width="3" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="28 0 -10;-28 0 -10;28 0 -10" dur=".7s" repeatCount="indefinite"/></line>'+
+          '<line x1="0" y1="-10" x2="0" y2="0" stroke="#283593" stroke-width="3" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-28 0 -10;28 0 -10;-28 0 -10" dur=".7s" repeatCount="indefinite"/></line></g>'+
+          '<rect x="-4.5" y="-21" width="9" height="12" rx="3" fill="#43a047"/><rect x="-6.5" y="-20" width="3.5" height="8" rx="1.5" fill="#6d4c41"/>'+
+          '<line x1="0" y1="-19" x2="0" y2="-11" stroke="#ffcc80" stroke-width="2.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-30 0 -19;30 0 -19;-30 0 -19" dur=".7s" repeatCount="indefinite"/></line>'+
+          '<circle cx="0" cy="-26" r="5.5" fill="#ffcc80" stroke="#5d4037" stroke-width=".8"/><path d="M-5.5 -27.5 Q0 -34 5.5 -27.5Z" fill="#3e2723"/><circle cx="2.3" cy="-26" r=".8" fill="#222"/><path d="M0.5 -23.5 Q2.5 -22 4 -23.5" stroke="#222" stroke-width=".6" fill="none"/></g>'+
+          '<text class="tag" x="0" y="-36">🙂 나 (김용주)</text></g></svg>';
+        $('rt-mapbox').innerHTML=h;
+        var ol=$('rt-steps');ol.textContent='';R.legs.forEach(function(L,i){var li=document.createElement('li');li.textContent=L.t;li.id='rt-st'+i;ol.appendChild(li);});var e=document.createElement('li');e.textContent=R.end;e.id='rt-st'+R.legs.length;ol.appendChild(e);
+        $('rt-school').setAttribute('aria-pressed',rz.map==='school'?'true':'false');$('rt-church').setAttribute('aria-pressed',rz.map==='church'?'true':'false');
+        rShow();}
+      function rPos(){var R=RT[rz.map],L=R.legs[Math.min(rz.leg,R.legs.length-1)];if(rz.leg>=R.legs.length){var q=R.legs[R.legs.length-1];return{m:'walk',xy:q.p[q.p.length-1],dx:-1};}
+        if(L.p){var a=rAt(L.p,rz.d);return{m:L.m,xy:[a[0],a[1]],dx:a[2]};}
+        for(var i=rz.leg;i>=0;i--){if(R.legs[i].at)return{m:'walk',xy:R.legs[i].at,dx:1,bus:R.legs[i].bus};if(R.legs[i].p){var p=R.legs[i].p;return{m:R.legs[i].m,xy:p[p.length-1],dx:1};}}return{m:'walk',xy:[40,226],dx:1};}
+      var rFace=1;
+      function rShow(){var R=RT[rz.map];if(!$('rt-svg'))return;var P=rPos(),me=$('rt-me'),bus=$('rt-bus'),onBus=P.m==='bus';
+        if(P.dx>0.5)rFace=1;else if(P.dx<-0.5)rFace=-1;
+        me.style.display=onBus?'none':'';bus.style.display=onBus||P.bus?'':'none';
+        if(onBus)bus.setAttribute('transform','translate('+P.xy[0].toFixed(1)+' '+P.xy[1].toFixed(1)+')');else{me.setAttribute('transform','translate('+P.xy[0].toFixed(1)+' '+P.xy[1].toFixed(1)+')');$('rt-fig').setAttribute('transform','scale('+rFace+' 1)');if(P.bus)bus.setAttribute('transform','translate('+P.bus[0]+' '+P.bus[1]+')');}
+        var dn=[];R.legs.forEach(function(L,i){if(!L.p||L.m==='bus'||i>rz.leg)return;var seg=i<rz.leg?L.p:rPart(L.p,rz.d);dn.push(pts(seg));});$('rt-done').setAttribute('points',dn.join(' '));
+        var L=R.legs[rz.leg],moving=rz.run&&L&&L.m==='walk';var sv=$('rt-svg');if(sv.pauseAnimations){if(moving)sv.unpauseAnimations();else sv.pauseAnimations();}
+        var lt=$('rt-light');lt.textContent=L&&L.light?(rz.d<L.ms*0.6?'🔴':'🟢'):(rz.leg>0&&R.legs[rz.leg-1]&&R.legs[rz.leg-1].light&&L&&L.m==='walk'?'🟢':'🚦');
+        var left=0,stops=0;R.legs.forEach(function(Q,i){if(i<rz.leg)return;if(Q.m==='walk')left+=rLen(Q.p)-(i===rz.leg?rz.d:0);if(Q.m==='bus')stops++;});
+        $('rt-left').textContent=rz.leg>=R.legs.length?'🏁 다 왔어요!':'🏁 '+R.name+'까지 남은 길: 👣 약 '+Math.max(0,Math.round(left*1.4))+'걸음'+(stops?' · 🚌 버스 '+stops+'번 더 가요':'');}
+      function rStep(){var R=RT[rz.map];Array.prototype.forEach.call(document.querySelectorAll('#rt-steps li'),function(li,i){li.className=i===rz.leg?'on':i<rz.leg?'past':'';});
+        var L=R.legs[rz.leg];if(L){$('rt-now').textContent=L.t;$('rt-arrow').textContent=L.a;say(L.t);}else{$('rt-now').textContent=R.end;$('rt-arrow').textContent='🎉';say(R.end);}
+        var li=$('rt-st'+rz.leg);if(li&&rz.run){var b=li.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight){}}}
+      function rTick(ts){if(!rz.run)return;var dt=Math.min(100,ts-(rz.last||ts));rz.last=ts;var R=RT[rz.map],L=R.legs[rz.leg];
+        if(!L){rStopR(true);return;}
+        if(L.m==='stay')rz.d+=dt;else rz.d+=dt/1000*(L.m==='bus'?BUSV:RSP[rz.sp]);
+        var full=L.m==='stay'?L.ms:rLen(L.p);if(rz.d>=full){rz.leg++;rz.d=0;rStep();if(rz.leg>=R.legs.length){rShow();rStopR(true);return;}}
+        rShow();rz.raf=requestAnimationFrame(rTick);}
+      function rGo(){if(rz.run)return;var R=RT[rz.map];if(rz.leg>=R.legs.length){rz.leg=0;rz.d=0;}rz.run=true;rz.last=0;$('rt-go').disabled=true;$('rt-stop').disabled=false;rStep();rz.raf=requestAnimationFrame(rTick);}
+      function rStopR(end){rz.run=false;if(rz.raf)cancelAnimationFrame(rz.raf);rz.raf=0;var g=$('rt-go');if(g){g.disabled=false;g.textContent=end?'▶ 다시 걸어 보기':rz.leg||rz.d?'▶ 이어서 걷기':'▶ 출발하기';}var s=$('rt-stop');if(s)s.disabled=true;if($('rt-svg'))rShow();}
+      function rReset(){rStopR();rz.leg=0;rz.d=0;$('rt-go').textContent='▶ 출발하기';$('rt-now').textContent='▶ 출발하기를 누르면 내가 걸어가요.';$('rt-arrow').textContent='🧭';Array.prototype.forEach.call(document.querySelectorAll('#rt-steps li'),function(li){li.className='';});rShow();}
+      function rMap(k){if(rz.map===k&&$('rt-svg'))return;rStopR();rz.map=k;rz.leg=0;rz.d=0;rDraw();rReset();}
+      $('rt-school').addEventListener('click',function(){rMap('school');say('학교 가는 길. 출발하기를 눌러요.');});
+      $('rt-church').addEventListener('click',function(){rMap('church');say('교회 가는 길. 출발하기를 눌러요.');});
+      $('rt-go').addEventListener('click',rGo);$('rt-stop').addEventListener('click',function(){rStopR();say('잠깐 멈췄어요.');});$('rt-again').addEventListener('click',function(){rReset();say('처음부터 다시 가요.');});
+      Array.prototype.forEach.call(document.querySelectorAll('#db-route [data-sp]'),function(b){b.addEventListener('click',function(){rz.sp=b.getAttribute('data-sp');Array.prototype.forEach.call(document.querySelectorAll('#db-route [data-sp]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});say(plain(b.textContent)+' 걸어요.');});});
+      function routeRender(){var v=st.sp[st.slot],k=v==='학교 가는 길'?'school':v==='교회 가는 길'?'church':'',box=$('db-route');box.hidden=!k;if(!k){if(rz.run)rStopR();return;}
+        if(!$('rt-svg')||box.dataset.k!==k){box.dataset.k=k;rStopR();rz.map=k;rz.leg=0;rz.d=0;rDraw();rReset();}}
       function songRender(){var on=st.sp[st.slot]===GAYO,box=$('db-song');box.hidden=!on;if(!on){if(sg2.timer||sg2.ctx)songStop();return;}
         var c=$('db-song-cards');c.textContent='';songList().forEach(function(t){c.appendChild(card(songIc(t),t,st.songs.pick===t,function(){if(st.songs.pick!==t)songStop();st.songs.pick=t;say(t+'. 노래 틀기를 누르면 노래가 나와요.');save();render();}));});
         var d=$('db-song-del');d.textContent='';st.songs.add.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='btn ghost';b.textContent='✕ 🎵 '+t;b.setAttribute('aria-label',t+' 노래 지우기');b.onclick=function(){st.songs.add=st.songs.add.filter(function(y){return y!==t;});delete st.songs.yt[t];delete st.songs.ly[t];if(st.songs.pick===t){songStop();st.songs.pick='';}save();render();};d.appendChild(b);});
@@ -840,7 +980,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-04 내 페이지: 춤추기 — 움직이는 춤동작 따라 추기·동요 율동 영상 (웹 프롬프트 Wmx92x5ad)</span>
+    <span>현재 사이트 버전 · 2026-12-05 내 페이지: 학교·교회 가는 길 — 내가 걸어가는 그림 지도와 길 안내 (웹 프롬프트 Wmxabna5t)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
