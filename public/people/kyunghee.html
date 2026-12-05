@@ -59,6 +59,18 @@
 .dy-share h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:1.2rem}
 .dy-share .dy-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .dy-lock{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.dy-cat-help{margin:0 0 10px;color:var(--muted)}
+/* 웹 프롬프트 Wmx9vyc3x: 다음에 하고 싶은 일 분류 */
+.dy-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.dy-cat{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);font:inherit;font-size:.98rem;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.dy-cat span{font-size:2.2rem;line-height:1}
+.dy-cat[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-soft,#e3f1f0)}
+.dy-cat:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.dy-cat small{font-weight:400;font-size:.8rem;color:var(--muted)}
+.dy-catbox{margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--card)}
+.dy-cat-title{margin:0 0 10px;font-size:1.1rem;font-weight:700}
+.dy-chosen{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dy-chosen b{margin-right:4px}
 .dy-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
 </style>
 </head>
@@ -159,8 +171,14 @@
       </div>
 
       <div class="dy-step">
-        <h3><span class="dy-num">5</span>다음에 또 하고 싶은 일이 있나요? <button type="button" class="dy-say" data-say="다음에 또 하고 싶은 일이 있나요?">🔊</button></h3>
-        <div class="dy-grid" id="dy-again" role="group" aria-label="다음에 또 하고 싶은 일"></div>
+        <h3><span class="dy-num">5</span>다음에 또 하고 싶은 일이 있나요? <button type="button" class="dy-say" data-say="다음에 또 하고 싶은 일이 있나요? 먼저 위의 큰 그림에서 종류를 고르고, 아래에서 하고 싶은 일을 눌러 주세요.">🔊</button></h3>
+        <p class="dy-cat-help">① 종류를 먼저 눌러요 → ② 하고 싶은 일을 눌러요</p>
+        <div class="dy-cats" id="dy-again-cats" role="group" aria-label="하고 싶은 일 종류"></div>
+        <div class="dy-catbox" id="dy-again-box">
+          <p class="dy-cat-title" id="dy-again-title"></p>
+          <div class="dy-grid" id="dy-again" role="group" aria-label="다음에 또 하고 싶은 일"></div>
+        </div>
+        <div class="dy-chosen" id="dy-again-chosen" aria-live="polite"></div>
         <div class="dy-add"><input id="dy-again-input" type="text" maxlength="30" placeholder="또 하고 싶은 일 직접 쓰기" aria-label="또 하고 싶은 일 직접 쓰기"></div>
       </div>
 
@@ -227,7 +245,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-05 내 페이지: 일기장에 '오늘은 여기까지만 쓸래요'와 '나만 볼래요/같이 봐도 괜찮아요' 추가 (웹 프롬프트 Wmx9vjmst)</span>
+    <span>현재 사이트 버전 · 2026-12-05 내 페이지: 일기장 '다음에 또 하고 싶은 일'을 6가지 분류 그림 카드로 나눔 (웹 프롬프트 Wmx9vyc3x)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -260,6 +278,16 @@
   var FEEL=[['😊','좋아요'],['😐','보통이에요'],['😞','싫어요']];
   var TALK=[['💬','이야기하고 싶어요'],['🙅','이야기를 원하지 않아요']];
   var WANT=[['✏️','쓰고 싶어요'],['🙅','쓰고 싶지 않아요']];
+  var AGAIN_CATS=[
+    ['🏃','몸 움직이기',[['🏊','수영'],['🚶','산책하기'],['🚲','자전거 타기'],['🎳','볼링'],['⚽','공놀이'],['💃','춤추기']]],
+    ['🍽️','먹고 마시기',[['🍙','김밥 먹기'],['☕','카페 가기'],['🍜','라면 먹기'],['🍕','피자 먹기'],['🍦','아이스크림'],['🍰','케이크 먹기']]],
+    ['🎵','노래와 놀이',[['🎤','노래하기'],['🎧','음악 듣기'],['🎨','그림 그리기'],['🎬','영화 보기'],['🧩','퍼즐 하기'],['🎲','보드게임']]],
+    ['🚌','밖에 나가기',[['🐠','수족관 구경'],['🛍️','다이소 쇼핑'],['🌳','공원 가기'],['🚌','버스 타기'],['🏀','농구 보기'],['🎢','놀이공원']]],
+    ['🏠','집에서 하기',[['📺','뉴스 보기'],['💻','컴퓨터 하기'],['📖','책 보기'],['🍳','요리하기'],['🧺','정리하기'],['🌱','화분 물 주기']]],
+    ['👫','함께 하기',[['👫','친구 만나기'],['👨‍👩‍👧','가족과 놀기'],['📞','전화하기'],['💌','편지 쓰기'],['🤗','선생님과 이야기'],['🐶','동물 만나기']]]
+  ];
+  var againCat=-1;
+  function againEmoji(n){for(var c=0;c<AGAIN_CATS.length;c++){var L=AGAIN_CATS[c][2];for(var i=0;i<L.length;i++){if(L[i][1]===n)return L[i][0];}}return emojiOf(n);}
   var SHARE=[['🔒','나만 볼래요'],['🤝','같이 봐도 괜찮아요']];
   var peek=false;
   var NOWHY=[['😴','피곤해요'],['🌧️','기분이 안 좋아요'],['🤒','몸이 아파요'],['😶','쓸 이야기가 없어요'],['⏰','나중에 쓸래요'],['🙅','그냥 쓰기 싫어요']];
@@ -293,9 +321,30 @@
       var inp=document.createElement('input');inp.type='text';inp.className='dy-text';inp.style.minHeight='0';inp.maxLength=100;inp.placeholder='느낌을 한 줄로 남겨요 (안 써도 돼요)';inp.setAttribute('aria-label',name+' 느낌 쓰기');inp.value=st.note[name]||'';
       inp.addEventListener('input',function(){st.note[name]=inp.value;save();summary();});row.appendChild(inp);
       fb.appendChild(row);});
-    var ag=allActs().map(function(a){return pick(a[0],a[1],st.again.indexOf(a[1])>=0,function(){var i=st.again.indexOf('없어요');if(i>=0)st.again.splice(i,1);toggle(st.again,a[1]);});});
-    ag.push(pick('🙂','없어요',st.again.indexOf('없어요')>=0,function(){st.again=st.again.indexOf('없어요')>=0?[]:['없어요'];}));
-    fill($('dy-again'),ag);
+    var cats=AGAIN_CATS.map(function(c){return [c[0],c[1],c[2]];});
+    var mine=st.custom.map(function(n){return ['⭐',n];});
+    var today=st.acts.map(function(n){return [emojiOf(n),n];});
+    if(today.length)cats.unshift(['✅','오늘 한 일',today]);
+    if(mine.length)cats.push(['⭐','내가 쓴 활동',mine]);
+    var catBox=$('dy-again-cats');catBox.textContent='';
+    cats.forEach(function(c,ix){var b=document.createElement('button');b.type='button';b.className='dy-cat';b.setAttribute('aria-pressed',againCat===ix?'true':'false');
+      var e=document.createElement('span');e.setAttribute('aria-hidden','true');e.textContent=c[0];b.appendChild(e);b.appendChild(document.createTextNode(c[1]));
+      var n=c[2].filter(function(a){return st.again.indexOf(a[1])>=0;}).length;
+      if(n){var sm=document.createElement('small');sm.textContent='✔ '+n+'개 골랐어요';b.appendChild(sm);}
+      b.addEventListener('click',function(){againCat=againCat===ix?-1:ix;render();say(againCat<0?c[1]+' 닫기':c[1]+'. 하고 싶은 일을 눌러 주세요. '+c[2].map(function(a){return a[1];}).join(', '));});
+      catBox.appendChild(b);});
+    var nb=document.createElement('button');nb.type='button';nb.className='dy-cat';nb.setAttribute('aria-pressed',st.again.indexOf('없어요')>=0?'true':'false');
+    nb.innerHTML='<span aria-hidden="true">🙂</span>없어요';
+    nb.addEventListener('click',function(){st.again=st.again.indexOf('없어요')>=0?[]:['없어요'];againCat=-1;save();render();say('없어요');});catBox.appendChild(nb);
+    if(againCat>=cats.length)againCat=-1;
+    var cur=cats[againCat];
+    $('dy-again-box').hidden=!cur;
+    if(cur){$('dy-again-title').textContent=cur[0]+' '+cur[1]+' — 하고 싶은 일을 모두 눌러요';
+      fill($('dy-again'),cur[2].map(function(a){return pick(a[0],a[1],st.again.indexOf(a[1])>=0,function(){var i=st.again.indexOf('없어요');if(i>=0)st.again.splice(i,1);toggle(st.again,a[1]);});}));}
+    var ch=$('dy-again-chosen');ch.textContent='';
+    var got=st.again.filter(function(x){return x!=='없어요';});
+    if(got.length){var hb=document.createElement('b');hb.textContent='💖 내가 고른 일:';ch.appendChild(hb);
+      got.forEach(function(n){var t=document.createElement('span');t.className='dy-badge';t.textContent=againEmoji(n)+' '+n;ch.appendChild(t);});}
     fill($('dy-talk'),TALK.map(function(w){return pick(w[0],w[1],st.talk===w[1],function(){st.talk=st.talk===w[1]?'':w[1];});}));
     $('dy-talk-box').hidden=st.talk!=='이야기하고 싶어요';
     fill($('dy-want'),WANT.map(function(w){return pick(w[0],w[1],st.want===w[1],function(){st.want=st.want===w[1]?'':w[1];});}));
