@@ -44,6 +44,12 @@
 .dy-summary h3{margin:0 0 8px}
 .dy-summary p{margin:0 0 4px}
 .dy-note{margin:14px 0 0;color:var(--muted);font-size:.9rem}
+/* 오늘 일기 쓰고 싶은지 고르기 (웹 프롬프트 Wmx9setro) */
+.dy-want{border-top:2px dashed var(--line);padding:18px 0 6px}
+.dy-want h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:1.2rem}
+.dy-want .dy-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.dy-rest{margin-top:14px;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--bg)}
+.dy-rest > p{margin:0 0 10px;font-size:1.1rem;font-weight:700;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -108,6 +114,19 @@
       <p class="dy-sub">그림을 누르면 골라져요. 다시 누르면 지워져요. 🔊 를 누르면 소리로 들려줘요.</p>
       <div class="dy-date"><b id="dy-today"></b><button type="button" class="dy-say" id="dy-say-all">🔊 오늘 일기 모두 듣기</button></div>
 
+      <div class="dy-want" id="dy-want-step">
+        <h3><span class="dy-num">✋</span>오늘은 일기를 쓰고 싶어요? <button type="button" class="dy-say" data-say="오늘은 일기를 쓰고 싶어요? 쓰고 싶어요, 또는 쓰고 싶지 않아요를 눌러 주세요.">🔊</button></h3>
+        <div class="dy-grid" id="dy-want" role="group" aria-label="오늘 일기를 쓰고 싶은지"></div>
+        <div class="dy-rest" id="dy-rest" hidden>
+          <p>🙆 괜찮아요. 오늘은 일기를 쉬어도 돼요. <button type="button" class="dy-say" data-say="괜찮아요. 오늘은 일기를 쉬어도 돼요. 왜 쓰고 싶지 않은지 골라 주세요. 안 골라도 돼요.">🔊</button></p>
+          <p style="font-weight:400">왜 쓰고 싶지 않아요? (안 골라도 돼요)</p>
+          <div class="dy-grid" id="dy-nowhy" role="group" aria-label="쓰고 싶지 않은 이유"></div>
+          <div class="dy-add"><input id="dy-nowhy-input" type="text" maxlength="60" placeholder="쓰고 싶지 않은 이유 직접 쓰기" aria-label="쓰고 싶지 않은 이유 직접 쓰기"></div>
+        </div>
+      </div>
+
+      <div id="dy-steps">
+
       <div class="dy-step">
         <h3><span class="dy-num">1</span>오늘 날씨는 어때요? <button type="button" class="dy-say" data-say="오늘 날씨는 어때요? 그림을 눌러 주세요.">🔊</button></h3>
         <div class="dy-grid" id="dy-weather" role="group" aria-label="오늘의 날씨"></div>
@@ -139,6 +158,7 @@
         <h3><span class="dy-num">6</span>더 이야기하고 싶은 것이 있나요? <button type="button" class="dy-say" data-say="더 이야기하고 싶은 것이 있나요? 이야기하고 싶어요, 또는 이야기를 원하지 않아요를 눌러 주세요.">🔊</button></h3>
         <div class="dy-grid" id="dy-talk" role="group" aria-label="추가 이야기"></div>
         <div id="dy-talk-box" hidden><textarea class="dy-text" id="dy-talk-text" maxlength="500" placeholder="하고 싶은 이야기를 써 주세요" aria-label="하고 싶은 이야기"></textarea></div>
+      </div>
       </div>
 
       <div class="dy-summary" aria-live="polite">
@@ -186,7 +206,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 유바람님의 오늘 하루 일기장 (웹 프롬프트 Wmx77yvbq)</span>
+    <span>현재 사이트 버전 · 2026-12-05 내 페이지: 일기장에 '오늘 일기를 쓰고 싶은지' 고르기와 쓰고 싶지 않은 이유 칸 추가 (웹 프롬프트 Wmx9setro)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -218,8 +238,10 @@
   var ACTS=[['🏊','수영'],['🏀','농구 보기'],['🎤','노래하기'],['🐠','수족관 구경'],['🛍️','다이소 쇼핑'],['☕','카페 가기'],['🍙','김밥 먹기'],['📺','뉴스 보기'],['💻','컴퓨터 하기'],['🚶','산책하기']];
   var FEEL=[['😊','좋아요'],['😐','보통이에요'],['😞','싫어요']];
   var TALK=[['💬','이야기하고 싶어요'],['🙅','이야기를 원하지 않아요']];
+  var WANT=[['✏️','쓰고 싶어요'],['🙅','쓰고 싶지 않아요']];
+  var NOWHY=[['😴','피곤해요'],['🌧️','기분이 안 좋아요'],['🤒','몸이 아파요'],['😶','쓸 이야기가 없어요'],['⏰','나중에 쓸래요'],['🙅','그냥 쓰기 싫어요']];
   var key='kyunghee-diary-'+(function(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}})();
-  var st={weather:'',mood:'',acts:[],custom:[],feel:{},note:{},again:[],againText:'',talk:'',talkText:''};
+  var st={weather:'',mood:'',acts:[],custom:[],feel:{},note:{},again:[],againText:'',talk:'',talkText:'',want:'',noWhy:[],noWhyText:''};
   try{var raw=localStorage.getItem(key); if(raw){var o=JSON.parse(raw); for(var k in st){ if(o&&o[k]!==undefined) st[k]=o[k]; }}}catch(e){}
   function save(){try{localStorage.setItem(key,JSON.stringify(st));}catch(e){}}
   function $(id){return document.getElementById(id);}
@@ -253,10 +275,21 @@
     fill($('dy-again'),ag);
     fill($('dy-talk'),TALK.map(function(w){return pick(w[0],w[1],st.talk===w[1],function(){st.talk=st.talk===w[1]?'':w[1];});}));
     $('dy-talk-box').hidden=st.talk!=='이야기하고 싶어요';
+    fill($('dy-want'),WANT.map(function(w){return pick(w[0],w[1],st.want===w[1],function(){st.want=st.want===w[1]?'':w[1];});}));
+    fill($('dy-nowhy'),NOWHY.map(function(w){return pick(w[0],w[1],st.noWhy.indexOf(w[1])>=0,function(){toggle(st.noWhy,w[1]);});}));
+    $('dy-rest').hidden=st.want!=='쓰고 싶지 않아요';
+    $('dy-steps').hidden=st.want==='쓰고 싶지 않아요';
     summary();
   }
   function lines(){
     var L=[];
+    if(st.want==='쓰고 싶지 않아요'){
+      L.push('오늘은 일기를 쓰고 싶지 않아요.');
+      var w=st.noWhy.slice(); if(st.noWhyText)w.push(st.noWhyText);
+      if(w.length)L.push('쓰고 싶지 않은 이유: '+w.join(', ')+'.');
+      return L;
+    }
+    if(st.want)L.push('오늘은 일기를 쓰고 싶어요.');
     if(st.weather)L.push('오늘 날씨는 '+st.weather+'.');
     if(st.mood)L.push('내 마음 날씨는 '+st.mood+'.');
     st.acts.forEach(function(n){var s='오늘 한 일: '+n+(st.feel[n]?' — '+st.feel[n]:'')+'.';if(st.note[n])s+=' '+st.note[n];L.push(s);});
@@ -276,6 +309,7 @@
       if(st.custom.indexOf(v)<0&&!ACTS.some(function(a){return a[1]===v;}))st.custom.push(v);if(st.acts.indexOf(v)<0)st.acts.push(v);i.value='';save();render();say(v);});
     $('dy-act-input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('dy-act-add').click();}});
     var ai=$('dy-again-input');ai.value=st.againText;ai.addEventListener('input',function(){st.againText=ai.value.trim();save();summary();});
+    var nw=$('dy-nowhy-input');nw.value=st.noWhyText;nw.addEventListener('input',function(){st.noWhyText=nw.value.trim();save();summary();});
     var tt=$('dy-talk-text');tt.value=st.talkText;tt.addEventListener('input',function(){st.talkText=tt.value.trim();save();summary();});
     Array.prototype.forEach.call(document.querySelectorAll('#diary [data-say]'),function(b){b.setAttribute('aria-label','소리로 듣기');b.addEventListener('click',function(){say(b.getAttribute('data-say'));});});
     $('dy-say-all').addEventListener('click',function(){var L=lines();say(L.length?'오늘의 일기. '+L.join(' '):'아직 쓴 일기가 없어요.');});
