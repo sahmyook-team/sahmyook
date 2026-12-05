@@ -50,6 +50,16 @@
 .dy-want .dy-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .dy-rest{margin-top:14px;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--bg)}
 .dy-rest > p{margin:0 0 10px;font-size:1.1rem;font-weight:700;overflow-wrap:anywhere}
+/* 웹 프롬프트 Wmx9vjmst: 여기까지만 쓸래요 · 나만 볼래요/같이 봐도 괜찮아요 */
+.dy-stopbtn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border:2px dashed var(--care);border-radius:999px;background:var(--card);color:var(--fg);font:inherit;font-size:1rem;cursor:pointer}
+.dy-stopbtn:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.dy-stopped{margin-top:14px;padding:16px;border:2px solid var(--care);border-radius:16px;background:var(--care-soft,#fde9e3)}
+.dy-stopped > p{margin:0 0 10px;font-size:1.1rem;font-weight:700;overflow-wrap:anywhere}
+.dy-share{border-top:2px dashed var(--line);padding:18px 0 6px}
+.dy-share h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:1.2rem}
+.dy-share .dy-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.dy-lock{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.dy-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
 </style>
 </head>
 <body>
@@ -161,8 +171,19 @@
       </div>
       </div>
 
+      <div class="dy-stopped" id="dy-stopped" hidden>
+        <p>✋ 좋아요. 오늘은 여기까지만 써요. 쓴 만큼 일기에 남았어요. <button type="button" class="dy-say" data-say="좋아요. 오늘은 여기까지만 써요. 쓴 만큼 일기에 남았어요. 더 쓰고 싶으면 다시 이어 쓰기를 눌러 주세요.">🔊</button></p>
+        <button type="button" class="btn ghost" id="dy-resume">✏️ 다시 이어 쓰기</button>
+      </div>
+
+      <div class="dy-share" id="dy-share-step">
+        <h3><span class="dy-num">👀</span>오늘 일기를 누가 볼까요? <button type="button" class="dy-say" data-say="오늘 일기를 누가 볼까요? 나만 볼래요, 또는 같이 봐도 괜찮아요를 눌러 주세요.">🔊</button></h3>
+        <div class="dy-grid" id="dy-share" role="group" aria-label="오늘 일기를 누가 볼지"></div>
+      </div>
+
       <div class="dy-summary" aria-live="polite">
         <h3>📝 오늘의 일기</h3>
+        <div class="dy-lock" id="dy-lock" hidden><span class="dy-badge" id="dy-lock-badge"></span><button type="button" class="dy-say" id="dy-peek" hidden>👁 내 일기 보기</button></div>
         <div id="dy-summary"></div>
       </div>
       <p class="dy-note">적은 내용은 이 기기 브라우저에만 날짜별로 저장됩니다. 이 일기장은 가명(유바람)으로 작성되었으며 본인 동의를 받은 자료를 바탕으로 함. (웹 프롬프트 Wmx77yvbq)</p>
@@ -206,7 +227,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-05 내 페이지: 일기장에 '오늘 일기를 쓰고 싶은지' 고르기와 쓰고 싶지 않은 이유 칸 추가 (웹 프롬프트 Wmx9setro)</span>
+    <span>현재 사이트 버전 · 2026-12-05 내 페이지: 일기장에 '오늘은 여기까지만 쓸래요'와 '나만 볼래요/같이 봐도 괜찮아요' 추가 (웹 프롬프트 Wmx9vjmst)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -239,9 +260,11 @@
   var FEEL=[['😊','좋아요'],['😐','보통이에요'],['😞','싫어요']];
   var TALK=[['💬','이야기하고 싶어요'],['🙅','이야기를 원하지 않아요']];
   var WANT=[['✏️','쓰고 싶어요'],['🙅','쓰고 싶지 않아요']];
+  var SHARE=[['🔒','나만 볼래요'],['🤝','같이 봐도 괜찮아요']];
+  var peek=false;
   var NOWHY=[['😴','피곤해요'],['🌧️','기분이 안 좋아요'],['🤒','몸이 아파요'],['😶','쓸 이야기가 없어요'],['⏰','나중에 쓸래요'],['🙅','그냥 쓰기 싫어요']];
   var key='kyunghee-diary-'+(function(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}})();
-  var st={weather:'',mood:'',acts:[],custom:[],feel:{},note:{},again:[],againText:'',talk:'',talkText:'',want:'',noWhy:[],noWhyText:''};
+  var st={weather:'',mood:'',acts:[],custom:[],feel:{},note:{},again:[],againText:'',talk:'',talkText:'',want:'',noWhy:[],noWhyText:'',stop:false,share:''};
   try{var raw=localStorage.getItem(key); if(raw){var o=JSON.parse(raw); for(var k in st){ if(o&&o[k]!==undefined) st[k]=o[k]; }}}catch(e){}
   function save(){try{localStorage.setItem(key,JSON.stringify(st));}catch(e){}}
   function $(id){return document.getElementById(id);}
@@ -278,7 +301,9 @@
     fill($('dy-want'),WANT.map(function(w){return pick(w[0],w[1],st.want===w[1],function(){st.want=st.want===w[1]?'':w[1];});}));
     fill($('dy-nowhy'),NOWHY.map(function(w){return pick(w[0],w[1],st.noWhy.indexOf(w[1])>=0,function(){toggle(st.noWhy,w[1]);});}));
     $('dy-rest').hidden=st.want!=='쓰고 싶지 않아요';
-    $('dy-steps').hidden=st.want==='쓰고 싶지 않아요';
+    $('dy-steps').hidden=st.want==='쓰고 싶지 않아요'||st.stop;
+    $('dy-stopped').hidden=!st.stop||st.want==='쓰고 싶지 않아요';
+    fill($('dy-share'),SHARE.map(function(w){return pick(w[0],w[1],st.share===w[1],function(){st.share=st.share===w[1]?'':w[1];peek=false;});}));
     summary();
   }
   function lines(){
@@ -287,6 +312,7 @@
       L.push('오늘은 일기를 쓰고 싶지 않아요.');
       var w=st.noWhy.slice(); if(st.noWhyText)w.push(st.noWhyText);
       if(w.length)L.push('쓰고 싶지 않은 이유: '+w.join(', ')+'.');
+      if(st.share)L.push(st.share==='나만 볼래요'?'오늘 일기는 나만 볼래요.':'오늘 일기는 같이 봐도 괜찮아요.');
       return L;
     }
     if(st.want)L.push('오늘은 일기를 쓰고 싶어요.');
@@ -298,9 +324,15 @@
     if(a.length)L.push('다음에 또 하고 싶은 일은 '+a.join(', ')+'이에요.');else if(st.again.indexOf('없어요')>=0)L.push('다음에 또 하고 싶은 일은 아직 없어요.');
     if(st.talk==='이야기하고 싶어요')L.push(st.talkText?'하고 싶은 이야기: '+st.talkText:'이야기하고 싶어요.');
     else if(st.talk)L.push('오늘은 이야기를 원하지 않아요.');
+    if(st.stop)L.push('오늘은 여기까지만 쓸래요.');
+    if(st.share)L.push(st.share==='나만 볼래요'?'오늘 일기는 나만 볼래요.':'오늘 일기는 같이 봐도 괜찮아요.');
     return L;
   }
   function summary(){var b=$('dy-summary'),L=lines();b.textContent='';
+    var lk=$('dy-lock'),only=st.share==='나만 볼래요';lk.hidden=!st.share;
+    $('dy-lock-badge').textContent=only?'🔒 나만 볼래요':'🤝 같이 봐도 괜찮아요';
+    $('dy-peek').hidden=!only;$('dy-peek').textContent=peek?'🙈 내 일기 가리기':'👁 내 일기 보기';
+    if(only&&!peek){var q=document.createElement('p');q.className='dy-empty';q.textContent='🔒 나만 보는 일기예요. 👁 내 일기 보기를 누르면 보여요.';b.appendChild(q);return;}
     if(!L.length){var p=document.createElement('p');p.className='dy-empty';p.textContent='위에서 그림을 누르면 여기에 오늘의 일기가 써져요.';b.appendChild(p);return;}
     L.forEach(function(t){var p=document.createElement('p');p.textContent=t;b.appendChild(p);});}
   function init(){
@@ -312,6 +344,11 @@
     var nw=$('dy-nowhy-input');nw.value=st.noWhyText;nw.addEventListener('input',function(){st.noWhyText=nw.value.trim();save();summary();});
     var tt=$('dy-talk-text');tt.value=st.talkText;tt.addEventListener('input',function(){st.talkText=tt.value.trim();save();summary();});
     Array.prototype.forEach.call(document.querySelectorAll('#diary [data-say]'),function(b){b.setAttribute('aria-label','소리로 듣기');b.addEventListener('click',function(){say(b.getAttribute('data-say'));});});
+    Array.prototype.forEach.call(document.querySelectorAll('#dy-steps .dy-step'),function(stp){var sb=document.createElement('button');sb.type='button';sb.className='dy-stopbtn';
+      sb.innerHTML='<span aria-hidden="true">✋</span>오늘은 여기까지만 쓸래요';
+      sb.addEventListener('click',function(){st.stop=true;save();render();say('좋아요. 오늘은 여기까지만 써요.');try{$('dy-stopped').scrollIntoView({block:'center'});}catch(e){}});stp.appendChild(sb);});
+    $('dy-resume').addEventListener('click',function(){st.stop=false;save();render();say('다시 이어 써요.');});
+    $('dy-peek').addEventListener('click',function(){peek=!peek;summary();});
     $('dy-say-all').addEventListener('click',function(){var L=lines();say(L.length?'오늘의 일기. '+L.join(' '):'아직 쓴 일기가 없어요.');});
     render();
   }
