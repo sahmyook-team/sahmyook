@@ -529,3 +529,4 @@
 [approval] Amxcsyqzq | 2026-12-07 14:01 | 시작 | 결재 파일 1건 발견
 [approval] Amxcsyqzq | 2026-12-07 14:02 | 준비 | 검토 도구 준비 완료
 [approval] Amxcsyqzq | 2026-12-07 14:02 | 검토 | 1/1건 검토 중
+[approval] Amxcsyqzq | 2026-12-07 14:02 | 보고서 | 보고서 작성 완료 https://docs.google.com/document/d/1iFV-U3MCxxtKrLpsILrtFJLZyxl4YF7yxwXj7s0WBhc/edit
