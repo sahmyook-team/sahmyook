@@ -60,8 +60,10 @@
     const who = $('#login-who'), msg = $('#login-msg');
     let chosen = null;
     let setup = false; // 처음: 내 PIN 정하기
-    const digits = (el) => el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, '').slice(0, 4); });
-    [pin, pin2, $('#change-old'), $('#change-new'), $('#change-new2')].forEach((el) => el && digits(el));
+    const digits = (el, n = 4) => el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, '').slice(0, n); });
+    [pin, pin2, $('#change-old'), $('#change-new'), $('#change-new2'), $('#reset-new'), $('#reset-new2')].forEach((el) => el && digits(el));
+    const forgotOpen = $('#forgot-open'), forgot = $('#pin-forgot');
+    if ($('#reset-code')) digits($('#reset-code'), 6);
 
     const mode = (isSetup) => {
       setup = isSetup;
@@ -69,6 +71,8 @@
       pin2.required = isSetup;
       pin.placeholder = isSetup ? '새 PIN' : '••••';
       btn.textContent = isSetup ? 'PIN 정하고 로그인' : '로그인';
+      if (forgotOpen) forgotOpen.hidden = isSetup || notReady();
+      if (forgot) forgot.hidden = true;
       if (notReady()) { who.textContent = `${chosen.name}님, 로그인은 준비가 끝나면 바로 쓸 수 있습니다.`; return; }
       who.textContent = isSetup
         ? `${chosen.name}님은 처음이시네요. 앞으로 쓸 PIN 4자리를 정해서 두 번 넣어 주세요. (1111, 1234처럼 쉬운 숫자는 안 돼요)`
@@ -119,6 +123,45 @@
       }
     });
 
+    // PIN을 잊었어요 → 초기화 요청 · 초기화 코드로 새 PIN 정하기
+    if (forgot) {
+      const fmsg = $('#reset-msg'), rbtn = $('#reset-submit'), reqBtn = $('#forgot-request');
+      forgotOpen.addEventListener('click', () => {
+        if (!chosen) return;
+        $('#forgot-who').textContent = `${chosen.name}님의 PIN을 다시 정합니다. 초기화 코드를 이미 받았다면 3번부터 하면 됩니다.`;
+        fmsg.textContent = '';
+        $('#reset-form').reset();
+        forgot.hidden = false;
+        forgot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('#reset-code').focus({ preventScroll: true });
+      });
+      reqBtn.addEventListener('click', async () => {
+        if (!chosen) return;
+        reqBtn.disabled = true;
+        fmsg.textContent = '요청을 보내는 중…';
+        try {
+          const r = await api('/api/pin/forgot', { method: 'POST', body: { name: chosen.name } });
+          fmsg.textContent = `요청을 보냈습니다. ${r.admin}님에게 6자리 초기화 코드를 받아 아래에 넣어 주세요.`;
+        } catch (err) { fmsg.textContent = err.message; }
+        reqBtn.disabled = false;
+      });
+      $('#reset-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!chosen) return;
+        const code = $('#reset-code').value, n1 = $('#reset-new').value, n2 = $('#reset-new2').value;
+        if (!/^\d{6}$/.test(code)) { fmsg.textContent = '초기화 코드는 숫자 6자리입니다.'; return; }
+        if (!/^\d{4}$/.test(n1)) { fmsg.textContent = '새 PIN은 숫자 4자리입니다.'; return; }
+        if (n1 !== n2) { fmsg.textContent = '두 번 넣은 새 PIN이 서로 다릅니다.'; return; }
+        rbtn.disabled = true;
+        fmsg.textContent = '새 PIN을 저장하는 중…';
+        try {
+          const r = await api('/api/pin/reset', { method: 'POST', body: { name: chosen.name, code, pin: n1, pin2: n2 } });
+          fmsg.textContent = `${r.name}님, 새 PIN을 정했습니다. 내 페이지로 이동합니다.`;
+          location.href = `/people/${r.slug}`;
+        } catch (err) { fmsg.textContent = err.message; rbtn.disabled = false; }
+      });
+    }
+
     const change = $('#change-form');
     if (change) change.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -157,6 +200,48 @@
       h('p', { class: 'term-note' }, `가입은 ${me.admin}님 페이지에서만 할 수 있습니다. 이름과 페이지 주소(영문)를 넣으면 sahm.txt에 [member] 한 줄이 저장되고, 그 사람의 페이지와 로그인이 바로 생깁니다.`),
       h('div', { class: 'join-form' }, name, slug, btn),
       msg);
+  }
+
+  // ── PIN 초기화 (관리자 페이지에서만) ─────────────────────────────────
+  function pinResetBox() {
+    const list = h('ul', { class: 'pin-reset-list', 'aria-label': '사람별 PIN 상태' });
+    const msg = h('p', { class: 'term-status', role: 'status' });
+    async function load() {
+      try {
+        const { people } = await api('/api/pin/resets');
+        people.sort((a, b) => (b.requested ? 1 : 0) - (a.requested ? 1 : 0));
+        list.textContent = '';
+        for (const p of people) {
+          const state = p.codeUntil ? `코드 발급됨 · ${p.codeUntil}까지`
+            : p.requested ? `🔔 초기화 요청 · ${p.requested}`
+            : p.hasPin ? `PIN 있음${p.pinAt ? ` · ${p.pinAt}` : ''}` : 'PIN 아직 없음 (처음 로그인 때 직접 정함)';
+          const out = h('span', { class: 'pin-reset-out' });
+          const btn = h('button', { type: 'button', class: 'btn ghost' }, p.codeUntil ? '코드 다시 만들기' : '초기화 코드 만들기');
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            msg.classList.remove('bad');
+            msg.textContent = `${p.name}님의 초기화 코드를 만드는 중…`;
+            try {
+              const r = await api('/api/pin/reset-code', { method: 'POST', body: { name: p.name } });
+              out.textContent = '';
+              out.append(h('b', { class: 'pin-reset-code' }, r.code), ` ${r.until}까지`);
+              msg.textContent = `${r.name}님에게 코드 ${r.code}를 전화나 직접 알려 주세요. 로그인 페이지 [PIN을 잊었어요]에서 이 코드로 새 PIN을 정합니다. 이 코드는 다시 볼 수 없어요.`;
+            } catch (e) { msg.textContent = e.message; msg.classList.add('bad'); }
+            btn.disabled = false;
+          });
+          list.append(h('li', { class: `pin-reset-row${p.requested ? ' asked' : ''}` },
+            h('span', {}, h('b', {}, p.name), h('small', {}, ` ${state}`)),
+            out,
+            p.hasPin ? btn : null));
+        }
+      } catch (e) { msg.textContent = e.message; msg.classList.add('bad'); }
+    }
+    load();
+    return h('section', { class: 'wrap term join', 'aria-labelledby': 'pinreset-title' },
+      h('h2', { id: 'pinreset-title' }, 'PIN 재설정 (잊은 사람)'),
+      h('p', { class: 'term-note' }, 'PIN을 잊은 사람이 로그인 페이지에서 [초기화 요청 보내기]를 누르면 여기에 🔔 표시가 생깁니다. [초기화 코드 만들기]로 6자리 코드를 만들어 본인에게 직접 알려 주세요. 본인이 그 코드로 새 PIN을 정하기 전까지는 예전 PIN도 그대로 쓸 수 있습니다.'),
+      h('p', {}, h('button', { type: 'button', class: 'btn ghost', onclick: () => { msg.textContent = ''; load(); } }, '새로고침')),
+      list, msg);
   }
 
   // ── 사람 메뉴에 새로 가입한 사람 추가 ────────────────────────────────
@@ -211,7 +296,7 @@
     );
     if (!ready) box.querySelector('.term-note').after(readyNote());
     main.append(box);
-    if (!isShared && me.isAdmin && me.slug === slug) main.append(signupBox());
+    if (!isShared && me.isAdmin && me.slug === slug) main.append(signupBox(), pinResetBox());
 
     const say = (t, bad) => { status.textContent = t; status.classList.toggle('bad', !!bad); };
     const nextRun = () => { // 예약 실행 시각(매시 14분)을 한국시간으로 표시

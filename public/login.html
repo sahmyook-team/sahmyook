@@ -70,10 +70,28 @@
           <input id="login-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" aria-label="4자리 PIN" disabled required>
           <input id="login-pin2" name="pin2" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="한 번 더" aria-label="PIN 한 번 더" hidden>
           <button class="btn primary" type="submit" id="login-submit" disabled>로그인</button>
+          <button class="login-forgot" type="button" id="forgot-open" hidden>PIN을 잊었어요</button>
           <p class="login-msg" id="login-msg" role="status" aria-live="polite"></p>
         </form>
       </li>
     </ol>
+    <section class="login-change" id="pin-forgot" hidden aria-labelledby="pin-forgot-title">
+      <h2 id="pin-forgot-title">PIN 재설정</h2>
+      <p class="login-who" id="forgot-who"></p>
+      <ol class="forgot-steps">
+        <li><b>[초기화 요청 보내기]</b>를 누르면 관리자(전경철) 페이지에 요청이 표시됩니다.</li>
+        <li>관리자에게 <b>6자리 초기화 코드</b>를 받습니다. (전화나 직접 — 코드는 24시간 동안 쓸 수 있어요)</li>
+        <li>아래에 코드와 새 PIN을 두 번 넣으면 새 PIN으로 바로 로그인됩니다.</li>
+      </ol>
+      <p><button class="btn ghost" type="button" id="forgot-request">초기화 요청 보내기</button></p>
+      <form id="reset-form" class="login-form" autocomplete="off">
+        <input id="reset-code" class="reset-code" type="text" inputmode="numeric" maxlength="6" placeholder="초기화 코드 6자리" aria-label="초기화 코드 6자리" required>
+        <input id="reset-new" type="password" inputmode="numeric" maxlength="4" placeholder="새 PIN" aria-label="새 PIN" required>
+        <input id="reset-new2" type="password" inputmode="numeric" maxlength="4" placeholder="새 PIN 한 번 더" aria-label="새 PIN 한 번 더" required>
+        <button class="btn primary" type="submit" id="reset-submit">새 PIN 정하고 로그인</button>
+        <p class="login-msg" id="reset-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
     <section class="login-change" id="pin-change" hidden aria-labelledby="pin-change-title">
       <h2 id="pin-change-title">PIN 바꾸기</h2>
       <form id="change-form" class="login-form" autocomplete="off">
@@ -84,13 +102,13 @@
         <p class="login-msg" id="change-msg" role="status" aria-live="polite"></p>
       </form>
     </section>
-    <p class="login-help">처음 로그인할 때 정한 PIN으로 다음부터 로그인합니다. PIN을 잊었으면 관리자(전경철)에게 초기화를 부탁해 주세요. PIN을 5번 틀리면 15분 동안 로그인할 수 없습니다.</p>
+    <p class="login-help">처음 로그인할 때 정한 PIN으로 다음부터 로그인합니다. PIN을 잊었으면 이름을 고른 뒤 <b>[PIN을 잊었어요]</b>를 눌러 관리자(전경철)에게 받은 초기화 코드로 새 PIN을 정하세요. PIN을 5번 틀리면 15분 동안 로그인할 수 없습니다.</p>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span>v5.7 · 2026-12-03 메인페이지 슬라이드 카드를 ‘돌봄과 인공지능 설문지’(PDF 열기·다운로드) 카드로 바꿈 (sahm_all 요청 60)</span>
+    <span>v5.8 · 2026-12-08 PIN을 잊은 사람을 위한 PIN 재설정(관리자 초기화 코드) 추가</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>

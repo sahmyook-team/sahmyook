@@ -190,14 +190,15 @@ async function readPins(fresh = false) {
   return pinCache;
 }
 
-async function savePin(name, hash, { onlyIfEmpty }) {
+// pins.json 고치기: change(data) 가 새 객체를 돌려주면 저장, null 이면 저장 안 함 (겹치면 최신본으로 다시 시도)
+async function writePins(change, message) {
   const mode = storageMode();
   if (mode === 'none') throw Object.assign(new Error('저장소 연결(GITHUB_TOKEN)이 아직 설정되지 않아 PIN을 저장할 수 없습니다. 관리자에게 알려 주세요.'), { code: 503 });
   if (!SECRET_OK) throw Object.assign(new Error('SESSION_SECRET 이 설정되지 않아 PIN을 저장할 수 없습니다. 관리자에게 알려 주세요.'), { code: 503 });
   for (let attempt = 0; attempt < 3; attempt++) {
     const { data, sha } = await readPins(true);
-    if (onlyIfEmpty && data[name]) throw Object.assign(new Error(`${name}님의 PIN은 이미 정해져 있습니다. 로그인해 주세요.`), { code: 409 });
-    const next = { ...data, [name]: { h: hash, at: kst() } };
+    const next = change({ ...data });
+    if (!next) return;
     const text = JSON.stringify(next, null, 2) + '\n';
     if (mode === 'local') {
       fs.mkdirSync(path.dirname(LOCAL_PINS), { recursive: true });
@@ -207,13 +208,27 @@ async function savePin(name, hash, { onlyIfEmpty }) {
     const r = await gh('pins.json', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: `set PIN: ${bySlugName(name)}`, content: Buffer.from(text).toString('base64'), ...(sha ? { sha } : {}), branch: BRANCH }),
+      body: JSON.stringify({ message, content: Buffer.from(text).toString('base64'), ...(sha ? { sha } : {}), branch: BRANCH }),
     });
     if (r.ok) { pinCache.at = 0; return; }
     if (r.status !== 409 && r.status !== 422) throw new Error(`GitHub 저장 실패 (${r.status})`);
   }
   throw new Error('다른 저장과 겹쳐 저장하지 못했습니다. 잠시 뒤 다시 해 주세요.');
 }
+async function savePin(name, hash, { onlyIfEmpty }) { // 새 PIN 저장 — 초기화 요청·코드도 함께 지워짐
+  await writePins((data) => {
+    if (onlyIfEmpty && data[name]) throw Object.assign(new Error(`${name}님의 PIN은 이미 정해져 있습니다. 로그인해 주세요.`), { code: 409 });
+    return { ...data, [name]: { h: hash, at: kst() } };
+  }, `set PIN: ${bySlugName(name)}`);
+}
+
+// ── PIN 초기화 (PIN을 잊은 사람) ────────────────────────────────────────
+// 1) 로그인 페이지 [PIN을 잊었어요] → [초기화 요청 보내기]: pins.json 에 requested(시각)만 표시
+// 2) 관리자 페이지 [초기화 코드 만들기]: 6자리 코드(24시간)를 만들어 HMAC 값만 저장, 코드는 관리자 화면에 한 번만 보임
+// 3) 본인이 로그인 페이지에서 코드 + 새 PIN 두 번 → 새 PIN 저장·로그인. 코드를 쓰기 전까지 예전 PIN도 그대로 됨
+const RESET_TTL = 24 * 3600e3;
+const resetHash = (name, code) => crypto.createHmac('sha256', SECRET).update(`reset:${name}:${code}`).digest('hex');
+const kstAt = (ms) => kst(new Date(ms));
 const bySlugName = (name) => (byNameFn(name) ? byNameFn(name).slug : 'unknown');
 const badPin = (pin) => !/^\d{4}$/.test(pin) ? 'PIN은 숫자 4자리입니다.'
   : /^(\d)\1{3}$/.test(pin) || '0123456789'.includes(pin) || '9876543210'.includes(pin) ? '1111, 1234처럼 쉬운 숫자는 쓸 수 없어요. 다른 4자리를 정해 주세요.' : null;
@@ -403,6 +418,76 @@ async function api(req, res, url) {
       if (String(pin) !== String(pin2)) return send(res, 400, { error: '두 번 넣은 새 PIN이 서로 다릅니다.' });
       await savePin(me, pinHash(me, String(pin)), { onlyIfEmpty: false });
       return send(res, 200, { ok: true });
+    }
+    if (url === '/api/pin/forgot' && req.method === 'POST') { // PIN을 잊음: 관리자에게 초기화 요청 표시
+      const { name } = await readBody(req);
+      await readSahm();
+      if (!byNameFn(name)) return send(res, 400, { error: '이름을 목록에서 골라 주세요.' });
+      const { data } = await readPins(true);
+      if (!data[name]) return send(res, 409, { error: '아직 PIN을 정하지 않았습니다. 사용할 PIN을 먼저 정해 주세요.', needSetup: true });
+      const asked = data[name].requested;
+      if (!asked || Date.now() - asked > 6 * 3600e3) { // 같은 사람 요청은 6시간에 한 번만 저장
+        await writePins((d) => (d[name] ? { ...d, [name]: { ...d[name], requested: Date.now() } } : null), `PIN reset request: ${bySlugName(name)}`);
+      }
+      return send(res, 200, { ok: true, admin: ADMIN });
+    }
+    if (url === '/api/pin/resets' && req.method === 'GET') { // 관리자: 사람별 PIN·초기화 상태
+      if (!me) return send(res, 401, { error: '먼저 로그인해 주세요.' });
+      if (me !== ADMIN) return send(res, 403, { error: `PIN 초기화는 ${ADMIN}님만 할 수 있습니다.` });
+      await readSahm();
+      const { data } = await readPins(true);
+      const now = Date.now();
+      return send(res, 200, {
+        people: allPeople().map((p) => {
+          const e = data[p.name];
+          return {
+            name: p.name, slug: p.slug, hasPin: !!e, pinAt: e ? e.at : null,
+            requested: e && e.requested && now - e.requested < 7 * 864e5 ? kstAt(e.requested) : null,
+            codeUntil: e && e.reset && e.reset.exp > now ? kstAt(e.reset.exp) : null,
+          };
+        }),
+      });
+    }
+    if (url === '/api/pin/reset-code' && req.method === 'POST') { // 관리자: 6자리 초기화 코드 만들기
+      if (!me) return send(res, 401, { error: '먼저 로그인해 주세요.' });
+      if (me !== ADMIN) return send(res, 403, { error: `PIN 초기화는 ${ADMIN}님만 할 수 있습니다.` });
+      const { name } = await readBody(req);
+      await readSahm();
+      if (!byNameFn(name)) return send(res, 400, { error: '없는 이름입니다.' });
+      const code = String(crypto.randomInt(0, 1e6)).padStart(6, '0');
+      const exp = Date.now() + RESET_TTL;
+      await writePins((d) => {
+        if (!d[name]) throw Object.assign(new Error(`${name}님은 아직 PIN을 정하지 않았습니다. 로그인 페이지에서 바로 처음 PIN을 정하면 됩니다.`), { code: 409 });
+        const { requested, ...rest } = d[name];
+        return { ...d, [name]: { ...rest, reset: { h: resetHash(name, code), exp, by: me } } };
+      }, `PIN reset code: ${bySlugName(name)}`);
+      failures.delete(`reset:${name}`);
+      return send(res, 200, { name, code, until: kstAt(exp) });
+    }
+    if (url === '/api/pin/reset' && req.method === 'POST') { // 본인: 초기화 코드 + 새 PIN → 저장하고 로그인
+      const { name, code, pin, pin2 } = await readBody(req);
+      await readSahm();
+      if (!byNameFn(name)) return send(res, 400, { error: '이름을 목록에서 골라 주세요.' });
+      const key = `reset:${name}`;
+      if (tooMany(key)) return send(res, 429, { error: '초기화 코드를 여러 번 틀렸습니다. 15분 뒤에 다시 해 주세요.' });
+      const { data } = await readPins(true);
+      const r = data[name] && data[name].reset;
+      if (!r || r.exp < Date.now()) return send(res, 400, { error: `쓸 수 있는 초기화 코드가 없습니다. ${ADMIN}님에게 새 코드를 받아 주세요. (코드는 만든 뒤 24시간 동안만 쓸 수 있어요)` });
+      if (!/^\d{6}$/.test(String(code)) || !sameHash(resetHash(name, String(code)), r.h)) {
+        noteFailure(key);
+        return send(res, 401, { error: '초기화 코드가 맞지 않습니다.' });
+      }
+      const why = badPin(String(pin || ''));
+      if (why) return send(res, 400, { error: why });
+      if (String(pin) !== String(pin2)) return send(res, 400, { error: '두 번 넣은 새 PIN이 서로 다릅니다.' });
+      await writePins((d) => {
+        const cur = d[name] && d[name].reset;
+        if (!cur || cur.h !== r.h) throw Object.assign(new Error('그 사이 초기화 코드가 바뀌었습니다. 새 코드를 받아 주세요.'), { code: 409 });
+        return { ...d, [name]: { h: pinHash(name, String(pin)), at: kst() } };
+      }, `reset PIN: ${bySlugName(name)}`);
+      failures.delete(key);
+      failures.delete(name);
+      return send(res, 200, { name, slug: byNameFn(name).slug }, { 'Set-Cookie': cookie(req, makeSession(name), 30 * 86400) });
     }
     if (url === '/api/logout' && req.method === 'POST') {
       return send(res, 200, { ok: true }, { 'Set-Cookie': cookie(req, '', 0) });

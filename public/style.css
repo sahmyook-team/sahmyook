@@ -284,6 +284,18 @@ a.person:hover{border-color:var(--care);transform:translateY(-2px)}
 .login-change{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:20px}
 .login-change h2{margin:0 0 14px;font-size:1.05rem}
 .login-change input{font-size:1.1rem;letter-spacing:.2em;width:9em}
+/* v5.8 PIN 재설정 */
+.login-forgot{font:inherit;font-size:.95rem;background:none;border:0;padding:6px 2px;color:var(--ai);text-decoration:underline;cursor:pointer}
+.forgot-steps{margin:12px 0;padding-left:1.3em;color:var(--muted);display:grid;gap:4px}
+.login-change .reset-code{width:10em;letter-spacing:.15em}
+.login-change input::placeholder{letter-spacing:normal;font-size:.95rem}
+.pin-reset-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.pin-reset-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pin-reset-row.asked{border:2px solid var(--care);background:var(--care-soft)}
+.pin-reset-row small{color:var(--muted)}
+.pin-reset-row .btn{padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.pin-reset-out{margin-left:auto;color:var(--muted)}
+.pin-reset-code{font-size:1.4rem;letter-spacing:.2em;color:var(--ai)}
 .join-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .join-form .join-input{flex:1 1 200px;width:auto}
 .join-form .btn{border:0;font:inherit;font-weight:700;cursor:pointer}
