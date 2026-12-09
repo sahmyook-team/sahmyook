@@ -71,6 +71,24 @@ section.wrap.today-box{padding:16px 18px}
 .today-box .tb-sub{color:var(--muted);font-size:.9rem}
 @media (max-width:1080px){.today-box{margin-left:16px;margin-right:16px}}
 .today-box .tb-tip{flex:1 1 100%;margin:0;color:var(--fg);font-size:.95rem}
+/* 내 페이지 전용: 일주일 하루일과 미리 보기 (웹 프롬프트 Wmxgcfwdx) */
+.wk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 14px}
+.wk-day{font:inherit;cursor:pointer;min-width:0;border:2px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.25}
+.wk-day b{font-size:1.15rem}
+.wk-day span{font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wk-day small{font-size:.72rem;color:var(--muted);word-break:keep-all;text-align:center}
+.wk-day[aria-selected="true"]{background:var(--ai);border-color:var(--ai);color:var(--on-accent)}
+.wk-day[aria-selected="true"] small{color:inherit}
+.wk-day.is-weekend b{color:var(--care)}
+.wk-day[aria-selected="true"].is-weekend b{color:inherit}
+.wk-day:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.wk-pick{margin:10px 0;padding:10px 14px;border:2px dashed var(--ai);border-radius:14px}
+.wk-pick[hidden]{display:none}
+.wk-pick p{margin:.15em 0}
+.wk-nav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.wk-nav button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px}
+.wk-nav button:disabled{opacity:.4;cursor:default}
+@media (max-width:480px){.wk-days{gap:4px}.wk-day{padding:6px 0;border-radius:10px}.wk-day b{font-size:1rem}.wk-day small{font-size:.65rem}.wk-day span{font-size:.7rem;letter-spacing:-.03em}}
 </style>
 </head>
 <body>
@@ -252,6 +270,102 @@ section.wrap.today-box{padding:16px 18px}
       else if(day<'2026-12-10')now.textContent='다가오는 목요일 일과입니다.';else now.textContent='지난 날의 일과표입니다.';
     })();
     </script>
+    <article class="sermon imp day-plan" id="week" aria-labelledby="week-title">
+      <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
+      <h2 id="week-title">유바람님의 일주일 하루일과 미리 보기</h2>
+      <p>오늘부터 7일 동안의 하루일과를 미리 볼 수 있어요. 아래에서 <b>날짜를 눌러</b> 그날의 일과를 보세요.</p>
+      <div class="wk-days" id="wk7-days" role="tablist" aria-label="날짜 고르기"></div>
+      <div id="wk7-panel" role="tabpanel" aria-live="polite">
+        <div class="day-head"><span class="day-date" id="wk7-date"></span><span class="imp-note" id="wk7-sum"></span></div>
+        <div class="wk-pick" id="wk7-pick" hidden></div>
+        <ol class="day-tl" id="wk7-list"></ol>
+        <p class="day-tip" id="wk7-tip"></p>
+      </div>
+      <div class="wk-nav"><button type="button" id="wk7-prev">◀ 전날</button><button type="button" id="wk7-next">다음날 ▶</button></div>
+      <p class="imp-note">평일(월~금)은 내 집에서 일하러 다니는 날, 금요일 수영 뒤부터 주말은 본가에서 가족과 지내는 날로 정리했습니다. 시각은 학습일지에 기록된 순서를 바탕으로 정한 <b>예정 시각</b>이며, 주말은 시간별 기록이 적어 대략의 시각입니다. 금요일 병원 진료는 진료가 잡힌 날만 갑니다. 위 ‘하고 싶은 일과 고르기’·‘먹고 싶은 음식 고르기’에서 고른 것은 그 날짜에 ⭐·🍽️ 로 함께 보입니다(이 기기의 브라우저에만 저장). 순서가 바뀌면 힘들어할 수 있으니 바뀌는 날에는 미리 알려 주세요. 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxgcfwdx)</p>
+    </article>
+    <script>
+    /* 내 페이지 전용: 일주일 하루일과 미리 보기 (웹 프롬프트 Wmxgcfwdx) */
+    (function(){
+      var A=['08:00','🌅','일어나서 아침 먹기','내 집에서 토스트·누룽지·계란 요리 같은 아침을 먹고, TV로 YTN 뉴스를 봅니다.'];
+      var R=['10:00','🪥','씻고 나갈 준비하기','스스로 양치·세수를 하고 옷을 갈아입습니다. 추우니 외투·장갑을 챙겨요.'];
+      var B=['11:00','🏦','은행 · 우체국 가기','하나은행과 송파우체국에서 1천 원씩 입금하고 통장을 정리합니다.'];
+      var G=['12:00','🍙','점심으로 김밥 2줄 먹기','늘 가는 김밥집에서 “김밥 2줄 주세요” 하고 주문해 먹습니다.'];
+      var U=['12:40','🚌','버스 타고 출근하기','버스를 타고 일터(동서울자립생활일자리센터)로 갑니다.'];
+      var W=['13:00','💼','일하기','사무실에서 일합니다.'];
+      var O=['16:00','🪪','퇴근하기','퇴근 카드를 찍고 일터를 나섭니다.'];
+      var K=['16:30','🍪','곰두리체육센터에 도착해서 간식 먹기','과자와 두유를 먹고 「우산 셋이 나란히」를 부르며 수영을 기다립니다.'];
+      var S=['17:00','🏊','수영하기','곰두리체육센터에서 수영합니다. 오후 5시 이후 수영 시간은 꼭 지켜요.'];
+      var H=['18:30','🏠','내 집으로 돌아오기','수영을 마치고 내 집으로 돌아옵니다.'];
+      var E=['19:00','🍚','저녁 먹기','내 집에서 저녁을 먹습니다.'];
+      var C=['20:00','💻','컴퓨터 하고 TV 보기','컴퓨터로 좋아하는 것을 검색하거나 TV를 보며 쉽니다.'];
+      var Y=['21:30','🛁','씻기','씻고 잘 준비를 합니다.'];
+      var P=['22:00','💊','약 먹고 잠자리에 들기','스스로 “약 먹어요” 하고 약을 챙겨 먹은 뒤 “잘 자요” 인사를 하고 잡니다.'];
+      var WEEK=[A,R,B,G,U,W,O,K,S,H,E,C,Y,P];
+      var DAYS={
+        1:{t:'내 집으로 돌아오는 날',s:'주말을 본가에서 보내고 내 집으로 돌아와 한 주를 시작해요.',
+           l:[['08:00','🌅','본가에서 일어나 아침 먹기','본가에서 아침을 먹고 나설 준비를 합니다. “오늘 숙소 가요” 하고 먼저 말하기도 해요.'],R,B,G,U,W,O,K,S,H,E,C,Y,P],
+           tip:'주말 뒤라 기분이 달라져 있을 수 있어요. 반갑게 인사하고 오늘 순서를 먼저 알려 주세요.'},
+        2:{t:'평일',s:'익숙한 평일 순서대로 지내는 날이에요.',l:WEEK,tip:'순서가 그대로 지켜질 때 가장 편안해해요.'},
+        3:{t:'평일',s:'익숙한 평일 순서대로 지내는 날이에요.',l:WEEK,tip:'다이소처럼 들르고 싶은 곳이 있으면 은행·우체국 길에 함께 넣어 미리 알려 주세요.'},
+        4:{t:'평일',s:'평일 순서대로 지내며, 내일 본가에 가는 것을 기다리는 날이에요.',l:WEEK,
+           tip:'“금요일 집에 가요?” 하고 여러 번 물을 수 있어요. “네, 금요일에 집에 가요” 하고 늘 같은 말로 답해 주세요.'},
+        5:{t:'본가 가는 날',s:'평일 순서를 마치고 수영 뒤 본가로 가는 날이에요.',
+           l:[A,['09:30','🏥','병원 가기 (진료가 있는 날만)','정기 진료가 잡힌 금요일에는 오전에 사과나무 병원에 다녀옵니다. 매주 가는 것은 아니에요.'],B,G,U,W,O,K,S,
+              ['18:30','🚗','본가로 가기','수영을 마치고 본가(부모님 집)로 갑니다.'],['19:00','🍚','본가에서 저녁 먹기','부모님과 함께 저녁을 먹습니다.'],['20:00','📺','본가에서 TV 보며 쉬기','TV를 보거나 컴퓨터를 하며 쉽니다.'],['22:00','💊','약 먹고 잠자리에 들기','본가에서도 10시에 약을 챙겨 먹고 잡니다.']],
+           tip:'병원에 가는 금요일은 전날부터 “내일 병원 가고, 집에도 가요” 하고 미리 알려 주세요.'},
+        6:{t:'본가 · 쉬는 날',s:'본가에서 부모님과 지내는 쉬는 날이에요. 출근과 수영은 없어요.',
+           l:[['08:00','🌅','본가에서 일어나 아침 먹기','아침을 먹고 TV로 뉴스를 봅니다.'],['10:00','🗣️','아버님과 질문 주고받기','아버님과 늘 하는 질문과 대답을 순서대로 주고받습니다.'],['12:00','🍚','가족과 점심 먹기','가족과 함께 점심을 먹습니다.'],['15:00','🛁','목욕하고 쉬기','목욕을 하고 집에서 쉽니다.'],['19:00','🍚','저녁 먹기','가족과 저녁을 먹습니다.'],['20:00','💻','컴퓨터 하고 TV 보기','컴퓨터로 검색하거나 TV를 봅니다.'],['22:00','💊','약 먹고 잠자리에 들기','10시에 약을 챙겨 먹고 잡니다.']],
+           tip:'아버님과의 질문 순서는 틀리지 않게, 늘 하던 대답 그대로 해 주는 것이 중요해요.'},
+        0:{t:'본가 · 나들이 날',s:'본가에서 아버님과 나들이를 하고 다음 주를 준비하는 날이에요.',
+           l:[['08:00','🌅','본가에서 일어나 아침 먹기','일찍 일어나 아버님과 하루를 시작합니다.'],['10:00','🗣️','아버님과 질문 주고받기','늘 하는 질문과 대답을 순서대로 주고받습니다.'],['13:00','🛒','아버님과 나들이 가기','마트에 다녀오거나 아버님과 당구장에 가는 날이 있어요.'],['19:00','🍚','저녁 먹기','가족과 저녁을 먹습니다.'],['20:00','💻','컴퓨터 하고 TV 보기','컴퓨터로 검색하거나 TV를 봅니다.'],['21:30','🗓️','내일 순서 미리 듣기','“내일은 월요일, 일하러 가고 내 집에 가요” 하고 내일 순서를 들어요.'],['22:00','💊','약 먹고 잠자리에 들기','약을 챙겨 먹고 잡니다.']],
+           tip:'“내일은 월요일, 일하러 가고 내 집에 가요” 하고 다음 날 순서를 미리 알려 주세요.'}
+      };
+      var SH=['본가','집으로','평일','평일','평일','본가행','본가'],WD=['일','월','화','수','목','금','토'],MEAL={'08:00':'아침','12:00':'점심','19:00':'저녁'};
+      function say(t){var h=+t.slice(0,2),m=+t.slice(3);var ap=h<12?'오전':h===12?'낮':'오후';var hh=h>12?h-12:h;return ap+' '+hh+'시'+(m?' '+m+'분':'');}
+      function rd(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){return {};}}
+      var now=new Date(Date.now()+9*3600000),today=now.toISOString().slice(0,10),hm=now.toISOString().slice(11,16);
+      var base=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()),dates=[];
+      for(var i=0;i<7;i++){var d=new Date(base+i*86400000);dates.push({iso:d.toISOString().slice(0,10),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:d.getUTCDay()});}
+      var bar=document.getElementById('wk7-days'),list=document.getElementById('wk7-list'),cur=0,tabs=[];
+      if(!bar||!list)return;
+      dates.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='wk-day'+(x.w===0||x.w===6?' is-weekend':'');
+        b.setAttribute('role','tab');b.id='wk7-tab-'+i;b.setAttribute('aria-controls','wk7-panel');
+        b.innerHTML='<b>'+WD[x.w]+'</b><span>'+x.m+'/'+x.d+'</span><small>'+(i===0?'오늘':i===1?'내일':SH[x.w])+'</small>';
+        b.setAttribute('aria-label',x.m+'월 '+x.d+'일 '+WD[x.w]+'요일'+(i===0?' (오늘)':i===1?' (내일)':''));
+        b.addEventListener('click',function(){show(i);});
+        b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'&&i<6){show(i+1);tabs[i+1].focus();}if(e.key==='ArrowLeft'&&i>0){show(i-1);tabs[i-1].focus();}});
+        bar.appendChild(b);tabs.push(b);});
+      function show(i){cur=i;var x=dates[i],D=DAYS[x.w];
+        tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
+        document.getElementById('wk7-panel').setAttribute('aria-labelledby','wk7-tab-'+i);
+        document.getElementById('wk7-date').textContent='📅 '+x.m+'월 '+x.d+'일 '+WD[x.w]+'요일 · '+D.t+(i===0?' · 오늘':i===1?' · 내일':'');
+        document.getElementById('wk7-sum').textContent=D.s;
+        document.getElementById('wk7-tip').innerHTML='<b>'+WD[x.w]+'요일 도움말</b> — ';
+        document.getElementById('wk7-tip').appendChild(document.createTextNode(D.tip));
+        var food=rd('baram-food-plan')[x.iso]||{},wish=(rd('baram-wish-plan')[x.iso]||[]).filter(function(v){return v!=='모르겠어요'&&v!=='지금은 안 할래요';});
+        var pk=document.getElementById('wk7-pick');pk.innerHTML='';
+        if(wish.length){var p=document.createElement('p');p.textContent='⭐ 바람님이 고른 하고 싶은 일과: '+wish.join(', ');pk.appendChild(p);}
+        ['아침','점심','저녁'].forEach(function(m){if(food[m]){var p=document.createElement('p');p.textContent='🍽️ 고른 '+m+' 메뉴: '+food[m];pk.appendChild(p);}});
+        pk.hidden=!pk.childNodes.length;
+        list.innerHTML='';var nowLi=null;
+        D.l.forEach(function(r){var li=document.createElement('li');li.dataset.t=r[0];
+          var tm=document.createElement('time');tm.dateTime=x.iso+'T'+r[0]+'+09:00';tm.textContent=r[0];
+          var body=document.createElement('div');body.className='dt-body';
+          var b=document.createElement('b');var ic=document.createElement('span');ic.setAttribute('aria-hidden','true');ic.textContent=r[1];
+          b.appendChild(ic);b.appendChild(document.createTextNode(' '+say(r[0])+' '+r[2]));body.appendChild(b);
+          var m=MEAL[r[0]];if(m&&food[m]&&/먹기/.test(r[2])){var mm=document.createElement('span');mm.className='dt-menu';mm.textContent='🍽️ 고른 '+m+' 메뉴: '+food[m];body.appendChild(mm);}
+          var sp=document.createElement('span');sp.textContent=r[3];body.appendChild(sp);
+          li.appendChild(tm);li.appendChild(body);list.appendChild(li);
+          if(i===0&&r[0]<=hm)nowLi=li;});
+        if(nowLi)nowLi.classList.add('is-now');
+        document.getElementById('wk7-prev').disabled=i===0;document.getElementById('wk7-next').disabled=i===6;}
+      document.getElementById('wk7-prev').addEventListener('click',function(){if(cur>0)show(cur-1);});
+      document.getElementById('wk7-next').addEventListener('click',function(){if(cur<6)show(cur+1);});
+      window.addEventListener('baram-wish-plan',function(){show(cur);});window.addEventListener('baram-food-plan',function(){show(cur);});
+      show(0);
+    })();
+    </script>
     <article class="chat" aria-labelledby="wish-title">
       <p class="sermon-label">선택 칸</p>
       <h2 id="wish-title">바람님이 하고 싶은 일과 고르기</h2>
@@ -401,7 +515,7 @@ section.wrap.today-box{padding:16px 18px}
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 고른 하고 싶은 일과를 다음날 일과 선택란에 반영 (웹 프롬프트 Wmxgccfuc)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 일주일 하루일과 미리 보기 추가 (웹 프롬프트 Wmxgcfwdx)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
