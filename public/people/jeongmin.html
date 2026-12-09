@@ -39,6 +39,17 @@
 .day-tl .dt-done{margin-top:6px;font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:3px 10px}
 .day-tl .dt-done[aria-pressed="true"]{background:var(--care-soft);border-color:var(--care)}
 .day-tl .dt-done:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.day-tl .dt-ask{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.day-tl .dt-ask p{margin:0 0 6px;font-weight:700;color:var(--fg)}
+.day-tl .dt-ask .dt-row{display:flex;flex-wrap:wrap;gap:6px}
+.day-tl .dt-ask button{font:inherit;font-size:.92rem;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:5px 12px;word-break:keep-all}
+.day-tl .dt-ask button[aria-pressed="true"]{background:var(--care-soft);border-color:var(--care);font-weight:700}
+.day-tl .dt-ask button:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.day-tl .dt-alts{margin-top:8px}
+.day-tl .dt-alts[hidden]{display:none}
+.day-tl .dt-res{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
+.day-tl li.is-changed .dt-body>b{text-decoration:line-through;text-decoration-color:var(--muted)}
+.day-tl .dt-new{display:block;margin-top:4px;font-weight:800;color:var(--care)}
 .day-tip{margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--care);background:var(--bg2)}
 @media (max-width:480px){.day-tl li{grid-template-columns:1fr}}
 /* 내 페이지 전용: 맨 위 오늘의 날짜와 날씨 */
@@ -163,7 +174,7 @@ section.wrap.today-box{padding:16px 18px}
         <li data-t="22:00"><time datetime="2026-12-10T22:00+09:00">22:00</time><div class="dt-body"><b><span aria-hidden="true">💊</span> 오후 10시 약 먹고 잠자리에 들기</b><span>스스로 “약 먹어요” 하고 약을 챙겨 먹은 뒤 “잘 자요” 인사를 하고 잡니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 10시 약 먹고 잠자리에 들기 — 했어요">☐ 했어요</button></div></li>
       </ol>
       <p class="day-tip"><b>목요일 도움말</b> — 내일(금요일)은 수영 뒤 본가에 가는 날이라 “금요일 집에 가요?” 하고 여러 번 물을 수 있어요. 그럴 때는 “네, 금요일에 집에 가요” 하고 늘 같은 말로 답해 주세요. 순서가 바뀌면 힘들어하니, 바뀌는 일이 있으면 미리 알려 주세요.</p>
-      <p class="imp-note">시각은 학습일지에 기록된 평일 순서(아침 8시쯤, 은행 11시쯤, 4시 퇴근, 5시 이후 수영, 밤 10시 약)를 바탕으로 정한 예정 시각이며, 그날 상황에 따라 조금씩 달라질 수 있습니다. ‘했어요’ 표시는 <b>이 기기의 브라우저에만</b> 저장됩니다. 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxgauxro, Wmxgb03o6)</p>
+      <p class="imp-note">시각은 학습일지에 기록된 평일 순서(아침 8시쯤, 은행 11시쯤, 4시 퇴근, 5시 이후 수영, 밤 10시 약)를 바탕으로 정한 예정 시각이며, 그날 상황에 따라 조금씩 달라질 수 있습니다. ‘했어요’ 표시와 ‘할래요 / 다른 일로 바꿀래요’ 선택은 <b>이 기기의 브라우저에만</b> 저장됩니다. 순서가 바뀌면 힘들어할 수 있으니, 다른 일로 바꾸면 도와주는 분께 미리 알려 주세요. 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxgauxro, Wmxgb03o6, Wmxgbgbez)</p>
     </article>
     <script>
     (function(){
@@ -174,6 +185,48 @@ section.wrap.today-box{padding:16px 18px}
         function d(){var on=!!st[t];b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'☑':'☐')+' 했어요';}
         b.addEventListener('click',function(){if(st[t])delete st[t];else st[t]=1;try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}d();});d();});
       var k=new Date(Date.now()+9*3600000),day=k.toISOString().slice(0,10),hm=k.toISOString().slice(11,16),now=document.getElementById('dec10-now');
+      var ALT={'08:00':['누룽지 먹기','토스트 먹기','조금 더 자고 나서 먹기'],
+        '10:00':['샤워하기','좋아하는 옷 먼저 고르기','천천히 준비하기'],
+        '11:00':['우체국만 가기','은행만 가기','다른 날 가기'],
+        '12:00':['다른 김밥 고르기','다른 음식 먹기','집에서 먹기'],
+        '12:40':['조금 일찍 출발하기','도와주는 분과 같이 가기','노래 들으며 가기'],
+        '13:00':['쉬는 시간 먼저 갖기','다른 일 하기','담당 선생님과 이야기하기'],
+        '16:00':['조금 더 있다가 퇴근하기','인사하고 바로 나가기','도와주는 분 기다리기'],
+        '16:30':['다른 간식 먹기','노래 부르며 쉬기','간식 없이 쉬기'],
+        '17:00':['짧게 수영하기','오늘은 쉬고 다음에 수영하기','걷기 운동하기'],
+        '18:30':['버스 타고 오기','천천히 걸어서 오기','쉬었다가 오기'],
+        '19:00':['먹고 싶은 메뉴 고르기','조금 늦게 먹기','조금만 먹기'],
+        '20:00':['노래 듣기','동요 부르기','일찍 쉬기'],
+        '21:30':['샤워하기','세수·양치만 하기','조금 있다가 씻기'],
+        '22:00':['음악 듣고 약 먹고 자기','“잘 자요” 인사 먼저 하기','조금 더 쉬다가 약 먹고 자기']};
+      var CK='baram-dec10-choice',ch={};
+      try{ch=JSON.parse(localStorage.getItem(CK)||'{}')||{};}catch(e){ch={};}
+      function save(){try{localStorage.setItem(CK,JSON.stringify(ch));}catch(e){}}
+      lis.forEach(function(li,i){var t=li.dataset.t,name=li.querySelector('.dt-body>b').textContent.trim(),body=li.querySelector('.dt-body');
+        var alts=(ALT[t]||[]).concat(['잠깐 쉬었다가 하기','도와주는 분과 이야기하기']);
+        var box=document.createElement('div');box.className='dt-ask';box.setAttribute('role','group');box.setAttribute('aria-label',name+' — 하고 싶은지 묻기');
+        var q=document.createElement('p');q.textContent='이 일과, 하고 싶어요?';box.appendChild(q);
+        var row=document.createElement('div');row.className='dt-row';
+        var yes=document.createElement('button');yes.type='button';yes.textContent='👍 네, 할래요';
+        var no=document.createElement('button');no.type='button';no.textContent='🔄 다른 일로 바꿀래요';
+        row.appendChild(yes);row.appendChild(no);box.appendChild(row);
+        var al=document.createElement('div');al.className='dt-alts';al.id='alts-'+i;no.setAttribute('aria-controls',al.id);
+        var aq=document.createElement('p');aq.textContent='무엇으로 바꿀까요? 하나 골라요.';al.appendChild(aq);
+        var ar=document.createElement('div');ar.className='dt-row';al.appendChild(ar);
+        var abtn=alts.map(function(a){var b=document.createElement('button');b.type='button';b.textContent=a;b.addEventListener('click',function(){ch[t]={c:'change',alt:a};save();draw();});ar.appendChild(b);return b;});
+        box.appendChild(al);
+        var res=document.createElement('span');res.className='dt-res';res.setAttribute('aria-live','polite');box.appendChild(res);
+        var nw=document.createElement('span');nw.className='dt-new';
+        body.querySelector('b').insertAdjacentElement('afterend',nw);
+        body.appendChild(box);
+        yes.addEventListener('click',function(){if(ch[t]&&ch[t].c==='yes')delete ch[t];else ch[t]={c:'yes'};save();draw();});
+        no.addEventListener('click',function(){if(ch[t]&&ch[t].c==='change'&&!ch[t].alt)delete ch[t];else ch[t]={c:'change'};save();draw();});
+        function draw(){var c=ch[t]||{};yes.setAttribute('aria-pressed',c.c==='yes'?'true':'false');no.setAttribute('aria-pressed',c.c==='change'?'true':'false');
+          al.hidden=c.c!=='change';no.setAttribute('aria-expanded',c.c==='change'?'true':'false');
+          abtn.forEach(function(b){b.setAttribute('aria-pressed',c.alt===b.textContent?'true':'false');});
+          li.classList.toggle('is-changed',!!c.alt);nw.textContent=c.alt?'➡️ 바꾼 일과: '+c.alt:'';
+          res.textContent=c.c==='yes'?'좋아요! 이 일과를 할 거예요.':c.alt?'“'+c.alt+'”(으)로 바꿨어요. 도와주는 분께 미리 알려 주세요.':c.c==='change'?'바꿀 일을 골라 주세요.':'';}
+        draw();});
       if(day==='2026-12-10'){var cur=null;lis.forEach(function(li){if(li.dataset.t<=hm)cur=li;});if(cur){cur.classList.add('is-now');now.textContent='지금(한국시간 '+hm+')은 “'+cur.querySelector('b').textContent.trim()+'” 시간이에요.';}else now.textContent='지금은 아직 일어나기 전이에요.';}
       else if(day<'2026-12-10')now.textContent='다가오는 목요일 일과입니다.';else now.textContent='지난 날의 일과표입니다.';
     })();
@@ -266,7 +319,7 @@ section.wrap.today-box{padding:16px 18px}
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 유바람님의 하루 일과 칸 삭제 (웹 프롬프트 Wmxgb67n8)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 하루일과마다 할래요/바꿀래요와 대안 고르기 추가 (웹 프롬프트 Wmxgbgbez)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
