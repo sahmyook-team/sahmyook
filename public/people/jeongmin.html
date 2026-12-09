@@ -18,6 +18,7 @@
 .food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .food-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;font-weight:700;min-width:0;word-break:keep-all}
 .food-btn span{font-size:2rem;line-height:1.2}
+.wish-btn[hidden]{display:none}
 .food-btn[aria-pressed="true"]{background:var(--care-soft);border-color:var(--care)}
 .meal-tab:focus-visible,.food-btn:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
 .food-result{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
@@ -233,25 +234,68 @@ section.wrap.today-box{padding:16px 18px}
     })();
     </script>
     <article class="chat" aria-labelledby="wish-title">
-      <p class="sermon-label">입력칸</p>
-      <h2 id="wish-title">바람님이 하고 싶은 일과 적기</h2>
-      <p>바람님이 하고 싶은 일(예: 농구 경기 보기, 다이소 가기, 돈까스 먹기)을 함께 이야기하고 적어 보세요. 적은 내용은 <b>이 기기의 브라우저에만</b> 저장되고 다른 사람에게 보이거나 서버로 보내지지 않습니다.</p>
-      <form class="chat-form" id="wish-form">
-        <label for="wish-input" style="position:absolute;left:-9999px">하고 싶은 일과</label>
-        <input id="wish-input" autocomplete="off" maxlength="80" placeholder="하고 싶은 일과를 적어 주세요">
-        <button type="submit">추가</button>
+      <p class="sermon-label">선택 칸</p>
+      <h2 id="wish-title">바람님이 하고 싶은 일과 고르기</h2>
+      <p>바람님과 함께 보면서, 하고 싶은 일과를 <b>눌러서 골라</b> 주세요. 여러 개를 골라도 되고, 다시 누르면 선택이 풀립니다. 목록에 없으면 아래 칸에 적어서 고를 수 있어요. 고른 내용은 <b>이 기기의 브라우저에만</b> 저장되고 다른 사람에게 보이거나 서버로 보내지지 않습니다.</p>
+      <div class="meal-tabs" role="group" aria-label="일과 종류 고르기">
+        <button type="button" class="meal-tab wish-tab" data-cat="all" aria-pressed="true">전체</button>
+        <button type="button" class="meal-tab wish-tab" data-cat="운동하기" aria-pressed="false">운동하기</button>
+        <button type="button" class="meal-tab wish-tab" data-cat="놀이·쉬기" aria-pressed="false">놀이·쉬기</button>
+        <button type="button" class="meal-tab wish-tab" data-cat="나가기" aria-pressed="false">나가기</button>
+        <button type="button" class="meal-tab wish-tab" data-cat="먹기" aria-pressed="false">먹기</button>
+        <button type="button" class="meal-tab wish-tab" data-cat="집에서" aria-pressed="false">집에서</button>
+      </div>
+      <div class="food-grid" id="wish-grid" role="group" aria-label="하고 싶은 일과 고르기">
+        <button type="button" class="food-btn wish-btn" data-cat="운동하기" data-wish="수영하기" aria-pressed="false"><span aria-hidden="true">🏊</span>수영하기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="운동하기" data-wish="산책·걷기 운동" aria-pressed="false"><span aria-hidden="true">🚶</span>산책·걷기 운동</button>
+        <button type="button" class="food-btn wish-btn" data-cat="운동하기" data-wish="농구 경기 보기" aria-pressed="false"><span aria-hidden="true">🏀</span>농구 경기 보기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="운동하기" data-wish="체조·스트레칭" aria-pressed="false"><span aria-hidden="true">🤸</span>체조·스트레칭</button>
+        <button type="button" class="food-btn wish-btn" data-cat="놀이·쉬기" data-wish="동요 부르기" aria-pressed="false"><span aria-hidden="true">🎵</span>동요 부르기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="놀이·쉬기" data-wish="노래 듣기" aria-pressed="false"><span aria-hidden="true">🎧</span>노래 듣기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="놀이·쉬기" data-wish="TV 보기" aria-pressed="false"><span aria-hidden="true">📺</span>TV 보기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="놀이·쉬기" data-wish="컴퓨터로 검색하기" aria-pressed="false"><span aria-hidden="true">💻</span>컴퓨터로 검색하기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="나가기" data-wish="다이소 가기" aria-pressed="false"><span aria-hidden="true">🛍️</span>다이소 가기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="나가기" data-wish="은행·우체국 가기" aria-pressed="false"><span aria-hidden="true">🏦</span>은행·우체국 가기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="나가기" data-wish="버스 타고 나들이" aria-pressed="false"><span aria-hidden="true">🚌</span>버스 타고 나들이</button>
+        <button type="button" class="food-btn wish-btn" data-cat="나가기" data-wish="카페 가기" aria-pressed="false"><span aria-hidden="true">☕</span>카페 가기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="먹기" data-wish="돈까스 먹기" aria-pressed="false"><span aria-hidden="true">🍛</span>돈까스 먹기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="먹기" data-wish="김밥 먹기" aria-pressed="false"><span aria-hidden="true">🍙</span>김밥 먹기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="먹기" data-wish="간식 먹기" aria-pressed="false"><span aria-hidden="true">🍪</span>간식 먹기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="먹기" data-wish="바나나우유 마시기" aria-pressed="false"><span aria-hidden="true">🥛</span>바나나우유 마시기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="집에서" data-wish="방 정리하기" aria-pressed="false"><span aria-hidden="true">🧹</span>방 정리하기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="집에서" data-wish="옷 고르기" aria-pressed="false"><span aria-hidden="true">👕</span>옷 고르기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="집에서" data-wish="집에서 푹 쉬기" aria-pressed="false"><span aria-hidden="true">🛋️</span>집에서 푹 쉬기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="집에서" data-wish="가족과 통화하기" aria-pressed="false"><span aria-hidden="true">☎️</span>가족과 통화하기</button>
+        <button type="button" class="food-btn wish-btn" data-cat="all" data-wish="모르겠어요" aria-pressed="false"><span aria-hidden="true">🤔</span>모르겠어요</button>
+        <button type="button" class="food-btn wish-btn" data-cat="all" data-wish="지금은 안 할래요" aria-pressed="false"><span aria-hidden="true">✋</span>지금은 안 할래요</button>
+      </div>
+      <form class="chat-form" id="wish-form" style="margin-top:12px">
+        <label for="wish-input" style="position:absolute;left:-9999px">다른 일과</label>
+        <input id="wish-input" autocomplete="off" maxlength="40" placeholder="목록에 없는 다른 일과 적기">
+        <button type="submit">고르기</button>
       </form>
-      <ol class="imp-list" id="wish-list"></ol>
-      <p class="imp-note" id="wish-empty">아직 적은 일과가 없습니다.</p>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (sahm_all 요청 23)</p>
+      <div class="food-result" aria-live="polite">
+        <p>바람님이 고른 일과: <b id="wish-picked">아직 고르지 않았어요</b></p>
+        <ol class="imp-list" id="wish-list"></ol>
+        <button type="button" class="food-clear" id="wish-clear">모두 지우기</button>
+      </div>
+      <p class="imp-note">일과 목록은 학습일지에 바람님이 좋아하거나 자주 한다고 기록된 일(수영, 동요, 컴퓨터 검색, 다이소, 돈까스, 은행·우체국 등)을 바탕으로 만든 여러 대안입니다. 고른 일과는 도와주는 분과 함께 하루일과에 넣을 수 있도록 미리 이야기해 주세요(순서가 갑자기 바뀌면 힘들어할 수 있어요). 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (sahm_all 요청 23, 웹 프롬프트 Wmxgc6gev)</p>
     </article>
     <script>
     (function(){
-      var K='baram-wishes',list=document.getElementById('wish-list'),empty=document.getElementById('wish-empty'),items=[];
+      var K='baram-wishes',items=[],list=document.getElementById('wish-list'),pk=document.getElementById('wish-picked');
+      var btns=[].slice.call(document.querySelectorAll('#wish-grid .wish-btn')),tabs=[].slice.call(document.querySelectorAll('.wish-tab'));
       try{items=JSON.parse(localStorage.getItem(K)||'[]')||[];}catch(e){items=[];}
+      if(!Array.isArray(items))items=[];
       function save(){try{localStorage.setItem(K,JSON.stringify(items));}catch(e){}}
-      function draw(){list.innerHTML='';items.forEach(function(t,i){var li=document.createElement('li');var s=document.createElement('span');s.textContent=t+' ';var b=document.createElement('button');b.type='button';b.textContent='지우기';b.style.cssText='margin-left:6px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;cursor:pointer;font:inherit;font-size:.8rem';b.onclick=function(){items.splice(i,1);save();draw();};s.appendChild(b);li.appendChild(s);list.appendChild(li);});empty.style.display=items.length?'none':'';}
-      document.getElementById('wish-form').addEventListener('submit',function(e){e.preventDefault();var inp=document.getElementById('wish-input');var v=inp.value.trim();if(!v)return;items.push(v);inp.value='';save();draw();});
+      function toggle(v){var i=items.indexOf(v);if(i>=0)items.splice(i,1);else items.push(v);save();draw();}
+      function draw(){btns.forEach(function(b){b.setAttribute('aria-pressed',items.indexOf(b.dataset.wish)>=0?'true':'false');});
+        pk.textContent=items.length?items.length+'개':'아직 고르지 않았어요';list.innerHTML='';
+        items.forEach(function(t){var li=document.createElement('li');var s=document.createElement('span');s.textContent=t+' ';var x=document.createElement('button');x.type='button';x.textContent='빼기';x.setAttribute('aria-label',t+' 빼기');x.className='food-clear';x.style.cssText='margin:0 0 0 6px;padding:0 8px;font-size:.8rem';x.onclick=function(){toggle(t);};s.appendChild(x);li.appendChild(s);list.appendChild(li);});}
+      btns.forEach(function(b){b.addEventListener('click',function(){toggle(b.dataset.wish);});});
+      tabs.forEach(function(t){t.addEventListener('click',function(){var c=t.dataset.cat;tabs.forEach(function(o){o.setAttribute('aria-pressed',o===t?'true':'false');});btns.forEach(function(b){b.hidden=!(c==='all'||b.dataset.cat===c||b.dataset.cat==='all');});});});
+      document.getElementById('wish-form').addEventListener('submit',function(e){e.preventDefault();var inp=document.getElementById('wish-input'),v=inp.value.trim();if(!v)return;if(items.indexOf(v)<0){items.push(v);save();draw();}inp.value='';});
+      document.getElementById('wish-clear').addEventListener('click',function(){items=[];save();draw();});
       draw();
     })();
     </script>
@@ -329,7 +373,7 @@ section.wrap.today-box{padding:16px 18px}
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 고른 음식을 다음날 하루일과 식사에 반영 (웹 프롬프트 Wmxgbx7re)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 하고 싶은 일과를 여러 대안 중 고르는 선택 창으로 바꿈 (웹 프롬프트 Wmxgc6gev)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
