@@ -700,6 +700,91 @@
     })();
     </script>
     <style>
+    /* 내 페이지 전용: 🗓️ 나의 스케줄 (웹 프롬프트 Wmxg8ii10) */
+    .sc-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+    .sc-card h2{margin:0 0 8px;font-size:1.15rem}
+    .sc-form{display:grid;grid-template-columns:minmax(0,150px) minmax(0,110px) minmax(0,1fr) auto;gap:8px;align-items:end}
+    .sc-form label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);min-width:0}
+    .sc-form input{box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+    .sc-form input:focus{outline:none;border-color:var(--care)}
+    .sc-form button,.sc-tabs button,.sc-list button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:8px 16px;font-weight:700}
+    .sc-form button.main{background:var(--ai);border-color:var(--ai);color:var(--on-accent)}
+    .sc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+    .sc-tabs button{padding:4px 12px;font-size:.88rem}
+    .sc-tabs button[aria-selected="true"]{background:var(--ai);border-color:var(--ai);color:var(--on-accent)}
+    .sc-state{color:var(--muted);font-size:.9rem;margin:8px 0 0;min-height:1.2em}
+    .sc-list{list-style:none;margin:8px 0 0;padding:0;max-height:420px;overflow:auto}
+    .sc-day{margin:10px 0 2px;font-weight:800;font-size:.95rem}
+    .sc-day.today{color:var(--care)}
+    .sc-list li.sc-item{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;min-width:0}
+    .sc-item input{width:20px;height:20px;flex:none}
+    .sc-item b{flex:none;min-width:3.2em;font-variant-numeric:tabular-nums}
+    .sc-item p{flex:1 1 auto;margin:0;overflow-wrap:anywhere;min-width:0}
+    .sc-item.done p,.sc-item.done b{text-decoration:line-through;color:var(--muted)}
+    .sc-list button{padding:4px 12px;font-size:.85rem;flex:none}
+    .sc-empty{color:var(--muted);padding:8px 0}
+    .sc-card small{display:block;margin-top:10px;color:var(--muted)}
+    @media (max-width:640px){.sc-form{grid-template-columns:1fr 1fr}.sc-form .sc-what{grid-column:1/-1}.sc-form button{grid-column:1/-1}}
+    </style>
+    <div class="sc-card" id="schedule" aria-labelledby="sc-title">
+      <h2 id="sc-title">🗓️ 나의 스케줄</h2>
+      <form class="sc-form" id="sc-form">
+        <label>날짜<input type="date" id="sc-date" required></label>
+        <label>시간<input type="time" id="sc-time"></label>
+        <label class="sc-what">할 일·약속<input id="sc-what" maxlength="100" placeholder="예: 수영 강습, 합창 연습" required autocomplete="off"></label>
+        <button type="submit" class="main">➕ 넣기</button>
+      </form>
+      <div class="sc-tabs" role="tablist" aria-label="스케줄 보기">
+        <button type="button" role="tab" data-v="today" aria-selected="false">오늘</button>
+        <button type="button" role="tab" data-v="week" aria-selected="true">이번 7일</button>
+        <button type="button" role="tab" data-v="all" aria-selected="false">다가오는 일정 모두</button>
+        <button type="button" role="tab" data-v="past" aria-selected="false">지난 일정</button>
+      </div>
+      <p class="sc-state" id="sc-state" aria-live="polite"></p>
+      <ul class="sc-list" id="sc-list" aria-label="나의 스케줄 목록"></ul>
+      <small>스케줄은 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(200개까지). 끝난 일은 ☑로 표시하세요.</small>
+    </div>
+    <script>
+    /* 내 페이지 전용: 나의 스케줄 (이 기기에만 저장, 웹 프롬프트 Wmxg8ii10) */
+    (function(){
+      var K='youngsook-schedule',v='week',f=document.getElementById('sc-form'),dI=document.getElementById('sc-date'),tI=document.getElementById('sc-time'),wI=document.getElementById('sc-what'),st=document.getElementById('sc-state'),ul=document.getElementById('sc-list'),tabs=[].slice.call(document.querySelectorAll('.sc-tabs button'));
+      var WD=['일','월','화','수','목','금','토'];
+      function kst(off){ var d=new Date(Date.now()+9*3600000+(off||0)*86400000); return d.toISOString().slice(0,10); }
+      function load(){ try{ var x=JSON.parse(localStorage.getItem(K)||'[]'); return Array.isArray(x)?x:[]; }catch(e){ return []; } }
+      function save(x){ try{ localStorage.setItem(K,JSON.stringify(x)); return true; }catch(e){ return false; } }
+      function dayLabel(s){ var p=s.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])),t=kst(0),n=kst(1);
+        return (+p[1])+'월 '+(+p[2])+'일 ('+WD[d.getUTCDay()]+')'+(s===t?' · 오늘':s===n?' · 내일':''); }
+      function show(){
+        var all=load(),t=kst(0),w=kst(6),list=all.map(function(x,i){ x._i=i; return x; }).filter(function(x){
+          return v==='today'?x.d===t:v==='week'?(x.d>=t&&x.d<=w):v==='all'?x.d>=t:x.d<t; });
+        list.sort(function(a,b){ var k=(a.d+(a.t||'99:99')).localeCompare(b.d+(b.t||'99:99')); return v==='past'?-k:k; });
+        ul.textContent='';
+        if(!list.length){ var e=document.createElement('li'); e.className='sc-empty'; e.textContent=v==='past'?'지난 일정이 없어요.':'이 기간에는 일정이 없어요. 위에서 넣어 보세요.'; ul.appendChild(e); return; }
+        var last='';
+        list.forEach(function(x){
+          if(x.d!==last){ last=x.d; var h=document.createElement('li'); h.className='sc-day'+(x.d===t?' today':''); h.textContent=dayLabel(x.d); ul.appendChild(h); }
+          var li=document.createElement('li'),c=document.createElement('input'),b=document.createElement('b'),p=document.createElement('p'),del=document.createElement('button');
+          li.className='sc-item'+(x.ok?' done':''); c.type='checkbox'; c.checked=!!x.ok; c.setAttribute('aria-label',x.w+' 끝냄 표시');
+          c.addEventListener('change',function(){ var a=load(); if(a[x._i]){ a[x._i].ok=c.checked; save(a); } show(); });
+          b.textContent=x.t||'종일'; p.textContent=x.w;
+          del.type='button'; del.textContent='삭제'; del.setAttribute('aria-label',x.w+' 일정 삭제');
+          del.addEventListener('click',function(){ var a=load(); a.splice(x._i,1); save(a); st.textContent='일정을 지웠어요.'; show(); });
+          li.appendChild(c); li.appendChild(b); li.appendChild(p); li.appendChild(del); ul.appendChild(li);
+        });
+      }
+      function setV(n){ v=n; tabs.forEach(function(b){ b.setAttribute('aria-selected',b.getAttribute('data-v')===n?'true':'false'); }); show(); }
+      tabs.forEach(function(b){ b.addEventListener('click',function(){ setV(b.getAttribute('data-v')); }); });
+      dI.value=kst(0);
+      f.addEventListener('submit',function(e){ e.preventDefault();
+        var w=wI.value.trim(),d=dI.value; if(!d||!w){ st.textContent='날짜와 할 일을 넣어 주세요.'; return; }
+        var a=load(); if(a.length>=200){ st.textContent='200개까지 넣을 수 있어요. 지난 일정을 지워 주세요.'; return; }
+        a.push({d:d,t:tI.value||'',w:w.slice(0,100),ok:false});
+        st.textContent=save(a)?dayLabel(d)+' '+(tI.value||'')+' 일정을 넣었어요.':'이 브라우저에서는 저장할 수 없어요.';
+        wI.value=''; tI.value=''; if(d<kst(0)) setV('past'); else if(d>kst(6)&&v!=='all') setV('all'); else show(); wI.focus(); });
+      show();
+    })();
+    </script>
+    <style>
     /* 내 페이지 전용: 📷 사진 기록 (사진만 넣는 칸, 사진 아래 기록) */
     .pa-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
     .pa-card h2{margin:0 0 8px;font-size:1.15rem}
@@ -1011,7 +1096,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-03 내 페이지: 사진 기록 고치기에서 사진 추가, 노래 플레이에 FLO 노래 제목 표시 (웹 프롬프트 Wmx7ikpuo)</span>
+    <span>현재 사이트 버전 · 2026-12-09 내 페이지: 나의 스케줄 칸 추가 (웹 프롬프트 Wmxg8ii10)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
