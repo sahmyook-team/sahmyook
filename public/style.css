@@ -320,8 +320,15 @@ a.person:hover{border-color:var(--care);transform:translateY(-2px)}
 .eval-how p{margin:0;flex:1 1 280px}
 .eval-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--ai-soft);color:var(--ai);font-weight:700;font-size:.92rem}
 .eval-h3{font-size:1.05rem;margin:22px 0 10px}
-.eval-targets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
-.eval-targets a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600}
+.eval-targets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.eval-targets li{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);min-width:0}
+.eval-target-head{display:flex;align-items:center;gap:8px}
+.eval-target-head a{color:var(--fg);text-decoration:none;font-weight:700}
+.eval-targets small{color:var(--muted);font-size:.85rem}
+.eval-targets small b{color:var(--fg)}
+.eval-target-page{font-size:.85rem;color:var(--ai);text-decoration:none;font-weight:600}
+.eval-targets li.is-mine{background:var(--ai-soft);border-color:var(--ai)}
+.eval-targets li.is-self{border-style:dashed}
 .eval-no{display:inline-flex;align-items:center;justify-content:center;min-width:2em;padding:1px 6px;border-radius:8px;background:var(--care-soft);color:var(--care);font-weight:800;font-size:.82rem}
 .eval-note{color:var(--muted);font-size:.92rem;margin:6px 0 10px}
 .eval-note code{word-break:break-all}
@@ -344,7 +351,7 @@ a.person:hover{border-color:var(--care);transform:translateY(-2px)}
   .eval-table,.eval-table tbody,.eval-table tr,.eval-table th,.eval-table td{display:block;width:auto}
   .eval-table thead{display:none}
   .eval-table tr{margin-bottom:10px}
-  .eval-table tbody th{border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;white-space:normal}
+  .eval-table tbody th{border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;white-space:normal;width:auto}
   .eval-table td{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
 }
 
