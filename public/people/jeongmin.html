@@ -36,9 +36,6 @@
 .day-tl .dt-body>span{color:var(--muted)}
 .day-tl li.is-now{background:var(--bg2);border-radius:12px}
 .day-tl li.is-now::before{background:var(--care);border-color:var(--care)}
-.day-tl .dt-done{margin-top:6px;font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:3px 10px}
-.day-tl .dt-done[aria-pressed="true"]{background:var(--care-soft);border-color:var(--care)}
-.day-tl .dt-done:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
 .day-tl .dt-ask{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
 .day-tl .dt-ask p{margin:0 0 6px;font-weight:700;color:var(--fg)}
 .day-tl .dt-ask .dt-row{display:flex;flex-wrap:wrap;gap:6px}
@@ -158,32 +155,27 @@ section.wrap.today-box{padding:16px 18px}
       <h2 id="dec10-title">유바람님의 12월 10일 목요일 하루일과</h2>
       <div class="day-head"><span class="day-date">📅 2026-12-10 (목) · 평일 · 내 집에서 지내는 날</span><span class="imp-note" id="dec10-now" aria-live="polite"></span></div>
       <ol class="day-tl">
-        <li data-t="08:00"><time datetime="2026-12-10T08:00+09:00">08:00</time><div class="dt-body"><b><span aria-hidden="true">🌅</span> 오전 8시 일어나서 아침 먹기</b><span>내 집에서 일어나 토스트·누룽지·계란 요리 같은 아침을 먹고, TV로 YTN 뉴스를 봅니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오전 8시 일어나서 아침 먹기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="10:00"><time datetime="2026-12-10T10:00+09:00">10:00</time><div class="dt-body"><b><span aria-hidden="true">🪥</span> 오전 10시 씻고 나갈 준비하기</b><span>스스로 양치·세수를 하고 옷을 갈아입습니다. 12월이라 추우니 외투·장갑을 함께 챙겨요.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오전 10시 씻고 나갈 준비하기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="11:00"><time datetime="2026-12-10T11:00+09:00">11:00</time><div class="dt-body"><b><span aria-hidden="true">🏦</span> 오전 11시 은행 · 우체국 가기</b><span>하나은행과 송파우체국에서 1천 원씩 입금하고 통장을 정리합니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오전 11시 은행 · 우체국 가기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="12:00"><time datetime="2026-12-10T12:00+09:00">12:00</time><div class="dt-body"><b><span aria-hidden="true">🍙</span> 낮 12시 점심으로 김밥 2줄 먹기</b><span>늘 가는 김밥집에서 “김밥 2줄 주세요” 하고 주문해 먹습니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="낮 12시 점심으로 김밥 2줄 먹기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="12:40"><time datetime="2026-12-10T12:40+09:00">12:40</time><div class="dt-body"><b><span aria-hidden="true">🚌</span> 낮 12시 40분 버스 타고 출근하기</b><span>버스를 타고 일터(동서울자립생활일자리센터)로 갑니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="낮 12시 40분 버스 타고 출근하기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="13:00"><time datetime="2026-12-10T13:00+09:00">13:00</time><div class="dt-body"><b><span aria-hidden="true">💼</span> 오후 1시 일하기</b><span>오후에 사무실에서 일합니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 1시 일하기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="16:00"><time datetime="2026-12-10T16:00+09:00">16:00</time><div class="dt-body"><b><span aria-hidden="true">🪪</span> 오후 4시 퇴근하기</b><span>퇴근 카드를 찍고 일터를 나섭니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 4시 퇴근하기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="16:30"><time datetime="2026-12-10T16:30+09:00">16:30</time><div class="dt-body"><b><span aria-hidden="true">🍪</span> 오후 4시 30분 곰두리체육센터에 도착해서 간식 먹기</b><span>과자와 두유를 먹고 「우산 셋이 나란히」를 부르며 수영을 기다립니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 4시 30분 곰두리체육센터에 도착해서 간식 먹기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="17:00"><time datetime="2026-12-10T17:00+09:00">17:00</time><div class="dt-body"><b><span aria-hidden="true">🏊</span> 오후 5시 수영하기</b><span>곰두리체육센터에서 수영합니다. 오후 5시 이후 수영 시간은 꼭 지켜요.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 5시 수영하기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="18:30"><time datetime="2026-12-10T18:30+09:00">18:30</time><div class="dt-body"><b><span aria-hidden="true">🏠</span> 오후 6시 30분 내 집으로 돌아오기</b><span>수영을 마치고 내 집으로 돌아옵니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 6시 30분 내 집으로 돌아오기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="19:00"><time datetime="2026-12-10T19:00+09:00">19:00</time><div class="dt-body"><b><span aria-hidden="true">🍚</span> 오후 7시 저녁 먹기</b><span>내 집에서 저녁을 먹습니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 7시 저녁 먹기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="20:00"><time datetime="2026-12-10T20:00+09:00">20:00</time><div class="dt-body"><b><span aria-hidden="true">💻</span> 오후 8시 컴퓨터 하고 TV 보기</b><span>컴퓨터로 좋아하는 것을 검색하거나 TV를 보며 쉽니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 8시 컴퓨터 하고 TV 보기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="21:30"><time datetime="2026-12-10T21:30+09:00">21:30</time><div class="dt-body"><b><span aria-hidden="true">🛁</span> 오후 9시 30분 씻기</b><span>씻고 잘 준비를 합니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 9시 30분 씻기 — 했어요">☐ 했어요</button></div></li>
-        <li data-t="22:00"><time datetime="2026-12-10T22:00+09:00">22:00</time><div class="dt-body"><b><span aria-hidden="true">💊</span> 오후 10시 약 먹고 잠자리에 들기</b><span>스스로 “약 먹어요” 하고 약을 챙겨 먹은 뒤 “잘 자요” 인사를 하고 잡니다.</span><br><button type="button" class="dt-done" aria-pressed="false" aria-label="오후 10시 약 먹고 잠자리에 들기 — 했어요">☐ 했어요</button></div></li>
+        <li data-t="08:00"><time datetime="2026-12-10T08:00+09:00">08:00</time><div class="dt-body"><b><span aria-hidden="true">🌅</span> 오전 8시 일어나서 아침 먹기</b><span>내 집에서 일어나 토스트·누룽지·계란 요리 같은 아침을 먹고, TV로 YTN 뉴스를 봅니다.</span></div></li>
+        <li data-t="10:00"><time datetime="2026-12-10T10:00+09:00">10:00</time><div class="dt-body"><b><span aria-hidden="true">🪥</span> 오전 10시 씻고 나갈 준비하기</b><span>스스로 양치·세수를 하고 옷을 갈아입습니다. 12월이라 추우니 외투·장갑을 함께 챙겨요.</span></div></li>
+        <li data-t="11:00"><time datetime="2026-12-10T11:00+09:00">11:00</time><div class="dt-body"><b><span aria-hidden="true">🏦</span> 오전 11시 은행 · 우체국 가기</b><span>하나은행과 송파우체국에서 1천 원씩 입금하고 통장을 정리합니다.</span></div></li>
+        <li data-t="12:00"><time datetime="2026-12-10T12:00+09:00">12:00</time><div class="dt-body"><b><span aria-hidden="true">🍙</span> 낮 12시 점심으로 김밥 2줄 먹기</b><span>늘 가는 김밥집에서 “김밥 2줄 주세요” 하고 주문해 먹습니다.</span></div></li>
+        <li data-t="12:40"><time datetime="2026-12-10T12:40+09:00">12:40</time><div class="dt-body"><b><span aria-hidden="true">🚌</span> 낮 12시 40분 버스 타고 출근하기</b><span>버스를 타고 일터(동서울자립생활일자리센터)로 갑니다.</span></div></li>
+        <li data-t="13:00"><time datetime="2026-12-10T13:00+09:00">13:00</time><div class="dt-body"><b><span aria-hidden="true">💼</span> 오후 1시 일하기</b><span>오후에 사무실에서 일합니다.</span></div></li>
+        <li data-t="16:00"><time datetime="2026-12-10T16:00+09:00">16:00</time><div class="dt-body"><b><span aria-hidden="true">🪪</span> 오후 4시 퇴근하기</b><span>퇴근 카드를 찍고 일터를 나섭니다.</span></div></li>
+        <li data-t="16:30"><time datetime="2026-12-10T16:30+09:00">16:30</time><div class="dt-body"><b><span aria-hidden="true">🍪</span> 오후 4시 30분 곰두리체육센터에 도착해서 간식 먹기</b><span>과자와 두유를 먹고 「우산 셋이 나란히」를 부르며 수영을 기다립니다.</span></div></li>
+        <li data-t="17:00"><time datetime="2026-12-10T17:00+09:00">17:00</time><div class="dt-body"><b><span aria-hidden="true">🏊</span> 오후 5시 수영하기</b><span>곰두리체육센터에서 수영합니다. 오후 5시 이후 수영 시간은 꼭 지켜요.</span></div></li>
+        <li data-t="18:30"><time datetime="2026-12-10T18:30+09:00">18:30</time><div class="dt-body"><b><span aria-hidden="true">🏠</span> 오후 6시 30분 내 집으로 돌아오기</b><span>수영을 마치고 내 집으로 돌아옵니다.</span></div></li>
+        <li data-t="19:00"><time datetime="2026-12-10T19:00+09:00">19:00</time><div class="dt-body"><b><span aria-hidden="true">🍚</span> 오후 7시 저녁 먹기</b><span>내 집에서 저녁을 먹습니다.</span></div></li>
+        <li data-t="20:00"><time datetime="2026-12-10T20:00+09:00">20:00</time><div class="dt-body"><b><span aria-hidden="true">💻</span> 오후 8시 컴퓨터 하고 TV 보기</b><span>컴퓨터로 좋아하는 것을 검색하거나 TV를 보며 쉽니다.</span></div></li>
+        <li data-t="21:30"><time datetime="2026-12-10T21:30+09:00">21:30</time><div class="dt-body"><b><span aria-hidden="true">🛁</span> 오후 9시 30분 씻기</b><span>씻고 잘 준비를 합니다.</span></div></li>
+        <li data-t="22:00"><time datetime="2026-12-10T22:00+09:00">22:00</time><div class="dt-body"><b><span aria-hidden="true">💊</span> 오후 10시 약 먹고 잠자리에 들기</b><span>스스로 “약 먹어요” 하고 약을 챙겨 먹은 뒤 “잘 자요” 인사를 하고 잡니다.</span></div></li>
       </ol>
       <p class="day-tip"><b>목요일 도움말</b> — 내일(금요일)은 수영 뒤 본가에 가는 날이라 “금요일 집에 가요?” 하고 여러 번 물을 수 있어요. 그럴 때는 “네, 금요일에 집에 가요” 하고 늘 같은 말로 답해 주세요. 순서가 바뀌면 힘들어하니, 바뀌는 일이 있으면 미리 알려 주세요.</p>
-      <p class="imp-note">시각은 학습일지에 기록된 평일 순서(아침 8시쯤, 은행 11시쯤, 4시 퇴근, 5시 이후 수영, 밤 10시 약)를 바탕으로 정한 예정 시각이며, 그날 상황에 따라 조금씩 달라질 수 있습니다. ‘했어요’ 표시와 ‘할래요 / 다른 일로 바꿀래요’ 선택은 <b>이 기기의 브라우저에만</b> 저장됩니다. 순서가 바뀌면 힘들어할 수 있으니, 다른 일로 바꾸면 도와주는 분께 미리 알려 주세요. 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxgauxro, Wmxgb03o6, Wmxgbgbez)</p>
+      <p class="imp-note">시각은 학습일지에 기록된 평일 순서(아침 8시쯤, 은행 11시쯤, 4시 퇴근, 5시 이후 수영, 밤 10시 약)를 바탕으로 정한 예정 시각이며, 그날 상황에 따라 조금씩 달라질 수 있습니다. ‘할래요 / 다른 일로 바꿀래요’ 선택은 <b>이 기기의 브라우저에만</b> 저장됩니다. 순서가 바뀌면 힘들어할 수 있으니, 다른 일로 바꾸면 도와주는 분께 미리 알려 주세요. 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxgauxro, Wmxgb03o6, Wmxgbgbez, Wmxgbpcyp)</p>
     </article>
     <script>
     (function(){
-      var K='baram-dec10-done',st={};
-      try{st=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){st={};}
       var lis=document.querySelectorAll('#dec10 .day-tl li');
-      lis.forEach(function(li){var b=li.querySelector('.dt-done'),t=li.dataset.t;
-        function d(){var on=!!st[t];b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'☑':'☐')+' 했어요';}
-        b.addEventListener('click',function(){if(st[t])delete st[t];else st[t]=1;try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}d();});d();});
       var k=new Date(Date.now()+9*3600000),day=k.toISOString().slice(0,10),hm=k.toISOString().slice(11,16),now=document.getElementById('dec10-now');
       var ALT={'08:00':['누룽지 먹기','토스트 먹기','조금 더 자고 나서 먹기'],
         '10:00':['샤워하기','좋아하는 옷 먼저 고르기','천천히 준비하기'],
@@ -319,7 +311,7 @@ section.wrap.today-box{padding:16px 18px}
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 하루일과마다 할래요/바꿀래요와 대안 고르기 추가 (웹 프롬프트 Wmxgbgbez)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 하루일과의 '했어요' 선택칸 삭제 (웹 프롬프트 Wmxgbpcyp)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
