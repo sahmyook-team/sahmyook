@@ -47,6 +47,13 @@
 .day-tl .dt-alts[hidden]{display:none}
 .day-tl .dt-res{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
 .day-tl li.is-changed .dt-body>b{text-decoration:line-through;text-decoration-color:var(--muted)}
+.dt-wishes{margin:12px 0;padding:12px 14px;border:2px dashed var(--ai);border-radius:14px}
+.dt-wishes[hidden]{display:none}
+.dt-wishes p{margin:0 0 6px;font-weight:800}
+.dt-wishes ul{margin:0;padding-left:1.2em}
+.day-tl .dt-wishrow{margin-top:6px}
+.day-tl .dt-wishrow[hidden]{display:none}
+.wish-next{font-weight:800}
 .day-tl .dt-new{display:block;margin-top:4px;font-weight:800;color:var(--care)}
 .day-tl .dt-menu{display:block;margin-top:4px;font-weight:700;color:var(--ink,inherit)}
 .day-tl .dt-menu[hidden]{display:none}
@@ -157,6 +164,7 @@ section.wrap.today-box{padding:16px 18px}
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
       <h2 id="dec10-title">유바람님의 12월 10일 목요일 하루일과</h2>
       <div class="day-head"><span class="day-date">📅 2026-12-10 (목) · 평일 · 내 집에서 지내는 날</span><span class="imp-note" id="dec10-now" aria-live="polite"></span></div>
+      <div class="dt-wishes" id="dec10-wishes" aria-live="polite" hidden><p>⭐ 바람님이 전날 고른 하고 싶은 일과</p><ul id="dec10-wish-list"></ul><span class="imp-note">아래 일과마다 “🔄 다른 일로 바꿀래요”를 누르면 이 일과들을 ⭐ 표시로 골라 바꿀 수 있어요.</span></div>
       <ol class="day-tl">
         <li data-t="08:00"><time datetime="2026-12-10T08:00+09:00">08:00</time><div class="dt-body"><b><span aria-hidden="true">🌅</span> 오전 8시 일어나서 아침 먹기</b><span>내 집에서 일어나 토스트·누룽지·계란 요리 같은 아침을 먹고, TV로 YTN 뉴스를 봅니다.</span></div></li>
         <li data-t="10:00"><time datetime="2026-12-10T10:00+09:00">10:00</time><div class="dt-body"><b><span aria-hidden="true">🪥</span> 오전 10시 씻고 나갈 준비하기</b><span>스스로 양치·세수를 하고 옷을 갈아입습니다. 12월이라 추우니 외투·장갑을 함께 챙겨요.</span></div></li>
@@ -174,7 +182,7 @@ section.wrap.today-box{padding:16px 18px}
         <li data-t="22:00"><time datetime="2026-12-10T22:00+09:00">22:00</time><div class="dt-body"><b><span aria-hidden="true">💊</span> 오후 10시 약 먹고 잠자리에 들기</b><span>스스로 “약 먹어요” 하고 약을 챙겨 먹은 뒤 “잘 자요” 인사를 하고 잡니다.</span></div></li>
       </ol>
       <p class="day-tip"><b>목요일 도움말</b> — 내일(금요일)은 수영 뒤 본가에 가는 날이라 “금요일 집에 가요?” 하고 여러 번 물을 수 있어요. 그럴 때는 “네, 금요일에 집에 가요” 하고 늘 같은 말로 답해 주세요. 순서가 바뀌면 힘들어하니, 바뀌는 일이 있으면 미리 알려 주세요.</p>
-      <p class="imp-note">시각은 학습일지에 기록된 평일 순서(아침 8시쯤, 은행 11시쯤, 4시 퇴근, 5시 이후 수영, 밤 10시 약)를 바탕으로 정한 예정 시각이며, 그날 상황에 따라 조금씩 달라질 수 있습니다. ‘할래요 / 다른 일로 바꿀래요’ 선택은 <b>이 기기의 브라우저에만</b> 저장됩니다. 순서가 바뀌면 힘들어할 수 있으니, 다른 일로 바꾸면 도와주는 분께 미리 알려 주세요. 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxgauxro, Wmxgb03o6, Wmxgbgbez, Wmxgbpcyp)</p>
+      <p class="imp-note">시각은 학습일지에 기록된 평일 순서(아침 8시쯤, 은행 11시쯤, 4시 퇴근, 5시 이후 수영, 밤 10시 약)를 바탕으로 정한 예정 시각이며, 그날 상황에 따라 조금씩 달라질 수 있습니다. ‘할래요 / 다른 일로 바꿀래요’ 선택은 <b>이 기기의 브라우저에만</b> 저장됩니다. 순서가 바뀌면 힘들어할 수 있으니, 다른 일로 바꾸면 도와주는 분께 미리 알려 주세요. 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxgauxro, Wmxgb03o6, Wmxgbgbez, Wmxgbpcyp, Wmxgccfuc)</p>
     </article>
     <script>
     (function(){
@@ -194,7 +202,7 @@ section.wrap.today-box{padding:16px 18px}
         '20:00':['노래 듣기','동요 부르기','일찍 쉬기'],
         '21:30':['샤워하기','세수·양치만 하기','조금 있다가 씻기'],
         '22:00':['음악 듣고 약 먹고 자기','“잘 자요” 인사 먼저 하기','조금 더 쉬다가 약 먹고 자기']};
-      var CK='baram-dec10-choice',ch={};
+      var CK='baram-dec10-choice',ch={},WROWS=[],DRAWS={};
       try{ch=JSON.parse(localStorage.getItem(CK)||'{}')||{};}catch(e){ch={};}
       function save(){try{localStorage.setItem(CK,JSON.stringify(ch));}catch(e){}}
       lis.forEach(function(li,i){var t=li.dataset.t,name=li.querySelector('.dt-body>b').textContent.trim(),body=li.querySelector('.dt-body');
@@ -209,6 +217,8 @@ section.wrap.today-box{padding:16px 18px}
         var aq=document.createElement('p');aq.textContent='무엇으로 바꿀까요? 하나 골라요.';al.appendChild(aq);
         var ar=document.createElement('div');ar.className='dt-row';al.appendChild(ar);
         var abtn=alts.map(function(a){var b=document.createElement('button');b.type='button';b.textContent=a;b.addEventListener('click',function(){ch[t]={c:'change',alt:a};save();draw();});ar.appendChild(b);return b;});
+        var wq=document.createElement('p');wq.textContent='⭐ 바람님이 전날 고른 하고 싶은 일과로 바꾸기';var wr=document.createElement('div');wr.className='dt-row dt-wishrow';al.appendChild(wq);al.appendChild(wr);wq.hidden=true;wr.hidden=true;
+        WROWS.push({t:t,q:wq,r:wr});
         box.appendChild(al);
         var res=document.createElement('span');res.className='dt-res';res.setAttribute('aria-live','polite');box.appendChild(res);
         var nw=document.createElement('span');nw.className='dt-new';
@@ -219,9 +229,18 @@ section.wrap.today-box{padding:16px 18px}
         function draw(){var c=ch[t]||{};yes.setAttribute('aria-pressed',c.c==='yes'?'true':'false');no.setAttribute('aria-pressed',c.c==='change'?'true':'false');
           al.hidden=c.c!=='change';no.setAttribute('aria-expanded',c.c==='change'?'true':'false');
           abtn.forEach(function(b){b.setAttribute('aria-pressed',c.alt===b.textContent?'true':'false');});
+          [].forEach.call(li.querySelectorAll('.dt-wishrow button'),function(b){b.setAttribute('aria-pressed',c.alt===b.dataset.alt?'true':'false');});
           li.classList.toggle('is-changed',!!c.alt);nw.textContent=c.alt?'➡️ 바꾼 일과: '+c.alt:'';
           res.textContent=c.c==='yes'?'좋아요! 이 일과를 할 거예요.':c.alt?'“'+c.alt+'”(으)로 바꿨어요. 도와주는 분께 미리 알려 주세요.':c.c==='change'?'바꿀 일을 골라 주세요.':'';}
-        draw();});
+        DRAWS[t]=draw;draw();});
+      function wishes(){var plan={};try{plan=JSON.parse(localStorage.getItem('baram-wish-plan')||'{}')||{};}catch(e){plan={};}
+        var w=(plan['2026-12-10']||[]).filter(function(x){return x!=='모르겠어요'&&x!=='지금은 안 할래요';});
+        var box=document.getElementById('dec10-wishes'),ul=document.getElementById('dec10-wish-list');ul.innerHTML='';
+        w.forEach(function(x){var l=document.createElement('li');l.textContent=x;ul.appendChild(l);});box.hidden=!w.length;
+        WROWS.forEach(function(o){o.r.innerHTML='';o.q.hidden=o.r.hidden=!w.length;
+          w.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent='⭐ '+x;b.dataset.alt=x;b.addEventListener('click',function(){ch[o.t]={c:'change',alt:x};save();DRAWS[o.t]();});o.r.appendChild(b);});
+          DRAWS[o.t]();});}
+      wishes();window.addEventListener('baram-wish-plan',wishes);
       var MEAL={'08:00':'아침','12:00':'점심','19:00':'저녁'};
       function menu(){var plan={};try{plan=JSON.parse(localStorage.getItem('baram-food-plan')||'{}')||{};}catch(e){plan={};}
         var p=plan['2026-12-10']||{};
@@ -236,7 +255,7 @@ section.wrap.today-box{padding:16px 18px}
     <article class="chat" aria-labelledby="wish-title">
       <p class="sermon-label">선택 칸</p>
       <h2 id="wish-title">바람님이 하고 싶은 일과 고르기</h2>
-      <p>바람님과 함께 보면서, 하고 싶은 일과를 <b>눌러서 골라</b> 주세요. 여러 개를 골라도 되고, 다시 누르면 선택이 풀립니다. 목록에 없으면 아래 칸에 적어서 고를 수 있어요. 고른 내용은 <b>이 기기의 브라우저에만</b> 저장되고 다른 사람에게 보이거나 서버로 보내지지 않습니다.</p>
+      <p>바람님과 함께 보면서, <b class="wish-next" id="wish-next-day">다음날</b> 하고 싶은 일과를 <b>눌러서 골라</b> 주세요. 고른 일과는 다음날 하루일과의 “🔄 다른 일로 바꿀래요” 선택란에 ⭐ 표시로 들어가고, 하루일과 맨 위에도 보입니다. 여러 개를 골라도 되고, 다시 누르면 선택이 풀립니다. 목록에 없으면 아래 칸에 적어서 고를 수 있어요. 고른 내용은 <b>이 기기의 브라우저에만</b> 저장되고 다른 사람에게 보이거나 서버로 보내지지 않습니다.</p>
       <div class="meal-tabs" role="group" aria-label="일과 종류 고르기">
         <button type="button" class="meal-tab wish-tab" data-cat="all" aria-pressed="true">전체</button>
         <button type="button" class="meal-tab wish-tab" data-cat="운동하기" aria-pressed="false">운동하기</button>
@@ -275,19 +294,28 @@ section.wrap.today-box{padding:16px 18px}
         <button type="submit">고르기</button>
       </form>
       <div class="food-result" aria-live="polite">
-        <p>바람님이 고른 일과: <b id="wish-picked">아직 고르지 않았어요</b></p>
+        <p><span id="wish-day-label">다음날</span> 바람님이 고른 일과: <b id="wish-picked">아직 고르지 않았어요</b></p>
         <ol class="imp-list" id="wish-list"></ol>
         <button type="button" class="food-clear" id="wish-clear">모두 지우기</button>
       </div>
-      <p class="imp-note">일과 목록은 학습일지에 바람님이 좋아하거나 자주 한다고 기록된 일(수영, 동요, 컴퓨터 검색, 다이소, 돈까스, 은행·우체국 등)을 바탕으로 만든 여러 대안입니다. 고른 일과는 도와주는 분과 함께 하루일과에 넣을 수 있도록 미리 이야기해 주세요(순서가 갑자기 바뀌면 힘들어할 수 있어요). 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (sahm_all 요청 23, 웹 프롬프트 Wmxgc6gev)</p>
+      <p class="imp-note">일과 목록은 학습일지에 바람님이 좋아하거나 자주 한다고 기록된 일(수영, 동요, 컴퓨터 검색, 다이소, 돈까스, 은행·우체국 등)을 바탕으로 만든 여러 대안입니다. 고른 일과는 도와주는 분과 함께 하루일과에 넣을 수 있도록 미리 이야기해 주세요(순서가 갑자기 바뀌면 힘들어할 수 있어요). 이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (sahm_all 요청 23, 웹 프롬프트 Wmxgc6gev, Wmxgccfuc)</p>
     </article>
     <script>
     (function(){
-      var K='baram-wishes',items=[],list=document.getElementById('wish-list'),pk=document.getElementById('wish-picked');
+      var OLD='baram-wishes',K='baram-wish-plan',plan={},list=document.getElementById('wish-list'),pk=document.getElementById('wish-picked');
+      var kd=new Date(Date.now()+9*3600000),today=kd.toISOString().slice(0,10);
+      function addDay(d){var t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+1);return t.toISOString().slice(0,10);}
+      var target=addDay(today),tl=target.split('-'),label=(+tl[1])+'월 '+(+tl[2])+'일';
+      try{plan=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){plan={};}
+      if(typeof plan!=='object'||Array.isArray(plan))plan={};
+      try{var o=JSON.parse(localStorage.getItem(OLD)||'null');if(Array.isArray(o)&&o.length){var cur=plan[target]||[];o.forEach(function(x){if(cur.indexOf(x)<0)cur.push(x);});plan[target]=cur;}localStorage.removeItem(OLD);}catch(e){}
+      Object.keys(plan).forEach(function(d){if(d<today)delete plan[d];});
+      if(!Array.isArray(plan[target]))plan[target]=[];
+      var items=plan[target];
+      document.getElementById('wish-next-day').textContent='다음날('+label+')';document.getElementById('wish-day-label').textContent=label;
       var btns=[].slice.call(document.querySelectorAll('#wish-grid .wish-btn')),tabs=[].slice.call(document.querySelectorAll('.wish-tab'));
-      try{items=JSON.parse(localStorage.getItem(K)||'[]')||[];}catch(e){items=[];}
-      if(!Array.isArray(items))items=[];
-      function save(){try{localStorage.setItem(K,JSON.stringify(items));}catch(e){}}
+      function save(){try{localStorage.setItem(K,JSON.stringify(plan));}catch(e){} try{window.dispatchEvent(new Event('baram-wish-plan'));}catch(e){}}
+      save();
       function toggle(v){var i=items.indexOf(v);if(i>=0)items.splice(i,1);else items.push(v);save();draw();}
       function draw(){btns.forEach(function(b){b.setAttribute('aria-pressed',items.indexOf(b.dataset.wish)>=0?'true':'false');});
         pk.textContent=items.length?items.length+'개':'아직 고르지 않았어요';list.innerHTML='';
@@ -295,7 +323,7 @@ section.wrap.today-box{padding:16px 18px}
       btns.forEach(function(b){b.addEventListener('click',function(){toggle(b.dataset.wish);});});
       tabs.forEach(function(t){t.addEventListener('click',function(){var c=t.dataset.cat;tabs.forEach(function(o){o.setAttribute('aria-pressed',o===t?'true':'false');});btns.forEach(function(b){b.hidden=!(c==='all'||b.dataset.cat===c||b.dataset.cat==='all');});});});
       document.getElementById('wish-form').addEventListener('submit',function(e){e.preventDefault();var inp=document.getElementById('wish-input'),v=inp.value.trim();if(!v)return;if(items.indexOf(v)<0){items.push(v);save();draw();}inp.value='';});
-      document.getElementById('wish-clear').addEventListener('click',function(){items=[];save();draw();});
+      document.getElementById('wish-clear').addEventListener('click',function(){items.length=0;save();draw();});
       draw();
     })();
     </script>
@@ -349,7 +377,7 @@ section.wrap.today-box{padding:16px 18px}
       var tl=target.split('-'), label=(+tl[1])+'월 '+(+tl[2])+'일';
       document.getElementById('food-next-day').textContent='다음날('+label+')';
       document.querySelectorAll('.food-when').forEach(function(e){e.textContent=label;});
-      var tabs=document.querySelectorAll('.meal-tab'), foods=document.querySelectorAll('.food-btn');
+      var tabs=document.querySelectorAll('.meal-tab[data-meal]'), foods=document.querySelectorAll('.food-btn[data-food]');
       function draw(){
         tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.meal===meal?'true':'false');});
         foods.forEach(function(b){b.setAttribute('aria-pressed',picks[meal]===b.dataset.food?'true':'false');});
@@ -373,7 +401,7 @@ section.wrap.today-box{padding:16px 18px}
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 하고 싶은 일과를 여러 대안 중 고르는 선택 창으로 바꿈 (웹 프롬프트 Wmxgc6gev)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 고른 하고 싶은 일과를 다음날 일과 선택란에 반영 (웹 프롬프트 Wmxgccfuc)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
