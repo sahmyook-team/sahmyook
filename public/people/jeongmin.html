@@ -41,6 +41,18 @@
 .day-tl .dt-done:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
 .day-tip{margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--care);background:var(--bg2)}
 @media (max-width:480px){.day-tl li{grid-template-columns:1fr}}
+/* 내 페이지 전용: 맨 위 오늘의 날짜와 날씨 */
+section.wrap.today-box{padding:16px 18px}
+.today-box{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:18px auto 0;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.today-box .tb-date{flex:1 1 220px;min-width:0;word-break:keep-all}
+.today-box .tb-date b{display:block;font-size:1.25rem;font-weight:800}
+.today-box .tb-date span{color:var(--muted);font-variant-numeric:tabular-nums}
+.today-box .tb-weather{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:var(--bg2);word-break:keep-all}
+.today-box .tb-icon{font-size:2.2rem;line-height:1}
+.today-box .tb-temp{font-size:1.2rem;font-weight:800}
+.today-box .tb-sub{color:var(--muted);font-size:.9rem}
+@media (max-width:1080px){.today-box{margin-left:16px;margin-right:16px}}
+.today-box .tb-tip{flex:1 1 100%;margin:0;color:var(--fg);font-size:.95rem}
 </style>
 </head>
 <body>
@@ -88,6 +100,36 @@
 </nav>
 
 <main>
+  <section class="wrap today-box" id="today" aria-label="오늘의 날짜와 날씨">
+    <div class="tb-date"><b id="tb-date">오늘 날짜</b><span id="tb-clock" aria-live="off"></span></div>
+    <div class="tb-weather" aria-live="polite"><span class="tb-icon" id="tb-icon" aria-hidden="true">⛅</span><div><div class="tb-temp" id="tb-temp">날씨를 불러오는 중…</div><div class="tb-sub" id="tb-sub">서울 송파구</div></div></div>
+    <p class="tb-tip" id="tb-tip"></p>
+  </section>
+  <script>
+  (function(){
+    var W=['일','월','화','수','목','금','토'];
+    function kst(){var d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()+540)*60000);}
+    function tick(){var k=kst(),h=k.getHours(),m=k.getMinutes();
+      document.getElementById('tb-date').textContent='📅 '+k.getFullYear()+'년 '+(k.getMonth()+1)+'월 '+k.getDate()+'일 '+W[k.getDay()]+'요일';
+      document.getElementById('tb-clock').textContent='지금 '+(h<12?'오전 ':'오후 ')+((h%12)||12)+'시 '+(m<10?'0':'')+m+'분 (한국시간)';}
+    tick();setInterval(tick,30000);
+    var C={0:['☀️','맑음'],1:['🌤️','대체로 맑음'],2:['⛅','구름 조금'],3:['☁️','흐림'],45:['🌫️','안개'],48:['🌫️','안개'],51:['🌦️','이슬비'],53:['🌦️','이슬비'],55:['🌦️','이슬비'],56:['🌧️','어는 비'],57:['🌧️','어는 비'],61:['🌧️','비'],63:['🌧️','비'],65:['🌧️','많은 비'],66:['🌧️','어는 비'],67:['🌧️','어는 비'],71:['🌨️','눈'],73:['🌨️','눈'],75:['❄️','많은 눈'],77:['🌨️','싸락눈'],80:['🌦️','소나기'],81:['🌦️','소나기'],82:['⛈️','강한 소나기'],85:['🌨️','눈 소나기'],86:['🌨️','눈 소나기'],95:['⛈️','뇌우'],96:['⛈️','뇌우'],99:['⛈️','뇌우']};
+    var url='https://api.open-meteo.com/v1/forecast?latitude=37.5145&longitude=127.1059&current=temperature_2m,weather_code,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1';
+    fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+      var c=d.current||{},w=C[c.weather_code]||['🌡️','날씨'],dy=d.daily||{};
+      var t=Math.round(c.temperature_2m),hi=Math.round(dy.temperature_2m_max[0]),lo=Math.round(dy.temperature_2m_min[0]),pp=dy.precipitation_probability_max?dy.precipitation_probability_max[0]:null;
+      document.getElementById('tb-icon').textContent=w[0];
+      document.getElementById('tb-temp').textContent=w[1]+' · 지금 '+t+'℃';
+      document.getElementById('tb-sub').textContent='서울 송파구 · 최고 '+hi+'℃ / 최저 '+lo+'℃'+(pp!=null?' · 비 올 확률 '+pp+'%':'');
+      var tip=[];
+      if(lo<=0)tip.push('🧤 영하로 추워요. 두꺼운 외투와 장갑을 챙겨요.');else if(lo<=8)tip.push('🧥 쌀쌀해요. 외투를 입고 나가요.');
+      if((pp!=null&&pp>=50)||/비|소나기|뇌우|눈/.test(w[1]))tip.push('☂️ 비나 눈이 올 수 있어요. 우산을 챙겨요.');
+      if(hi>=30)tip.push('💧 더워요. 물을 자주 마셔요.');
+      if(!tip.length)tip.push('🙂 나가기 좋은 날씨예요.');
+      document.getElementById('tb-tip').textContent=tip.join(' ');
+    }).catch(function(){document.getElementById('tb-temp').textContent='지금은 날씨를 불러오지 못했어요';document.getElementById('tb-sub').textContent='잠시 뒤 새로고침해 주세요 · 서울 송파구';});
+  })();
+  </script>
   <section class="wrap profile" aria-labelledby="profile-name">
     <div class="profile-head">
       <span class="profile-avatar" aria-hidden="true">이</span>
@@ -237,7 +279,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 하루일과 제목 바꾸고 칸마다 시간을 글로 표시 (웹 프롬프트 Wmxgb03o6)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 맨 위에 오늘의 날짜와 날씨 칸 추가 (웹 프롬프트 Wmxgb3se7)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
