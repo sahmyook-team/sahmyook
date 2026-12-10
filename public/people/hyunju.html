@@ -161,7 +161,27 @@
 }
 @media (prefers-reduced-motion:reduce){.fd-me,.fd-track-fill,.fd-prog i{transition:none}}
 @page{size:A4;margin:15mm}
+.fd-plan{margin:8px 0 12px;padding:12px 14px;border-radius:16px;border:3px solid var(--care);background:var(--care-soft)}
+.fd-plan h4{margin:0 0 6px!important}
+.fd-plan p{margin:4px 0;font-size:1.05rem;line-height:1.6;overflow-wrap:anywhere}
+.fd-plan .fd-plan-t{display:inline-block;min-width:4.6em;font-weight:800}
+.fd-plan .fd-plan-i{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border-radius:999px;background:var(--bg);border:2px solid var(--line);font-weight:700}
+.fd-plan .fd-plan-tip{font-size:.92rem;opacity:.9}
+.fd-sum-p2{margin-top:14px;padding-top:10px;border-top:2px dashed var(--line)}
+.fd-sum-p2 h4{margin:0 0 6px;font-size:1rem;color:var(--care)}
+.fd-sum .fd-map{height:240px}
+.fd-sum .fd-legs li span{font-size:.9rem}
+.snd-stop{position:fixed;left:16px;bottom:16px;z-index:80;font:inherit;font-size:1.05rem;font-weight:800;padding:12px 18px;border-radius:999px;border:3px solid #fff;background:#d40000;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.snd-stop[hidden]{display:none}
 @media print{
+  .snd-stop{display:none!important}
+  body.fd-printing .fd-sum-p2{break-before:page;page-break-before:always;border-top:0}
+  body.fd-printing .fd-sum .fd-map{height:105mm!important;break-inside:avoid}
+  body.fd-printing .fd-sum .leaflet-control-zoom{display:none}
+  body.fd-printing .fd-sum .fd-legs{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  body.fd-printing .fd-sum .fd-legs li{break-inside:avoid;background:#fff;color:#000;opacity:1;padding:3px 6px;border-width:1px}
+  body.fd-printing .fd-sum .fd-legs li span{font-size:.8rem;line-height:1.35}
+  body.fd-printing .fd-sum .fd-legs li b.fd-le{font-size:1.1rem}
   body.fd-printing>*:not(.fd-sum){display:none!important}
   body.fd-printing{background:#fff}
   body.fd-printing .fd-sum{position:static;width:auto!important;height:auto!important;max-width:none;border:2px solid #333;box-shadow:none;resize:none;overflow:visible;color:#000;background:#fff}
@@ -237,12 +257,13 @@
     <article class="sermon imp">
       <p class="sermon-label">유바람님이 직접 고르는 하루 · 가명</p>
       <h2 id="fd-title">🌈 유바람님의 즐거운 하루 일과</h2>
-      <p class="fd-hint">🖐 큰 그림을 눌러서 골라요. 한 번 더 누르면 취소돼요. 🔈 를 누르면 소리로 들어요. ✋ <b>그만하고 싶어요</b>를 누르면 언제든지 멈춰요.</p>
+      <p class="fd-hint">🖐 큰 그림을 눌러서 골라요. 한 번 더 누르면 취소돼요. 🔈 를 누르면 소리로 들어요. 소리가 나는 중에는 ⏹ <b>소리 멈추기</b>를 누르면 바로 멈춰요. ✋ <b>그만하고 싶어요</b>를 누르면 언제든지 멈춰요.</p>
       <p class="fd-date" id="fd-date">📅 작성 날짜</p>
       <div class="fd-top">
         <div class="fd-prog" aria-hidden="true"><i id="fd-prog"></i></div>
         <button type="button" class="fd-pill" id="fd-read" aria-pressed="true">🔊 누르면 읽어 주기 켜짐</button>
         <button type="button" class="fd-pill" id="fd-sum-open" hidden>📋 한눈에 보기 창</button>
+        <button type="button" class="fd-pill fd-stop" data-snd-stop>⏹ 소리 멈추기</button>
       </div>
       <div id="fd-stage" aria-live="polite"></div>
       <details class="fd-check">
@@ -258,7 +279,7 @@
         <ol start="5">
           <li>🎯 <b>목적 제한</b> — 오늘 하루 일과를 고르는 데 필요한 것만 물어요. 이름·위치·사진은 모으지 않아요.</li>
           <li>👍 <b>진행형 동의 ★</b> — 한 단계씩 물어보고, 멈추면 뒤의 내용은 모두 사라져요.</li>
-          <li>📂 <b>데이터 주권</b> — 고른 내용은 이 화면에만 있고 어디로도 보내지 않아요(지도는 그림만 불러와요). 창을 닫거나 새로 고치면 지워져요.</li>
+          <li>📂 <b>데이터 주권</b> — 고른 내용은 이 화면에만 있고 어디로도 보내지 않아요(지도는 그림과, 예시 장소 사이의 길만 불러와요). 창을 닫거나 새로 고치면 지워져요.</li>
           <li>👀 <b>시선의 대칭</b> — “한눈에 보기” 창은 바람님이 먼저 보고, 인쇄해서 지원인에게 줄지는 바람님이 정해요.</li>
           <li>🤝 <b>관계로의 귀결</b> — 주의 사항과 속마음은 감시가 아니라, 지원인이 바람님 곁에서 더 잘 돕기 위한 이야기예요.</li>
         </ol>
@@ -269,7 +290,7 @@
           <li>🧩 <b>공동 책무</b> — 고르기는 바람님, 돕기는 지원인·가족, 안전하게 고치고 지키기는 기관(sahmyook)이 함께 맡아요.</li>
         </ol>
       </details>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. 고른 내용은 저장하지 않고 이 화면에만 보입니다. 이동 경로의 시간과 정류장 수, 지도 위 장소 위치와 빨간 선은 이해를 돕기 위한 대략적인 예시입니다(지도 그림: OpenStreetMap). (웹 프롬프트 Wmxgc9phq, Wmxglxvra)</p>
+      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. 고른 내용은 저장하지 않고 이 화면에만 보입니다. 이동 경로의 시간과 정류장 수, 지도 위 장소 위치는 대략적인 예시이고, 빨간 선은 실제 도로·길을 따라 그린 길입니다(지도 그림: OpenStreetMap, 길 찾기: OSRM). 버스·지하철의 정확한 노선 번호는 지도 앱에서 확인합니다. (웹 프롬프트 Wmxgc9phq, Wmxglxvra, Wmxh01oio)</p>
     </article>
   </section>
   <section class="wrap profile" aria-labelledby="profile-name">
@@ -399,7 +420,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 「유바람님의 즐거운 하루 일과」 이동 경로·지도 A4 따로 인쇄와 이동 시간, 주의 사항·준비물 먼저 알림, 4~5줄 총평, 더 길고 큰 빵빠레, 이모티콘 상자 2/3 크기 (웹 프롬프트 Wmxgn65o7)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 5번에 고른 하고 싶은 일 보기, 출발지·경유지·도착지와 6가지 이동 수단, 실제 길 따라 지도, 인쇄 다음 장 지도·이동 동선, 소리 멈추기 (웹 프롬프트 Wmxh01oio)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -559,7 +580,13 @@
   function place(name){return PLACES.filter(function(x){return x[1]===name;})[0];}
   function kstDate(){try{return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'.charAt(d.getDay())+'요일';}}
   (function(){var el=document.getElementById('fd-date');if(el)el.textContent='📅 작성 날짜: '+kstDate();})();
-  var MODE=[['🚌','버스'],['🚇','지하철']];
+  var MODE=[['🚶','도보'],['🚌','버스'],['🚇','지하철'],['🚌🚇','버스+지하철'],['🚗','승용차'],['✨','기타']];
+  function md(){return (A.mode||[])[0]||'';}
+  function isTransit(){var m=md();return m==='버스'||m==='지하철'||m==='버스+지하철';}
+  function modeName(){return md()==='기타'?(A.mode_t||'기타 방법'):md();}
+  function modeIc(){return {'도보':'🚶','버스':'🚌','지하철':'🚇','버스+지하철':'🚌','승용차':'🚗','기타':'✨'}[md()]||'🚶';}
+  function modeVerb(){var m=md();return m==='도보'?'걸어서':m==='기타'?modeName()+'(으)로':m+'를 타고';}
+  function goList(){var g=(A.via||[]).slice();if((A.to||[])[0])g.push(A.to[0]);return g;}
   var CARE=[['🤫','힘들 때는 조용히 기다려 주세요'],['❓','질문을 한꺼번에 많이 하지 마세요'],['🎀','머리는 짱짱하게 묶어 주세요'],['💊','약 먹는 시간을 챙겨요'],['🍠','고구마·생선조림은 안 먹어요'],['👥','사람 많은 곳은 피해 가요'],['🔊','시끄러운 곳은 잠깐 쉬어 가요']];
   var BASECARE=[['🚏','내릴 곳을 미리 알려 주세요'],['🔀','길·일정이 바뀌면 미리 말해 주세요'],['✋','힘들 때 몸을 만지지 마세요'],['🚦','횡단보도는 신호를 같이 봐요']];
   var BASEPREP=[['📱','휴대폰'],['👛','지갑']];
@@ -573,9 +600,9 @@
     '산책하기':[[['👟','편한 신발']],[['🚦','횡단보도는 신호를 같이 봐요']]],'씻고 쉬기':[[['💊','저녁 약']],[['💊','약 먹는 시간을 챙겨요']]]};
   var DEST2DO={'곰두리체육센터 수영장':'수영하기','하나은행':'은행 가기','송파우체국':'우체국 가기','일하는 곳':'일하러 가기','다이소':'다이소 가기','별마당도서관':'도서관 구경','수족관':'수족관 가기'};
   function autoNeed(){var prep=BASEPREP.slice(),care=BASECARE.slice(),seen={},acts=planned().slice();
-    (A.dest||[]).forEach(function(d){if(DEST2DO[d]&&acts.indexOf(DEST2DO[d])<0)acts.push(DEST2DO[d]);});
+    goList().forEach(function(d){if(DEST2DO[d]&&acts.indexOf(DEST2DO[d])<0)acts.push(DEST2DO[d]);});
     prep.concat(care).forEach(function(x){seen[x[1]]=1;});
-    if(n('mode')&&!seen['교통카드']){prep.push(['💳','교통카드']);seen['교통카드']=1;}
+    if(isTransit()&&!seen['교통카드']){prep.push(['💳','교통카드']);seen['교통카드']=1;}
     acts.forEach(function(a){var z=NEED[a];if(!z)return;z[0].forEach(function(x){if(!seen[x[1]]){seen[x[1]]=1;prep.push(x);}});z[1].forEach(function(x){if(!seen[x[1]]){seen[x[1]]=1;care.push(x);}});});
     return {prep:prep,care:care};}
   function noticeHTML(){var N=autoNeed();function ul(l){return '<ul>'+l.map(function(x){return '<li>'+x[0]+' '+esc(x[1])+'</li>';}).join('')+'</ul>';}
@@ -593,7 +620,7 @@
   var CSTART=[['🤗','기대하는 모습이었어요'],['😌','편안해 보였어요'],['😟','긴장해 보였어요'],['😴','피곤해 보였어요'],['🙅','하기 싫어 보였어요'],['💬','이야기를 많이 했어요']];
   var CEND=[['🤩','아주 즐거워 보였어요'],['😊','만족해 보였어요'],['💪','자신감이 생겼어요'],['😌','편안해졌어요'],['😫','지쳐 보였어요'],['😢','아쉬워 보였어요']];
   var NODID='하나도 못 했어요';
-  var SINGLE={start:1,from:1,mode:1,funYN:1,badYN:1,uneasyYN:1,review:1};
+  var SINGLE={start:1,from:1,to:1,mode:1,funYN:1,badYN:1,uneasyYN:1,review:1};
   var ALL={};[MOOD,BF,START,NOWHY,WHO,WHOWHY,MODE,CARE,BASECARE,BASEPREP,PREPX,YN,TIMES,FUNWHY,BADWHY,WITH,ODO,OGO,UNEASY,REVIEW,CSTART,CEND].forEach(function(l){l.forEach(function(x){ALL[x[1]]=x[0];});});
   Object.keys(WHAT).forEach(function(k){WHAT[k].forEach(function(x){ALL[x[1]]=x[0];});});Object.keys(NEED).forEach(function(k){NEED[k][0].concat(NEED[k][1]).forEach(function(x){ALL[x[1]]=x[0];});});ALL['교통카드']='💳';PLACES.forEach(function(x){ALL[x[1]]=x[0];});ALL[NODID]='🙅';
   function chips(k,list,no){return '<div class="fd-grid">'+list.map(function(x){var on=(A[k]||[]).indexOf(x[1])>-1;
@@ -609,9 +636,9 @@
   function reviewText(){var o=[],v,w;
     var mood=real('mood'),bf=real('bf','bf_t');
     o.push('오늘 바람님은 '+(mood.length?q(mood)+' 마음으로':'바람님다운 마음으로')+(bf.length?' 아침에 '+q(bf)+' 메뉴를 먹고':'')+' 스스로 고른 즐거운 하루 일과를 시작했어요.');
-    var p=planned(),d=real('did'),f=(A.from||[])[0],ds=(A.dest||[]).filter(function(x){return x!==f;}),who=real('who','who_t'),s2='';
+    var p=planned(),d=real('did'),f=(A.from||[])[0],ds=goList().filter(function(x){return x!==f;}),who=real('who','who_t'),s2='';
     if(who.length)s2+=q(who)+'와(과) 함께 ';
-    if(ds.length&&n('mode'))s2+=A.mode[0]+'를 타고 '+ds.join(', ')+'에 다녀오며 ';
+    if(ds.length&&n('mode'))s2+=modeVerb()+' '+ds.join(', ')+'에 다녀오며 ';
     if(p.length){if(allDone())s2+='하기로 한 일과 '+p.length+'가지('+p.join(', ')+')를 전부 해냈어요. 정말 대단해요!';
       else if(d.length)s2+='하기로 한 일과 '+p.length+'가지 중 '+q(d)+'을(를) 해냈어요. 한 만큼 충분히 잘했어요.';
       else s2+='오늘은 하기로 한 일과를 하지 못했지만, 해 보려고 한 마음이 소중해요.';}
@@ -648,6 +675,14 @@
       [0,1.06,2.9,3.96].forEach(function(tt){var len=.12,buf=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),dd=buf.getChannelData(0);for(var i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,3);
         var src=ac.createBufferSource(),g=ac.createGain();src.buffer=buf;g.gain.value=.5;src.connect(g);g.connect(comp);src.start(t0+tt);});
       setTimeout(function(){try{ac.close();}catch(e){}},7000);}catch(e){}}
+  /* 5번에서 3번에 고른 하고 싶은 일(아침·점심·저녁)을 보여 줌 (웹 프롬프트 Wmxh01oio) */
+  var DO2DEST={};Object.keys(DEST2DO).forEach(function(k){DO2DEST[DEST2DO[k]]=k;});
+  function planHTML(){var rows='',tips=[];
+    Object.keys(WHAT).forEach(function(t){var v=A['what_'+t]||[];
+      rows+='<p><span class="fd-plan-t">'+TI[t]+' '+t+'</span>'+(v.length?v.map(function(x){if(DO2DEST[x])tips.push(x+' → '+(ALL[DO2DEST[x]]||'')+' '+DO2DEST[x]);return '<span class="fd-plan-i">'+(ALL[x]||'')+' '+esc(x)+'</span>';}).join(''):'<span class="fd-plan-tip">고른 것 없음</span>')+'</p>';});
+    return '<div class="fd-plan" aria-live="polite"><h4>📋 바람님이 3번에서 고른 오늘 하고 싶은 일 <button type="button" class="fd-pill" data-act="say-plan">🔈 듣기</button></h4>'+rows+
+      (tips.length?'<p class="fd-plan-tip">💡 이 일을 하려면 이런 곳에 가요: '+tips.map(esc).join(' · ')+'</p>':'')+'</div>';}
+  function planText(){var o=[];Object.keys(WHAT).forEach(function(t){var v=A['what_'+t]||[];o.push(t+'에는 '+(v.length?v.join(', '):'고른 것이 없어요'));});return '바람님이 고른 오늘 하고 싶은 일이에요. '+o.join('. ')+'.';}
   var S={
     mood:{n:1,q:'오늘 기분이 어때요?',h:'여러 개 골라도 돼요.',b:function(){return chips('mood',MOOD);},ok:function(){return n('mood');},next:'bf'},
     bf:{n:2,q:'오늘 아침에 뭐 먹었어요?',h:'여러 개 골라도 돼요.',b:function(){return chips('bf',BF)+txt('bf_t','다른 것을 먹었으면 적어요');},ok:function(){return n('bf')||!!A.bf_t;},next:'start'},
@@ -656,8 +691,12 @@
     what:{n:3,q:'오늘 무엇을 하고 싶어요?',h:'아침·점심·저녁에서 여러 개 골라도 돼요.',b:function(){return Object.keys(WHAT).map(function(t){return '<h4>'+TI[t]+' '+t+'</h4>'+chips('what_'+t,WHAT[t]);}).join('');},ok:function(){return n('what_아침')||n('what_점심')||n('what_저녁');},next:'who'},
     who:{n:4,q:'“오늘 즐거운 하루 일과”를 누구와 함께 하고 싶어요?',h:'고르면 고른 이유도 알려 주세요.',b:function(){return chips('who',WHO)+'<div id="fd-who-more"><div data-if="기타">'+txt('who_t','기타: 누구와 함께 하고 싶어요?')+'</div><h4>💭 왜 그 사람과 함께 하고 싶어요?</h4>'+chips('whowhy',WHOWHY)+txt('whowhy_t','다른 이유가 있으면 적어요')+'</div>';},
       upd:function(){var m=document.getElementById('fd-who-more');if(m)m.hidden=!n('who');var e=stage.querySelector('[data-if="기타"]');if(e)e.hidden=!has('who','기타');},ok:function(){return n('who');},next:'route'},
-    route:{n:5,q:'버스나 지하철로 어떻게 가요?',h:'갈 곳과 탈 것을 고르면 그림으로 길을 보여 줘요. ▶ 출발을 누르면 바람님이 시간에 맞춰 움직여요.',
-      b:function(){if(!A.from)A.from=['집'];return '<h4>🏠 출발지 — 어디에서 출발해요?</h4>'+chips('from',PLACES)+'<h4>📍 도착지 — 어디에 가요? (여러 곳이면 가는 순서대로 눌러요)</h4>'+chips('dest',DEST)+'<h4>🚦 무엇을 타요?</h4>'+chips('mode',MODE)+'<div id="fd-route"></div>';},upd:function(){drawRoute();},ok:function(){return true;},next:'care'},
+    route:{n:5,q:'어디로, 무엇을 타고 가요?',h:'먼저 3번에서 고른 하고 싶은 일을 확인해요. 출발지·중간 경유지·도착지와 탈 것을 고르면 실제 길을 따라 지도에 그려 줘요. ▶ 출발을 누르면 바람님이 시간에 맞춰 움직여요.',
+      b:function(){if(!A.from)A.from=['집'];return planHTML()+'<h4>🏠 출발지 — 어디에서 출발해요?</h4>'+chips('from',PLACES)+
+        '<h4>🔁 중간 경유지 — 가는 길에 들르는 곳 (여러 곳이면 들르는 순서대로 눌러요 · 없으면 안 골라도 돼요)</h4>'+chips('via',DEST)+
+        '<h4>🏁 도착지 — 마지막에 가는 곳</h4>'+chips('to',PLACES)+'<h4>🚦 무엇을 타고 가요?</h4>'+chips('mode',MODE)+
+        '<div data-if="mode-etc">'+txt('mode_t','기타: 어떻게 가요? (예: 자전거, 택시, 장애인 콜택시)')+'</div><div id="fd-route"></div>';},
+      upd:function(){var e=stage.querySelector('[data-if="mode-etc"]');if(e)e.hidden=md()!=='기타';drawRoute();},ok:function(){return true;},next:'care'},
     care:{n:6,q:'유바람님의 일과를 할 때 주의 사항과 준비물',h:'고른 일과와 장소에 맞춰 주의 사항과 준비물을 먼저 알려 드려요. 그 밖에 더 추가할 것이 있으면 골라요. 안 골라도 돼요.',
       b:function(){return noticeHTML()+'<h4>➕ 그 밖에 더 추가할 주의 사항</h4>'+chips('care',CARE)+txt('care_t','다른 주의 사항이 있으면 적어요')+'<h4>➕ 그 밖에 더 챙길 준비물</h4>'+chips('prep',PREPX)+txt('prep_t','다른 준비물이 있으면 적어요');},ok:function(){return true;},next:'ready',go:'다 확인했어요 ✔'},
     ready:{n:7,q:'잘했어요! 고른 것을 한눈에 보는 창을 열었어요.',h:'창은 위쪽 막대를 잡고 옮기고, 오른쪽 아래 모서리를 끌어서 크기를 바꿔요. 🖨 를 누르면 A4로 인쇄해요. 하루를 다 보낸 뒤 “오늘 하루 일과는 다 했나요?”와 “속마음 알아보기”를 해요.',
@@ -738,6 +777,7 @@
     else if(act==='alldid'){A.did=planned();render();if(readOn)say('전부 다 했어요! 정말 잘했어요');}
     else if(act==='say-review'){say(reviewText().join(' '));}
     else if(act==='say-notice'){say(noticeText());}
+    else if(act==='say-plan'){say(planText());}
     else if(act==='fanfare'){fanfare();}
     else if(act==='print-route'){printRoute();}
   });
@@ -747,15 +787,20 @@
     r.onend=function(){btn.textContent='🎤 말로 하기';};r.start();}catch(err){btn.textContent='🎤 말로 하기';}}
   document.getElementById('fd-read').addEventListener('click',function(){readOn=!readOn;this.setAttribute('aria-pressed',String(readOn));this.textContent=readOn?'🔊 누르면 읽어 주기 켜짐':'🔇 읽어 주기 꺼짐';if(!readOn&&window.speechSynthesis)speechSynthesis.cancel();});
   /* 5. 이동 경로 그림 */
-  function seq(){var f=place((A.from||[])[0]||'집')||HOME;var ds=(A.dest||[]).map(place).filter(function(x){return x&&x[1]!==f[1];});return ds.length?[f].concat(ds):null;}
+  function seq(){var f=place((A.from||[])[0]||'집')||HOME,P=[f];goList().map(place).forEach(function(x){if(x&&x[1]!==P[P.length-1][1])P.push(x);});return P.length>1?P:null;}
   function km(a,b){var R=6371,r=Math.PI/180,dl=(b[4]-a[4])*r,dg=(b[5]-a[5])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[4]*r)*Math.cos(b[4]*r)*Math.sin(dg/2)*Math.sin(dg/2);return 2*R*Math.asin(Math.sqrt(x));}
-  function legs(){var P=seq();if(!P||!n('mode'))return null;var sub=has('mode','지하철'),L=[];
-    P.forEach(function(d,k){if(k===0){L.push([d[0],d[1]+'에서 출발해요. 교통카드를 챙겨요',0,0]);return;}var a=P[k-1],dist=km(a,d);
-      var r=Math.max(5,Math.round(dist*(sub?2.5:3.5))),st=Math.max(2,Math.round(dist*(sub?0.8:1.5)));
-      if(k>1)L.push(['⏳',a[1]+'에서 일과를 해요',60,k-1]);
-      if(sub)L.push(['🚶','지하철역까지 걸어가요',8,k],['💳','교통카드를 찍고 들어가요',2,k],['🚇','지하철을 타요. 역 '+st+'개를 지나요',r,k],['📢','내릴 역 이름이 들리면 문 앞으로 가요',1,k],['🚶','출구로 나가서 걸어가요',5,k]);
-      else L.push(['🚶','버스 정류장까지 걸어가요',5,k],['🚌','버스를 타요. 교통카드를 찍어요. 정류장 '+st+'개를 지나요',r,k],['🔔','내릴 정류장 안내가 들리면 벨을 눌러요',1,k],['🚶','버스에서 내려 걸어가요',4,k]);
-      L.push([d[0],(P.length>2?k+'번째 장소 ':'')+d[1]+'에 도착했어요!',0,k]);});
+  function legs(){var P=seq();if(!P||!n('mode'))return null;var m=md(),L=[],last=P.length-1;
+    function sub(k,dist){var r=Math.max(4,Math.round(dist*2.5)),st=Math.max(1,Math.round(dist*0.8));L.push(['🚶','지하철역까지 걸어가요',6,k],['💳','교통카드를 찍고 들어가요',2,k],['🚇','지하철을 타요. 역 '+st+'개를 지나요',r,k],['📢','내릴 역 이름이 들리면 문 앞으로 가요',1,k]);}
+    function bus(k,dist){var r=Math.max(4,Math.round(dist*3.5)),st=Math.max(1,Math.round(dist*1.5));L.push(['🚶','버스 정류장까지 걸어가요',5,k],['🚌','버스를 타요. 교통카드를 찍어요. 정류장 '+st+'개를 지나요',r,k],['🔔','내릴 정류장 안내가 들리면 벨을 눌러요',1,k]);}
+    P.forEach(function(d,k){if(k===0){L.push([d[0],d[1]+'에서 출발해요.'+(isTransit()?' 교통카드를 챙겨요':m==='승용차'?' 차 열쇠와 안전벨트를 챙겨요':''),0,0]);return;}var a=P[k-1],dist=km(a,d);
+      if(k>1)L.push(['⏳',a[1]+'에 들러 '+(DEST2DO[a[1]]&&planned().indexOf(DEST2DO[a[1]])>-1?'‘'+DEST2DO[a[1]]+'’를 해요':'일과를 해요'),60,k-1]);
+      if(m==='도보')L.push(['🚶','길을 따라 걸어가요. 약 '+(Math.round(dist*13)/10)+'km',Math.max(3,Math.round(dist*1.3*15)),k],['🚦','횡단보도에서는 신호를 같이 봐요',1,k]);
+      else if(m==='지하철'){sub(k,dist);L.push(['🚶','출구로 나가서 걸어가요',5,k]);}
+      else if(m==='버스+지하철'){bus(k,dist/2);L.push(['🔁','버스에서 내려 지하철로 갈아타요',4,k]);sub(k,dist/2);L.push(['🚶','출구로 나가서 걸어가요',5,k]);}
+      else if(m==='승용차')L.push(['🚗','차에 타서 안전벨트를 매요',2,k],['🚗','차를 타고 길을 따라 가요. 약 '+(Math.round(dist*13)/10)+'km',Math.max(5,Math.round(dist*1.3*2.5)),k],['🅿️','주차하고 내려요',3,k]);
+      else if(m==='기타')L.push(['✨',modeName()+'(으)로 이동해요',Math.max(5,Math.round(dist*3)),k]);
+      else{bus(k,dist);L.push(['🚶','버스에서 내려 걸어가요',4,k]);}
+      L.push([d[0],(k===last?(P.length>2?'도착지 ':''):k+'번째 경유지 ')+d[1]+'에 도착했어요!',0,k]);});
     return L;}
   function segMin(L){var g=[];L.forEach(function(x){if(x[0]==='⏳'||!x[3])return;g[x[3]]=(g[x[3]]||0)+x[2];});return g;}
   function printRoute(){var r=stage.querySelector('.fd-route');if(!r)return;var hid=[],el=r;
@@ -771,47 +816,58 @@
     var c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
     var j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=function(){var q=lfQ;lfQ=[];q.forEach(function(f){f();});};
     j.onerror=function(){var m=document.getElementById('fd-map');if(m)m.innerHTML='<p class="fd-hint" style="padding:12px">지도를 불러오지 못했어요. 아래 지도 앱 버튼으로 확인해요.</p>';};document.head.appendChild(j);}
-  var fdMap=null;
-  function drawMap(P,times,SG){needLeaflet(function(){var el=document.getElementById('fd-map');if(!el)return;if(fdMap){try{fdMap.remove();}catch(e){}fdMap=null;}
-    var L=window.L,m=L.map(el,{scrollWheelZoom:false});fdMap=m;
+  var fdMap=null,fdMap2=null,ROAD={};
+  /* 실제 도로·길을 따라 가는 선 (OSRM 길 찾기, 도보는 걷는 길) — 못 불러오면 곧은 선 */
+  function road(a,d,foot,cb){var key=(foot?'f':'c')+a[1]+'>'+d[1];if(ROAD[key])return cb(ROAD[key]);
+    var u=(foot?'https://routing.openstreetmap.de/routed-foot/route/v1/driving/':'https://router.project-osrm.org/route/v1/driving/')+a[5]+','+a[4]+';'+d[5]+','+d[4]+'?overview=full&geometries=geojson';
+    if(!window.fetch)return cb(null);
+    fetch(u).then(function(r){return r.json();}).then(function(j){var c=j&&j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;if(!c||c.length<2)return cb(null);
+      ROAD[key]=c.map(function(x){return [x[1],x[0]];});cb(ROAD[key]);}).catch(function(){cb(null);});}
+  function drawMap(P,times,SG,id){id=id||'fd-map';needLeaflet(function(){var el=document.getElementById(id);if(!el)return;
+    var old=id==='fd-map'?fdMap:fdMap2;if(old){old._fdDead=1;try{old.remove();}catch(e){}}
+    var L=window.L,m=L.map(el,{scrollWheelZoom:false,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});if(id==='fd-map')fdMap=m;else fdMap2=m;
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);
     function ll(p){return [p[4],p[5]];}function mid(a,b,t){return [a[4]+(b[4]-a[4])*t,a[5]+(b[5]-a[5])*t];}
     function ic(e,lab){return L.divIcon({className:'',html:'<div class="fd-map-ic">'+e+(lab?'<small>'+esc(lab)+'</small>':'')+'</div>',iconSize:[34,34],iconAnchor:[17,17]});}
-    var bounds=[],sub=has('mode','지하철');
-    P.forEach(function(d,k){bounds.push(ll(d));if(!k)return;var a=P[k-1],s1=mid(a,d,.15),s2=mid(a,d,.85);
-      L.polyline([ll(a),s1],{color:'#e00000',weight:5,dashArray:'3 10',lineCap:'round'}).addTo(m);
-      L.polyline([s1,s2],{color:'#e00000',weight:9,opacity:.9}).addTo(m);
-      L.polyline([s2,ll(d)],{color:'#e00000',weight:5,dashArray:'3 10',lineCap:'round'}).addTo(m);
-      L.marker(s1,{icon:ic(sub?'🚇':'🚏')}).addTo(m);L.marker(s2,{icon:ic(sub?'🚇':'🚏')}).addTo(m);
-      if(SG&&SG[k])L.marker(mid(a,d,.5),{icon:L.divIcon({className:'',html:'<span class="fd-map-time">'+(sub?'🚇':'🚌')+' 약 '+SG[k]+'분</span>',iconSize:[96,22],iconAnchor:[48,11]}),interactive:false,zIndexOffset:500}).addTo(m);});
+    var bounds=[],mm=md(),foot=mm==='도보',tr=isTransit(),me=modeIc(),stopIc=mm==='지하철'?'🚇':'🚏';
+    P.forEach(function(d,k){bounds.push(ll(d));if(!k)return;var a=P[k-1];
+      var tmp=L.polyline([ll(a),ll(d)],{color:'#e00000',weight:4,opacity:.45,dashArray:'2 8'}).addTo(m);
+      road(a,d,foot,function(c){if(m._fdDead)return;try{m.removeLayer(tmp);}catch(e){}
+        var line=c||[ll(a),ll(d)];
+        L.polyline(line,foot?{color:'#e00000',weight:6,dashArray:'2 10',lineCap:'round'}:{color:'#e00000',weight:7,opacity:.9}).addTo(m);
+        function at(t){return line[Math.min(line.length-1,Math.round((line.length-1)*t))];}
+        if(tr){L.marker(at(.12),{icon:ic(stopIc)}).addTo(m);L.marker(at(.88),{icon:ic(mm==='버스'?'🚏':'🚇')}).addTo(m);if(mm==='버스+지하철')L.marker(at(.5),{icon:ic('🔁')}).addTo(m);}
+        if(SG&&SG[k])L.marker(at(mm==='버스+지하철'?.32:.5),{icon:L.divIcon({className:'',html:'<span class="fd-map-time">'+me+' 약 '+SG[k]+'분</span>',iconSize:[96,22],iconAnchor:[48,11]}),interactive:false,zIndexOffset:500}).addTo(m);
+        if(c){c.forEach(function(x){bounds.push(x);});try{m._fdB=bounds;m.fitBounds(bounds,{padding:[30,30],maxZoom:15,animate:false});}catch(e){}}});});
     P.forEach(function(d,k){L.marker(ll(d),{icon:ic(d[0],k?(P.length>2?k+'번째 · ':'')+(times[k]||''):'출발 '+(times[0]||'')),title:d[1],zIndexOffset:1000}).addTo(m);});
     m._fdB=bounds;m.fitBounds(bounds,{padding:[40,40],maxZoom:15});});}
   function hm(min){var h=Math.floor(min/60)%24,m=min%60;return (h<12?'오전 ':'오후 ')+((h%12)||12)+'시 '+(m<10?'0':'')+m+'분';}
   function startMin(){var v=A.dep||'';var p=v.split(':');if(p.length===2)return (+p[0])*60+(+p[1]);var d=new Date();return d.getHours()*60+d.getMinutes();}
   function drawRoute(){var box=document.getElementById('fd-route');if(!box)return;var L=legs();
-    if(!L){if(fdMap){try{fdMap.remove();}catch(e){}fdMap=null;}box.innerHTML='<p class="fd-hint">👆 출발지와 다른 도착지, 그리고 탈 것을 골라 주세요. 고르면 바로 지도에 길을 그려요.</p>';return;}
+    if(!L){if(fdMap){fdMap._fdDead=1;try{fdMap.remove();}catch(e){}fdMap=null;}box.innerHTML='<p class="fd-hint">👆 출발지와 다른 도착지, 그리고 탈 것을 골라 주세요. 고르면 바로 지도에 길을 그려요.</p>';return;}
     var P=seq(),arr=[];
     if(!A.dep){var now=new Date();A.dep=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);}
     var t=startMin(),li='',ic='';L.forEach(function(x,i){if(x[2]===0)arr[x[3]]=hm(t);li+='<li data-i="'+i+'"><b class="fd-le" aria-hidden="true">'+x[0]+'</b><span><b>'+hm(t)+'</b> · '+esc(x[1])+(x[2]?' (약 '+x[2]+'분)':'')+'</span></li>';
       ic+='<span class="fd-stop-ic" style="left:'+(i/(L.length-1)*100)+'%" aria-hidden="true">'+x[0]+'</span>';t+=x[2];});
-    var times=arr.slice(),SG=segMin(L),mv=SG.slice(1).reduce(function(a,b){return a+b;},0),me=has('mode','지하철')?'🚇':'🚌';
-    box.innerHTML='<div class="fd-route"><div class="fd-print-only"><h3 style="margin:0 0 4px">🗺 유바람님의 이동 경로와 지도</h3><p style="margin:0 0 6px"><b>📅 '+esc(kstDate())+'</b> · '+esc(A.mode[0])+' · '+hm(startMin())+' 출발</p></div>'+
+    var times=arr.slice(),SG=segMin(L),mv=SG.slice(1).reduce(function(a,b){return a+b;},0),me=modeIc();
+    box.innerHTML='<div class="fd-route"><div class="fd-print-only"><h3 style="margin:0 0 4px">🗺 유바람님의 이동 경로와 지도</h3><p style="margin:0 0 6px"><b>📅 '+esc(kstDate())+'</b> · '+esc(modeName())+' · '+hm(startMin())+' 출발</p></div>'+
       '<div class="fd-row fd-noprint" style="margin:0 0 8px"><button type="button" class="fd-pill" data-act="print-route">🖨 이동 경로·지도만 A4로 인쇄</button></div>'+
       '<p class="fd-order">🧭 가는 순서: '+P.map(function(x,k){return (k?' → <span class="fd-seg">'+me+' 약 '+SG[k]+'분</span> → ':'')+x[0]+' '+esc(x[1])+(k?' ('+times[k]+' 도착)':' ('+times[0]+' 출발)');}).join('')+'</p>'+
       '<p class="fd-order">⏱ 이동하는 데 걸리는 시간: 모두 약 '+mv+'분'+(P.length>2?' ('+P.slice(1).map(function(d,k){return (k+1)+'번째 '+esc(d[1])+'까지 약 '+SG[k+1]+'분';}).join(', ')+')':'')+'</p>'+
       '<div class="fd-map" id="fd-map" role="img" aria-label="출발지에서 도착지까지 길을 그린 지도"></div>'+
-      '<div class="fd-legend"><span><i></i>빨간 굵은 실선 = '+(has('mode','지하철')?'지하철':'버스')+' 타고 가는 길</span><span><i class="walk"></i>빨간 점선 = 걸어가는 길</span></div>'+
-      '<p class="fd-hint">📌 지도 위 장소 위치와 선은 대략적인 예시예요. 여러 곳이면 시간 순서대로 1번째, 2번째로 보여 줘요.</p><div class="fd-say fd-noprint"><label>⏰ 출발 시각 <input class="fd-text" type="time" data-t="dep" value="'+esc(A.dep)+'" style="width:auto"></label>'+
+      '<div class="fd-legend">'+(md()==='도보'?'<span><i class="walk"></i>빨간 점선 = 실제 길을 따라 걸어가는 길</span>':'<span><i></i>빨간 굵은 선 = 실제 도로를 따라 '+esc(modeName())+'(으)로 가는 길</span>')+(isTransit()?'<span>🚏🚇 = 타는 곳·내리는 곳'+(md()==='버스+지하철'?' · 🔁 = 갈아타는 곳':'')+'</span>':'')+'</div>'+
+      '<p class="fd-hint">📌 빨간 선은 실제 도로·길을 따라 그렸어요. 장소 위치와 걸리는 시간은 예시이고, 버스·지하철의 정확한 노선 번호는 아래 지도 앱 길찾기로 확인해요. 경유지는 시간 순서대로 1번째, 2번째로 보여 줘요.</p><div class="fd-say fd-noprint"><label>⏰ 출발 시각 <input class="fd-text" type="time" data-t="dep" value="'+esc(A.dep)+'" style="width:auto"></label>'+
       '<button type="button" class="fd-pill fd-go fd-noprint" data-act="go">▶ 바람님 출발!</button><span class="fd-clock fd-noprint" id="fd-clock">'+hm(startMin())+'</span></div>'+
       '<div class="fd-track fd-noprint" style="margin:8px 28px 4px"><div class="fd-track-fill" id="fd-fill"></div>'+ic+'<div class="fd-me" id="fd-me" aria-hidden="true">🚶‍♀️<small>바람님</small></div></div>'+
       '<ol class="fd-legs">'+li+'</ol><p class="fd-hint">⏱ 일과 시간까지 모두 약 '+(t-startMin())+'분 걸려요(이동만 약 '+mv+'분, 예시). 🗺 지도 앱에서 지금 가장 빠른 길 찾기: '+
-      P.slice(1).map(function(d){return '<a href="https://map.naver.com/p/search/'+encodeURIComponent(d[1].replace(' 수영장',''))+'" target="_blank" rel="noopener">'+esc(d[1])+' ↗</a>';}).join(' · ')+'</p></div>';
+      P.slice(1).map(function(d,k){var a=P[k];return '<a href="https://map.kakao.com/link/from/'+encodeURIComponent(a[1])+','+a[4]+','+a[5]+'/to/'+encodeURIComponent(d[1])+','+d[4]+','+d[5]+'" target="_blank" rel="noopener">'+esc(a[1])+' → '+esc(d[1])+' 길찾기 ↗</a>';}).join(' · ')+'</p></div>';
     drawMap(P,times,SG);}
-  stage.addEventListener('change',function(e){if(e.target.getAttribute('data-t')==='dep'){A.dep=e.target.value;drawRoute();}});
+  stage.addEventListener('change',function(e){var k=e.target.getAttribute('data-t');if(k==='dep'){A.dep=e.target.value;drawRoute();}else if(k==='mode_t'){drawRoute();}});
+  document.addEventListener('snd-stop',function(){clearInterval(timer);});
   function runRoute(){var L=legs();if(!L)return;clearInterval(timer);var i=0,t=startMin(),me=document.getElementById('fd-me'),fill=document.getElementById('fd-fill'),clk=document.getElementById('fd-clock'),items=stage.querySelectorAll('.fd-legs li');
     function step(){if(!document.getElementById('fd-me')){clearInterval(timer);return;}var p=i/(L.length-1)*100;me.style.left=p+'%';fill.style.width=p+'%';clk.textContent=hm(t);
       items.forEach(function(el,j){el.classList.toggle('on',j===i);el.classList.toggle('done',j<i);});
-      me.firstChild.nodeValue=L[i][0]==='🚌'||L[i][0]==='🚇'?L[i][0]:(i===L.length-1?'🙌':'🚶‍♀️');
+      me.firstChild.nodeValue=['🚌','🚇','🚗','✨'].indexOf(L[i][0])>-1?L[i][0]:(i===L.length-1?'🙌':'🚶‍♀️');
       say(hm(t)+'. '+L[i][1]);t+=L[i][2];i++;if(i>=L.length)clearInterval(timer);}
     step();timer=setInterval(step,3200);}
   /* 7. 한눈에 보기 창 (옮기기·크기 조절·A4 인쇄) */
@@ -820,30 +876,65 @@
   function sumHTML(){var h='';h+=line('1. 오늘 기분','mood')+line('2. 아침에 먹은 것','bf','bf_t')+line('3. 하루 일과 시작','start')+line('　하기 싫은 이유','nowhy','nowhy_t');
     Object.keys(WHAT).forEach(function(t){h+=line('3. 하고 싶은 일 · '+TI[t]+' '+t,'what_'+t);});
     h+=line('4. 함께 하고 싶은 사람','who','who_t')+line('　그 이유','whowhy','whowhy_t');
-    var L=legs();if(L){var P=seq();var SG=segMin(L);h+='<h5>5. 이동 (출발지 → 도착지 · 걸리는 시간)</h5><p>'+P.map(function(d,k){return (k?' → ('+esc(A.mode[0])+' 약 '+SG[k]+'분) → ':'')+'<span class="fd-sum-e">'+d[0]+'</span> '+esc(d[1]);}).join('')+' · '+hm(startMin())+' 출발 · 이동 모두 약 '+SG.slice(1).reduce(function(a,b){return a+b;},0)+'분</p>';}
+    var L=legs();if(L){var P=seq();var SG=segMin(L),last=P.length-1;h+='<h5>5. 이동 (출발지 → 경유지 → 도착지 · 걸리는 시간)</h5><p>'+P.map(function(d,k){return (k?' → ('+esc(modeName())+' 약 '+SG[k]+'분) → ':'')+'<span class="fd-sum-e">'+d[0]+'</span> '+(k===0?'출발 ':k===last?'도착 ':'경유 ')+esc(d[1]);}).join('')+' · '+hm(startMin())+' 출발 · 이동 모두 약 '+SG.slice(1).reduce(function(a,b){return a+b;},0)+'분 · 🖨 인쇄하면 다음 장에 지도와 이동 동선이 나와요</p>';}
     var NN=autoNeed();h+='<h5>6. 먼저 알린 주의 사항</h5><p>'+NN.care.map(function(x){return '<span class="fd-sum-e">'+x[0]+'</span> '+esc(x[1]);}).join(' · ')+'</p><h5>6. 준비물</h5><p>'+NN.prep.map(function(x){return '<span class="fd-sum-e">'+x[0]+'</span> '+esc(x[1]);}).join(' · ')+'</p>';
     h+=line('6. 더 추가한 주의 사항','care','care_t')+line('6. 더 챙길 준비물','prep','prep_t')+line('8. 오늘 한 하루 일과'+(planned().length?' ('+real('did').length+'/'+planned().length+(allDone()?' · 전부 다 했어요 🎺':'')+')':''),'did')+line('8. 가장 즐거웠던 것','funYN')+line('　언제','funT')+line('　즐거웠던 이유','funW','funW_t')+line('8. 가장 하기 싫었던 것','badYN')+line('　언제','badT')+line('　하기 싫었던 이유','badW','badW_t')+
       line('8. 함께한 사람과는','with','with_t')+line('8. 다른 것 하고 싶었던 것','odo','odo_t')+line('8. 다른 곳 가고 싶은 장소','ogo','ogo_t')+line('8. 마음이 불편한 적','uneasyYN')+line('　언제','uneasyW','uneasy_t')+line('9. 총평','review','review_t');
     if(cur==='review'||cur==='counsel'||A.review||A.review_t)h+='<h5>9. 자세한 총평</h5>'+reviewText().map(function(x){return '<p>'+esc(x)+'</p>';}).join('');
     h+=line('10. 상담자 · 시작할 때 느낀 점','cstart','cstart_t')+line('10. 상담자 · 끝날 때 느낀 점','cend','cend_t');
     var d0=new Date();return '<p><b>📅 작성 날짜: '+esc(kstDate())+'</b> · 유바람님이 직접 고른 내용</p>'+(h||'<p>아직 고른 것이 없어요.</p>');}
-  function refreshSum(){if(sum&&!sum.hidden)sum.querySelector('.fd-sum-body').innerHTML=sumHTML();}
+  /* 7. 한눈에 보기 — 다음 장: 지도와 이동 동선(시간 순서) (웹 프롬프트 Wmxh01oio) */
+  var p2Key='';
+  function p2HTML(){var L=legs();if(!L)return '';var t=startMin(),P=seq();
+    return '<h4>🗺 지도와 이동 동선 — 시간 순서대로</h4><p class="fd-order">📅 '+esc(kstDate())+' · '+esc(modeName())+' · '+hm(t)+' 출발 · '+P.map(function(d){return d[0]+' '+esc(d[1]);}).join(' → ')+'</p>'+
+      '<ol class="fd-legs">'+L.map(function(x){var s='<li><b class="fd-le" aria-hidden="true">'+x[0]+'</b><span><b>'+hm(t)+'</b> · '+esc(x[1])+(x[2]?' (약 '+x[2]+'분)':'')+'</span></li>';t+=x[2];return s;}).join('')+'</ol>';}
+  function refreshSum(){if(!sum||sum.hidden)return;sum.querySelector('.fd-sum-main').innerHTML=sumHTML();
+    var p2=sum.querySelector('.fd-sum-p2'),L=legs();p2.hidden=!L;sum.querySelector('.fd-p2-text').innerHTML=p2HTML();
+    var P=seq(),key=L?JSON.stringify([P.map(function(x){return x[1];}),md(),A.mode_t||'',A.dep]):'';
+    if(L&&key!==p2Key){p2Key=key;var arr=[],t=startMin();L.forEach(function(x){if(x[2]===0)arr[x[3]]=hm(t);t+=x[2];});drawMap(P,arr,segMin(L),'fd-map2');}
+    if(!L){p2Key='';if(fdMap2){fdMap2._fdDead=1;try{fdMap2.remove();}catch(e){}fdMap2=null;}}}
+  function printSum(){document.body.classList.add('fd-printing');var m=document.getElementById('fd-map2'),done=false;
+    function fin(){if(done)return;done=true;document.body.classList.remove('fd-printing');if(m)m.style.width='';if(fdMap2){try{fdMap2.invalidateSize();fdMap2.fitBounds(fdMap2._fdB,{padding:[24,24],maxZoom:15});}catch(e){}}window.removeEventListener('afterprint',fin);}
+    window.addEventListener('afterprint',fin);
+    if(fdMap2&&m&&!sum.querySelector('.fd-sum-p2').hidden){m.style.width='680px';try{fdMap2.invalidateSize();fdMap2.fitBounds(fdMap2._fdB,{padding:[30,30],maxZoom:15});}catch(e){}
+      setTimeout(function(){window.print();setTimeout(fin,800);},900);}else{window.print();setTimeout(fin,500);}}
   function openSum(){if(!sum){sum=document.createElement('div');sum.className='fd-sum';sum.setAttribute('role','dialog');sum.setAttribute('aria-label','유바람님의 즐거운 하루 일과 한눈에 보기');
-      sum.innerHTML='<div class="fd-sum-head"><b>📋 유바람님의 즐거운 하루 일과</b><button type="button" data-s="read">🔈</button><button type="button" data-s="print">🖨 A4 인쇄</button><button type="button" data-s="close" aria-label="창 닫기">✕</button></div><div class="fd-sum-body"></div>';
+      sum.innerHTML='<div class="fd-sum-head"><b>📋 유바람님의 즐거운 하루 일과</b><button type="button" data-s="read">🔈</button><button type="button" data-s="print">🖨 A4 인쇄</button><button type="button" data-s="close" aria-label="창 닫기">✕</button></div><div class="fd-sum-body"><div class="fd-sum-main"></div><div class="fd-sum-p2" hidden><div class="fd-p2-text"></div><div class="fd-map" id="fd-map2" role="img" aria-label="출발지에서 경유지를 거쳐 도착지까지 실제 길을 그린 지도"></div></div></div>';
       document.body.appendChild(sum);
       sum.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var s=b.getAttribute('data-s');
         if(s==='close'){sum.hidden=true;}else if(s==='read'){say(sum.querySelector('.fd-sum-body').innerText.replace(/\n+/g,'. '));}
-        else if(s==='print'){document.body.classList.add('fd-printing');window.print();setTimeout(function(){document.body.classList.remove('fd-printing');},500);}});
+        else if(s==='print'){printSum();}});
       var head=sum.querySelector('.fd-sum-head'),drag=null;
       head.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;var r=sum.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};head.setPointerCapture(e.pointerId);});
       head.addEventListener('pointermove',function(e){if(!drag)return;var w=sum.offsetWidth,h=sum.offsetHeight;
         var x=Math.min(Math.max(0,e.clientX-drag.x),window.innerWidth-Math.min(w,window.innerWidth)),y=Math.min(Math.max(0,e.clientY-drag.y),window.innerHeight-40);
         sum.style.left=x+'px';sum.style.top=y+'px';sum.style.right='auto';sum.style.bottom='auto';});
       head.addEventListener('pointerup',function(){drag=null;});}
-    sum.hidden=false;document.getElementById('fd-sum-open').hidden=false;refreshSum();}
+    sum.hidden=false;document.getElementById('fd-sum-open').hidden=false;refreshSum();if(fdMap2)setTimeout(function(){try{fdMap2.invalidateSize();}catch(e){}},50);}
   document.getElementById('fd-sum-open').addEventListener('click',openSum);
   window.addEventListener('afterprint',function(){document.body.classList.remove('fd-printing');});
   render();
+})();
+</script>
+<script>
+/* 내 페이지 전용: 모든 소리 중간에 멈추기 (웹 프롬프트 Wmxh01oio) — 읽어 주기·빵빠레·노래 등 */
+(function(){
+  var ctxs=[];
+  ['AudioContext','webkitAudioContext'].forEach(function(nm){var O=window[nm];if(!O||O.__sndWrap)return;
+    var W=function(o){var c=o?new O(o):new O();ctxs.push(c);return c;};W.prototype=O.prototype;W.__sndWrap=1;try{window[nm]=W;}catch(e){}});
+  function busy(){var sp=false;try{sp=!!(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending));}catch(e){}
+    ctxs=ctxs.filter(function(c){return c.state!=='closed';});
+    var med=[].some.call(document.querySelectorAll('audio,video'),function(a){return !a.paused;});
+    return sp||med||ctxs.some(function(c){return c.state==='running';});}
+  function stopAll(){try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+    ctxs.forEach(function(c){try{c.close();}catch(e){}});ctxs=[];
+    document.querySelectorAll('audio,video').forEach(function(a){try{a.pause();}catch(e){}});
+    try{document.dispatchEvent(new CustomEvent('snd-stop'));}catch(e){}
+    btn.hidden=true;}
+  var btn=document.createElement('button');btn.type='button';btn.className='snd-stop';btn.hidden=true;btn.textContent='⏹ 소리 멈추기';btn.setAttribute('aria-label','지금 나는 소리 모두 멈추기');
+  btn.addEventListener('click',stopAll);document.body.appendChild(btn);
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-snd-stop]'))stopAll();});
+  setInterval(function(){var b=busy();if(btn.hidden===b)btn.hidden=!b;},300);
 })();
 </script>
 <script src="/app.js" defer></script>
