@@ -175,6 +175,10 @@
         .myday .md-card dt{font-weight:800;white-space:nowrap}
         .myday .md-card dd{margin:0;min-width:0;overflow-wrap:anywhere}
         .myday .md-card .memo{grid-column:1/-1;padding:10px 12px;border-radius:12px;background:var(--ai-soft);font-weight:700;overflow-wrap:anywhere}
+        .myday .md-sw{margin-top:14px;padding:14px clamp(12px,3vw,18px);border:2px dashed var(--care);border-radius:16px;background:var(--care-soft)}
+        .myday .md-sw input,.myday .md-sw textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-size:1.05rem}
+        .myday .md-sw textarea{resize:vertical;min-height:96px}
+        .myday .md-card .sw{grid-column:1/-1;padding:10px 12px;border-radius:12px;background:var(--care-soft);font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
         .myday .md-sent{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--care-soft);font-weight:800}
         @media (max-width:420px){.myday .md-card dl{grid-template-columns:1fr}.myday .md-card dt{margin-top:4px}}
       </style>
@@ -221,15 +225,19 @@
       </section>
 
       <section class="md-step" id="md-send" aria-labelledby="md-s4">
-        <h3 id="md-s4"><span class="md-num">4</span>보내기 전에 확인해요</h3>
-        <p class="md-q"><label for="md-memo">내 기분이나 활동에 대해 더 하고 싶은 말이 있나요?</label></p>
-        <div class="md-row"><input type="text" id="md-memo" maxlength="80" placeholder="한 줄로 더 하고 싶은 말을 써요 (안 써도 돼요)"></div>
-        <p class="md-q">지원자에게 가기 전에 먼저 내가 봐요</p>
+        <h3 id="md-s4"><span class="md-num">4</span>지원자 의견 덧붙이기</h3>
+        <p class="md-q">지원자(사회복지사)가 오늘 아름님의 활동과 컨디션을 보고 의견을 덧붙여요</p>
         <div class="md-card" id="md-card" aria-live="polite"></div>
-        <div class="md-row">
-          <button type="button" class="md-btn ghost" id="md-card-say">🔊 요약 듣기</button>
-          <button type="button" class="md-btn" id="md-ok">👍 이대로 보낼래요</button>
-          <button type="button" class="md-btn ghost" id="md-fix">✏️ 다시 고칠래요</button>
+        <div class="md-sw">
+          <p class="md-q"><label for="md-sw-name">의견 쓴 지원자</label></p>
+          <div class="md-row"><input type="text" id="md-sw-name" maxlength="20" placeholder="지원자 이름 (예: 담당 사회복지사)"></div>
+          <p class="md-q"><label for="md-sw-text">활동·컨디션에 대한 지원자 의견</label></p>
+          <textarea id="md-sw-text" maxlength="400" rows="4" placeholder="예: 아침을 조금만 먹어서 점심 때 간식을 챙기면 좋겠어요. 수영을 끝까지 해서 칭찬했어요."></textarea>
+          <div class="md-row">
+            <button type="button" class="md-btn ghost" id="md-card-say">🔊 요약과 의견 듣기</button>
+            <button type="button" class="md-btn" id="md-ok">💾 의견 저장하기</button>
+            <button type="button" class="md-btn ghost" id="md-fix">🗑 의견 지우기</button>
+          </div>
         </div>
         <p class="md-sent" id="md-sent" aria-live="polite" hidden></p>
       </section>
@@ -248,7 +256,7 @@
         var ACTS=[['🚶','산책'],['🏊','수영'],['💼','일하기'],['🎤','노래'],['💻','컴퓨터'],['🛒','장보기'],['🍳','요리'],['🧹','청소'],['📚','공부'],['☕','카페'],['🏀','운동'],['📞','전화하기']];
         var FEEL=[['😄','아주 좋았어요'],['🙂','좋았어요'],['😐','보통이에요'],['😟','힘들었어요'],['😢','슬펐어요']];
         var d=new Date(),key='areum-myday-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-        var S={cond:{},when:'아침',plan:[],feel:'',best:'',memo:'',ok:false};
+        var S={cond:{},when:'아침',plan:[],feel:'',best:'',swName:'',sw:'',swAt:'',ok:false};
         try{var raw=localStorage.getItem(key);if(raw){var o=JSON.parse(raw);for(var p in o)S[p]=o[p];}}catch(e){}
         function save(){try{localStorage.setItem(key,JSON.stringify(S));}catch(e){}}
         var $=function(id){return document.getElementById(id)};
@@ -292,18 +300,21 @@
             ['👀 나눌 범위',SCOPE[scope()]||'아직 안 골랐어요 (맨 위에서 골라요)']];}
         function renderCard(){var c=$('md-card');if(!c)return;c.innerHTML='';var h=document.createElement('h4');h.textContent='📋 오늘의 요약 카드';c.appendChild(h);
           var dl=document.createElement('dl');cardRows().forEach(function(r){var dt=document.createElement('dt');dt.textContent=r[0];var dd=document.createElement('dd');dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd);});
-          var m=document.createElement('div');m.className='memo';m.textContent='💬 더 하고 싶은 말: '+(S.memo?S.memo:'(없어요)');dl.appendChild(m);c.appendChild(dl);
-          var t=$('md-sent');if(S.ok){t.hidden=false;t.textContent=scope()==='me'?'🔒 나만 보기로 골라서 지원자에게는 보내지 않아요. 확인 고마워요!':'👍 확인했어요! 이 요약 카드를 지원자에게 보낼 준비가 됐어요. (실제로 보내는 기능은 아직 없어요)';}else{t.hidden=true;}}
-        function cardText(){return '오늘의 요약. '+cardRows().map(function(r){return r[0].replace(/^\S+\s/,'')+', '+r[1]}).join('. ')+'. 더 하고 싶은 말, '+(S.memo||'없어요')+'.';}
-        $('md-memo').value=S.memo||'';$('md-memo').addEventListener('input',function(){S.memo=this.value;S.ok=false;save();renderCard();});
+          var m=document.createElement('div');m.className='sw';m.textContent='🧑‍💼 지원자 의견'+(S.ok&&S.swName?' ('+S.swName+(S.swAt?' · '+S.swAt:'')+')':'')+': '+(S.ok&&S.sw?S.sw:'아직 없어요');dl.appendChild(m);c.appendChild(dl);
+          var t=$('md-sent');if(S.ok&&S.sw){t.hidden=false;t.textContent='💾 지원자 의견을 저장했어요. 아름님도 요약 카드에서 의견을 볼 수 있어요. (이 기기에만 저장)';}else{t.hidden=true;}}
+        function cardText(){return '오늘의 요약. '+cardRows().map(function(r){return r[0].replace(/^\S+\s/,'')+', '+r[1]}).join('. ')+'. 지원자 의견, '+(S.ok&&S.sw?S.sw:'아직 없어요')+'.';}
+        $('md-sw-name').value=S.swName||'';$('md-sw-text').value=S.sw||'';
+        $('md-sw-name').addEventListener('input',function(){S.swName=this.value;save();});
+        $('md-sw-text').addEventListener('input',function(){S.sw=this.value;S.ok=false;save();renderCard();});
         $('md-card-say').onclick=function(){say(cardText());};
-        $('md-ok').onclick=function(){S.ok=true;save();renderCard();say($('md-sent').textContent);};
-        $('md-fix').onclick=function(){S.ok=false;save();renderCard();$('md-s1').scrollIntoView({behavior:'smooth',block:'start'});say('다시 고쳐요. 위에서 바꿀 것을 골라요.');};
+        $('md-ok').onclick=function(){S.sw=$('md-sw-text').value.trim();S.swName=$('md-sw-name').value.trim();if(!S.sw){say('지원자 의견을 먼저 써 주세요.');$('md-sw-text').focus();return;}
+          var n=new Date();S.swAt=(n.getHours()<10?'0':'')+n.getHours()+':'+(n.getMinutes()<10?'0':'')+n.getMinutes();S.ok=true;save();renderCard();say($('md-sent').textContent);};
+        $('md-fix').onclick=function(){if(S.sw&&!confirm('지원자 의견을 지울까요?'))return;S.sw='';S.swAt='';S.ok=false;$('md-sw-text').value='';save();renderCard();};
         document.querySelectorAll('#share [data-share]').forEach(function(b){b.addEventListener('click',function(){setTimeout(renderCard,0);});});
         $('md-add').onclick=function(){addAct('✏️',$('md-own').value);$('md-own').value='';};
         $('md-own').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('md-add').click();}});
         $('md-best').value=S.best||'';$('md-best').addEventListener('input',function(){S.best=this.value;save();renderDone();});
-        $('md-reset').onclick=function(){if(!confirm('오늘 적은 것을 모두 지울까요?'))return;S={cond:{},when:'아침',plan:[],feel:'',best:'',memo:'',ok:false};$('md-best').value='';$('md-memo').value='';save();renderAll();};
+        $('md-reset').onclick=function(){if(!confirm('오늘 적은 것을 모두 지울까요?'))return;S={cond:{},when:'아침',plan:[],feel:'',best:'',swName:'',sw:'',swAt:'',ok:false};$('md-best').value='';$('md-sw-name').value='';$('md-sw-text').value='';save();renderAll();};
         document.querySelectorAll('#myday [data-say]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-say');
           if(k==='cond')say(condText());else if(k==='plan')say(S.plan.length?'오늘 할 일. '+S.plan.map(function(a){return a.w+'에 '+a.t}).join(', '):'아직 할 일이 없어요');else say(doneText());};});
         function renderAll(){renderCond();renderWhen();renderActs();renderPlan();renderFeel();}
@@ -685,7 +696,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 개인예산에 항목별 누적 사용금액(이번 달·올해·모두) 보기 추가 (웹 프롬프트 Wmxgtlwuz)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: '4 보내기 전에 확인해요'를 지원자(사회복지사) 의견 덧붙이기 칸으로 바꿈 (웹 프롬프트 Wmxhdif4k)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
