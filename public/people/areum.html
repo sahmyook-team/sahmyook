@@ -169,6 +169,14 @@
         .myday .md-x{min-width:48px;min-height:48px;border:none;border-radius:12px;background:var(--bg2);color:var(--muted);font-size:1.2rem;cursor:pointer}
         .myday .md-empty{color:var(--muted);margin:10px 0 0}
         .myday .md-done{margin-top:16px;padding:16px;border-radius:14px;background:var(--care-soft);font-size:1.1rem;font-weight:800;text-align:center}
+        .myday .md-card{margin-top:12px;padding:16px clamp(12px,3vw,18px);border:3px solid var(--care);border-radius:18px;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+        .myday .md-card h4{margin:0 0 10px;font-size:1.15rem}
+        .myday .md-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:start}
+        .myday .md-card dt{font-weight:800;white-space:nowrap}
+        .myday .md-card dd{margin:0;min-width:0;overflow-wrap:anywhere}
+        .myday .md-card .memo{grid-column:1/-1;padding:10px 12px;border-radius:12px;background:var(--ai-soft);font-weight:700;overflow-wrap:anywhere}
+        .myday .md-sent{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--care-soft);font-weight:800}
+        @media (max-width:420px){.myday .md-card dl{grid-template-columns:1fr}.myday .md-card dt{margin-top:4px}}
       </style>
       <p class="sermon-label">당사자가 직접 쓰는 페이지 · 쉬운 말</p>
       <h2 id="myday-title">나의 하루 체크</h2>
@@ -211,6 +219,20 @@
           <button type="button" class="md-btn ghost" id="md-reset">🗑 오늘 것 지우기</button>
         </div>
       </section>
+
+      <section class="md-step" id="md-send" aria-labelledby="md-s4">
+        <h3 id="md-s4"><span class="md-num">4</span>보내기 전에 확인해요</h3>
+        <p class="md-q"><label for="md-memo">내 기분이나 활동에 대해 더 하고 싶은 말이 있나요?</label></p>
+        <div class="md-row"><input type="text" id="md-memo" maxlength="80" placeholder="한 줄로 더 하고 싶은 말을 써요 (안 써도 돼요)"></div>
+        <p class="md-q">지원자에게 가기 전에 먼저 내가 봐요</p>
+        <div class="md-card" id="md-card" aria-live="polite"></div>
+        <div class="md-row">
+          <button type="button" class="md-btn ghost" id="md-card-say">🔊 요약 듣기</button>
+          <button type="button" class="md-btn" id="md-ok">👍 이대로 보낼래요</button>
+          <button type="button" class="md-btn ghost" id="md-fix">✏️ 다시 고칠래요</button>
+        </div>
+        <p class="md-sent" id="md-sent" aria-live="polite" hidden></p>
+      </section>
       <p class="imp-note">적은 것은 이 기기(브라우저)에만 날짜별로 저장돼요. 다음 날이 되면 새로 시작해요. (웹 프롬프트 Wmx61x2bc)</p>
       <script>
       (function(){
@@ -226,7 +248,7 @@
         var ACTS=[['🚶','산책'],['🏊','수영'],['💼','일하기'],['🎤','노래'],['💻','컴퓨터'],['🛒','장보기'],['🍳','요리'],['🧹','청소'],['📚','공부'],['☕','카페'],['🏀','운동'],['📞','전화하기']];
         var FEEL=[['😄','아주 좋았어요'],['🙂','좋았어요'],['😐','보통이에요'],['😟','힘들었어요'],['😢','슬펐어요']];
         var d=new Date(),key='areum-myday-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-        var S={cond:{},when:'아침',plan:[],feel:'',best:''};
+        var S={cond:{},when:'아침',plan:[],feel:'',best:'',memo:'',ok:false};
         try{var raw=localStorage.getItem(key);if(raw){var o=JSON.parse(raw);for(var p in o)S[p]=o[p];}}catch(e){}
         function save(){try{localStorage.setItem(key,JSON.stringify(S));}catch(e){}}
         var $=function(id){return document.getElementById(id)};
@@ -241,7 +263,7 @@
           COND.forEach(function(c){var q=document.createElement('p');q.className='md-q';q.textContent=c.q;box.appendChild(q);
             var w=document.createElement('div');w.className='md-opts';w.setAttribute('role','group');w.setAttribute('aria-label',c.q);
             c.o.forEach(function(x){w.appendChild(opt(x[0],x[1],S.cond[c.k]===x[1],function(){S.cond[c.k]=x[1];save();renderCond();say(x[1]);}));});box.appendChild(w);});
-          var n=Object.keys(S.cond).length;$('md-cond-sum').textContent=n>=COND.length?'✅ 몸 체크 끝! 잘했어요.':'체크한 것: '+n+' / '+COND.length;}
+          var n=Object.keys(S.cond).length;$('md-cond-sum').textContent=n>=COND.length?'✅ 몸 체크 끝! 잘했어요.':'체크한 것: '+n+' / '+COND.length;renderCard();}
         function renderWhen(){var w=$('md-when');w.innerHTML='';WHEN.forEach(function(x){w.appendChild(opt(x[0],x[1],S.when===x[1],function(){S.when=x[1];save();renderWhen();}));});}
         function addAct(em,t){t=(t||'').trim();if(!t)return;S.plan.push({em:em,t:t,w:S.when,done:''});save();renderPlan();say(S.when+'에 '+t+', 더했어요');}
         function renderActs(){var w=$('md-acts');w.innerHTML='';ACTS.forEach(function(x){w.appendChild(opt(x[0],x[1],false,function(){addAct(x[0],x[1]);}));});}
@@ -258,11 +280,30 @@
         function doneText(){var n=S.plan.filter(function(a){return a.done==='했어요'}).length;
           if(!S.plan.length&&!S.feel)return '오늘 하루를 마치면 여기서 마무리해요.';
           var s='오늘 할 일 '+S.plan.length+'개 중 '+n+'개를 했어요.';if(S.feel)s+=' 기분은 '+S.feel+'.';if(S.best)s+=' 제일 좋았던 것은 '+S.best+'.';return s+' 오늘도 수고했어요!';}
-        function renderDone(){$('md-done').textContent=doneText();}
+        function renderDone(){$('md-done').textContent=doneText();renderCard();}
+        var SCOPE={me:'🔒 나만 볼래요',summary:'📝 요약만 보낼래요',all:'👥 다 같이 볼래요'};
+        function scope(){try{return localStorage.getItem('areum-share-scope')||'';}catch(e){return '';}}
+        function cardRows(){var n=S.plan.filter(function(a){return a.done==='했어요'}).length,c=Object.keys(S.cond).length;
+          return [['📅 날짜',(d.getMonth()+1)+'월 '+d.getDate()+'일 '+days[d.getDay()]+'요일'],
+            ['💪 내 몸',c?(c+'가지 체크'+(S.cond.sleep?' · 잠: '+S.cond.sleep:'')+(S.cond.meal?' · 아침: '+S.cond.meal:'')):'아직 안 했어요'],
+            ['✅ 할 일',S.plan.length?(S.plan.length+'개 중 '+n+'개 했어요'):'아직 없어요'],
+            ['😊 기분',S.feel||'아직 안 골랐어요'],
+            ['🌟 좋았던 것',S.best||'아직 안 썼어요'],
+            ['👀 나눌 범위',SCOPE[scope()]||'아직 안 골랐어요 (맨 위에서 골라요)']];}
+        function renderCard(){var c=$('md-card');if(!c)return;c.innerHTML='';var h=document.createElement('h4');h.textContent='📋 오늘의 요약 카드';c.appendChild(h);
+          var dl=document.createElement('dl');cardRows().forEach(function(r){var dt=document.createElement('dt');dt.textContent=r[0];var dd=document.createElement('dd');dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd);});
+          var m=document.createElement('div');m.className='memo';m.textContent='💬 더 하고 싶은 말: '+(S.memo?S.memo:'(없어요)');dl.appendChild(m);c.appendChild(dl);
+          var t=$('md-sent');if(S.ok){t.hidden=false;t.textContent=scope()==='me'?'🔒 나만 보기로 골라서 지원자에게는 보내지 않아요. 확인 고마워요!':'👍 확인했어요! 이 요약 카드를 지원자에게 보낼 준비가 됐어요. (실제로 보내는 기능은 아직 없어요)';}else{t.hidden=true;}}
+        function cardText(){return '오늘의 요약. '+cardRows().map(function(r){return r[0].replace(/^\S+\s/,'')+', '+r[1]}).join('. ')+'. 더 하고 싶은 말, '+(S.memo||'없어요')+'.';}
+        $('md-memo').value=S.memo||'';$('md-memo').addEventListener('input',function(){S.memo=this.value;S.ok=false;save();renderCard();});
+        $('md-card-say').onclick=function(){say(cardText());};
+        $('md-ok').onclick=function(){S.ok=true;save();renderCard();say($('md-sent').textContent);};
+        $('md-fix').onclick=function(){S.ok=false;save();renderCard();$('md-s1').scrollIntoView({behavior:'smooth',block:'start'});say('다시 고쳐요. 위에서 바꿀 것을 골라요.');};
+        document.querySelectorAll('#share [data-share]').forEach(function(b){b.addEventListener('click',function(){setTimeout(renderCard,0);});});
         $('md-add').onclick=function(){addAct('✏️',$('md-own').value);$('md-own').value='';};
         $('md-own').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('md-add').click();}});
         $('md-best').value=S.best||'';$('md-best').addEventListener('input',function(){S.best=this.value;save();renderDone();});
-        $('md-reset').onclick=function(){if(!confirm('오늘 적은 것을 모두 지울까요?'))return;S={cond:{},when:'아침',plan:[],feel:'',best:''};$('md-best').value='';save();renderAll();};
+        $('md-reset').onclick=function(){if(!confirm('오늘 적은 것을 모두 지울까요?'))return;S={cond:{},when:'아침',plan:[],feel:'',best:'',memo:'',ok:false};$('md-best').value='';$('md-memo').value='';save();renderAll();};
         document.querySelectorAll('#myday [data-say]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-say');
           if(k==='cond')say(condText());else if(k==='plan')say(S.plan.length?'오늘 할 일. '+S.plan.map(function(a){return a.w+'에 '+a.t}).join(', '):'아직 할 일이 없어요');else say(doneText());};});
         function renderAll(){renderCond();renderWhen();renderActs();renderPlan();renderFeel();}
@@ -614,7 +655,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 맨 위에 '오늘 기록은 쉬고 싶어요' 기록 여부 고르기 추가 (웹 프롬프트 Wmxgtdk0h)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 보내기 전 요약 카드와 '더 하고 싶은 말' 한 줄 메모 칸 추가 (웹 프롬프트 Wmxgtg5z5)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
