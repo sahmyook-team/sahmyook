@@ -63,6 +63,41 @@
         <p class="profile-role">sahmyook 함께 만든 사람</p>
       </div>
     </div>
+    <section class="share-pick" id="share" aria-labelledby="share-title">
+      <style>
+        .share-pick{margin:0 0 20px;padding:16px clamp(14px,3vw,20px);border:2px solid var(--line);border-radius:18px;background:var(--card)}
+        .share-pick h2{margin:0 0 4px;font-size:1.2rem}
+        .share-pick .sp-help{margin:0 0 12px;color:var(--muted)}
+        .share-pick .sp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+        .share-pick .sp-opt{min-height:64px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.3}
+        .share-pick .sp-opt .em{font-size:1.5rem}
+        .share-pick .sp-opt:hover{border-color:var(--ai)}
+        .share-pick .sp-opt[aria-pressed="true"]{border-color:var(--care);background:var(--care-soft);box-shadow:0 0 0 2px var(--care) inset}
+        .share-pick .sp-opt:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+        .share-pick .sp-now{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--ai-soft);font-weight:700}
+      </style>
+      <h2 id="share-title">누구와 나눌까요? · 공유 범위</h2>
+      <p class="sp-help">내 하루 기록을 누구와 나눌지 골라요. 버튼을 누르면 소리로 알려줘요.</p>
+      <div class="sp-opts" role="group" aria-label="공유 범위 고르기">
+        <button type="button" class="sp-opt" data-share="me" aria-pressed="false"><span class="em" aria-hidden="true">🔒</span>나만 볼래요</button>
+        <button type="button" class="sp-opt" data-share="summary" aria-pressed="false"><span class="em" aria-hidden="true">📝</span>요약만 보낼래요</button>
+        <button type="button" class="sp-opt" data-share="all" aria-pressed="false"><span class="em" aria-hidden="true">👥</span>다 같이 볼래요</button>
+      </div>
+      <p class="sp-now" id="sp-now" aria-live="polite"></p>
+      <script>
+      (function(){
+        var K='areum-share-scope',D={me:'나만 볼래요 — 내 기록은 나만 봐요.',summary:'요약만 보낼래요 — 마무리 요약만 선생님께 보여 줘요.',all:'다 같이 볼래요 — 내 기록을 함께하는 사람들과 같이 봐요.'};
+        var cur='';try{cur=localStorage.getItem(K)||'';}catch(e){}
+        var bs=document.querySelectorAll('#share [data-share]'),now=document.getElementById('sp-now');
+        function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.9;speechSynthesis.speak(u);}catch(e){}}
+        function render(){bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-share')===cur?'true':'false');});
+          now.textContent=cur&&D[cur]?'✅ 지금 고른 것: '+D[cur]:'아직 고르지 않았어요. 하나를 눌러 보세요.';}
+        bs.forEach(function(b){b.onclick=function(){cur=b.getAttribute('data-share');try{localStorage.setItem(K,cur);}catch(e){}render();say(D[cur]);};});
+        render();
+      })();
+      </script>
+      <p class="imp-note">고른 공유 범위는 이 기기(브라우저)에만 저장돼요. 지금은 고른 것을 표시하는 단계이고, 실제로 다른 사람에게 보내지는 않아요. (웹 프롬프트 Wmxgt1aed)</p>
+    </section>
     <div class="empty-note">
       <p>아직 소개 글이 없습니다. 소개 글은 Google 문서 <b>sahm_all</b>에 적어 주시면 이 페이지에 반영됩니다.</p>
       <a class="btn primary" href="https://docs.google.com/document/d/1tJDne4SayMP-kPmeWIrXVFBN_VoGfY7hZAsKZJZHMSY/edit" target="_blank" rel="noopener">sahm_all 문서 열기 →</a>
@@ -280,7 +315,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 하루 마무리 질문을 '오늘 하루는 어땠나요?'로 바꿈 (웹 프롬프트 Wmxgsrt4a)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 위쪽에 공유 범위 고르기 버튼(나만 볼래요·요약만 보낼래요·다 같이 볼래요) 추가 (웹 프롬프트 Wmxgt1aed)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
