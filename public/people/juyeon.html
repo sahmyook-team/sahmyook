@@ -3,83 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>김주연 · sahmyook</title>
-<meta name="description" content="sahmyook 돌봄 × 인공지능 플랫폼을 함께 만든 김주연의 개인 페이지">
+<title>김주연 · 주야간보호센터 · sahmyook</title>
+<meta name="description" content="김주연 운영자의 주야간보호센터 미니 홈페이지 — 센터 소개·이용 안내·센터 소식">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
-/* 내 페이지 전용 (웹 프롬프트 Wmxg8mdh6): 히어로 · 취미/특기 카드 · 오늘의 발견 · 동요 앨범 · 응원 한마디 */
-.jy :focus-visible{outline:3px solid var(--ai);outline-offset:3px;border-radius:10px}
-.jy-hero{position:relative;overflow:hidden;margin-top:8px;padding:clamp(22px,4vw,40px);border-radius:24px;
-  background:linear-gradient(135deg,var(--care-soft),var(--ai-soft));border:1px solid var(--line);box-shadow:var(--shadow)}
-.jy-hero .profile-head{margin:0 0 18px}
-.jy-hero-kicker{margin:0 0 6px;font-weight:700;color:var(--fg);font-size:1rem}
-.jy-hero-title{margin:0 0 14px;font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.4}
-.jy-chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.jy-chips li{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--card);
-  border:1px solid var(--line);font-size:1rem;font-weight:600;color:var(--fg);animation:jy-rise .6s ease both}
-.jy-chips li:nth-child(2){animation-delay:.08s}.jy-chips li:nth-child(3){animation-delay:.16s}
-.jy-chips li:nth-child(4){animation-delay:.24s}.jy-chips li:nth-child(5){animation-delay:.32s}.jy-chips li:nth-child(6){animation-delay:.4s}
-.jy-spark{position:absolute;font-size:1.4rem;opacity:.75;animation:jy-twinkle 3s ease-in-out infinite;pointer-events:none}
-.jy-spark.s1{top:14px;right:22px}.jy-spark.s2{bottom:16px;right:64px;animation-delay:1s}.jy-spark.s3{top:46%;right:12px;animation-delay:2s}
-.jy-hero .empty-note{margin:0;background:var(--card)}
-.jy-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.jy button.btn{font:inherit;font-weight:700;cursor:pointer}
-.jy button.btn.primary{border:0}
-.jy-filter{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
-.jy-filter button{font:inherit;font-size:1rem;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid var(--line);
-  background:var(--card);color:var(--fg);cursor:pointer;min-height:44px}
-.jy-filter button[aria-pressed="true"]{background:var(--ai);color:var(--on-accent);border-color:var(--ai)}
-.jy-count{margin:0 0 12px;color:var(--muted);font-size:1rem}
-.jy-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-.jy-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0;
-  animation:jy-rise .55s ease both;transition:transform .2s ease,box-shadow .2s ease}
-.jy-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.jy-card[hidden]{display:none}
-.jy-card-top{display:flex;align-items:center;gap:10px}
-.jy-emoji{font-size:1.8rem;line-height:1;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--care-soft);flex:none}
-.jy-card h4{margin:0;font-size:1.08rem;line-height:1.4}
-.jy-kind{display:inline-block;font-size:.85rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--ai-soft);color:var(--fg)}
-.jy-card p{margin:0;font-size:1rem;line-height:1.75}
-.jy-find{margin-top:22px;padding:20px;border-radius:18px;border:2px dashed var(--care);background:var(--care-soft)}
-.jy-find h3{margin:0 0 8px !important;color:var(--fg) !important}
-.jy-find-out{margin:14px 0 0;min-height:1.6em;font-size:1.05rem}
-.jy-find-out.show{animation:jy-pop .45s ease both}
-.jy-find-out b{color:var(--fg)}
-.song-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:14px;list-style:none;padding:0}
-.song-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;
-  animation:jy-rise .55s ease both;transition:transform .2s ease,box-shadow .2s ease}
-.song-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.song-cover{aspect-ratio:16/9;display:grid;place-items:center;font-size:3rem;position:relative}
-.song-cover .disc{position:absolute;right:14px;bottom:12px;width:38px;height:38px;border-radius:50%;
-  background:radial-gradient(circle,var(--card) 0 18%,#2b2622 19% 100%);opacity:.85}
-.c1{background:linear-gradient(135deg,#fbd9cf,#f7efc8)}.c2{background:linear-gradient(135deg,#d8e7f5,#e6dcf3)}
-.c3{background:linear-gradient(135deg,#e3f1d6,#f7efc8)}.c4{background:linear-gradient(135deg,#dcefed,#fbe4dc)}
-.song-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.song-card h3{margin:0 !important;font-size:1.15rem;color:var(--fg) !important}
-.song-card .song-by{margin:0;font-size:.92rem;color:var(--muted)}
-.song-card p{margin:0;font-size:1rem;line-height:1.7}
-.mood{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.mood li{font-size:.88rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--ai-soft);color:var(--fg)}
-.song-card .btn{margin-top:auto;align-self:flex-start;padding:12px 18px}
-.jy-cheer-msg{margin:12px 0 0;min-height:1.6em;font-weight:700;font-size:1.05rem}
-.jy-cheer-msg.show{animation:jy-pop .45s ease both}
-.jy-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
-.jy-confetti i{position:absolute;top:-16px;width:10px;height:14px;border-radius:3px;animation:jy-fall 1.8s ease-in forwards}
-@keyframes jy-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes jy-pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@keyframes jy-twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.9;transform:scale(1.1)}}
-@keyframes jy-fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
-@media (prefers-color-scheme:dark){
-  .c1,.c2,.c3,.c4{filter:brightness(.55) saturate(.9)}
-}
-@media (prefers-reduced-motion:reduce){
-  .jy *,.jy-confetti i{animation:none !important;transition:none !important}
-  .jy-card:hover,.song-card:hover{transform:none}
-  .jy-spark{display:none}
-}
+/* 내 페이지 전용 (sahm_all 요청 62·63): 주야간보호센터 미니 홈페이지 · 센터 소식 게시판 */
+.ct :focus-visible{outline:3px solid var(--ai);outline-offset:3px;border-radius:10px}
+.ct-hero{margin-top:8px;padding:clamp(22px,4vw,40px);border-radius:24px;background:linear-gradient(135deg,var(--care-soft),var(--ai-soft));
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.ct-hero .profile-head{margin:0 0 16px}
+.ct-kicker{margin:0 0 6px;font-weight:700;color:var(--ai)}
+.ct-title{margin:0 0 12px;font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.35}
+.ct-lead{margin:0 0 18px;font-size:1.05rem;line-height:1.8}
+.ct-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ct-tbd{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--card);border:1px dashed var(--muted);color:var(--muted);font-weight:700;font-size:.92rem}
+.ct-figure{margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ct-figure svg{display:block;width:100%;height:auto}
+.ct-figure figcaption{padding:12px 16px;font-size:.95rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ct-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--ai);color:var(--on-accent);font-weight:700;font-size:.85rem}
+.ct-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.ct-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.ct-card .ct-ic{font-size:1.8rem;line-height:1;display:block;margin-bottom:8px}
+.ct-card h3{margin:0 0 6px !important;font-size:1.08rem;color:var(--fg) !important}
+.ct-card p{margin:0;font-size:1rem;line-height:1.7}
+.ct-day{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ct-day li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.ct-day b{color:var(--care)}
+.ct-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0}
+.ct-info div{padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);min-width:0}
+.ct-info dt{font-weight:700;margin-bottom:4px}
+.ct-info dd{margin:0;overflow-wrap:anywhere}
+.ct-steps{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px}
+.ct-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ct-filter button{font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:44px}
+.ct-filter button[aria-pressed="true"]{background:var(--ai);color:var(--on-accent);border-color:var(--ai)}
+.ct-posts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ct-post{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+.ct-post[hidden]{display:none}
+.ct-post-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.ct-tag{font-size:.85rem;font-weight:700;padding:2px 10px;border-radius:999px}
+.ct-tag.notice{background:var(--care);color:var(--on-accent)}
+.ct-tag.program{background:var(--ai-soft);color:var(--fg)}
+.ct-date{font-size:.9rem;color:var(--muted)}
+.ct-post h3{margin:0 0 6px !important;font-size:1.08rem;color:var(--fg) !important}
+.ct-post p{margin:0;line-height:1.75;overflow-wrap:anywhere}
+.ct-write{margin-top:20px;padding:18px;border-radius:16px;border:2px dashed var(--care);background:var(--care-soft)}
+.ct-write h3{margin:0 0 8px !important;color:var(--fg) !important}
+.ct-write label{display:block;font-weight:700;margin:12px 0 6px}
+.ct-write select,.ct-write input,.ct-write textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.ct-write textarea{min-height:120px;resize:vertical}
+.ct-write .btn{margin-top:14px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.ct-msg{margin:10px 0 0;min-height:1.4em;font-weight:700}
+.ct-lock{margin:16px 0 0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -126,150 +104,136 @@
   </div>
 </nav>
 
-<main class="jy">
+
+<main class="ct">
   <section class="wrap profile" aria-labelledby="profile-name">
-    <div class="jy-hero">
-      <span class="jy-spark s1" aria-hidden="true">✨</span><span class="jy-spark s2" aria-hidden="true">🎵</span><span class="jy-spark s3" aria-hidden="true">✨</span>
+    <div class="ct-hero">
       <div class="profile-head">
         <span class="profile-avatar" aria-hidden="true">김</span>
         <div>
           <h1 id="profile-name">김주연</h1>
-          <p class="profile-role">sahmyook 함께 만든 사람</p>
+          <p class="profile-role">주야간보호센터 운영자 · sahmyook 함께 만든 사람</p>
         </div>
       </div>
-      <p class="jy-hero-kicker">이 페이지에서 소개하는 유바람님(가명)의 하루</p>
-      <p class="jy-hero-title">노래·수영·사람과의 인사를 좋아하는 일상</p>
-      <ul class="jy-chips" aria-label="핵심 키워드">
-        <li><span aria-hidden="true">🎤</span>노래 · 합창</li>
-        <li><span aria-hidden="true">🏊</span>수영</li>
-        <li><span aria-hidden="true">🤝</span>이름 기억하고 인사하기</li>
-        <li><span aria-hidden="true">⏰</span>시간과 순서 지키기</li>
-        <li><span aria-hidden="true">🐠</span>구경하기</li>
-        <li><span aria-hidden="true">📸</span>사진 찍어 주기</li>
-      </ul>
-      <div class="empty-note">
-        <p>김주연님 본인의 소개 글은 <b>아직 없습니다.</b> 소개 글은 Google 문서 <b>sahm_all</b>에 적어 주시면 이 페이지에 반영됩니다.</p>
-        <a class="btn primary" href="https://docs.google.com/document/d/1tJDne4SayMP-kPmeWIrXVFBN_VoGfY7hZAsKZJZHMSY/edit" target="_blank" rel="noopener">sahm_all 문서 열기 →</a>
+      <p class="ct-kicker">주야간보호센터 미니 홈페이지</p>
+      <p class="ct-title">낮에는 즐겁게, 저녁에는 편안하게 — <span class="ct-tbd">센터명 안내 예정</span></p>
+      <p class="ct-lead">어르신과 장애가 있는 분이 낮 동안 안전하게 머물며 식사·건강 돌봄·여가 활동을 함께하고, 가족은 마음 놓고 일상을 이어 갈 수 있도록 돕는 주야간보호센터입니다.</p>
+      <div class="ct-actions">
+        <a class="btn primary" href="#guide-title">이용 안내 보기</a>
+        <a class="btn ghost" href="#news-title">센터 소식 보기</a>
       </div>
-      <div class="jy-hero-actions">
-        <a class="btn ghost" href="#hobby-title">취미·특기 카드 보기</a>
-        <a class="btn ghost" href="#song-title">동요 듣기</a>
-        <a class="btn ghost" href="#cheer-title">응원 한마디</a>
-      </div>
+      <figure class="ct-figure">
+        <svg viewBox="0 0 800 400" role="img" aria-labelledby="ct-img-t ct-img-d">
+          <title id="ct-img-t">센터 공간 소개용 생성 이미지</title>
+          <desc id="ct-img-d">햇살이 드는 넓은 거실형 공간에 둥근 테이블과 의자, 화분, 창가 소파, 안전 손잡이가 있는 모습을 그린 그림</desc>
+          <rect width="800" height="400" fill="#f6efe6"/>
+          <rect y="300" width="800" height="100" fill="#e8d6c2"/>
+          <rect x="60" y="50" width="220" height="170" rx="10" fill="#cfe6f2" stroke="#ffffff" stroke-width="8"/>
+          <line x1="170" y1="50" x2="170" y2="220" stroke="#ffffff" stroke-width="6"/>
+          <line x1="60" y1="135" x2="280" y2="135" stroke="#ffffff" stroke-width="6"/>
+          <circle cx="235" cy="90" r="22" fill="#f8d77a"/>
+          <polygon points="60,220 280,220 330,300 10,300" fill="#fff6d8" opacity=".55"/>
+          <rect x="330" y="80" width="140" height="90" rx="8" fill="#ffffff" stroke="#e0c9b2" stroke-width="4"/>
+          <text x="400" y="118" text-anchor="middle" font-size="20" font-family="sans-serif" fill="#3f8f8a">오늘의 일정</text>
+          <rect x="350" y="132" width="100" height="8" rx="4" fill="#f2c4b5"/><rect x="350" y="148" width="70" height="8" rx="4" fill="#bfe0dc"/>
+          <rect x="20" y="258" width="760" height="8" rx="4" fill="#c9b49c"/>
+          <ellipse cx="420" cy="300" rx="120" ry="26" fill="#c98f6a"/>
+          <rect x="412" y="300" width="16" height="60" fill="#a8734f"/>
+          <circle cx="390" cy="286" r="12" fill="#e0795f"/><circle cx="455" cy="288" r="10" fill="#3f8f8a"/>
+          <rect x="280" y="282" width="56" height="70" rx="14" fill="#f2b8a6"/><rect x="290" y="250" width="40" height="44" rx="12" fill="#f7cfc2"/>
+          <rect x="504" y="282" width="56" height="70" rx="14" fill="#a9d6d1"/><rect x="512" y="250" width="40" height="44" rx="12" fill="#c6e5e1"/>
+          <rect x="590" y="210" width="180" height="90" rx="26" fill="#9cc3a8"/><rect x="600" y="180" width="160" height="50" rx="20" fill="#b6d6bf"/>
+          <rect x="612" y="200" width="40" height="34" rx="10" fill="#f6efe6"/>
+          <rect x="560" y="70" width="80" height="12" rx="6" fill="#c9b49c"/>
+          <path d="M710 300 v-60" stroke="#7a5a3a" stroke-width="6"/>
+          <rect x="690" y="300" width="40" height="40" rx="6" fill="#c98f6a"/>
+          <circle cx="700" cy="160" r="26" fill="#7cc47f"/><circle cx="726" cy="140" r="22" fill="#6bb36e"/><circle cx="716" cy="176" r="20" fill="#8fd18f"/>
+          <rect x="70" y="300" width="80" height="60" rx="10" fill="#f8e3a3"/>
+          <text x="110" y="337" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#7a5a3a">책·놀이</text>
+        </svg>
+        <figcaption><span class="ct-badge">센터 공간 소개용 생성 이미지</span> 실제 센터 사진이 아니라, 돌봄 공간의 분위기를 보여 주려고 그린 그림입니다.</figcaption>
+      </figure>
     </div>
 
-    <article class="sermon imp" aria-labelledby="hobby-title">
-      <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
-      <h2 id="hobby-title">유바람님의 취미와 특기</h2>
-      <div class="jy-filter" role="group" aria-label="카드 골라 보기">
-        <button type="button" data-filter="all" aria-pressed="true">전체 9</button>
-        <button type="button" data-filter="hobby" aria-pressed="false">🎈 취미 5</button>
-        <button type="button" data-filter="skill" aria-pressed="false">⭐ 특기 4</button>
-      </div>
-      <p class="jy-count" id="jy-count" aria-live="polite">전체 9개를 보고 있습니다.</p>
-      <ul class="jy-grid" aria-labelledby="hobby-title">
-        <li class="jy-card" data-kind="hobby" style="animation-delay:0.00s">
-          <div class="jy-card-top"><span class="jy-emoji" aria-hidden="true">🎤</span><div><span class="jy-kind">취미</span><h4>노래 부르기 · 합창</h4></div></div>
-          <p>강남장애인종합복지관 액티브 합창단에서 오랫동안 연습하고 공연과 대회(전국장애인합창대회)에 나갔습니다. 공연 중에는 기분 좋을 때 나오는 몸짓을 하며 즐거워합니다. 수영장 데스크 앞에서 「우산 셋이 나란히」를 부르는 것도 좋아합니다.</p>
-        </li>
-        <li class="jy-card" data-kind="hobby" style="animation-delay:0.06s">
-          <div class="jy-card-top"><span class="jy-emoji" aria-hidden="true">🏊</span><div><span class="jy-kind">취미</span><h4>수영</h4></div></div>
-          <p>퇴근 뒤 곰두리체육센터에서 꾸준히 수영합니다. 물안경, 수영복, 오리발, 머리끈을 챙기는 것도 루틴입니다.</p>
-        </li>
-        <li class="jy-card" data-kind="hobby" style="animation-delay:0.12s">
-          <div class="jy-card-top"><span class="jy-emoji" aria-hidden="true">💻</span><div><span class="jy-kind">취미</span><h4>컴퓨터 검색 · 영상 보기 · TV 뉴스</h4></div></div>
-          <p>저녁마다 컴퓨터로 좋아하는 것(예: 음식점)을 검색하고 영상을 봅니다. 아침에는 TV 뉴스를 즐겨 봅니다.</p>
-        </li>
-        <li class="jy-card" data-kind="hobby" style="animation-delay:0.18s">
-          <div class="jy-card-top"><span class="jy-emoji" aria-hidden="true">🏀</span><div><span class="jy-kind">취미</span><h4>농구 경기 보기</h4></div></div>
-          <p>처음에는 “아니요!”라고 했지만 영상을 함께 보고 경기장에 가 보니, 규칙을 이해하며 집중하고 응원하는 팀이 골을 넣으면 손뼉을 치며 무척 좋아했습니다.</p>
-        </li>
-        <li class="jy-card" data-kind="hobby" style="animation-delay:0.24s">
-          <div class="jy-card-top"><span class="jy-emoji" aria-hidden="true">🐠</span><div><span class="jy-kind">취미</span><h4>구경하기</h4></div></div>
-          <p>수족관에서 작은 물고기를 유리창에 손을 대고 자세히 보며 좋아했고, 별마당도서관 2층에 앉아 사람들을 구경하며 즐거워했습니다.</p>
-        </li>
-        <li class="jy-card" data-kind="skill" style="animation-delay:0.30s">
-          <div class="jy-card-top"><span class="jy-emoji" aria-hidden="true">🎶</span><div><span class="jy-kind">특기</span><h4>노래와 합창</h4></div></div>
-          <p>여러 해 동안 합창단 활동을 이어 올 만큼 노래가 바람님의 가장 큰 강점입니다.</p>
-        </li>
-        <li class="jy-card" data-kind="skill" style="animation-delay:0.36s">
-          <div class="jy-card-top"><span class="jy-emoji" aria-hidden="true">🤝</span><div><span class="jy-kind">특기</span><h4>사람 이름 기억하고 인사하기</h4></div></div>
-          <p>한 번 만난 사람의 이름을 기억해 먼저 부르고 악수를 청합니다.</p>
-        </li>
-        <li class="jy-card" data-kind="skill" style="animation-delay:0.42s">
-          <div class="jy-card-top"><span class="jy-emoji" aria-hidden="true">⏰</span><div><span class="jy-kind">특기</span><h4>시간과 순서 지키기</h4></div></div>
-          <p>밤 10시가 되면 스스로 “약 먹어요” 하고 약을 챙기고, 은행·우체국 입금처럼 정해진 일을 빠짐없이 해냅니다.</p>
-        </li>
-        <li class="jy-card" data-kind="skill" style="animation-delay:0.48s">
-          <div class="jy-card-top"><span class="jy-emoji" aria-hidden="true">📸</span><div><span class="jy-kind">특기</span><h4>사진 찍어 주기 · 기기 다루기</h4></div></div>
-          <p>사진을 부탁하면 능숙하게 찍어 주고, TV와 컴퓨터도 익숙하게 다룹니다.</p>
-        </li>
+    <article class="sermon" aria-labelledby="about-title">
+      <p class="sermon-label">센터 소개</p>
+      <h2 id="about-title">우리 센터는 이런 곳이에요</h2>
+      <p>집처럼 편안한 공간에서 하루를 함께 보내며, 한 분 한 분의 속도와 좋아하는 것을 존중하는 돌봄을 하려고 합니다.</p>
+      <ul class="ct-grid">
+        <li class="ct-card"><span class="ct-ic" aria-hidden="true">🍚</span><h3>식사와 간식</h3><p>점심과 간식을 함께 먹고, 씹기·삼키기 상태에 맞춰 식사를 돕습니다.</p></li>
+        <li class="ct-card"><span class="ct-ic" aria-hidden="true">🩺</span><h3>건강 돌봄</h3><p>혈압·체온을 살피고, 약 먹을 시간을 챙기며 몸 상태를 가족과 나눕니다.</p></li>
+        <li class="ct-card"><span class="ct-ic" aria-hidden="true">🎵</span><h3>여가·인지 활동</h3><p>노래, 만들기, 가벼운 체조, 그림 맞추기처럼 즐겁게 몸과 마음을 움직입니다.</p></li>
+        <li class="ct-card"><span class="ct-ic" aria-hidden="true">🚐</span><h3>송영 서비스</h3><p>집과 센터 사이를 오가는 차량 이동을 돕습니다(운행 지역은 안내 예정).</p></li>
+        <li class="ct-card"><span class="ct-ic" aria-hidden="true">🤝</span><h3>가족 상담</h3><p>돌봄 고민과 하루 모습을 가족과 함께 이야기하고 필요한 도움을 연결합니다.</p></li>
+        <li class="ct-card"><span class="ct-ic" aria-hidden="true">🛡️</span><h3>안전한 공간</h3><p>손잡이·미끄럼 방지 바닥처럼 넘어지지 않게 살핀 공간에서 지냅니다.</p></li>
       </ul>
-
-      <div class="jy-find">
-        <h3 id="find-title">🎁 오늘의 발견</h3>
-        <p style="margin:0">버튼을 누를 때마다 바람님의 취미·특기 중 한 가지가 무작위로 나타나요. 몇 번이고 다시 눌러 보세요.</p>
-        <button type="button" class="btn primary" id="jy-find-btn" style="margin-top:12px">오늘의 발견 뽑기</button>
-        <p class="jy-find-out" id="jy-find-out" role="status" aria-live="polite"></p>
-      </div>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (sahm_all 요청 22)</p>
     </article>
 
-    <article class="sermon imp" aria-labelledby="song-title">
-      <p class="sermon-label">함께 부르는 동요 · 앨범</p>
-      <h2 id="song-title">동요 듣기 — 고향의 봄 · 오빠 생각 · 송아지 · 산토끼</h2>
-      <p>듣고 싶은 노래의 <b>▶ YouTube에서 듣기</b>를 누르면 새 창(YouTube)에서 노래를 들을 수 있습니다.</p>
-      <ul class="song-grid">
-        <li class="song-card" aria-labelledby="song-1">
-          <div class="song-cover c1" aria-hidden="true">🌸<span class="disc"></span></div>
-          <div class="song-body">
-            <h3 id="song-1">고향의 봄</h3>
-            <p class="song-by">이원수 작사 · 홍난파 작곡</p>
-            <ul class="mood" aria-label="분위기"><li>#그리움</li><li>#따뜻함</li><li>#천천히</li></ul>
-            <p>꽃 피는 고향 마을을 그리워하는 마음을 담은 노래입니다. 천천히, 따뜻하게 부르면 좋아요.</p>
-            <a class="btn ghost" href="https://www.youtube.com/results?search_query=%EA%B3%A0%ED%96%A5%EC%9D%98%20%EB%B4%84%20%EB%8F%99%EC%9A%94" target="_blank" rel="noopener" aria-label="고향의 봄 노래 YouTube에서 듣기 (새 창)">▶ YouTube에서 듣기</a>
-          </div>
-        </li>
-        <li class="song-card" aria-labelledby="song-2">
-          <div class="song-cover c2" aria-hidden="true">🐦<span class="disc"></span></div>
-          <div class="song-body">
-            <h3 id="song-2">오빠 생각</h3>
-            <p class="song-by">최순애 작사 · 박태준 작곡</p>
-            <ul class="mood" aria-label="분위기"><li>#기다림</li><li>#잔잔함</li><li>#새소리</li></ul>
-            <p>서울 간 오빠를 기다리는 동생의 마음을 담은 노래입니다. 뜸북새·뻐꾹새 소리가 나오는 노래예요.</p>
-            <a class="btn ghost" href="https://www.youtube.com/results?search_query=%EC%98%A4%EB%B9%A0%20%EC%83%9D%EA%B0%81%20%EB%8F%99%EC%9A%94" target="_blank" rel="noopener" aria-label="오빠 생각 노래 YouTube에서 듣기 (새 창)">▶ YouTube에서 듣기</a>
-          </div>
-        </li>
-        <li class="song-card" aria-labelledby="song-3">
-          <div class="song-cover c3" aria-hidden="true">🐄<span class="disc"></span></div>
-          <div class="song-body">
-            <h3 id="song-3">송아지</h3>
-            <p class="song-by">박목월 작사 · 손대업 작곡</p>
-            <ul class="mood" aria-label="분위기"><li>#정다움</li><li>#짧고 쉬움</li><li>#함께 부르기</li></ul>
-            <p>엄마 소를 닮은 얼룩 송아지를 노래합니다. 짧고 쉬워서 함께 부르기 좋아요.</p>
-            <a class="btn ghost" href="https://www.youtube.com/results?search_query=%EC%86%A1%EC%95%84%EC%A7%80%20%EB%8F%99%EC%9A%94" target="_blank" rel="noopener" aria-label="송아지 노래 YouTube에서 듣기 (새 창)">▶ YouTube에서 듣기</a>
-          </div>
-        </li>
-        <li class="song-card" aria-labelledby="song-4">
-          <div class="song-cover c4" aria-hidden="true">🐰<span class="disc"></span></div>
-          <div class="song-body">
-            <h3 id="song-4">산토끼</h3>
-            <p class="song-by">이일래 작사 · 작곡</p>
-            <ul class="mood" aria-label="분위기"><li>#신나요</li><li>#손뼉 치기</li><li>#깡충깡충</li></ul>
-            <p>깡충깡충 뛰어가는 산토끼를 노래합니다. 손뼉을 치며 신나게 부르면 좋아요.</p>
-            <a class="btn ghost" href="https://www.youtube.com/results?search_query=%EC%82%B0%ED%86%A0%EB%81%BC%20%EB%8F%99%EC%9A%94" target="_blank" rel="noopener" aria-label="산토끼 노래 YouTube에서 듣기 (새 창)">▶ YouTube에서 듣기</a>
-          </div>
-        </li>
-      </ul>
-      <p class="imp-note">가사는 저작권이 있어 싣지 않고, 노래를 들을 수 있는 링크로 연결했습니다. (웹 프롬프트 Wmwnf4xvu)</p>
+    <article class="sermon" aria-labelledby="day-title">
+      <p class="sermon-label">하루 흐름 (예시)</p>
+      <h2 id="day-title">센터에서 보내는 하루</h2>
+      <ol class="ct-day">
+        <li><b>아침</b><span>송영 차량으로 도착 · 건강 체크 · 따뜻한 차 한 잔</span></li>
+        <li><b>오전</b><span>가벼운 체조와 인지 활동(노래·그림·이야기 나누기)</span></li>
+        <li><b>점심</b><span>함께 식사하고 쉬는 시간</span></li>
+        <li><b>오후</b><span>만들기·산책·여가 프로그램 · 간식</span></li>
+        <li><b>저녁</b><span>하루 이야기 정리 · 송영 차량으로 귀가</span></li>
+      </ol>
+      <p class="imp-note">실제 프로그램 시간표는 확정되면 이곳과 ‘센터 소식’에 올립니다.</p>
     </article>
 
-    <article class="sermon imp" aria-labelledby="cheer-title">
-      <p class="sermon-label">마음 전하기</p>
-      <h2 id="cheer-title">💌 응원 한마디</h2>
-      <p>버튼을 누르면 작은 색종이와 함께 따뜻한 한마디가 잠깐 나타나요. 아무것도 저장되거나 보내지지 않고 이 화면 안에서만 움직입니다.</p>
-      <button type="button" class="btn primary" id="jy-cheer-btn">응원 한마디 받기 🎉</button>
-      <p class="jy-cheer-msg" id="jy-cheer-msg" role="status" aria-live="polite"></p>
+    <article class="sermon" aria-labelledby="guide-title">
+      <p class="sermon-label">이용 안내</p>
+      <h2 id="guide-title">이용 안내</h2>
+      <dl class="ct-info">
+        <div><dt>공식 센터명</dt><dd><span class="ct-tbd">안내 예정</span></dd></div>
+        <div><dt>주소</dt><dd><span class="ct-tbd">안내 예정</span></dd></div>
+        <div><dt>대표전화</dt><dd><span class="ct-tbd">안내 예정</span></dd></div>
+        <div><dt>운영시간</dt><dd><span class="ct-tbd">안내 예정</span></dd></div>
+      </dl>
+      <h3>이용하려면</h3>
+      <ol class="ct-steps">
+        <li>전화나 방문으로 상담을 신청합니다(연락처 안내 예정).</li>
+        <li>센터를 둘러보고, 건강 상태와 필요한 도움을 함께 이야기합니다.</li>
+        <li>이용 날짜·시간·송영 여부를 정하고 이용을 시작합니다.</li>
+      </ol>
+      <p class="imp-note">센터명·주소·대표전화·운영시간은 확인되면 바로 바꿔 적겠습니다.</p>
+    </article>
+
+    <article class="sermon" aria-labelledby="news-title">
+      <p class="sermon-label">센터 소식</p>
+      <h2 id="news-title">📢 센터 소식</h2>
+      <p>센터의 공지와 프로그램 소식을 누구나 볼 수 있습니다.</p>
+      <div class="ct-filter" role="group" aria-label="소식 고르기">
+        <button type="button" data-f="all" aria-pressed="true">전체</button>
+        <button type="button" data-f="notice" aria-pressed="false">공지</button>
+        <button type="button" data-f="program" aria-pressed="false">프로그램 소식</button>
+      </div>
+      <!-- 게시글: 김주연 계정이 아래 '소식 올리기'로 보낸 글을 다음 처리 때 이 목록 맨 위에 추가합니다 -->
+      <ul class="ct-posts" id="ct-posts">
+        <li class="ct-post" data-kind="notice">
+          <div class="ct-post-head"><span class="ct-tag notice">공지</span><span class="ct-date">2026-12-11</span></div>
+          <h3>센터 미니 홈페이지를 열었습니다</h3>
+          <p>앞으로 센터의 공지와 프로그램 소식을 이곳에 올립니다. 센터명·주소·대표전화·운영시간은 확인되는 대로 안내하겠습니다.</p>
+        </li>
+      </ul>
+      <p class="ct-msg" id="ct-count" role="status" aria-live="polite"></p>
+
+      <div class="ct-write" id="ct-write" hidden>
+        <h3>✏️ 소식 올리기 (김주연 계정)</h3>
+        <p>올린 글은 사이트 저장소에 접수되고, 다음 처리 때(보통 1시간 안) 이 게시판에 올라가 모든 기기에서 보입니다.</p>
+        <form id="ct-form">
+          <label for="ct-kind">종류</label>
+          <select id="ct-kind"><option value="공지">공지</option><option value="프로그램 소식">프로그램 소식</option></select>
+          <label for="ct-title">제목</label>
+          <input id="ct-title" maxlength="80" required>
+          <label for="ct-body">내용</label>
+          <textarea id="ct-body" maxlength="1200" required></textarea>
+          <button type="submit" class="btn primary">소식 올리기</button>
+          <p class="ct-msg" id="ct-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <p class="ct-lock" id="ct-lock">글 올리기는 김주연 계정으로 로그인했을 때만 보입니다.</p>
     </article>
 
     <a class="back" href="/#people">← 함께 만든 사람으로 돌아가기</a>
@@ -280,42 +244,38 @@
     <a class="btn ghost" href="https://drive.google.com/drive/folders/1q8oTcj8c1Y4Ao_wamrFMAJJNVtw0MPzs" target="_blank" rel="noopener">김주연 폴더 열기 →</a>
   </section>
 </main>
-<div class="jy-confetti" id="jy-confetti" aria-hidden="true"></div>
 <script>
 (function(){
-  var btns=document.querySelectorAll('.jy-filter button'),cards=document.querySelectorAll('.jy-card'),count=document.getElementById('jy-count');
-  var label={all:'전체',hobby:'취미',skill:'특기'};
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.getAttribute('data-filter'),n=0;
-    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    cards.forEach(function(c){var on=f==='all'||c.getAttribute('data-kind')===f;c.hidden=!on;if(on)n++});
-    count.textContent=label[f]+' '+n+'개를 보고 있습니다.';
-  })});
-  var out=document.getElementById('jy-find-out'),last=-1;
-  document.getElementById('jy-find-btn').addEventListener('click',function(){
-    var i;do{i=Math.floor(Math.random()*cards.length)}while(cards.length>1&&i===last);last=i;
-    var c=cards[i],emo=c.querySelector('.jy-emoji').textContent,kind=c.querySelector('.jy-kind').textContent,t=c.querySelector('h4').textContent,d=c.querySelector('p').textContent;
-    out.classList.remove('show');void out.offsetWidth;out.classList.add('show');
-    out.innerHTML='';var b=document.createElement('b');b.textContent=emo+' '+kind+' · '+t;out.appendChild(b);out.appendChild(document.createElement('br'));out.appendChild(document.createTextNode(d));
-    this.textContent='다시 뽑기';
-  });
-  var msgs=['오늘도 한 걸음, 정말 잘하고 있어요! 🌷','함께여서 든든해요. 고마워요! 🤝','노래처럼 즐거운 하루 보내세요! 🎵','작은 일도 해내는 당신을 응원해요! ⭐','천천히 가도 괜찮아요. 늘 곁에 있을게요. 💛','반갑게 건넨 인사 한마디가 큰 힘이 돼요! 👋'];
-  var cm=document.getElementById('jy-cheer-msg'),box=document.getElementById('jy-confetti'),timer,mi=-1;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var colors=['#e0795f','#3f8f8a','#f2c14e','#8fb8de','#c39bd3','#7cc47f'];
-  document.getElementById('jy-cheer-btn').addEventListener('click',function(){
-    var i;do{i=Math.floor(Math.random()*msgs.length)}while(i===mi);mi=i;
-    cm.classList.remove('show');void cm.offsetWidth;cm.textContent=msgs[i];cm.classList.add('show');
-    if(!reduce){box.innerHTML='';for(var k=0;k<36;k++){var p=document.createElement('i');p.style.left=(Math.random()*96+2)+'%';p.style.background=colors[k%colors.length];p.style.animationDelay=(Math.random()*.4)+'s';p.style.transform='rotate('+(Math.random()*90)+'deg)';box.appendChild(p)}
-      setTimeout(function(){box.innerHTML=''},2600);}
-    clearTimeout(timer);timer=setTimeout(function(){cm.textContent='';cm.classList.remove('show')},4500);
+  var btns=document.querySelectorAll('.ct-filter button'),posts=document.querySelectorAll('.ct-post'),count=document.getElementById('ct-count');
+  var name={all:'전체',notice:'공지',program:'프로그램 소식'};
+  function show(f){var n=0;posts.forEach(function(p){var on=f==='all'||p.getAttribute('data-kind')===f;p.hidden=!on;if(on)n++});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===f?'true':'false')});
+    count.textContent=name[f]+' 소식 '+n+'개'+(n?'':' — 아직 올라온 소식이 없어요.');}
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-f'))})});
+  show('all');
+  var box=document.getElementById('ct-write'),lock=document.getElementById('ct-lock');
+  fetch('/api/me',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(me){
+    if(me&&me.slug==='juyeon'){box.hidden=false;lock.hidden=true}
+  }).catch(function(){});
+  var form=document.getElementById('ct-form'),msg=document.getElementById('ct-msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var k=document.getElementById('ct-kind').value,t=document.getElementById('ct-title').value.trim(),b=document.getElementById('ct-body').value.trim();
+    if(!t||!b){msg.textContent='제목과 내용을 적어 주세요.';return}
+    var text='[센터 소식 등록] 종류: '+k+' | 제목: '+t+' | 내용: '+b+' — 이 글을 김주연 페이지 센터 소식 게시판 맨 위에 오늘 날짜로 추가해줘.';
+    msg.textContent='보내는 중…';
+    fetch('/api/prompt',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:'juyeon',text:text})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
+      .then(function(x){if(!x.ok)throw new Error(x.d&&x.d.error||'보내지 못했습니다.');
+        msg.textContent='접수했습니다('+x.d.id+'). 다음 처리 때 게시판에 올라갑니다.';form.reset();})
+      .catch(function(err){msg.textContent=err.message||'보내지 못했습니다. 다시 시도해 주세요.'});
   });
 })();
 </script>
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-09 내 페이지: 히어로·취미/특기 카드 필터·오늘의 발견·동요 앨범·응원 한마디로 개선 (웹 프롬프트 Wmxg8mdh6)</span>
+    <span>현재 사이트 버전 · 2026-12-11 내 페이지: 주야간보호센터 미니 홈페이지(센터 소개·이용 안내·생성 이미지)와 센터 소식 게시판 (sahm_all 요청 62·63)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
