@@ -225,6 +225,29 @@
   body.fd-printroute #fun-day,body.fd-printroute #fun-day>*,body.fd-printroute main{padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:#fff!important}
   body.fd-printroute .fd-legs li.on,body.fd-printroute .fd-legs li.done{opacity:1;background:#fff}
 }
+/* 내 페이지 전용: 작성 날짜·요일 선택, 날씨와 주의사항, 오늘의 총평 (웹 프롬프트 Wmxh2h0ks) */
+.dw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 6px;padding:10px 12px;border-radius:16px;background:var(--care-soft);border:2px solid var(--care)}
+.dw-label{font-weight:800;font-size:1.05rem;overflow-wrap:anywhere}
+.dw input[type=date]{font:inherit;font-size:1rem;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;max-width:100%}
+.dw-days{display:flex;gap:4px;width:100%;max-width:420px}
+.dw-day{font:inherit;font-weight:800;font-size:1rem;flex:1 1 0;min-width:0;padding:0;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.dw-day.sun{color:#d23c3c}.dw-day.sat{color:#2f6fd6}
+.dw-day[aria-pressed="true"]{background:var(--care);border-color:var(--care);color:var(--on-accent,#fff)}
+.wx{margin:6px 0 12px;padding:10px 12px;border-radius:16px;border:2px dashed var(--ai);background:var(--ai-soft)}
+.wx-now{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800;font-size:1.05rem;overflow-wrap:anywhere}
+.wx-big{font-size:2rem;line-height:1}
+.wx-sub{font-size:.85rem;opacity:.85;margin:4px 0 6px;overflow-wrap:anywhere}
+.wx-pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wx-chip,.wx-say{font:inherit;font-size:.88rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.wx-chip[aria-pressed="true"]{border-color:var(--ai);box-shadow:0 0 0 2px var(--ai) inset;font-weight:800}
+.wx-care{margin:6px 0;padding-left:1.2em;line-height:1.6}
+.wx-care li{overflow-wrap:anywhere}
+.td-final{margin-top:14px;padding:12px 14px;border-radius:16px;border:3px solid var(--care);background:var(--card)}
+.td-final h3{margin:0 0 8px}
+.td-final p{margin:0 0 8px;line-height:1.7;overflow-wrap:anywhere}
+.td-final textarea{font:inherit;width:100%;box-sizing:border-box;min-height:70px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit}
+.td-more-show{padding:8px 12px;border-radius:12px;background:var(--care-soft);font-weight:700}
+.td-wait{margin-top:10px;font-size:.9rem;opacity:.8}
 </style>
 </head>
 <body>
@@ -278,6 +301,7 @@
       <h2 id="fd-title">🌈 유바람님의 즐거운 하루 일과</h2>
       <p class="fd-hint">🖐 큰 그림을 눌러서 골라요. 한 번 더 누르면 취소돼요. 🔈 를 누르면 소리로 들어요. 소리가 나는 중에는 ⏹ <b>소리 멈추기</b>를 누르면 바로 멈춰요. ✋ <b>그만하고 싶어요</b>를 누르면 언제든지 멈춰요.</p>
       <p class="fd-date" id="fd-date">📅 작성 날짜</p>
+      <div class="wx" data-wx="fd" aria-live="polite"></div>
       <div class="fd-top">
         <div class="fd-prog" aria-hidden="true"><i id="fd-prog"></i></div>
         <button type="button" class="fd-pill" id="fd-read" aria-pressed="true">🔊 누르면 읽어 주기 켜짐</button>
@@ -349,6 +373,8 @@
     <article class="sermon imp" aria-labelledby="ds-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
       <h2 id="ds-title">🕒 유바람님의 하루 스케줄</h2>
+      <div class="dw" data-dw="ds"></div>
+      <div class="wx" data-wx="ds" aria-live="polite"></div>
       <p>유바람님의 하루를 시간 순으로 정리했습니다. 각 시간에 <b>좋아하는 것</b>과 <b>싫어하는 것</b>을 종목에 맞는 이모티콘으로 표시했어요.</p>
       <p class="ds-photo-note">📷 <b>진짜 사진으로 바꾸기:</b> 각 시간의 그림 아래 <b>‘📷 진짜 사진’</b>을 누르고 바람님의 실제 아침상·은행·김밥·버스·수영장 사진을 고르면 그림이 그 사진으로 바뀝니다. 사진은 이 기기 브라우저에만 저장되고 어디로도 보내지 않아요(되돌리려면 ‘↺ 그림으로’).</p>
       <ul class="ds-legend" aria-label="표시 방법">
@@ -403,6 +429,8 @@
     <article class="sermon imp" aria-labelledby="td-title">
       <p class="sermon-label">하루 스케줄에서 · 좋아하는 것 / 싫어하는 것</p>
       <h2 id="td-title">✅ 오늘 한 일 · 못한 일 표시 칸</h2>
+      <div class="dw" data-dw="td"></div>
+      <div class="wx" data-wx="td" aria-live="polite"></div>
       <p>하루 스케줄의 좋아하는 것·싫어하는 것 중 <b>오늘 해야 할 일</b>입니다. 한 일은 <b>😊 했어요</b>, 못한 일은 <b>😢 못했어요</b>를 눌러 주세요.</p>
       <ul class="ds-legend" aria-label="누르면 일어나는 일">
         <li class="ds-like">😊 했어요 → 1번 상자에 💐 꽃다발 + “사랑해요 유바라님” + 🎵 냉면</li>
@@ -426,6 +454,17 @@
         </div>
       </div>
       <button type="button" class="td-reset" id="td-reset">↺ 오늘 표시 모두 지우기</button>
+      <p class="td-wait" id="td-wait">📝 9가지를 모두 고르면 아래에 <b>오늘의 총평</b>이 나와요.</p>
+      <div class="td-final" id="td-final" hidden aria-live="polite">
+        <h3>🌟 오늘의 총평</h3>
+        <div id="td-review"></div>
+        <button type="button" class="wx-say" id="td-review-say">🔈 총평 듣기</button>
+        <h3 style="margin-top:12px">💬 더 하고 싶은 말</h3>
+        <div class="wx-pick" id="td-more-chips"></div>
+        <label for="td-more" class="wx-sub" style="display:block">바람님이 더 하고 싶은 말을 적거나 위에서 골라요.</label>
+        <textarea id="td-more" placeholder="예: 오늘 수영이 제일 재미있었어요"></textarea>
+        <p class="td-more-show" id="td-more-show" hidden></p>
+      </div>
       <p class="imp-note">🔊 목소리는 이 기기의 말하기 기능으로 크게 들려줍니다(기기에 따라 목소리가 다를 수 있어요). 노래는 저작권 때문에 페이지에 직접 넣지 못해, 목소리 뒤에 나오는 <b>🎵 노래 듣기</b> 버튼을 누르면 YouTube에서 들을 수 있어요. 표시는 이 기기에만 오늘 하루 저장됩니다. 가명으로 작성되었으며 본인 동의를 받은 자료를 바탕으로 함. (웹 프롬프트 Wmx1ur0dn)</p>
     </article>
     <a class="back" href="/#people">← 함께 만든 사람으로 돌아가기</a>
@@ -439,7 +478,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 5번에 경유지 출발 시각, 마우스로 지도 크기 조절, ① ② ③ 이동 장소 계속 추가, 넘어가기 전 이동 경로 확인·바꾸기 (웹 프롬프트 Wmxh1qgi3)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 하루 스케줄·한 일/못한 일 칸에 작성 날짜와 일~토 요일 선택, 오늘의 총평·더 하고 싶은 말, 세 칸에 날씨와 날씨별 주의사항 (웹 프롬프트 Wmxh2h0ks)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1020,6 +1059,145 @@
   btn.addEventListener('click',stopAll);document.body.appendChild(btn);
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-snd-stop]'))stopAll();});
   setInterval(function(){var b=busy();if(btn.hidden===b)btn.hidden=!b;},300);
+})();
+</script>
+<script>
+/* 내 페이지 전용: 작성 날짜·일~토 요일 선택, 날씨와 날씨별 주의사항, 오늘의 총평·더 하고 싶은 말 (웹 프롬프트 Wmxh2h0ks)
+   날씨는 Open-Meteo(서울 송파 기준, 키 없이 쓰는 공개 날씨)에서 가져오고, 고른 것은 이 기기에만 저장합니다. */
+(function(){
+  var LAT=37.5145, LON=127.1059, WD='일월화수목금토';
+  function g(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+  function p(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function today(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}}
+  function pd(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+  function fd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function label(s){var d=pd(s);return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD.charAt(d.getDay())+')';}
+  function say(t){try{var s=window.speechSynthesis;if(!s||!t)return;s.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;u.pitch=1.1;s.speak(u);}catch(e){}}
+
+  /* ── 날씨 ───────────────────────── */
+  var WX=null, AQ=null, waiting=[], loading=false;
+  function loadWx(cb){
+    if(WX){cb();return;} waiting.push(cb); if(loading)return; loading=true;
+    var u='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,uv_index_max&timezone=Asia%2FSeoul&past_days=31&forecast_days=16';
+    var a='https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+LAT+'&longitude='+LON+'&hourly=pm10,pm2_5&timezone=Asia%2FSeoul&past_days=31&forecast_days=5';
+    function done(){loading=false;var w=waiting;waiting=[];w.forEach(function(f){f();});}
+    fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){WX=j.daily||{};})
+      .catch(function(){WX={};})
+      .then(function(){return fetch(a).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+        AQ={};var h=j.hourly||{};(h.time||[]).forEach(function(t,i){var d=t.slice(0,10),hr=+t.slice(11,13);if(hr<7||hr>21)return;
+          var o=AQ[d]||(AQ[d]={pm10:0,pm25:0});o.pm10=Math.max(o.pm10,h.pm10[i]||0);o.pm25=Math.max(o.pm25,h.pm2_5[i]||0);});
+      }).catch(function(){AQ={};});}).then(done,done);
+  }
+  function codeInfo(c){
+    if(c===0)return ['☀️','맑음','sun']; if(c<=2)return ['🌤','구름 조금','sun']; if(c===3)return ['☁️','흐림','cloud'];
+    if(c===45||c===48)return ['🌫','안개','fog']; if(c>=51&&c<=67)return ['🌧','비','rain']; if(c>=71&&c<=77)return ['❄️','눈','snow'];
+    if(c>=80&&c<=82)return ['🌦','소나기','rain']; if(c===85||c===86)return ['🌨','눈','snow']; if(c>=95)return ['⛈','천둥번개','storm'];
+    return ['🌥','흐림','cloud'];
+  }
+  var CHIPS=[['sun','☀️ 맑음'],['cloud','☁️ 흐림'],['rain','🌧 비'],['snow','❄️ 눈'],['storm','⛈ 천둥번개'],['hot','🥵 더워요'],['cold','🥶 추워요'],['wind','🌬 바람 강함'],['dust','😷 미세먼지'],['fog','🌫 안개']];
+  var CARE={
+    sun:['☀️ 날씨가 좋아요. 물을 챙기고, 즐겁게 다녀와요.'],
+    cloud:['☁️ 흐려요. 비가 올 수 있으니 작은 우산을 가방에 넣어 가요.'],
+    rain:['☂️ 우산이나 우비를 꼭 챙겨요.','👟 계단·버스 타고 내릴 때 미끄러워요. 손잡이를 잡고 천천히 걸어요.','👕 수영 가는 날은 젖은 옷을 갈아입을 여벌 옷과 비닐봉지를 챙겨요.','🗣 비 때문에 길이나 일정이 바뀌면 지원자가 미리 말해 주세요(갑작스러운 변화를 힘들어해요).'],
+    snow:['🧤 장갑·목도리·두꺼운 외투를 입어요.','🥾 미끄럽지 않은 신발을 신고, 땅을 보며 천천히 걸어요.','🚌 버스가 늦을 수 있어요. 조금 일찍 출발해요.','🗣 길이 막히거나 바뀌면 지원자가 미리 말해 주세요.'],
+    storm:['⛈ 천둥번개가 치면 밖에 오래 있지 말고 건물 안에서 기다려요.','🔊 큰 소리에 놀랄 수 있어요. 지원자가 “천둥 소리가 날 수 있어요” 하고 미리 알려 주세요.','🏊 천둥번개가 치는 날 수영은 쉬어도 괜찮아요.'],
+    hot:['💧 물을 자주 마셔요.','🧢 모자를 쓰고 그늘에서 쉬어요.','🍦 너무 덥거나 어지러우면 “쉬고 싶어요” 하고 말해요.'],
+    cold:['🧥 두꺼운 외투·장갑·목도리를 챙겨요.','💇‍♀️ 수영 끝나고 머리를 꼭 다 말리고 나와요(감기 조심).','🔥 밖에서 기다릴 때는 따뜻한 곳에서 기다려요.'],
+    wind:['🌬 바람이 세요. 우산보다 우비가 좋아요.','🧢 모자는 꽉 쓰고, 머리는 짱짱하게 묶어요.'],
+    dust:['😷 미세먼지가 많아요. KF94 마스크를 써요.','🏠 밖에 오래 있지 말고, 돌아오면 손과 얼굴을 깨끗이 씻어요.'],
+    fog:['🌫 앞이 잘 안 보여요. 길을 건널 때 좌우를 꼭 보고 건너요.'],
+    uv:['🧴 햇볕이 강해요. 선크림을 바르고 모자를 써요.']
+  };
+  function auto(day){
+    var d=WX||{},i=(d.time||[]).indexOf(day);if(i<0)return null;
+    var c=d.weather_code[i],inf=codeInfo(c),mx=d.temperature_2m_max[i],mn=d.temperature_2m_min[i],pp=d.precipitation_probability_max?d.precipitation_probability_max[i]:null,
+        wd=d.wind_speed_10m_max?d.wind_speed_10m_max[i]:null,uv=d.uv_index_max?d.uv_index_max[i]:null,aq=AQ&&AQ[day];
+    var k=[inf[2]];
+    if(pp!=null&&pp>=60&&k.indexOf('rain')<0&&k.indexOf('snow')<0&&k.indexOf('storm')<0)k.push(mx<=1?'snow':'rain');
+    if(mx>=30)k.push('hot'); if(mn<=0||mx<=5)k.push('cold'); if(wd!=null&&wd>=36)k.push('wind');
+    if(uv!=null&&uv>=6)k.push('uv'); if(aq&&(aq.pm10>80||aq.pm25>35))k.push('dust');
+    var t=inf[0]+' '+inf[1]+' · 🌡 '+Math.round(mn)+'° ~ '+Math.round(mx)+'°'+(pp!=null?' · ☔ 비 올 확률 '+pp+'%':'');
+    if(aq)t+=' · 😷 미세먼지 '+(aq.pm10>150||aq.pm25>75?'매우 나쁨':aq.pm10>80||aq.pm25>35?'나쁨':aq.pm10>30||aq.pm25>15?'보통':'좋음');
+    return {keys:k,text:t,big:inf[0]};
+  }
+  function renderWx(box,day){
+    var scope=box.getAttribute('data-wx'),KEY='hyunju-wxpick-'+scope+'-'+day,pick=g(KEY)||[];
+    var a=auto(day),keys=pick.length?pick:(a?a.keys:[]),list=[];
+    keys.forEach(function(k){(CARE[k]||[]).forEach(function(c){if(list.indexOf(c)<0)list.push(c);});});
+    var h='<div class="wx-now"><span class="wx-big" aria-hidden="true">'+(a?a.big:'🌈')+'</span><span>오늘의 날씨 · '+esc(label(day))+'</span></div>';
+    h+='<p class="wx-sub">'+(a?esc(a.text)+' (서울 송파 기준 예보)':(WX?'이 날짜의 날씨 예보는 아직 없어요(오늘부터 16일 뒤까지, 지난 한 달만 나와요).':'날씨를 불러오는 중이에요…'))+' 날씨가 다르면 아래에서 직접 골라요.</p>';
+    h+='<div class="wx-pick" role="group" aria-label="날씨 직접 고르기">'+CHIPS.map(function(c){return '<button type="button" class="wx-chip" data-k="'+c[0]+'" aria-pressed="'+(pick.indexOf(c[0])>=0)+'">'+c[1]+'</button>';}).join('')+'</div>';
+    h+='<b>⚠️ 날씨에 따른 주의사항</b>'+(list.length?'<ul class="wx-care">'+list.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>':'<p class="wx-sub">날씨를 고르면 주의사항이 나와요.</p>');
+    h+='<button type="button" class="wx-say">🔈 날씨와 주의사항 듣기</button>';
+    box.innerHTML=h; box._say=(a?a.text.replace(/·/g,','):'')+'. '+list.join(' ');
+    box._day=day;
+    box.querySelectorAll('.wx-chip').forEach(function(b){b.addEventListener('click',function(){
+      var k=b.getAttribute('data-k'),i=pick.indexOf(k);if(i>=0)pick.splice(i,1);else pick.push(k);p(KEY,pick);renderWx(box,day);
+      var nb=box.querySelector('.wx-chip[data-k="'+k+'"]');if(nb)nb.focus({preventScroll:true});});});
+    box.querySelector('.wx-say').addEventListener('click',function(){say(box._say);});
+    if(!WX)loadWx(function(){renderWx(box,box._day);});
+  }
+  function wxBox(scope){return document.querySelector('.wx[data-wx="'+scope+'"]');}
+  var fdBox=wxBox('fd'); if(fdBox)renderWx(fdBox,today());
+
+  /* ── 작성 날짜 + 일~토 선택 ───────── */
+  var DATES={};
+  document.querySelectorAll('.dw[data-dw]').forEach(function(box){
+    var scope=box.getAttribute('data-dw'),KEY='hyunju-dw-'+scope,st=g(KEY)||{};
+    if(!st.date||st.saved!==today()){st={date:today(),saved:today()};}
+    function draw(){
+      var d=pd(st.date),wd=d.getDay();DATES[scope]=st.date;
+      box.innerHTML='<span class="dw-label">📅 작성 날짜: '+esc(label(st.date))+'</span>'+
+        '<input type="date" aria-label="작성 날짜 고르기" value="'+st.date+'">'+
+        '<div class="dw-days" role="group" aria-label="요일 고르기 (일요일~토요일)">'+WD.split('').map(function(c,i){
+          return '<button type="button" class="dw-day'+(i===0?' sun':i===6?' sat':'')+'" data-i="'+i+'" aria-pressed="'+(i===wd)+'" aria-label="'+c+'요일">'+c+'</button>';}).join('')+'</div>';
+      box.querySelector('input').addEventListener('change',function(){if(!this.value)return;st.date=this.value;p(KEY,st);draw();});
+      box.querySelectorAll('.dw-day').forEach(function(b){b.addEventListener('click',function(){
+        var i=+b.getAttribute('data-i'),n=pd(st.date);n.setDate(n.getDate()+(i-n.getDay()));st.date=fd(n);p(KEY,st);draw();
+        var nb=box.querySelector('.dw-day[data-i="'+i+'"]');if(nb)nb.focus({preventScroll:true});say(label(st.date));});});
+      var w=wxBox(scope);if(w)renderWx(w,st.date);
+      if(scope==='td')review();
+    }
+    draw();
+  });
+
+  /* ── 오늘의 총평 · 더 하고 싶은 말 ── */
+  var fin=document.getElementById('td-final'),wait=document.getElementById('td-wait'),list=document.querySelector('.td-list');
+  if(!fin||!list)return;
+  var MKEY='hyunju-tdmore-'+today(),ta=document.getElementById('td-more'),show=document.getElementById('td-more-show');
+  var MORE=['😊 기분 좋았어요','😴 피곤했어요','🏊 수영이 재미있었어요','🙏 도와줘서 고마워요','😟 조금 힘들었어요','🌙 내일도 잘할게요'];
+  ta.value=g(MKEY)||'';
+  document.getElementById('td-more-chips').innerHTML=MORE.map(function(m){return '<button type="button" class="wx-chip">'+m+'</button>';}).join('');
+  document.querySelectorAll('#td-more-chips .wx-chip').forEach(function(b){b.addEventListener('click',function(){
+    ta.value=(ta.value?ta.value.replace(/\s+$/,'')+' ':'')+b.textContent;p(MKEY,ta.value);review();say(b.textContent);});});
+  ta.addEventListener('input',function(){p(MKEY,ta.value);drawMore();});
+  function drawMore(){var v=ta.value.trim();show.hidden=!v;show.textContent='💬 바람님이 더 하고 싶은 말: '+v;}
+  function name(r){var n=r.querySelector('.td-name').cloneNode(true);n.querySelectorAll('b,small').forEach(function(x){x.remove();});return n.textContent.trim();}
+  var lastSay='';
+  function review(){
+    if(!fin||!list||!ta)return;
+    var rows=[].slice.call(list.querySelectorAll('.td-row')),done=[],miss=[];
+    rows.forEach(function(r){if(r.classList.contains('is-done'))done.push(name(r));else if(r.classList.contains('is-miss'))miss.push(name(r));});
+    var all=done.length+miss.length===rows.length&&rows.length>0;
+    fin.hidden=!all; wait.hidden=all; drawMore(); if(!all)return;
+    var N=done.length,T=rows.length,day=DATES.td||today(),msg;
+    if(N===T)msg='모두 해냈어요! 정말 멋진 하루였어요. 사랑해요 유바라님 💐';
+    else if(N>=6)msg='많이 해냈어요. 정말 잘했어요 👏';
+    else if(N>=3)msg='절반쯤 해냈어요. 천천히 해도 괜찮아요 🙂';
+    else msg='오늘은 힘든 하루였나 봐요. 쉬어도 괜찮아요. 내일 다시 해 봐요. 힘내세요 유바라님 🦈';
+    var h='<p><b>📅 '+esc(label(day))+'</b> · 해야 할 일 '+T+'가지 중 <b>😊 '+N+'가지</b>를 했고 <b>😢 '+miss.length+'가지</b>는 못했어요.</p><p>'+msg+'</p>';
+    if(done.length)h+='<p>💐 <b>잘한 일:</b> '+esc(done.join(', '))+'</p>';
+    if(miss.length)h+='<p>🦈 <b>내일 다시 해 볼 일:</b> '+esc(miss.join(', '))+'</p>';
+    if(miss.some(function(m){return /양치/.test(m);}))h+='<p>🪥 양치는 싫어도 꼭 해야 해요. 내일은 짧게 한 번 더 연습해 봐요.</p>';
+    if(miss.some(function(m){return /약/.test(m);}))h+='<p>💊 약은 꼭 먹어야 해요. 지원자가 밤 10시에 한 번 더 알려 주세요.</p>';
+    var w=wxBox('td');if(w&&w._say)h+='<p class="wx-sub">🌈 이날 날씨: '+esc((w.querySelector('.wx-sub')||{}).textContent||'').split(' (서울')[0]+'</p>';
+    document.getElementById('td-review').innerHTML=h;
+    lastSay=label(day)+'. '+T+'가지 중 '+N+'가지를 했어요. '+msg.replace(/[^가-힣\s.,!0-9]/g,'');
+  }
+  document.getElementById('td-review-say').addEventListener('click',function(){var v=ta.value.trim();say(lastSay+(v?' 바람님이 더 하고 싶은 말. '+v:''));});
+  new MutationObserver(function(){review();}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
+  review();
 })();
 </script>
 <script src="/app.js" defer></script>
