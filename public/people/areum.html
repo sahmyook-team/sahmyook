@@ -63,6 +63,47 @@
         <p class="profile-role">sahmyook 함께 만든 사람</p>
       </div>
     </div>
+    <section class="rest-pick" id="rest" aria-labelledby="rest-title">
+      <style>
+        .rest-pick{margin:0 0 16px;padding:16px clamp(14px,3vw,20px);border:2px solid var(--line);border-radius:18px;background:var(--card)}
+        .rest-pick h2{margin:0 0 4px;font-size:1.2rem}
+        .rest-pick .rp-help{margin:0 0 12px;color:var(--muted)}
+        .rest-pick .rp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+        .rest-pick .rp-opt{min-height:64px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.3}
+        .rest-pick .rp-opt .em{font-size:1.5rem}
+        .rest-pick .rp-opt:hover{border-color:var(--ai)}
+        .rest-pick .rp-opt[aria-pressed="true"]{border-color:var(--care);background:var(--care-soft);box-shadow:0 0 0 2px var(--care) inset}
+        .rest-pick .rp-opt:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+        .rest-pick .rp-now{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--ai-soft);font-weight:700}
+        .rest-off{position:relative;opacity:.4;filter:grayscale(.6)}
+        .rest-off::before{content:"😴 오늘 기록은 쉬어요";position:absolute;top:8px;right:8px;z-index:2;padding:4px 10px;border-radius:999px;background:var(--care-soft);color:var(--fg);font-weight:800;font-size:.9rem}
+      </style>
+      <h2 id="rest-title">오늘 기록할까요?</h2>
+      <p class="rp-help">오늘 기록을 할지 쉴지 내가 골라요. 쉬어도 괜찮아요. <span id="rp-date"></span></p>
+      <div class="rp-opts" role="group" aria-label="오늘 기록 여부 고르기">
+        <button type="button" class="rp-opt" data-rest="rest" aria-pressed="false"><span class="em" aria-hidden="true">😴</span>오늘 기록은 쉬고 싶어요</button>
+        <button type="button" class="rp-opt" data-rest="write" aria-pressed="false"><span class="em" aria-hidden="true">✏️</span>오늘 기록할래요</button>
+      </div>
+      <p class="rp-now" id="rp-now" aria-live="polite"></p>
+      <script>
+      (function(){
+        var d=new Date(Date.now()+9*3600e3),day=d.toISOString().slice(0,10),K='areum-rest-'+day;
+        var W=['일','월','화','수','목','금','토'];
+        document.getElementById('rp-date').textContent='(오늘: '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+W[d.getUTCDay()]+'요일)';
+        var D={rest:'오늘 기록은 쉬어요. 푹 쉬어요. 내일 다시 골라도 돼요.',write:'오늘 기록할래요. 아래에서 하루 기록을 해 보세요.'};
+        var cur='';try{cur=localStorage.getItem(K)||'';}catch(e){}
+        var bs=document.querySelectorAll('#rest [data-rest]'),now=document.getElementById('rp-now');
+        var targets=['share','myday','budget'];
+        function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.9;speechSynthesis.speak(u);}catch(e){}}
+        function render(){bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-rest')===cur?'true':'false');});
+          now.textContent=cur&&D[cur]?'✅ 지금 고른 것: '+D[cur]:'아직 고르지 않았어요. 고르지 않으면 기록할 수 있어요.';
+          targets.forEach(function(id){var el=document.getElementById(id);if(!el)return;var off=cur==='rest';el.classList.toggle('rest-off',off);if(off)el.setAttribute('inert','');else el.removeAttribute('inert');});}
+        bs.forEach(function(b){b.onclick=function(){cur=b.getAttribute('data-rest');try{localStorage.setItem(K,cur);}catch(e){}render();say(D[cur]);};});
+        if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
+      })();
+      </script>
+      <p class="imp-note">'쉬고 싶어요'를 고르면 오늘(한국시간)만 공유 범위·나의 하루 체크·개인예산 점검 칸이 흐려지고 잠겨요. 고른 것은 이 기기(브라우저)에만 날짜별로 저장되고, 다음 날에는 다시 고를 수 있어요. (웹 프롬프트 Wmxgtdk0h)</p>
+    </section>
     <section class="share-pick" id="share" aria-labelledby="share-title">
       <style>
         .share-pick{margin:0 0 20px;padding:16px clamp(14px,3vw,20px);border:2px solid var(--line);border-radius:18px;background:var(--card)}
@@ -573,7 +614,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 일·월·연 누적을 그림으로 보는 개인예산 점검 도구 추가 (웹 프롬프트 Wmxgt8lmc)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 맨 위에 '오늘 기록은 쉬고 싶어요' 기록 여부 고르기 추가 (웹 프롬프트 Wmxgtdk0h)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
