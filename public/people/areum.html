@@ -332,6 +332,161 @@
       </script>
       <p class="imp-note">넣은 사진과 이름, 관계명은 이 기기(브라우저)에만 저장돼요. 다른 사람에게 보내지 않아요. 사람 이름은 가명으로 써도 돼요. (웹 프롬프트 Wmxgt2zo6)</p>
     </article>
+    <article class="sermon bud" id="budget" aria-labelledby="budget-title">
+      <style>
+        .bud h2{margin-bottom:4px}
+        .bud .bd-help{margin:0 0 12px;color:var(--muted)}
+        .bud .bd-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+        .bud .bd-card{padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--bg);text-align:center;min-width:0}
+        .bud .bd-card .ic{font-size:1.8rem;display:block}
+        .bud .bd-card b{display:block;font-size:clamp(1.15rem,4.5vw,1.5rem);overflow-wrap:anywhere}
+        .bud .bd-card small{color:var(--muted)}
+        .bud .bd-goal{padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--bg);margin:0 0 14px}
+        .bud .bd-bar{height:22px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0}
+        .bud .bd-bar i{display:block;height:100%;width:0;background:var(--care);border-radius:999px;transition:width .3s}
+        .bud .bd-bar.over i{background:#d33}
+        .bud .bd-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:14px;border:2px dashed var(--line);border-radius:16px;background:var(--bg)}
+        .bud .bd-form label,.bud .bd-form .grp{display:flex;flex-direction:column;gap:6px;font-weight:700;min-width:0}
+        .bud input[type=text],.bud input[type=number],.bud input[type=date]{width:100%;min-width:0;box-sizing:border-box;min-height:48px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:1.1rem}
+        .bud input[type=file]{max-width:100%;font:inherit}
+        .bud .bd-places{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+        .bud .bd-place{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font:inherit;font-size:.9rem;cursor:pointer;min-width:0}
+        .bud .bd-place span{font-size:1.9rem;line-height:1}
+        .bud .bd-place[aria-pressed="true"]{border-color:var(--care);background:var(--care-soft);font-weight:800}
+        .bud .bd-coins{display:flex;flex-wrap:wrap;gap:6px}
+        .bud .bd-coin{min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+        .bud .bd-prev{width:72px;height:72px;border-radius:12px;object-fit:cover;border:2px solid var(--line);display:none}
+        .bud .bd-btn{min-height:48px;padding:8px 16px;border:2px solid var(--care);border-radius:12px;background:var(--care);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+        .bud .bd-btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+        .bud .bd-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+        .bud .bd-msg{min-height:1.4em;margin:8px 0 0;font-weight:700}
+        .bud .bd-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+        .bud .bd-tab{min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+        .bud .bd-tab[aria-selected="true"]{border-color:var(--care);background:var(--care-soft)}
+        .bud .bd-period{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0;font-weight:800;font-size:1.1rem;flex-wrap:wrap}
+        .bud .bd-period button{min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+        .bud .bd-pics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+        .bud .bd-pic{display:flex;flex-direction:column;align-items:center;padding:6px 8px;border-radius:12px;background:var(--ai-soft);font-weight:700;font-size:.9rem;min-width:70px}
+        .bud .bd-pic span{font-size:1.6rem}
+        .bud .bd-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+        .bud .bd-list li{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);flex-wrap:wrap}
+        .bud .bd-list .ph{flex:0 0 56px;width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:2rem;border:1px solid var(--line)}
+        .bud .bd-list .tx{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+        .bud .bd-list .amt{font-weight:800;font-size:1.15rem}
+        .bud .bd-x{min-height:40px;padding:4px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+      </style>
+      <p class="sermon-label">내가 스스로 점검하는 개인예산</p>
+      <h2 id="budget-title">나의 개인예산 점검</h2>
+      <p class="bd-help">활동에 쓴 돈을 적어 보세요. <b>언제</b>, <b>어디에</b>, <b>얼마</b>를 썼는지 그림이나 사진으로 볼 수 있어요. 오늘·이번 달·올해·지금까지 쓴 돈이 저절로 더해져요.</p>
+      <div class="bd-sum" aria-live="polite">
+        <div class="bd-card"><span class="ic">☀️</span><small>오늘 쓴 돈</small><b id="bd-d">0원</b></div>
+        <div class="bd-card"><span class="ic">🗓️</span><small>이번 달 쓴 돈</small><b id="bd-m">0원</b></div>
+        <div class="bd-card"><span class="ic">📆</span><small>올해 쓴 돈</small><b id="bd-y">0원</b></div>
+        <div class="bd-card"><span class="ic">💰</span><small>지금까지 모두</small><b id="bd-all">0원</b></div>
+      </div>
+      <div class="bd-goal">
+        <label style="font-weight:700">한 달 개인예산은 얼마예요?
+          <input type="number" id="bd-goal" min="0" step="1000" inputmode="numeric" placeholder="예: 300000">
+        </label>
+        <div class="bd-bar" id="bd-bar" role="img" aria-label="이번 달 예산 사용"><i></i></div>
+        <p id="bd-left" style="margin:0;font-weight:800"></p>
+      </div>
+      <div class="bd-form" role="group" aria-label="쓴 돈 적기">
+        <label>📅 언제 썼어요?
+          <input type="date" id="bd-date">
+        </label>
+        <div class="grp">📍 어디에 썼어요?
+          <div class="bd-places" id="bd-places"></div>
+          <input type="text" id="bd-where" maxlength="30" placeholder="장소나 물건 (예: 수영장, 김밥)">
+        </div>
+        <div class="grp">💵 얼마 썼어요?
+          <input type="number" id="bd-amt" min="0" step="100" inputmode="numeric" placeholder="예: 5000">
+          <div class="bd-coins" id="bd-coins"></div>
+        </div>
+        <label>📷 사진이나 영수증 (없어도 돼요)
+          <input type="file" id="bd-img" accept="image/*">
+          <img class="bd-prev" id="bd-prev" alt="고른 사진 미리 보기">
+        </label>
+        <div class="bd-btns">
+          <button type="button" class="bd-btn" id="bd-add">➕ 쓴 돈 적기</button>
+          <button type="button" class="bd-btn ghost" id="bd-cancel" hidden>고치기 그만</button>
+        </div>
+      </div>
+      <p class="bd-msg" id="bd-msg" aria-live="polite"></p>
+      <div class="bd-tabs" role="tablist" aria-label="보기">
+        <button type="button" class="bd-tab" role="tab" data-v="d" aria-selected="true">☀️ 하루</button>
+        <button type="button" class="bd-tab" role="tab" data-v="m" aria-selected="false">🗓️ 한 달</button>
+        <button type="button" class="bd-tab" role="tab" data-v="y" aria-selected="false">📆 한 해</button>
+        <button type="button" class="bd-tab" role="tab" data-v="a" aria-selected="false">💰 모두</button>
+      </div>
+      <div class="bd-period"><button type="button" id="bd-pv" aria-label="이전">◀</button><span id="bd-ptitle"></span><button type="button" id="bd-nx" aria-label="다음">▶</button></div>
+      <p style="text-align:center;margin:0;font-weight:800" id="bd-ptotal"></p>
+      <div class="bd-pics" id="bd-pics" aria-label="어디에 썼는지 그림으로 보기"></div>
+      <ul class="bd-list" id="bd-list" aria-label="쓴 돈 목록"></ul>
+      <div class="bd-btns" style="margin-top:10px">
+        <button type="button" class="bd-btn ghost" id="bd-say">🔊 듣기</button>
+        <button type="button" class="bd-btn ghost" id="bd-print">🖨 인쇄하기</button>
+        <button type="button" class="bd-btn ghost" id="bd-clear">🗑 모두 지우기</button>
+      </div>
+      <script>
+      (function(){
+        var K='areum-budget',S={g:0,e:[]};try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.e)S=o;}catch(e){}
+        var $=function(i){return document.getElementById(i)};
+        var P=[['🏊','수영·운동'],['🍙','밥·간식'],['☕','카페'],['🚌','교통'],['🛒','장보기'],['🎨','배우기'],['🎬','놀이·문화'],['💊','병원·약'],['👕','옷·물건'],['🎁','선물'],['🏦','저축'],['✏️','기타']];
+        var img='',edit=-1,cat='',view='d',ref=null;
+        function today(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10);}
+        function won(n){return (n||0).toLocaleString('ko-KR')+'원';}
+        function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+        function save(){try{localStorage.setItem(K,JSON.stringify(S));return true;}catch(e){msg('⚠️ 사진이 너무 많아 저장하지 못했어요. 사진을 몇 개 빼 주세요.');return false;}}
+        function msg(t){$('bd-msg').textContent=t;}
+        function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.9;speechSynthesis.speak(u);}catch(e){}}
+        function icon(c){for(var i=0;i<P.length;i++)if(P[i][1]===c)return P[i][0];return '🧾';}
+        var pl=$('bd-places');P.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='bd-place';b.setAttribute('aria-pressed','false');b.innerHTML='<span aria-hidden="true">'+p[0]+'</span>'+p[1];b.onclick=function(){cat=(cat===p[1]?'':p[1]);marks();if(cat)say(p[1]);};pl.appendChild(b);});
+        function marks(){pl.querySelectorAll('.bd-place').forEach(function(b,i){b.setAttribute('aria-pressed',P[i][1]===cat?'true':'false');});}
+        var cn=$('bd-coins');[1000,5000,10000,50000].forEach(function(v){var b=document.createElement('button');b.type='button';b.className='bd-coin';b.textContent='+'+v.toLocaleString('ko-KR');b.onclick=function(){$('bd-amt').value=(+$('bd-amt').value||0)+v;};cn.appendChild(b);});
+        var z=document.createElement('button');z.type='button';z.className='bd-coin';z.textContent='0으로';z.onclick=function(){$('bd-amt').value='';};cn.appendChild(z);
+        $('bd-img').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),s=200,k=Math.min(1,s/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',0.7);$('bd-prev').src=img;$('bd-prev').style.display='block';};im.src=r.result;};r.readAsDataURL(f);};
+        function resetForm(){img='';edit=-1;cat='';$('bd-img').value='';$('bd-prev').style.display='none';$('bd-where').value='';$('bd-amt').value='';$('bd-date').value=today();$('bd-add').textContent='➕ 쓴 돈 적기';$('bd-cancel').hidden=true;marks();}
+        $('bd-add').onclick=function(){var d=$('bd-date').value||today(),w=$('bd-where').value.trim(),a=Math.round(+$('bd-amt').value||0);
+          if(!cat&&!w){msg('어디에 썼는지 그림을 누르거나 글로 써 주세요.');return;}
+          if(!(a>0)){msg('얼마 썼는지 써 주세요.');$('bd-amt').focus();return;}
+          var p={d:d,c:cat||'기타',w:w,a:a,i:img};
+          if(edit>=0){if(!img)p.i=S.e[edit].i;S.e[edit]=p;}else{if(S.e.length>=500){msg('500개까지 적을 수 있어요.');return;}S.e.push(p);}
+          if(save()){var t=(w||p.c);msg('✅ '+d+' '+t+'에 '+won(a)+' 썼다고 적었어요.');say(t+'에 '+won(a)+'. 적었어요.');ref=d;resetForm();render();}else if(edit<0)S.e.pop();};
+        $('bd-cancel').onclick=function(){resetForm();msg('');};
+        $('bd-goal').value=S.g||'';$('bd-goal').oninput=function(){S.g=Math.max(0,Math.round(+this.value||0));save();render();};
+        function sum(f){return S.e.reduce(function(s,p){return f(p.d)?s+p.a:s;},0);}
+        function key(d){return view==='d'?d:view==='m'?d.slice(0,7):view==='y'?d.slice(0,4):'';}
+        function title(k){if(view==='a')return '지금까지 모두';var p=k.split('-');return view==='d'?(+p[1])+'월 '+(+p[2])+'일 ('+'일월화수목금토'.charAt(new Date(k+'T00:00:00Z').getUTCDay())+')':view==='m'?p[0]+'년 '+(+p[1])+'월':p[0]+'년';}
+        function shift(n){var r=ref||today(),dt=new Date(r+'T00:00:00Z');if(view==='d')dt.setUTCDate(dt.getUTCDate()+n);else if(view==='m'){dt.setUTCDate(1);dt.setUTCMonth(dt.getUTCMonth()+n);}else if(view==='y')dt.setUTCFullYear(dt.getUTCFullYear()+n);ref=dt.toISOString().slice(0,10);render();}
+        $('bd-pv').onclick=function(){shift(-1);};$('bd-nx').onclick=function(){shift(1);};
+        document.querySelectorAll('#budget .bd-tab').forEach(function(t){t.onclick=function(){view=t.getAttribute('data-v');document.querySelectorAll('#budget .bd-tab').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});render();};});
+        var cur={t:'',n:0,list:[]};
+        function render(){var td=today();
+          $('bd-d').textContent=won(sum(function(d){return d===td}));$('bd-m').textContent=won(sum(function(d){return d.slice(0,7)===td.slice(0,7)}));
+          $('bd-y').textContent=won(sum(function(d){return d.slice(0,4)===td.slice(0,4)}));$('bd-all').textContent=won(sum(function(){return true}));
+          var mm=sum(function(d){return d.slice(0,7)===td.slice(0,7)}),bar=$('bd-bar');
+          if(S.g>0){var pc=Math.min(100,mm/S.g*100);bar.firstChild.style.width=pc+'%';bar.classList.toggle('over',mm>S.g);$('bd-left').textContent=mm>S.g?'⚠️ 이번 달 예산보다 '+won(mm-S.g)+' 더 썼어요.':'🙂 이번 달 남은 돈: '+won(S.g-mm)+' ('+Math.round(pc)+'% 썼어요)';}
+          else{bar.firstChild.style.width='0';bar.classList.remove('over');$('bd-left').textContent='한 달 예산을 쓰면 남은 돈을 알려 줘요.';}
+          var k=key(ref||td),L=[];S.e.forEach(function(p,i){if(view==='a'||key(p.d)===k)L.push(i);});L.sort(function(a,b){return S.e[b].d<S.e[a].d?-1:S.e[b].d>S.e[a].d?1:b-a;});
+          var tot=L.reduce(function(s,i){return s+S.e[i].a},0);cur={t:title(k),n:tot,list:L};
+          $('bd-ptitle').textContent=title(k);$('bd-pv').hidden=$('bd-nx').hidden=(view==='a');$('bd-ptotal').textContent=L.length?'모두 '+L.length+'번 · '+won(tot):'이때는 쓴 돈이 없어요.';
+          var by={};L.forEach(function(i){var p=S.e[i];by[p.c]=(by[p.c]||0)+p.a;});
+          $('bd-pics').innerHTML=Object.keys(by).sort(function(a,b){return by[b]-by[a]}).map(function(c){return '<div class="bd-pic"><span aria-hidden="true">'+icon(c)+'</span>'+esc(c)+'<small>'+won(by[c])+'</small></div>';}).join('');
+          var l=$('bd-list');l.innerHTML=L.length?'':'<li><span class="tx">아직 적은 것이 없어요. 위에서 언제·어디에·얼마를 적어 보세요.</span></li>';
+          L.forEach(function(i){var p=S.e[i],li=document.createElement('li');
+            li.innerHTML=(p.i?'<img class="ph" src="'+p.i+'" alt="사진">':'<span class="ph" aria-hidden="true">'+icon(p.c)+'</span>')+'<span class="tx">📅 '+esc(p.d)+'<br>📍 '+icon(p.c)+' '+esc(p.c)+(p.w?' · '+esc(p.w):'')+'<br><span class="amt">💵 '+won(p.a)+'</span></span><button type="button" class="bd-x" data-e>✏️ 고치기</button><button type="button" class="bd-x" data-x>빼기</button>';
+            li.querySelector('[data-x]').onclick=function(){if(!confirm('이것을 뺄까요?'))return;S.e.splice(i,1);save();resetForm();render();msg('뺐어요.');};
+            li.querySelector('[data-e]').onclick=function(){edit=i;img='';cat=p.c;marks();$('bd-date').value=p.d;$('bd-where').value=p.w;$('bd-amt').value=p.a;if(p.i){$('bd-prev').src=p.i;$('bd-prev').style.display='block';}$('bd-add').textContent='💾 고친 것 저장';$('bd-cancel').hidden=false;msg('✏️ 고치고 있어요. 다 고치면 저장을 눌러 주세요.');$('bd-amt').focus();};
+            l.appendChild(li);});}
+        $('bd-say').onclick=function(){say(cur.list.length?cur.t+'. 모두 '+cur.list.length+'번, '+won(cur.n)+' 썼어요. '+cur.list.slice(0,10).map(function(i){var p=S.e[i];return (p.w||p.c)+' '+won(p.a)}).join(', '):cur.t+'. 쓴 돈이 없어요.');};
+        $('bd-print').onclick=function(){window.print();};
+        $('bd-clear').onclick=function(){if(!S.e.length)return;if(confirm('적은 것을 모두 지울까요?')){S.e=[];save();resetForm();render();msg('모두 지웠어요.');}};
+        resetForm();render();
+      })();
+      </script>
+      <p class="imp-note">적은 내용과 사진은 이 기기(브라우저)에만 저장돼요. 다른 사람에게 보내지 않아요. (웹 프롬프트 Wmxgt8lmc)</p>
+    </article>
     <article class="sermon imp" aria-labelledby="impto-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
       <h2 id="impto-title">유바람님의 Important to · Important for, 그리고 균형</h2>
@@ -418,7 +573,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 사진과 관계명을 넣는 나의 관계지도 추가 (웹 프롬프트 Wmxgt2zo6)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 일·월·연 누적을 그림으로 보는 개인예산 점검 도구 추가 (웹 프롬프트 Wmxgt8lmc)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
