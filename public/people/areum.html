@@ -229,6 +229,109 @@
       })();
       </script>
     </article>
+    <article class="sermon rmap" id="relmap" aria-labelledby="relmap-title">
+      <style>
+        .rmap h2{margin-bottom:4px}
+        .rmap .rm-help{margin:0 0 12px;color:var(--muted)}
+        .rmap .rm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding:14px;border:2px dashed var(--line);border-radius:16px;background:var(--bg)}
+        .rmap .rm-form label{display:flex;flex-direction:column;gap:4px;font-weight:700;min-width:0}
+        .rmap .rm-form input[type=text],.rmap .rm-form select{width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+        .rmap .rm-form input[type=file]{max-width:100%;font:inherit}
+        .rmap .rm-prev{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--line);display:none}
+        .rmap .rm-chips{display:flex;flex-wrap:wrap;gap:6px}
+        .rmap .rm-chip{padding:6px 10px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font:inherit;font-size:.95rem;cursor:pointer}
+        .rmap .rm-chip[aria-pressed="true"]{border-color:var(--care);background:var(--care-soft)}
+        .rmap .rm-btn{min-height:48px;padding:8px 16px;border:2px solid var(--care);border-radius:12px;background:var(--care);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+        .rmap .rm-btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+        .rmap .rm-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+        .rmap .rm-board{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;margin:24px auto 16px;color:var(--muted)}
+        .rmap .rm-board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+        .rmap .rm-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:clamp(64px,19%,100px);text-align:center;font-size:clamp(.7rem,2.4vw,.9rem);line-height:1.2;background:none;border:0;color:var(--fg);font-family:inherit;cursor:pointer;padding:0}
+        .rmap .rm-face{width:clamp(40px,11vw,64px);height:clamp(40px,11vw,64px);border-radius:50%;object-fit:cover;border:3px solid var(--care);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:clamp(1.1rem,4vw,1.7rem);font-weight:800;overflow:hidden}
+        .rmap .rm-node.me .rm-face{width:clamp(48px,13vw,84px);height:clamp(48px,13vw,84px);border-color:var(--ai)}
+        .rmap .rm-node b{display:block;max-width:100%;overflow-wrap:anywhere}
+        .rmap .rm-rel{display:inline-block;max-width:100%;padding:1px 6px;border-radius:999px;background:var(--ai-soft);font-weight:700;overflow-wrap:anywhere}
+        .rmap .rm-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;color:var(--muted);font-size:.95rem}
+        .rmap .rm-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+        .rmap .rm-list li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);flex-wrap:wrap}
+        .rmap .rm-list li span{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
+        .rmap .rm-list img,.rmap .rm-list .ph{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:800;border:1px solid var(--line)}
+        .rmap .rm-x{min-height:40px;padding:4px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+        .rmap .rm-msg{min-height:1.4em;margin:8px 0 0;font-weight:700}
+      </style>
+      <p class="sermon-label">내가 만드는 관계지도</p>
+      <h2 id="relmap-title">나의 관계지도</h2>
+      <p class="rm-help">나와 가까운 사람을 넣어 보세요. 사진(이미지)과 이름, 관계명을 넣고 얼마나 가까운지 고르면 지도에 나타나요. 가운데가 나예요. 가까운 사람일수록 가운데에 가까이 있어요.</p>
+      <div class="rm-form" role="group" aria-label="관계지도에 사람 넣기">
+        <label>사진(이미지)
+          <input type="file" id="rm-img" accept="image/*">
+          <img class="rm-prev" id="rm-prev" alt="고른 사진 미리 보기">
+        </label>
+        <label>이름
+          <input type="text" id="rm-name" maxlength="20" placeholder="예: 엄마, 김민수">
+        </label>
+        <label>관계명
+          <input type="text" id="rm-rel" maxlength="20" placeholder="예: 가족, 친구, 선생님" list="rm-rel-list">
+          <datalist id="rm-rel-list"><option value="가족"><option value="엄마"><option value="아빠"><option value="형제·자매"><option value="친구"><option value="선생님"><option value="지원인"><option value="이웃"><option value="동료"></datalist>
+          <div class="rm-chips" id="rm-relchips"></div>
+        </label>
+        <label>얼마나 가까워요?
+          <select id="rm-close"><option value="1">❤️ 아주 가까워요</option><option value="2" selected>🙂 가까워요</option><option value="3">👋 가끔 만나요</option></select>
+        </label>
+        <div class="rm-btns">
+          <button type="button" class="rm-btn" id="rm-add">➕ 지도에 넣기</button>
+          <button type="button" class="rm-btn ghost" id="rm-cancel" hidden>고치기 그만</button>
+        </div>
+      </div>
+      <p class="rm-msg" id="rm-msg" aria-live="polite"></p>
+      <div class="rm-board" id="rm-board" aria-label="관계지도 그림"></div>
+      <div class="rm-legend"><span>안쪽 원 ❤️ 아주 가까워요</span><span>가운데 원 🙂 가까워요</span><span>바깥 원 👋 가끔 만나요</span></div>
+      <ul class="rm-list" id="rm-list" aria-label="관계지도에 넣은 사람"></ul>
+      <div class="rm-btns" style="margin-top:10px">
+        <button type="button" class="rm-btn ghost" id="rm-say">🔊 관계지도 듣기</button>
+        <button type="button" class="rm-btn ghost" id="rm-print">🖨 인쇄하기</button>
+        <button type="button" class="rm-btn ghost" id="rm-clear">🗑 모두 지우기</button>
+      </div>
+      <script>
+      (function(){
+        var K='areum-relmap',S=[];try{S=JSON.parse(localStorage.getItem(K)||'[]')||[];}catch(e){S=[];}
+        var $=function(i){return document.getElementById(i)};
+        var img='',edit=-1,RELS=['가족','친구','선생님','지원인','이웃','동료'];
+        function save(){try{localStorage.setItem(K,JSON.stringify(S));return true;}catch(e){msg('⚠️ 사진이 너무 많아 저장하지 못했어요. 사진을 몇 개 빼 주세요.');return false;}}
+        function msg(t){$('rm-msg').textContent=t;}
+        function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.9;speechSynthesis.speak(u);}catch(e){}}
+        function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+        var rc=$('rm-relchips');RELS.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='rm-chip';b.textContent=r;b.setAttribute('aria-pressed','false');b.onclick=function(){$('rm-rel').value=r;chips();};rc.appendChild(b);});
+        function chips(){rc.querySelectorAll('.rm-chip').forEach(function(b){b.setAttribute('aria-pressed',b.textContent===$('rm-rel').value.trim()?'true':'false');});}
+        $('rm-rel').oninput=chips;
+        $('rm-img').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),s=160,m=Math.min(im.width,im.height);c.width=c.height=s;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);img=c.toDataURL('image/jpeg',0.75);$('rm-prev').src=img;$('rm-prev').style.display='block';};im.src=r.result;};r.readAsDataURL(f);};
+        function resetForm(){img='';edit=-1;$('rm-img').value='';$('rm-prev').style.display='none';$('rm-name').value='';$('rm-rel').value='';$('rm-close').value='2';$('rm-add').textContent='➕ 지도에 넣기';$('rm-cancel').hidden=true;chips();}
+        $('rm-add').onclick=function(){var n=$('rm-name').value.trim(),r=$('rm-rel').value.trim();
+          if(!n){msg('이름을 써 주세요.');$('rm-name').focus();return;}if(!r){msg('관계명을 써 주세요. 예: 친구');$('rm-rel').focus();return;}
+          var p={n:n,r:r,c:+$('rm-close').value,i:img};
+          if(edit>=0){if(!img)p.i=S[edit].i;S[edit]=p;}else{if(S.length>=16){msg('관계지도에는 16명까지 넣을 수 있어요.');return;}S.push(p);}
+          if(save()){msg('✅ '+n+'('+r+') 님을 관계지도에 넣었어요.');say(n+', '+r+'. 관계지도에 넣었어요.');resetForm();render();}else{if(edit<0)S.pop();}};
+        $('rm-cancel').onclick=function(){resetForm();msg('');};
+        function render(){var b=$('rm-board'),h='',ln='';var rad={1:.44,2:.68,3:.9};
+          var g={1:[],2:[],3:[]};S.forEach(function(p,i){(g[p.c]||g[2]).push(i);});
+          var pos={};[1,2,3].forEach(function(c){var a=g[c],off=c*0.6;a.forEach(function(i,k){var t=off+2*Math.PI*k/a.length-Math.PI/2;pos[i]=[50+50*rad[c]*Math.cos(t),50+50*rad[c]*Math.sin(t)];});});
+          S.forEach(function(p,i){var x=pos[i][0],y=pos[i][1];ln+='<line x1="50" y1="50" x2="'+x+'" y2="'+y+'" stroke="currentColor" stroke-opacity=".35" stroke-width="'+(p.c==1?.9:p.c==2?.6:.35)+'"'+(p.c==3?' stroke-dasharray="1.5 1.2"':'')+'/>';
+            h+='<button type="button" class="rm-node" data-i="'+i+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+esc(p.n+', '+p.r)+'">'+(p.i?'<img class="rm-face" src="'+p.i+'" alt="">':'<span class="rm-face">'+esc(p.n.charAt(0))+'</span>')+'<b>'+esc(p.n)+'</b><span class="rm-rel">'+esc(p.r)+'</span></button>';});
+          b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="14" fill="var(--care-soft)"/>'+[1,2,3].map(function(c){return '<circle cx="50" cy="50" r="'+(50*rad[c])+'" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width=".3"/>'}).join('')+ln+'</svg><div class="rm-node me" style="left:50%;top:50%"><span class="rm-face">나</span><b>박아름</b></div>'+h;
+          b.querySelectorAll('[data-i]').forEach(function(e){e.onclick=function(){var p=S[+e.getAttribute('data-i')];say(p.n+', '+p.r+'. '+['','아주 가까워요','가까워요','가끔 만나요'][p.c]);};});
+          var l=$('rm-list');l.innerHTML=S.length?'':'<li><span>아직 넣은 사람이 없어요. 위에서 사진과 이름, 관계명을 넣어 보세요.</span></li>';
+          S.forEach(function(p,i){var li=document.createElement('li');li.innerHTML=(p.i?'<img src="'+p.i+'" alt="">':'<span class="ph" style="flex:0 0 36px">'+esc(p.n.charAt(0))+'</span>')+'<span><b>'+esc(p.n)+'</b> · '+esc(p.r)+' · '+['','❤️ 아주 가까워요','🙂 가까워요','👋 가끔 만나요'][p.c]+'</span><button type="button" class="rm-x" data-e>✏️ 고치기</button><button type="button" class="rm-x" data-d>빼기</button>';
+            li.querySelector('[data-d]').onclick=function(){S.splice(i,1);save();msg(p.n+' 님을 뺐어요.');resetForm();render();};
+            li.querySelector('[data-e]').onclick=function(){edit=i;img='';$('rm-name').value=p.n;$('rm-rel').value=p.r;$('rm-close').value=String(p.c);if(p.i){$('rm-prev').src=p.i;$('rm-prev').style.display='block';}$('rm-add').textContent='💾 고친 것 저장';$('rm-cancel').hidden=false;chips();msg('✏️ '+p.n+' 님을 고치고 있어요. 다 고치면 저장을 눌러 주세요.');$('rm-name').focus();};
+            l.appendChild(li);});}
+        $('rm-say').onclick=function(){say(S.length?'나의 관계지도. '+S.map(function(p){return p.n+', '+p.r}).join('. '):'아직 넣은 사람이 없어요');};
+        $('rm-print').onclick=function(){window.print();};
+        $('rm-clear').onclick=function(){if(!S.length)return;if(confirm('관계지도의 사람을 모두 지울까요?')){S=[];save();resetForm();render();msg('모두 지웠어요.');}};
+        render();
+      })();
+      </script>
+      <p class="imp-note">넣은 사진과 이름, 관계명은 이 기기(브라우저)에만 저장돼요. 다른 사람에게 보내지 않아요. 사람 이름은 가명으로 써도 돼요. (웹 프롬프트 Wmxgt2zo6)</p>
+    </article>
     <article class="sermon imp" aria-labelledby="impto-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
       <h2 id="impto-title">유바람님의 Important to · Important for, 그리고 균형</h2>
@@ -315,7 +418,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 위쪽에 공유 범위 고르기 버튼(나만 볼래요·요약만 보낼래요·다 같이 볼래요) 추가 (웹 프롬프트 Wmxgt1aed)</span>
+    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 사진과 관계명을 넣는 나의 관계지도 추가 (웹 프롬프트 Wmxgt2zo6)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
