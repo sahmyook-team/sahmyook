@@ -31,6 +31,9 @@
 .cb-big{font-size:1.3rem;font-weight:700;margin:16px 0 8px}
 .cb-cards{display:flex;flex-wrap:wrap;gap:10px}
 .cb-pic{flex:1 1 120px;min-height:110px;border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem}
+.cb-art{flex:1 1 80px;min-height:0;margin:0;flex-direction:column;gap:6px;padding:8px;border-style:solid;min-width:0;max-width:220px}
+.cb-art svg{width:100%;height:auto;display:block}
+.cb-art figcaption{font-weight:700;font-size:1.1rem}
 .cb-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .cb-choices span{border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-size:1.1rem;font-weight:700}
 .cb-blank{border-bottom:2px solid var(--line)}
@@ -168,10 +171,11 @@
       <div class="cb-self" id="cb-self">
         <h3>🙂 당사자용 — 나랑 카페 가요 (쉬운 버전)</h3>
         <p class="cb-big">오늘 카페에 갈까요?</p>
-        <div class="cb-cards"><span class="cb-pic">📷 사진 자리<br>카페</span><span class="cb-pic">📷 사진 자리<br>집</span></div>
+        <div class="cb-cards"><figure class="cb-pic cb-art"><svg viewBox="0 0 160 120" role="img" aria-label="카페 그림"><rect width="160" height="120" rx="12" fill="#fdf3e4"/><rect x="22" y="34" width="116" height="70" rx="4" fill="#fff" stroke="#8a5a3b" stroke-width="3"/><path d="M16 36 L28 18 H132 L144 36 Z" fill="#c8553d"/><path d="M28 36 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0 q8 8 16 0" fill="#fff" stroke="#c8553d" stroke-width="2"/><rect x="34" y="52" width="40" height="30" rx="3" fill="#cfe8f3" stroke="#8a5a3b" stroke-width="2"/><rect x="92" y="56" width="30" height="48" rx="3" fill="#8a5a3b"/><circle cx="116" cy="80" r="2.5" fill="#fdf3e4"/><path d="M46 70 h14 v8 a7 7 0 0 1-14 0z" fill="#fff" stroke="#8a5a3b" stroke-width="2"/><path d="M50 64 q2-4 0-7 M56 64 q2-4 0-7" stroke="#8a5a3b" stroke-width="1.5" fill="none"/></svg><figcaption>카페</figcaption></figure><figure class="cb-pic cb-art"><svg viewBox="0 0 160 120" role="img" aria-label="집 그림"><rect width="160" height="120" rx="12" fill="#eaf4ea"/><path d="M30 58 L80 20 L130 58" fill="#5c8a4e"/><path d="M26 60 L80 18 L134 60" fill="none" stroke="#3f6636" stroke-width="5" stroke-linejoin="round"/><rect x="40" y="56" width="80" height="50" fill="#fff" stroke="#3f6636" stroke-width="3"/><rect x="70" y="74" width="20" height="32" rx="2" fill="#c98b4f"/><rect x="48" y="66" width="16" height="16" fill="#cfe8f3" stroke="#3f6636" stroke-width="2"/><rect x="96" y="66" width="16" height="16" fill="#cfe8f3" stroke="#3f6636" stroke-width="2"/><circle cx="86" cy="91" r="1.8" fill="#3f6636"/></svg><figcaption>집</figcaption></figure></div>
         <div class="cb-choices"><span>네</span><span>아니요</span><span>모르겠어요</span><span>지금은 안 할래요</span><span>쉴래요</span><span>그만할래요</span></div>
         <p class="cb-big">무엇을 마실까요?</p>
-        <div class="cb-cards"><span class="cb-pic">🖼️ 그림 자리<br>음료 1</span><span class="cb-pic">🖼️ 그림 자리<br>음료 2</span><span class="cb-pic">🖼️ 그림 자리<br>음료 3</span></div>
+        <div class="cb-cards"><figure class="cb-pic cb-art"><svg viewBox="0 0 160 120" role="img" aria-label="따뜻한 차 그림"><rect width="160" height="120" rx="12" fill="#fff4e6"/><path d="M50 50 h52 v26 a26 26 0 0 1-52 0z" fill="#fff" stroke="#8a5a3b" stroke-width="3"/><path d="M102 58 a10 10 0 0 1 0 20" fill="none" stroke="#8a5a3b" stroke-width="3"/><rect x="54" y="54" width="44" height="8" fill="#d99a4e"/><ellipse cx="76" cy="104" rx="38" ry="5" fill="#e2c9a8"/><path d="M64 44 q5-8 0-16 M76 44 q5-8 0-16 M88 44 q5-8 0-16" stroke="#c8553d" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><figcaption>따뜻한 차</figcaption></figure><figure class="cb-pic cb-art"><svg viewBox="0 0 160 120" role="img" aria-label="시원한 주스 그림"><rect width="160" height="120" rx="12" fill="#fff8dc"/><path d="M56 30 h48 l-6 76 h-36z" fill="#ffd166" stroke="#c98b00" stroke-width="3"/><path d="M57 42 h46" stroke="#c98b00" stroke-width="2"/><rect x="66" y="50" width="12" height="12" rx="2" fill="#fff" opacity=".8"/><rect x="82" y="64" width="12" height="12" rx="2" fill="#fff" opacity=".8"/><path d="M88 30 L100 10" stroke="#c8553d" stroke-width="4" stroke-linecap="round"/><circle cx="108" cy="32" r="10" fill="#ff9f1c" stroke="#c98b00" stroke-width="2"/></svg><figcaption>시원한 주스</figcaption></figure><figure class="cb-pic cb-art"><svg viewBox="0 0 160 120" role="img" aria-label="우유 그림"><rect width="160" height="120" rx="12" fill="#eef5fc"/><path d="M58 40 L68 22 h24 L102 40 v64 h-44z" fill="#fff" stroke="#3b6ea5" stroke-width="3" stroke-linejoin="round"/><path d="M58 40 h44" stroke="#3b6ea5" stroke-width="3"/><rect x="58" y="60" width="44" height="26" fill="#3b6ea5"/><text x="80" y="78" font-size="13" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">우유</text><circle cx="70" cy="50" r="3" fill="#cfe2f5"/></svg><figcaption>우유</figcaption></figure></div>
+        <p class="cb-small">그림은 이해를 돕기 위해 새로 그린 것이며 실제 카페·집 사진이 아닙니다. 바람님이 좋아하는 음료는 아직 기록에 없어(확인 어려움) 흔한 음료 세 가지로 넣었습니다. 실제로 가는 카페·집 사진과 바람님이 좋아하는 음료가 확인되면 그것으로 바꿔 주세요.</p>
         <p class="cb-big">카페에서 무엇을 할까요?</p>
         <div class="cb-choices"><span>☕ 차 마시기</span><span>🎧 음악 듣기</span><span>🛋️ 쉬기</span></div>
         <p class="cb-big">내가 고른 것 · 다시 보고 고치기</p>
@@ -206,7 +210,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 유바람님의 좋은 하루·힘든 하루와 꿈 내용 삭제 (웹 프롬프트 Wmxj45pwx)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 카페 가기 당사자용 사진·그림 자리에 그림 넣음 (웹 프롬프트 Wmxj67frf)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
