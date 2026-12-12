@@ -273,29 +273,6 @@
 .td-final textarea{font:inherit;width:100%;box-sizing:border-box;min-height:70px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit}
 .td-more-show{padding:8px 12px;border-radius:12px;background:var(--care-soft);font-weight:700}
 .td-wait{margin-top:10px;font-size:.9rem;opacity:.8}
-/* 내 페이지 전용 (웹 프롬프트 Wmxkfey5i): 일~토 요일별 일정 */
-.wk{margin:14px 0 4px;padding:12px;border:2px solid var(--care);border-radius:16px;background:var(--card)}
-.wk h3{margin:0 0 4px;font-size:1.08rem}
-.wk-sub{margin:0 0 8px;font-size:.88rem;line-height:1.55;opacity:.85}
-.wk-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 10px}
-.wk-tab{font:inherit;font-weight:700;font-size:.95rem;padding:8px 0;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;min-width:0}
-.wk-tab small{display:block;font-size:.62rem;font-weight:400;opacity:.75}
-.wk-tab[aria-selected="true"]{border-color:var(--care);background:var(--care-soft)}
-.wk-tab.wk-sun{color:#d23c3c}.wk-tab.wk-sat{color:#2f6fd0}
-.wk-place{display:inline-block;margin:0 0 8px;font-size:.85rem;padding:2px 10px;border-radius:999px;background:var(--ai-soft);border:1px solid var(--ai)}
-.wk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.wk-list li{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow-wrap:anywhere;line-height:1.5}
-.wk-list li b.wk-e{font-size:1.5rem;text-align:center}
-.wk-list li small{display:block;font-size:.76rem;opacity:.75}
-.wk-t{font-size:.76rem;font-weight:700;white-space:nowrap;color:var(--on-accent);background:var(--ai);border-radius:999px;padding:1px 8px}
-.wk-list li.is-done{border-color:var(--care);background:var(--care-soft)}
-.wk-list li.is-miss{border-color:var(--ai);background:var(--ai-soft)}
-.wk-mark{display:flex;gap:4px}
-.wk-mark button{font:inherit;font-size:1.2rem;line-height:1;width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
-.wk-mark button[aria-pressed="true"]{border-color:var(--care);box-shadow:0 0 0 2px var(--care) inset}
-.wk-tip{margin:8px 0 0;font-size:.88rem;line-height:1.55}
-.wk-sum{margin:8px 0 0;font-weight:700}
-@media (max-width:520px){.wk{padding:10px}.wk-tab{font-size:.85rem;padding:6px 0}.wk-list li{grid-template-columns:1.8em minmax(0,1fr);}.wk-list li .wk-t{grid-column:2;justify-self:start}.wk-list li .wk-mark{grid-column:2}}
 </style>
 </head>
 <body>
@@ -426,12 +403,6 @@
       <div class="wx" data-wx="ds" aria-live="polite"></div>
       <p>유바라님의 하루를 시간 순으로 정리했습니다. 각 시간에 <b>좋아하는 것</b>과 <b>싫어하는 것</b>을 종목에 맞는 이모티콘으로 표시했어요.</p>
       <p class="ds-photo-note">📷 <b>진짜 사진으로 바꾸기:</b> 각 시간의 그림 아래 <b>‘📷 진짜 사진’</b>을 누르고 바라님의 실제 아침상·은행·김밥·버스·수영장 사진을 고르면 그림이 그 사진으로 바뀝니다. 사진은 이 기기 브라우저에만 저장되고 어디로도 보내지 않아요(되돌리려면 ‘↺ 그림으로’). 넣은 사진은 아래 <b>오늘 한 일 · 못한 일 표시 칸</b>과 위쪽 <b>즐거운 하루 일과</b>에도 저절로 함께 나와요.</p>
-      <div class="wk" data-wk="ds">
-        <h3>📅 유바라님의 일~토 요일별 일정</h3>
-        <p class="wk-sub">학습일지에 적힌 실제 하루들을 요일별로 모았어요. 오늘 요일이 저절로 골라져요. 다른 요일을 눌러 미리 보여 주고 “내일은 ○요일, ○○ 해요” 하고 미리 말해 주세요.</p>
-        <div class="wk-tabs" role="tablist" aria-label="요일 고르기"></div>
-        <div class="wk-body" role="tabpanel" aria-live="polite"></div>
-      </div>
       <ul class="ds-legend" aria-label="표시 방법">
         <li class="ds-like">💖 + 이모티콘 = 좋아하는 것</li>
         <li class="ds-dis">🚫 + 이모티콘 = 싫어하는 것 · 조심할 것</li>
@@ -494,12 +465,6 @@
       <div class="ph-strip" id="td-photos" hidden></div>
       <div class="td-quitbar"><button type="button" class="td-quit" id="td-quit">✋ 그만하고 싶어요</button><small>언제든지 눌러도 괜찮아요. 쉬었다가 다시 할 수 있어요.</small></div>
       <div class="td-cheer" id="td-cheer" hidden aria-live="polite"></div>
-      <div class="wk" data-wk="td">
-        <h3>📅 요일별로 오늘 할 일</h3>
-        <p class="wk-sub">하루 스케줄의 일~토 일정에서 그 요일에 할 일입니다. 한 일은 😊, 못한 일은 😢를 눌러요(이 기기에만 오늘 하루 저장). 아래 9가지 매일 할 일과 함께 써요.</p>
-        <div class="wk-tabs" role="tablist" aria-label="요일 고르기"></div>
-        <div class="wk-body" role="tabpanel" aria-live="polite"></div>
-      </div>
       <div class="td-wrap">
         <ul class="td-list">
         <li class="td-row" data-td="0"><div class="td-name"><b aria-hidden="true">🍳</b>아침 먹고 뉴스 보기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="아침 먹고 뉴스 보기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="아침 먹고 뉴스 보기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
@@ -542,7 +507,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 하루 스케줄·오늘 한 일 칸에 학습일지 바탕 일~토 요일별 일정 추가 (웹 프롬프트 Wmxkfey5i)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 하루 스케줄·오늘 한 일 칸의 일~토 요일별 일정 삭제 (웹 프롬프트 Wmxkhlj82)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1412,88 +1377,6 @@
   box.addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var q=b.getAttribute('data-q');
     if(q==='say')say(msg);else if(q==='more')quit(true);else if(q==='resume')resume();});
   try{if(localStorage.getItem(KEY+day)==='1')quit(false);}catch(e){}
-})();
-</script>
-<script>
-/* 내 페이지 전용 (웹 프롬프트 Wmxkfey5i): 학습일지를 바탕으로 한 일~토 요일별 일정 · 요일별 오늘 할 일 표시 */
-(function(){
-  var DN=['일','월','화','수','목','금','토'];
-  var WEEK=[ /* [이모티콘, 시간, 할 일, 설명] */
-    ['일요일 · 쉬는 날','🏡 본가(아버님 집)',[
-      ['🌄','아침','일찍 일어나 아버님과 질문 인사','“오늘 뭐 해요?” 물으면 천천히 같은 말로 대답해 주세요'],
-      ['🥟','아침','아침 먹기 (만두)','좋아하는 아침을 먹고 TV 뉴스 보기'],
-      ['🎱','낮','아버님과 당구장 가기','일요일마다 가는 즐거운 시간'],
-      ['🛒','오후','마트 다녀오기','먹고 싶은 것 하나 골라 보기'],
-      ['💻','저녁','집에서 컴퓨터로 영상 보기','“집이 제일 좋아요” — 편하게 쉬어요'],
-      ['💊','밤 10시','약 먹고 씻고 잠자리','내일(월)은 숙소로 가서 은행·김밥·출근해요']]],
-    ['월요일 · 일하는 날','🏠 숙소(지원주택)',null,'주말을 보내고 새 주를 시작해요. 아침에 오늘 할 일을 순서대로 미리 말해 주세요.'],
-    ['화요일 · 일하는 날','🏠 숙소(지원주택)',null,''],
-    ['수요일 · 일하는 날','🏠 숙소(지원주택)',null,''],
-    ['목요일 · 일하는 날','🏠 숙소(지원주택)',null,'“내일(금) 사과나무 가요, 금요일 집에 가요”를 여러 번 물어요. “네, 내일 사과나무 가고 집에 가요” 하고 같은 말로 대답해 주세요.'],
-    ['금요일 · 병원 가는 날','🏠 숙소 → 🏡 본가',[
-      ['🌅','8시','일어나 아침 먹기 · 머리 짱짱하게 묶기','오늘 병원 가는 날이라고 미리 말해 주세요'],
-      ['🍎','오전','지하철 타고 사과나무정신과의원 진료','진료 뒤 약국 — 바라님이 앞장서서 잘 가요'],
-      ['🏦','오전','하나은행·송파우체국 1천 원 입금','통장 정리가 늦으면 “조금 기다려요” 미리 말해 주세요'],
-      ['🥢','점심','류가네 김밥 2줄','“김밥 2줄 주세요”'],
-      ['🏊','오후 4시','곰두리체육센터 수영','데스크에서 「우산 셋이 나란히」 부르고 수영'],
-      ['🚗','저녁','본가 집으로 가요','아버님께 인계 — 주말은 집에서 지내요']]],
-    ['토요일 · 합창 하는 날','🏡 본가(아버님 집)',[
-      ['🌅','8시','일어나 아침 먹기','오늘 갈 곳을 순서대로 말해 주세요'],
-      ['🛒','오전','롯데마트 식품관 구경','🍫 늘 먹는 초콜릿 하나 고르기'],
-      ['🍢','점심','감탄 떡볶이 세트 (가끔 햄버거)','먹고 싶은 것을 스스로 골라요'],
-      ['🎤','오후','강남장애인복지관 합창 (연습·공연)','노래를 좋아해요 — 꾸준히 이어 가요'],
-      ['☕','오후','카페에서 음료 고르고 쉬기','시간이 남으면 천천히 쉬어요'],
-      ['💊','밤 10시','저녁 먹고 약 먹고 잠자리','내일(일)은 아버님과 당구장 가요']]]
-  ];
-  var WORK=[
-    ['🌅','8시','일어나 아침 먹기 · 뉴스 · 머리 짱짱하게 묶기','토스트·계란 같은 아침, YTN 뉴스'],
-    ['🏦','오전','하나은행·송파우체국 1천 원 입금','통장 정리'],
-    ['🥢','점심','류가네 김밥 2줄','“김밥 2줄 주세요”'],
-    ['🚌','낮','버스 타고 송파장애인부모연대 사무실 출근','내릴 정류장을 미리 알려 주세요'],
-    ['🏠','오후 4시','퇴근','매일 같은 길로'],
-    ['🏊','저녁 전','곰두리체육센터 수영','과자·두유 먹고 「우산 셋이 나란히」 부르고 수영'],
-    ['🍽️','저녁','숙소에서 저녁 · 컴퓨터 검색','수저 놓기·그릇 싱크대에 갖다 놓기'],
-    ['💊','밤 10시','약 먹고 씻고 잠자리','“잘 자요” 인사']];
-  var today=new Date().getDay();
-  try{ var w=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',weekday:'short'}).format(new Date()); today=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(w); if(today<0) today=new Date().getDay(); }catch(e){}
-  var dkey; try{ dkey=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date()); }catch(e){ dkey=new Date().toISOString().slice(0,10); }
-  var KEY='hyunju-wk-'+dkey;
-  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
-  function save(st){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
-  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function items(d){ return WEEK[d][2]||WORK; }
-  document.querySelectorAll('.wk').forEach(function(box){
-    var mark=box.getAttribute('data-wk')==='td', tabs=box.querySelector('.wk-tabs'), body=box.querySelector('.wk-body'), sel=today, st=load();
-    DN.forEach(function(n,d){
-      var b=document.createElement('button'); b.type='button'; b.className='wk-tab'+(d===0?' wk-sun':d===6?' wk-sat':''); b.setAttribute('role','tab');
-      b.innerHTML=esc(n)+(d===today?'<small>오늘</small>':'<small>&nbsp;</small>');
-      b.setAttribute('aria-label',n+'요일'+(d===today?' (오늘)':''));
-      b.addEventListener('click',function(){ sel=d; draw(); });
-      tabs.appendChild(b);
-    });
-    function draw(){
-      tabs.querySelectorAll('.wk-tab').forEach(function(b,d){ b.setAttribute('aria-selected',d===sel?'true':'false'); });
-      var W=WEEK[sel], L=items(sel), canMark=mark&&sel===today, h='';
-      h+='<span class="wk-place">'+esc(W[0])+' · '+esc(W[1])+(sel===today?' · 오늘':'')+'</span><ul class="wk-list">';
-      L.forEach(function(x,i){
-        var v=canMark?st[sel+'-'+i]:'';
-        h+='<li class="'+(v==='y'?'is-done':v==='n'?'is-miss':'')+'"><b class="wk-e" aria-hidden="true">'+x[0]+'</b><div>'+esc(x[2])+'<small>'+esc(x[3])+'</small></div><span class="wk-t">'+esc(x[1])+'</span>';
-        if(canMark) h+='<div class="wk-mark"><button type="button" data-i="'+i+'" data-v="y" aria-pressed="'+(v==='y')+'" aria-label="'+esc(x[2])+' — 했어요">😊</button><button type="button" data-i="'+i+'" data-v="n" aria-pressed="'+(v==='n')+'" aria-label="'+esc(x[2])+' — 못했어요">😢</button></div>';
-        h+='</li>';
-      });
-      h+='</ul>';
-      if(W[3]) h+='<p class="wk-tip">💡 '+esc(W[3])+'</p>';
-      if(mark&&sel!==today) h+='<p class="wk-tip">👀 '+DN[sel]+'요일 일정을 미리 보고 있어요. 😊·😢 표시는 오늘('+DN[today]+'요일) 칸에서 해요.</p>';
-      if(canMark){ var y=0,n=0; L.forEach(function(x,i){ if(st[sel+'-'+i]==='y')y++; if(st[sel+'-'+i]==='n')n++; });
-        h+='<p class="wk-sum" aria-live="polite">오늘 '+L.length+'가지 중 😊 '+y+'개 했어요'+(n?' · 😢 '+n+'개는 다음에 다시 해 봐요':'')+(y===L.length?' — 💐 오늘 할 일을 모두 해냈어요! 최고예요 유바라님!':y>0?' — 🎉 잘하고 있어요 유바라님!':'')+'</p>'; }
-      body.innerHTML=h;
-      body.querySelectorAll('.wk-mark button').forEach(function(b){ b.addEventListener('click',function(){
-        var k=sel+'-'+b.getAttribute('data-i'), v=b.getAttribute('data-v'); st=load();
-        if(st[k]===v) delete st[k]; else st[k]=v; save(st); draw();
-      }); });
-    }
-    draw();
-  });
 })();
 </script>
 <script src="/app.js" defer></script>
