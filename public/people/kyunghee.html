@@ -72,6 +72,36 @@
 .dy-chosen{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .dy-chosen b{margin-right:4px}
 .dy-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
+/* 웹 프롬프트 Wmxjrgtch: 당사자 일기 vs 직원 관찰 비교 (사례관리 회의용) */
+.cmp{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,36px);box-shadow:var(--shadow)}
+.cmp h2{margin:0 0 4px;font-size:clamp(1.3rem,4vw,1.8rem)}
+.cmp .cm-sub{margin:0 0 14px;color:var(--muted)}
+.cm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.cm-bar input[type=date],.cm-field input,.cm-field textarea{min-width:0;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;font-size:1rem}
+.cm-field{display:grid;gap:6px;margin:12px 0}
+.cm-field > b{font-size:1.05rem}
+.cm-field textarea{width:100%;box-sizing:border-box;min-height:70px;resize:vertical}
+.cm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cm-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg);font:inherit;font-size:.98rem;cursor:pointer}
+.cm-chip[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-soft,#e3f1f0);font-weight:700}
+.cm-chip:focus-visible,.cm-btn:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.cm-act{border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:var(--bg)}
+.cm-act > b{display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.cm-act input{width:100%;box-sizing:border-box;margin-top:8px}
+.cm-staff{border-top:2px dashed var(--line);padding-top:10px;margin-top:10px}
+.cm-tablewrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:14px}
+.cm-table{width:100%;border-collapse:collapse;min-width:0;table-layout:fixed}
+.cm-table th,.cm-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere;font-size:.95rem}
+.cm-table thead th{background:var(--ai-soft,#e3f1f0)}
+.cm-table th:first-child{width:22%}
+.cm-ok{color:#2e7d32;font-weight:700}
+.cm-diff{color:#c0392b;font-weight:700}
+.cm-meet{margin-top:14px;padding:14px;border-radius:14px;background:var(--care-soft,#fde9e3);line-height:1.7}
+.cm-meet h3{margin:0 0 6px}
+.cm-meet ul{margin:0;padding-left:20px}
+.cm-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media (max-width:560px){.cm-table th,.cm-table td{padding:7px;font-size:.85rem}.cm-table th:first-child{width:26%}}
+@media print{body *{visibility:hidden}#staff-compare-print,#staff-compare-print *{visibility:visible}#staff-compare-print{position:absolute;left:0;top:0;width:100%}}
 </style>
 </head>
 <body>
@@ -206,6 +236,39 @@
       </div>
       <p class="dy-note">적은 내용은 이 기기 브라우저에만 날짜별로 저장됩니다. 이 일기장은 가명(유바람)으로 작성되었으며 본인 동의를 받은 자료를 바탕으로 함. (웹 프롬프트 Wmx77yvbq)</p>
     </section>
+    <section class="cmp" id="compare" aria-labelledby="cmp-title">
+      <h2 id="cmp-title">👥 바람님의 하루 — 바람님 마음 · 직원이 본 모습</h2>
+      <p class="cm-sub">위 일기장은 바람님이 직접 쓴 <b>당사자 기록</b>이에요. 여기에는 함께한 직원이 <b>직원 입장의 오늘 하루</b>와 활동 중 특이사항을 적어, 관리자가 두 기록을 나란히 비교하고 사례관리 회의에 쓸 수 있어요.</p>
+      <div class="cm-bar">
+        <label for="cm-date"><b>📅 날짜</b></label>
+        <input type="date" id="cm-date" aria-label="비교할 날짜">
+        <button type="button" class="btn ghost cm-btn" id="cm-reload">🔄 일기 다시 불러오기</button>
+        <button type="button" class="btn ghost cm-btn" id="cm-sample">📄 예시 보기</button>
+      </div>
+      <div class="dy-step">
+        <h3><span class="dy-num">✍️</span>직원 입장의 오늘 하루</h3>
+        <div class="cm-field"><b>작성 직원</b><input type="text" id="cm-writer" maxlength="20" placeholder="이름 (예: 김경희)" aria-label="작성 직원"></div>
+        <div class="cm-field"><b>직원이 본 바람님 오늘 컨디션</b><div class="cm-chips" id="cm-cond" role="group" aria-label="직원이 본 컨디션"></div></div>
+        <div class="cm-field"><b>활동별로 본 모습</b><p class="dy-empty" style="margin:0">바람님이 일기에 고른 활동이 자동으로 나와요. 직원이 함께한 활동을 더할 수도 있어요.</p>
+          <div id="cm-acts"></div>
+          <div class="dy-add"><input id="cm-act-input" type="text" maxlength="20" placeholder="직원이 본 다른 활동" aria-label="직원이 본 다른 활동"><button type="button" class="btn ghost cm-btn" id="cm-act-add">➕ 활동 더하기</button></div>
+        </div>
+        <div class="cm-field"><b>⚠️ 활동 중 특이사항</b><div class="cm-chips" id="cm-flags" role="group" aria-label="특이사항 종류"></div>
+          <textarea id="cm-flag-text" maxlength="600" placeholder="언제·어디서·무엇이 있었고, 직원은 어떻게 지원했는지 적어 주세요" aria-label="특이사항 자세히"></textarea></div>
+        <div class="cm-field"><b>🧭 다음 지원 계획 · 회의에서 나눌 점</b><textarea id="cm-plan" maxlength="600" placeholder="예: 수영 뒤 피곤해함 → 다음 주 수영 후 쉬는 시간 넣기" aria-label="다음 지원 계획"></textarea></div>
+      </div>
+      <div id="staff-compare-print">
+        <h3 style="margin:18px 0 0">📊 당사자 · 직원 기록 비교 <span id="cm-when" class="dy-badge"></span></h3>
+        <div class="cm-tablewrap"><table class="cm-table"><thead><tr><th scope="col">항목</th><th scope="col">🙋 바람님(당사자)</th><th scope="col">🧑‍💼 직원</th><th scope="col" style="width:18%">비교</th></tr></thead><tbody id="cm-body"></tbody></table></div>
+        <div class="cm-meet" id="cm-meet"></div>
+      </div>
+      <div class="cm-btns">
+        <button type="button" class="btn cm-btn" id="cm-print">🖨️ 회의 자료 인쇄</button>
+        <button type="button" class="btn ghost cm-btn" id="cm-copy">📋 회의 자료 복사</button>
+        <span id="cm-msg" aria-live="polite"></span>
+      </div>
+      <p class="dy-note">직원 기록도 이 기기 브라우저에만 날짜별로 저장되고 다른 곳으로 보내지 않아요. 바람님이 일기를 "🔒 나만 볼래요"로 고른 날은 당사자 칸을 보여 주지 않아요(본인 선택 존중). 예시는 kyoung 폴더 학습일지의 평소 모습을 바탕으로 만든 연습용이며, 가명으로 작성되었으며 본인 동의를 받은 자료를 바탕으로 함. (웹 프롬프트 Wmxjrgtch)</p>
+    </section>
     <article class="sermon imp" aria-labelledby="food-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
       <h2 id="food-title">유바람님이 좋아하는 음식과 싫어하는 음식</h2>
@@ -245,7 +308,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-05 내 페이지: 일기장 '다음에 또 하고 싶은 일'을 6가지 분류 그림 카드로 나눔 (웹 프롬프트 Wmx9vyc3x)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 유바람님 일기(당사자)와 직원이 본 하루를 나란히 비교하는 사례관리 회의용 칸 (웹 프롬프트 Wmxjrgtch)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -399,6 +462,124 @@
     $('dy-resume').addEventListener('click',function(){st.stop=false;save();render();say('다시 이어 써요.');});
     $('dy-peek').addEventListener('click',function(){peek=!peek;summary();});
     $('dy-say-all').addEventListener('click',function(){var L=lines();say(L.length?'오늘의 일기. '+L.join(' '):'아직 쓴 일기가 없어요.');});
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script>
+/* 내 페이지 전용: 당사자 일기 vs 직원 관찰 비교 — 사례관리 회의용 (웹 프롬프트 Wmxjrgtch) */
+(function(){
+  var COND=[['😊','좋아 보였어요',1],['🙂','보통이었어요',0],['😴','피곤해 보였어요',-1],['😟','힘들어 보였어요',-1],['🤒','아파 보였어요',-1]];
+  var REACT=[['😊','즐거워했어요',1],['😐','보통이었어요',0],['😣','힘들어했어요',-1]];
+  var FLAGS=[['🗣️','새로운 말·표현'],['🙋','스스로 선택·요청'],['🤝','사람들과 어울림'],['😤','거부·불편 표현'],['⚠️','도전행동'],['🤒','건강·투약'],['🍽️','식사 특이'],['🚌','이동·안전'],['💰','돈 관리'],['✅','특이사항 없음']];
+  var MOODV={'기뻐요':1,'좋아요':1,'그저 그래요':0,'피곤해요':-1,'슬퍼요':-1,'화가 나요':-1};
+  var MOODE={'기뻐요':'☀️','좋아요':'🌤️','그저 그래요':'☁️','슬퍼요':'🌧️','화가 나요':'⛈️','피곤해요':'😴'};
+  var FEELV={'좋아요':1,'보통이에요':0,'싫어요':-1};
+  var FEELE={'좋아요':'😊','보통이에요':'😐','싫어요':'😞'};
+  var ACTE={'수영':'🏊','농구 보기':'🏀','노래하기':'🎤','수족관 구경':'🐠','다이소 쇼핑':'🛍️','카페 가기':'☕','김밥 먹기':'🍙','뉴스 보기':'📺','컴퓨터 하기':'💻','산책하기':'🚶','은행 가기':'🏦','일터 출근':'🏢'};
+  function ae(n){return ACTE[n]||'⭐';}
+  function $(id){return document.getElementById(id);}
+  function today(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}}
+  var date=today(),sample=false;
+  function blank(){return {writer:'',cond:'',acts:[],react:{},note:{},flags:[],flagText:'',plan:''};}
+  var SAMPLE_DIARY={want:'쓰고 싶어요',weather:'맑아요',mood:'좋아요',acts:['수영','김밥 먹기','뉴스 보기'],feel:{'수영':'좋아요','김밥 먹기':'좋아요','뉴스 보기':'보통이에요'},note:{'수영':'물이 시원했어요'},again:['수영','카페 가기'],againText:'',talk:'',talkText:'',share:'같이 봐도 괜찮아요'};
+  var SAMPLE_STAFF={writer:'담당 직원(예시)',cond:'좋아 보였어요',acts:['수영','김밥 먹기','뉴스 보기','은행 가기'],
+    react:{'수영':'보통이었어요','김밥 먹기':'즐거워했어요','뉴스 보기':'보통이었어요','은행 가기':'즐거워했어요'},
+    note:{'수영':'곰두리체육센터에서 스스로 탈의·샤워 순서를 지킴. 마치고 조금 피곤해함','김밥 먹기':'"김밥 2줄 주세요" 직접 주문. 아주 빨리 먹어 천천히 먹자고 두 번 안내','뉴스 보기':'아침 YTN 뉴스 아나운서 말을 따라 함','은행 가기':'1,000원 입금·통장 정리를 혼자 해 보고 직원에게 통장을 보여 줌'},
+    flags:['스스로 선택·요청','식사 특이','돈 관리'],flagText:'점심 때 식사 속도가 빨라 양을 나누어 드림. 은행 업무를 스스로 하려는 모습이 늘어남.',
+    plan:'식사 속도 지원은 그릇 나누기를 계속. 본인이 일기에 "카페 가기"를 또 하고 싶다고 해 다음 주 일정에 넣을지 본인과 함께 정하기.'};
+  function dkey(){return 'kyunghee-diary-'+date;}
+  function skey(){return 'kyunghee-staff-'+date;}
+  function load(k){try{var r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch(e){return null;}}
+  var st=blank();
+  function loadStaff(){st=blank();var o=load(skey());if(o)for(var k in st){if(o[k]!==undefined)st[k]=o[k];}}
+  function save(){if(sample)return;try{localStorage.setItem(skey(),JSON.stringify(st));}catch(e){}}
+  function diary(){return sample?SAMPLE_DIARY:(load(dkey())||{});}
+  function staff(){return sample?SAMPLE_STAFF:st;}
+  function val(list,n){for(var i=0;i<list.length;i++)if(list[i][1]===n)return list[i];return null;}
+  function toggle(a,v){var i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);}
+  function chip(e,l,on,fn){var b=document.createElement('button');b.type='button';b.className='cm-chip';b.setAttribute('aria-pressed',on?'true':'false');b.textContent=e+' '+l;b.addEventListener('click',function(){if(sample){msg('예시를 보는 중이에요. 📄 예시 닫기를 누르면 직접 쓸 수 있어요.');return;}fn();save();render();});return b;}
+  function fill(box,list){box.textContent='';list.forEach(function(x){box.appendChild(x);});}
+  function msg(t){$('cm-msg').textContent=t;}
+  function cmpMark(a,b){if(a===null||b===null||a===undefined||b===undefined)return['➖ 한쪽만 기록',''];if(a===b)return['✅ 같아요','cm-ok'];return['🔍 서로 달라요 — 회의에서 이야기','cm-diff'];}
+  function rows(){
+    var d=diary(),s=staff(),R=[],hidden=d.share==='나만 볼래요'&&!sample;
+    function P(t){return hidden?'🔒 본인이 "나만 볼래요"를 골랐어요':t;}
+    if(d.want==='쓰고 싶지 않아요')R.push(['일기 쓰기',P('🙅 오늘은 쓰고 싶지 않아요'+((d.noWhy&&d.noWhy.length)?' ('+d.noWhy.join(', ')+')':'')),'—',['➖ 당사자 선택 존중','']]);
+    var dm=d.mood?(MOODE[d.mood]||'')+' '+d.mood:'',sc=val(COND,s.cond);
+    R.push(['오늘 마음 · 컨디션',P(dm||'아직 안 씀'),sc?sc[0]+' '+sc[1]:'아직 안 씀',hidden?['➖ 비교 안 함','']:cmpMark(d.mood?MOODV[d.mood]:null,sc?sc[2]:null)]);
+    var acts=[];(d.acts||[]).forEach(function(n){if(acts.indexOf(n)<0)acts.push(n);});(s.acts||[]).forEach(function(n){if(acts.indexOf(n)<0)acts.push(n);});
+    acts.forEach(function(n){
+      var inD=(d.acts||[]).indexOf(n)>=0,f=d.feel&&d.feel[n],r=val(REACT,s.react&&s.react[n]);
+      var left=inD?(f?FEELE[f]+' '+f:'고름(느낌 안 씀)')+(d.note&&d.note[n]?' · "'+d.note[n]+'"':''):'일기에 안 적음';
+      var right=r?r[0]+' '+r[1]:((s.acts||[]).indexOf(n)>=0?'반응 안 씀':'직원 기록 없음');
+      if(s.note&&s.note[n])right+=' · 특이사항: '+s.note[n];
+      R.push([ae(n)+' '+n,P(left),right,hidden?['➖ 비교 안 함','']:cmpMark(inD&&f?FEELV[f]:null,r?r[2]:null)]);
+    });
+    var ag=(d.again||[]).filter(function(x){return x!=='없어요';});if(d.againText)ag.push(d.againText);
+    R.push(['💖 하고 싶은 일 · 🧭 다음 계획',P(ag.length?ag.join(', '):((d.again||[]).indexOf('없어요')>=0?'아직 없어요':'아직 안 씀')),s.plan||'아직 안 씀',['📝 회의에서 함께 정하기','']]);
+    var talk=d.talk==='이야기하고 싶어요'?('💬 '+(d.talkText||'이야기하고 싶어요')):(d.talk?'🙅 이야기를 원하지 않아요':'—');
+    var fl=(s.flags||[]).map(function(n){var v=val(FLAGS,n);return (v?v[0]:'')+' '+n;}).join(', ');
+    R.push(['💬 하고 싶은 말 · ⚠️ 특이사항',P(talk),(fl||'선택 안 함')+(s.flagText?' — '+s.flagText:''),['📝 확인','']]);
+    return R;
+  }
+  function meetLines(R){
+    var s=staff(),same=0,diff=[],L=[];
+    R.forEach(function(r){if(r[3][1]==='cm-ok')same++;else if(r[3][1]==='cm-diff')diff.push(r[0]);});
+    L.push('같은 항목 '+same+'개, 서로 다른 항목 '+diff.length+'개'+(diff.length?' ('+diff.join(', ')+')':''));
+    if(diff.length)L.push('서로 다른 항목은 바람님 생각을 먼저 듣고, 직원이 본 상황(시간·장소·지원)을 함께 나눠요.');
+    if((s.flags||[]).length&&!(s.flags.length===1&&s.flags[0]==='특이사항 없음'))L.push('특이사항: '+s.flags.join(', ')+(s.flagText?' — '+s.flagText:''));
+    if(s.plan)L.push('다음 지원 계획: '+s.plan);
+    L.push('작성 직원: '+(s.writer||'미기재'));
+    return L;
+  }
+  function render(){
+    var s=staff();
+    $('cm-writer').value=s.writer||'';$('cm-flag-text').value=s.flagText||'';$('cm-plan').value=s.plan||'';
+    [$('cm-writer'),$('cm-flag-text'),$('cm-plan'),$('cm-act-input')].forEach(function(x){x.readOnly=sample;});
+    fill($('cm-cond'),COND.map(function(c){return chip(c[0],c[1],s.cond===c[1],function(){st.cond=st.cond===c[1]?'':c[1];});}));
+    fill($('cm-flags'),FLAGS.map(function(c){return chip(c[0],c[1],(s.flags||[]).indexOf(c[1])>=0,function(){toggle(st.flags,c[1]);});}));
+    var d=diary(),acts=[];(d.acts||[]).forEach(function(n){acts.push(n);});(s.acts||[]).forEach(function(n){if(acts.indexOf(n)<0)acts.push(n);});
+    var box=$('cm-acts');box.textContent='';
+    if(!acts.length){var p=document.createElement('p');p.className='dy-empty';p.textContent='아직 활동이 없어요. 바람님이 일기에 활동을 고르거나, 아래에서 직원이 활동을 더해 주세요.';box.appendChild(p);}
+    acts.forEach(function(n){
+      var w=document.createElement('div');w.className='cm-act';var t=document.createElement('b');
+      t.textContent=ae(n)+' '+n+((d.acts||[]).indexOf(n)>=0?' · 바람님 일기에 있음':' · 직원이 더함');w.appendChild(t);
+      var g=document.createElement('div');g.className='cm-chips';g.setAttribute('role','group');g.setAttribute('aria-label',n+' 직원이 본 반응');
+      REACT.forEach(function(r){g.appendChild(chip(r[0],r[1],s.react&&s.react[n]===r[1],function(){if(st.acts.indexOf(n)<0)st.acts.push(n);st.react[n]=st.react[n]===r[1]?'':r[1];}));});
+      w.appendChild(g);
+      var i=document.createElement('input');i.type='text';i.className='dy-text';i.style.minHeight='0';i.maxLength=200;i.placeholder='활동 중 특이사항 (예: 스스로 순서를 지킴, 불편해함 등)';i.setAttribute('aria-label',n+' 활동 중 특이사항');i.value=(s.note&&s.note[n])||'';i.readOnly=sample;
+      i.addEventListener('input',function(){if(st.acts.indexOf(n)<0)st.acts.push(n);st.note[n]=i.value;save();table();});w.appendChild(i);
+      box.appendChild(w);});
+    table();
+  }
+  function table(){
+    var R=rows(),b=$('cm-body');b.textContent='';
+    R.forEach(function(r){var tr=document.createElement('tr');var th=document.createElement('th');th.scope='row';th.textContent=r[0];tr.appendChild(th);
+      [r[1],r[2]].forEach(function(x){var td=document.createElement('td');td.textContent=x;tr.appendChild(td);});
+      var td=document.createElement('td');td.textContent=r[3][0];if(r[3][1])td.className=r[3][1];tr.appendChild(td);b.appendChild(tr);});
+    $('cm-when').textContent=(sample?'예시 · ':'')+date;
+    var m=$('cm-meet');m.textContent='';var h=document.createElement('h3');h.textContent='🗂️ 사례관리 회의 메모';m.appendChild(h);
+    var ul=document.createElement('ul');meetLines(R).forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});m.appendChild(ul);
+  }
+  function text(){var R=rows(),L=['[유바람님 하루 — 당사자·직원 기록 비교] '+date+(sample?' (예시)':''),''];
+    R.forEach(function(r){L.push('■ '+r[0]);L.push('  바람님: '+r[1]);L.push('  직원: '+r[2]);L.push('  비교: '+r[3][0]);});
+    L.push('','[회의 메모]');meetLines(R).forEach(function(t){L.push('- '+t);});L.push('','※ 가명(유바람)으로 작성되었으며 본인 동의를 받은 자료를 바탕으로 함');return L.join('\n');}
+  function init(){
+    if(!$('compare'))return;
+    $('cm-date').value=date;loadStaff();
+    $('cm-date').addEventListener('change',function(){if(!this.value)return;date=this.value;loadStaff();render();msg('');});
+    $('cm-reload').addEventListener('click',function(){render();msg('일기를 다시 불러왔어요.');});
+    $('cm-sample').addEventListener('click',function(){sample=!sample;this.textContent=sample?'📄 예시 닫기':'📄 예시 보기';render();msg(sample?'예시를 보여 주고 있어요(저장되지 않음).':'');});
+    $('cm-writer').addEventListener('input',function(){if(sample)return;st.writer=this.value;save();table();});
+    $('cm-flag-text').addEventListener('input',function(){if(sample)return;st.flagText=this.value;save();table();});
+    $('cm-plan').addEventListener('input',function(){if(sample)return;st.plan=this.value;save();table();});
+    $('cm-act-add').addEventListener('click',function(){if(sample)return;var i=$('cm-act-input'),v=i.value.trim();if(!v)return;if(st.acts.indexOf(v)<0)st.acts.push(v);i.value='';save();render();});
+    $('cm-act-input').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('cm-act-add').click();}});
+    $('cm-print').addEventListener('click',function(){window.print();});
+    $('cm-copy').addEventListener('click',function(){var t=text();try{navigator.clipboard.writeText(t).then(function(){msg('회의 자료를 복사했어요.');},function(){msg('복사하지 못했어요.');});}catch(e){msg('복사하지 못했어요.');}});
+    var dy=$('diary');if(dy){var h=function(){if(date===today()&&!sample)setTimeout(render,0);};dy.addEventListener('click',h);dy.addEventListener('change',h);}
     render();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
