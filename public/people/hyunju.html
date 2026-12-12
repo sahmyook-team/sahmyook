@@ -553,7 +553,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 즐거운 하루 일과에서 그림을 진짜 사진으로 바꾸기 (웹 프롬프트 Wmxkl5e9w)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 즐거운 하루 일과 6번 지원인을 활동지원인으로 바꿈 (웹 프롬프트 Wmxklg4ud)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -745,12 +745,12 @@
     '점심':[['🍙','김밥 먹기'],['🍛','돈까스 먹기'],['🛍️','다이소 가기'],['📚','도서관 구경'],['🐠','수족관 가기'],['💼','일하러 가기']],
     '저녁':[['🏊','수영하기'],['🎤','노래 부르기'],['💻','컴퓨터 검색'],['🏀','농구 보기'],['🍚','김치볶음밥 먹기'],['🛁','씻고 쉬기']]};
   var TI={'아침':'🌅','점심':'☀️','저녁':'🌙'};
-  var WHO=[['🙋','혼자서'],['👨‍👩‍👧','가족'],['👩‍🏫','지원인'],['🧑‍🤝‍🧑','친구'],['✨','기타']];
+  var WHO=[['🙋','혼자서'],['👨‍👩‍👧','가족'],['👩‍🏫','활동지원인'],['🧑‍🤝‍🧑','친구'],['✨','기타']];
   var WHOWHY=[['😊','같이 있으면 좋아요'],['🛟','도와줘서 안심돼요'],['🎉','재미있어요'],['💬','이야기하고 싶어요'],['🙋','혼자 해 보고 싶어요']];
   /* 6번 가족·지원인 고르기, 7번 강남 장애인 복지관·음식점 (웹 프롬프트 Wmxkalr9n) */
   var FAM=[['👨','아빠'],['👩','엄마'],['👨‍👩‍👧','아빠+엄마']];
   var SUP=[['👩‍🏫','지원인001'],['👩‍🏫','이지원인006'],['👩‍🏫','김지원인009'],['👩‍🏫','조지원인005'],['🧑‍💼','한외부지원인003']];
-  function whoList(){var v=[];(A.who||[]).forEach(function(x){if(x==='가족'&&n('who_fam'))v.push('가족('+A.who_fam.join(', ')+')');else if(x==='지원인'&&n('who_sup'))v.push('지원인('+A.who_sup.join(', ')+')');else if(x!=='기타')v.push(x);});if(has('who','기타')&&A.who_t)v.push(A.who_t);return v;}
+  function whoList(){var v=[];(A.who||[]).forEach(function(x){if(x==='가족'&&n('who_fam'))v.push('가족('+A.who_fam.join(', ')+')');else if(x==='활동지원인'&&n('who_sup'))v.push('활동지원인('+A.who_sup.join(', ')+')');else if(x!=='기타')v.push(x);});if(has('who','기타')&&A.who_t)v.push(A.who_t);return v;}
   var HOME=['🏠','집',0,0,37.5045,127.1120];
   var DEST=[['🏊','곰두리체육센터 수영장',15,6,37.5530,127.1660],['🏦','하나은행',8,3,37.5052,127.1088],['📮','송파우체국',10,4,37.4985,127.1210],['💼','일하는 곳',18,7,37.4925,127.1180],['🛍️','다이소',9,3,37.5110,127.1000],['📚','별마당도서관',25,9,37.5104,127.0600],['🐠','수족관',22,8,37.5133,127.1040],['♿','강남 장애인 복지관',20,8,37.4893,127.0846]];
   var FOOD=[['🍙','김밥집',6,3,37.5031,127.1102],['🍛','치즈돈까스 가게',9,4,37.5072,127.1148],['🍔','햄버거 가게',10,4,37.5086,127.1052],['🍳','김치볶음밥 식당',8,3,37.5019,127.1163],['🥛','편의점(바나나우유·과자)',3,2,37.5050,127.1128]];
@@ -903,7 +903,7 @@
   function showWhen(k){var e=document.getElementById('fd-when-'+k);if(e)e.innerHTML=whenActs(k);}
   function withPeople(){var o=[];(A.who||[]).forEach(function(w){
       if(w==='가족'&&n('who_fam'))A.who_fam.forEach(function(x){o.push([ALL[x]||'👨‍👩‍👧',x]);});
-      else if(w==='지원인'&&n('who_sup'))A.who_sup.forEach(function(x){o.push([ALL[x]||'👩‍🏫',x]);});
+      else if(w==='활동지원인'&&n('who_sup'))A.who_sup.forEach(function(x){o.push([ALL[x]||'👩‍🏫',x]);});
       else if(w==='기타'&&A.who_t)o.push(['✨',A.who_t]);else o.push([ALL[w]||'',w]);});return o;}
   function mateText(){var o=withPeople().map(function(x){return x[1];});return o.length?o.join(', '):'일과를 함께한 사람';}
   function withHTML(){var o=withPeople();return '<div class="fd-plan"><h4>👥 오늘 함께 하루 일과를 한 사람</h4><p>'+(o.length?o.map(function(x){return '<span class="fd-plan-i">'+x[0]+' '+esc(x[1])+'</span>';}).join(''):'<span class="fd-plan-tip">6번에서 고른 사람이 없어요</span>')+'</p></div>';}
@@ -924,9 +924,9 @@
       b:function(){return chips('medYN',YN)+'<div data-if="med"><h4>💊 약 먹는 시간은 언제예요? (여러 개)</h4>'+chips('medT',MEDT)+txt('medT_t','다른 시간이면 적어요 (예: 오후 3시)')+'</div>';},
       upd:function(){var on=has('medYN','있어요'),e=stage.querySelector('[data-if="med"]');if(e)e.hidden=!on;if(!on){delete A.medT;delete A.medT_t;}},
       ok:function(){return n('medYN')&&(!has('medYN','있어요')||n('medT')||!!A.medT_t);},next:'who'},
-    who:{n:6,q:'“오늘 즐거운 하루 일과”를 누구와 함께 하고 싶어요?',h:'고르면 고른 이유도 알려 주세요.',b:function(){return chips('who',WHO)+'<div id="fd-who-more"><div data-if="가족"><h4>👨‍👩‍👧 어떤 가족과 함께 해요?</h4>'+chips('who_fam',FAM)+'</div><div data-if="지원인"><h4>👩‍🏫 어떤 지원인과 함께 해요? (여러 명 골라도 돼요)</h4>'+chips('who_sup',SUP)+'</div><div data-if="기타">'+txt('who_t','기타: 누구와 함께 하고 싶어요?')+'</div><h4>💭 왜 그 사람과 함께 하고 싶어요?</h4>'+chips('whowhy',WHOWHY)+txt('whowhy_t','다른 이유가 있으면 적어요')+'</div>';},
+    who:{n:6,q:'“오늘 즐거운 하루 일과”를 누구와 함께 하고 싶어요?',h:'고르면 고른 이유도 알려 주세요.',b:function(){return chips('who',WHO)+'<div id="fd-who-more"><div data-if="가족"><h4>👨‍👩‍👧 어떤 가족과 함께 해요?</h4>'+chips('who_fam',FAM)+'</div><div data-if="활동지원인"><h4>👩‍🏫 어떤 활동지원인과 함께 해요? (여러 명 골라도 돼요)</h4>'+chips('who_sup',SUP)+'</div><div data-if="기타">'+txt('who_t','기타: 누구와 함께 하고 싶어요?')+'</div><h4>💭 왜 그 사람과 함께 하고 싶어요?</h4>'+chips('whowhy',WHOWHY)+txt('whowhy_t','다른 이유가 있으면 적어요')+'</div>';},
       upd:function(){var m=document.getElementById('fd-who-more');if(m)m.hidden=!n('who');var e=stage.querySelector('[data-if="기타"]');if(e)e.hidden=!has('who','기타');
-        [['가족','who_fam'],['지원인','who_sup']].forEach(function(z){var d=stage.querySelector('[data-if="'+z[0]+'"]');if(d)d.hidden=!has('who',z[0]);if(!has('who',z[0]))delete A[z[1]];});},ok:function(){return n('who');},next:'route'},
+        [['가족','who_fam'],['활동지원인','who_sup']].forEach(function(z){var d=stage.querySelector('[data-if="'+z[0]+'"]');if(d)d.hidden=!has('who',z[0]);if(!has('who',z[0]))delete A[z[1]];});},ok:function(){return n('who');},next:'route'},
     route:{n:7,q:'어디로, 무엇을 타고 가요?',h:'먼저 3번에서 고른 하고 싶은 일을 확인해요. 출발지·① ② ③ 이동 장소(계속 추가)·도착지와 탈 것을 고르면 실제 길을 따라 지도에 그려 줘요. ▶ 출발을 누르면 바라님이 시간에 맞춰 움직여요.',
       b:function(){if(!A.from)A.from=['집'];return planHTML()+'<h4 id="fd-h-from">🏠 출발지 — 어디에서 출발해요?</h4>'+placeChips('from')+
         '<h4 id="fd-h-via">🔁 이동 장소 — 가는 길에 들르는 곳을 ① ② ③… 순서대로 계속 추가해요 (없으면 안 골라도 돼요)</h4>'+viaHTML()+
@@ -1182,7 +1182,7 @@
     Object.keys(WHAT).forEach(function(t){h+=line('3. 하고 싶은 일 · '+TI[t]+' '+t,'what_'+t);});
     if(n('hospYN'))h+='<h5>4. 오늘 병원 예약</h5><p>'+(has('hospYN','있어요')?hospLines().map(function(x){return '<span class="fd-sum-e">'+x[0]+'</span> '+esc(x[1])+(x[2]?' · ⏰ '+esc(x[2]):'');}).join(' / '):'🙅 없어요')+'</p>';
     h+=line('5. 오늘 먹어야 되는 약','medYN')+line('　약 먹는 시간','medT','medT_t');
-    h+=line('6. 함께 하고 싶은 사람','who','who_t')+line('　함께할 가족','who_fam')+line('　함께할 지원인','who_sup')+line('　그 이유','whowhy','whowhy_t');
+    h+=line('6. 함께 하고 싶은 사람','who','who_t')+line('　함께할 가족','who_fam')+line('　함께할 활동지원인','who_sup')+line('　그 이유','whowhy','whowhy_t');
     var L=legs();if(L){var P=seq(),TL=timeline();var SG=segMin(L),last=P.length-1;h+='<h5>7. 이동 (출발지 → 경유지 → 도착지 · 걸리는 시간)</h5><p>'+P.map(function(d,k){return (k?' → ('+esc(modeName())+' 약 '+SG[k]+'분) → ':'')+'<span class="fd-sum-e">'+d[0]+'</span> '+(k===0?'출발 ':k===last?'도착 ':'경유 ')+esc(d[1])+(k&&k<last&&TL.dep[k]?' ('+TL.arr[k]+' 도착·'+TL.dep[k]+' 출발)':'');}).join('')+' · '+hm(startMin())+' 출발 · 이동 모두 약 '+SG.slice(1).reduce(function(a,b){return a+b;},0)+'분 · 🖨 인쇄하면 다음 장에 지도와 이동 동선이 나와요</p>';}
     var NN=autoNeed();h+='<h5>8. 먼저 알린 주의 사항</h5><p>'+NN.care.map(function(x){return '<span class="fd-sum-e">'+x[0]+'</span> '+esc(x[1]);}).join(' · ')+'</p><h5>8. 준비물</h5><p>'+NN.prep.map(function(x){return '<span class="fd-sum-e">'+x[0]+'</span> '+esc(x[1]);}).join(' · ')+'</p>';
     h+=line('8. 더 추가한 주의 사항','care','care_t')+line('8. 더 챙길 준비물','prep','prep_t')+line('10. 오늘 한 하루 일과'+(planned().length?' ('+real('did').length+'/'+planned().length+(allDone()?' · 전부 다 했어요 🎺':'')+')':''),'did')+line('　못 한 이유','didW','didW_t')+line('10. 가장 즐거웠던 것','funYN')+line('　언제','funT')+line('　즐거웠던 이유','funW','funW_t')+line('10. 가장 하기 싫었던 것','badYN')+line('　언제','badT')+line('　하기 싫었던 이유','badW','badW_t')+
