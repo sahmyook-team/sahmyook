@@ -76,6 +76,13 @@
 .td-msg{margin:6px 0 0;font-weight:800;font-size:1rem;min-height:1.4em}
 .td-name b img{width:44px;height:44px;border-radius:10px;object-fit:cover;display:inline-block;vertical-align:middle;border:2px solid var(--care)}
 .fd-chip .fd-e img{width:52px;height:52px;border-radius:12px;object-fit:cover;display:block}
+/* 웹 프롬프트 Wmxkl5e9w: 즐거운 하루 일과 안에서 그림을 진짜 사진으로 바꾸기 */
+.fd-phbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.fd-phbar .fd-pill[aria-pressed="true"]{border-color:var(--care);background:var(--care);color:#fff}
+.fd-phbar-hint{flex:1 0 100%;margin:0;font-size:.86rem;line-height:1.5;font-weight:700;color:var(--care)}
+#fd-stage.fd-phmode .fd-chip{border-style:dashed;border-color:var(--care)}
+#fd-stage.fd-phmode .fd-chip::before{content:"📷";font-size:.8rem}
+#fd-stage.fd-phmode.fd-phreset .fd-chip::before{content:"↺"}
 .ph-strip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;padding:8px 10px;border:1px dashed var(--care);border-radius:14px;background:var(--care-soft)}
 .ph-strip>p{flex:1 0 100%;margin:0;font-size:.86rem;font-weight:700}
 .ph-strip figure{margin:0;width:72px;text-align:center;font-size:.72rem;line-height:1.3}
@@ -360,6 +367,11 @@
       <p class="fd-date" id="fd-date">📅 작성 날짜</p>
       <div class="wx" data-wx="fd" aria-live="polite"></div>
       <div class="ph-strip" id="fd-photos" hidden></div>
+      <div class="fd-phbar">
+        <button type="button" class="fd-pill" id="fd-ph-pick" aria-pressed="false">📷 그림을 진짜 사진으로 바꾸기</button>
+        <button type="button" class="fd-pill" id="fd-ph-reset" aria-pressed="false">↺ 사진을 그림으로 되돌리기</button>
+        <p class="fd-phbar-hint" id="fd-ph-hint" aria-live="polite" hidden></p>
+      </div>
       <div class="fd-top">
         <div class="fd-prog" aria-hidden="true"><i id="fd-prog"></i></div>
         <button type="button" class="fd-pill" id="fd-read" aria-pressed="true">🔊 누르면 읽어 주기 켜짐</button>
@@ -391,7 +403,7 @@
           <li>🧩 <b>공동 책무</b> — 고르기는 바라님, 돕기는 지원인·가족, 안전하게 고치고 지키기는 기관(sahmyook)이 함께 맡아요.</li>
         </ol>
       </details>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. 고른 내용은 저장하지 않고 이 화면에만 보입니다. 이동 경로의 시간과 정류장 수, 지도 위 장소 위치는 대략적인 예시이고, 빨간 선은 실제 도로·길을 따라 그린 길입니다(지도 그림: OpenStreetMap, 길 찾기: OSRM). 버스·지하철의 정확한 노선 번호는 지도 앱에서 확인합니다. (웹 프롬프트 Wmxgc9phq, Wmxglxvra, Wmxh01oio)</p>
+      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. 고른 내용은 저장하지 않고 이 화면에만 보입니다. 이동 경로의 시간과 정류장 수, 지도 위 장소 위치는 대략적인 예시이고, 빨간 선은 실제 도로·길을 따라 그린 길입니다(지도 그림: OpenStreetMap, 길 찾기: OSRM). 버스·지하철의 정확한 노선 번호는 지도 앱에서 확인합니다. 위쪽 ‘📷 그림을 진짜 사진으로 바꾸기’를 켜고 그림을 누르면 그 그림을 바라님의 진짜 사진으로 바꿀 수 있어요(사진은 이 기기 브라우저에만 저장되고 하루 스케줄·오늘 한 일 · 못한 일의 같은 그림도 함께 바뀌어요). (웹 프롬프트 Wmxgc9phq, Wmxglxvra, Wmxh01oio, Wmxkl5e9w)</p>
     </article>
   </section>
   <section class="wrap profile" aria-labelledby="profile-name">
@@ -541,7 +553,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 오늘 한 일 · 못한 일 표시 칸 이모티콘 1.5배로 크게 (웹 프롬프트 Wmxkkvis5)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 즐거운 하루 일과에서 그림을 진짜 사진으로 바꾸기 (웹 프롬프트 Wmxkl5e9w)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1418,6 +1430,25 @@
     document.querySelectorAll('.td-row').forEach(function(r){var k=r.hasAttribute('data-k')?r.getAttribute('data-k'):TD[+r.getAttribute('data-td')];if(k)setImg(r.querySelector('.td-name b'),ph(k));});
     strip('td-photos','하루 스케줄에서 넣은 진짜 사진');strip('fd-photos','하루 스케줄에서 넣은 진짜 사진 — 그림 대신 사진으로 보여요');fdChips();
   }
+  /* 웹 프롬프트 Wmxkl5e9w: 즐거운 하루 일과에서 바로 그림을 골라 진짜 사진으로 바꾸기 (하루 스케줄·오늘 한 일 · 못한 일과 같은 사진을 함께 씀, 이 기기에만 저장) */
+  (function(){
+    var stg=document.getElementById('fd-stage'),bp=document.getElementById('fd-ph-pick'),br=document.getElementById('fd-ph-reset'),hint=document.getElementById('fd-ph-hint');
+    if(!stg||!bp||!br||!hint)return;var mode='';
+    function setMode(m){mode=(mode===m)?'':m;bp.setAttribute('aria-pressed',String(mode==='pick'));br.setAttribute('aria-pressed',String(mode==='reset'));
+      stg.classList.toggle('fd-phmode',!!mode);stg.classList.toggle('fd-phreset',mode==='reset');hint.hidden=!mode;
+      hint.textContent=mode==='pick'?'📷 사진으로 바꿀 그림을 눌러요. 사진을 고르면 그 그림이 진짜 사진으로 바뀌어요. 다 바꿨으면 위 단추를 한 번 더 눌러 끝내요.':
+        mode==='reset'?'↺ 그림으로 되돌릴 사진을 눌러요. 다 되돌렸으면 위 단추를 한 번 더 눌러 끝내요.':'';}
+    bp.addEventListener('click',function(){setMode('pick');});br.addEventListener('click',function(){setMode('reset');});
+    function keyOf(b){var el=b.querySelector('.fd-e');if(!el)return '';var raw=el.hasAttribute('data-orig')?el.getAttribute('data-orig'):el.innerHTML;
+      var t=document.createElement('span');t.innerHTML=raw;var ek=window.hyunjuEmojiKey?window.hyunjuEmojiKey(t.textContent):'';return ek||FD[b.getAttribute('data-v')]||'';}
+    stg.addEventListener('click',function(e){if(!mode)return;var c=e.target.closest('.fd-chip');if(!c||!stg.contains(c))return;
+      e.preventDefault();e.stopPropagation();var k=keyOf(c);
+      if(!k){hint.textContent='이 그림은 사진으로 바꿀 수 없어요. 다른 그림을 눌러 주세요.';return;}
+      if(mode==='pick'){if(window.hyunjuPickPhoto)window.hyunjuPickPhoto(k);}
+      else{if(window.hyunjuResetPhoto)window.hyunjuResetPhoto(k);var fk=FD[c.getAttribute('data-v')];
+        hint.textContent=(fk&&fk!==k&&ph(fk))?'↺ 되돌렸어요. 아직 사진이 보이면 하루 스케줄의 ‘↺ 그림으로’로 되돌려 주세요.':'↺ 그림으로 되돌렸어요.';}
+    },true);
+  })();
   document.addEventListener('ds-photo',all);
   var st=document.getElementById('fd-stage');if(st)new MutationObserver(fdChips).observe(st,{childList:true,subtree:true});
   all();
