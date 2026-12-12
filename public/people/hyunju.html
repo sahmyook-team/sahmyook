@@ -499,7 +499,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-10 내 페이지: 한 일·못한 일 칸의 ‘오늘 한 일 모두 지우기’ 버튼을 더 크고 잘 보이게 (웹 프롬프트 Wmxh4322b)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 날씨 주의사항을 날씨에 관한 것만 3줄로 (웹 프롬프트 Wmxk0bt11)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1119,19 +1119,26 @@
     return ['🌥','흐림','cloud'];
   }
   var CHIPS=[['sun','☀️ 맑음'],['cloud','☁️ 흐림'],['rain','🌧 비'],['snow','❄️ 눈'],['storm','⛈ 천둥번개'],['hot','🥵 더워요'],['cold','🥶 추워요'],['wind','🌬 바람 강함'],['dust','😷 미세먼지'],['fog','🌫 안개']];
+  /* 날씨 주의사항: 하루 일과와 상관없이 날씨에 관한 것만, 언제나 3줄 (웹 프롬프트 Wmxk0bt11) */
   var CARE={
-    sun:['☀️ 날씨가 좋아요. 물을 챙기고, 즐겁게 다녀와요.'],
-    cloud:['☁️ 흐려요. 비가 올 수 있으니 작은 우산을 가방에 넣어 가요.'],
-    rain:['☂️ 우산이나 우비를 꼭 챙겨요.','👟 계단·버스 타고 내릴 때 미끄러워요. 손잡이를 잡고 천천히 걸어요.','👕 수영 가는 날은 젖은 옷을 갈아입을 여벌 옷과 비닐봉지를 챙겨요.','🗣 비 때문에 길이나 일정이 바뀌면 지원자가 미리 말해 주세요(갑작스러운 변화를 힘들어해요).'],
-    snow:['🧤 장갑·목도리·두꺼운 외투를 입어요.','🥾 미끄럽지 않은 신발을 신고, 땅을 보며 천천히 걸어요.','🚌 버스가 늦을 수 있어요. 조금 일찍 출발해요.','🗣 길이 막히거나 바뀌면 지원자가 미리 말해 주세요.'],
-    storm:['⛈ 천둥번개가 치면 밖에 오래 있지 말고 건물 안에서 기다려요.','🔊 큰 소리에 놀랄 수 있어요. 지원자가 “천둥 소리가 날 수 있어요” 하고 미리 알려 주세요.','🏊 천둥번개가 치는 날 수영은 쉬어도 괜찮아요.'],
-    hot:['💧 물을 자주 마셔요.','🧢 모자를 쓰고 그늘에서 쉬어요.','🍦 너무 덥거나 어지러우면 “쉬고 싶어요” 하고 말해요.'],
-    cold:['🧥 두꺼운 외투·장갑·목도리를 챙겨요.','💇‍♀️ 수영 끝나고 머리를 꼭 다 말리고 나와요(감기 조심).','🔥 밖에서 기다릴 때는 따뜻한 곳에서 기다려요.'],
-    wind:['🌬 바람이 세요. 우산보다 우비가 좋아요.','🧢 모자는 꽉 쓰고, 머리는 짱짱하게 묶어요.'],
-    dust:['😷 미세먼지가 많아요. KF94 마스크를 써요.','🏠 밖에 오래 있지 말고, 돌아오면 손과 얼굴을 깨끗이 씻어요.'],
-    fog:['🌫 앞이 잘 안 보여요. 길을 건널 때 좌우를 꼭 보고 건너요.'],
-    uv:['🧴 햇볕이 강해요. 선크림을 바르고 모자를 써요.']
+    sun:['☀️ 맑은 날이에요. 햇볕이 따가울 수 있어요.','💧 물을 자주 마셔요.','🧢 모자를 쓰면 좋아요.'],
+    cloud:['☁️ 흐려요. 비가 올 수 있으니 작은 우산을 챙겨요.','🌥 해가 안 나서 쌀쌀할 수 있어요.','🧥 바람이 차가울 수 있으니 겉옷을 챙겨요.'],
+    rain:['☂️ 비가 와요. 우산이나 우비를 꼭 챙겨요.','👟 길이 미끄러워요. 천천히 걸어요.','🧦 옷과 신발이 젖을 수 있으니 여벌 양말을 챙겨요.'],
+    snow:['❄️ 눈이 와요. 장갑·목도리·두꺼운 외투를 입어요.','🥾 길이 미끄러워요. 미끄럽지 않은 신발을 신고 천천히 걸어요.','🚌 눈 때문에 차가 늦을 수 있어요.'],
+    storm:['⛈ 천둥번개가 쳐요. 밖에 오래 있지 말고 건물 안에 있어요.','🔊 천둥 소리가 크게 날 수 있어요. 놀라지 않아도 괜찮아요.','🌳 큰 나무나 전봇대 밑에 서 있지 않아요.'],
+    hot:['🥵 더워요. 물을 자주 마셔요.','🌳 그늘에서 쉬어요.','👕 얇고 시원한 옷을 입어요.'],
+    cold:['🥶 추워요. 두꺼운 외투·장갑·목도리를 챙겨요.','🧣 손과 목을 따뜻하게 해요.','🧊 길이 얼어 미끄러울 수 있어요.'],
+    wind:['🌬 바람이 세요. 우산보다 우비가 좋아요.','🧥 바람막이 겉옷을 입어요.','🧢 모자가 날아가지 않게 꽉 써요.'],
+    dust:['😷 미세먼지가 많아요. KF94 마스크를 써요.','🏠 밖에 오래 있지 않아요.','🧼 집에 오면 손과 얼굴을 깨끗이 씻어요.'],
+    fog:['🌫 안개가 껴서 앞이 잘 안 보여요.','🚸 길을 건널 때 좌우를 꼭 봐요.','🔦 밝은 색 옷을 입으면 좋아요.'],
+    uv:['🧴 햇볕이 강해요. 선크림을 발라요.','🧢 모자를 써요.','🕶 선글라스를 쓰면 좋아요.']
   };
+  function careList(keys){
+    var list=[],r,added=true;
+    for(r=0;list.length<3&&added;r++){added=false;
+      keys.forEach(function(k){var c=(CARE[k]||[])[r];if(c&&list.length<3&&list.indexOf(c)<0){list.push(c);added=true;}else if(c)added=true;});}
+    return list;
+  }
   function auto(day){
     var d=WX||{},i=(d.time||[]).indexOf(day);if(i<0)return null;
     var c=d.weather_code[i],inf=codeInfo(c),mx=d.temperature_2m_max[i],mn=d.temperature_2m_min[i],pp=d.precipitation_probability_max?d.precipitation_probability_max[i]:null,
@@ -1147,7 +1154,7 @@
   function renderWx(box,day){
     var scope=box.getAttribute('data-wx'),KEY='hyunju-wxpick-'+scope+'-'+day,pick=g(KEY)||[];
     var a=auto(day),keys=pick.length?pick:(a?a.keys:[]),list=[];
-    keys.forEach(function(k){(CARE[k]||[]).forEach(function(c){if(list.indexOf(c)<0)list.push(c);});});
+    list=careList(keys);
     var h='<div class="wx-now"><span class="wx-big" aria-hidden="true">'+(a?a.big:'🌈')+'</span><span>오늘의 날씨 · '+esc(label(day))+'</span></div>';
     h+='<p class="wx-sub">'+(a?esc(a.text)+' (서울 송파 기준 예보)':(WX?'이 날짜의 날씨 예보는 아직 없어요(오늘부터 16일 뒤까지, 지난 한 달만 나와요).':'날씨를 불러오는 중이에요…'))+' 날씨가 다르면 아래에서 직접 골라요.</p>';
     h+='<div class="wx-pick" role="group" aria-label="날씨 직접 고르기">'+CHIPS.map(function(c){return '<button type="button" class="wx-chip" data-k="'+c[0]+'" aria-pressed="'+(pick.indexOf(c[0])>=0)+'">'+c[1]+'</button>';}).join('')+'</div>';
