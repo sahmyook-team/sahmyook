@@ -1090,6 +1090,174 @@
     </script>
     <a class="back" href="/#people">← 함께 만든 사람으로 돌아가기</a>
   </section>
+  <section class="wrap hc-wrap" aria-labelledby="hc-title">
+    <style>
+    /* 내 페이지 전용: 💬 관리자와 소통 · 🔐 내 정보 확인 · 📎 자료 비교 (웹 프롬프트 Wmxkcn79k) */
+    .hc-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+    .hc-card h2{margin:0 0 8px;font-size:1.15rem}
+    .hc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+    .hc-tabs button,.hc-card .hc-btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;font-weight:700}
+    .hc-tabs button[aria-selected="true"],.hc-card .hc-btn.main{background:var(--ai);border-color:var(--ai);color:var(--on-accent)}
+    .hc-pane[hidden]{display:none}
+    .hc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+    .hc-card select,.hc-card textarea{box-sizing:border-box;font:inherit;font-size:1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg);max-width:100%}
+    .hc-card textarea{width:100%;min-height:90px;resize:vertical}
+    .hc-state{color:var(--muted);font-size:.9rem;min-height:1.2em;margin:6px 0 0}
+    .hc-list{list-style:none;margin:8px 0 0;padding:0;max-height:360px;overflow:auto}
+    .hc-list li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;min-width:0}
+    .hc-list li span{display:block;font-size:.82rem;color:var(--muted)}
+    .hc-list li p{margin:2px 0}
+    .hc-list li .hc-ans{color:var(--care)}
+    .hc-list label{display:inline-flex;gap:6px;align-items:center;font-size:.88rem;cursor:pointer;margin-top:4px}
+    .hc-use{margin:6px 0 0;padding-left:1.2em}
+    .hc-use li{margin:4px 0;overflow-wrap:anywhere}
+    .hc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+    .hc-item{border:1px solid var(--line);border-radius:12px;padding:8px;min-width:0;background:var(--bg)}
+    .hc-item img,.hc-item video{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:#0001}
+    .hc-item audio{width:100%}
+    .hc-item iframe{width:100%;height:220px;border:0;border-radius:8px;background:#fff}
+    .hc-item pre{margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;font-size:.8rem;overflow-wrap:anywhere}
+    .hc-item b{display:block;font-size:.88rem;overflow-wrap:anywhere}
+    .hc-item small{display:block;color:var(--muted);font-size:.8rem}
+    .hc-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
+    .hc-table th,.hc-table td{border-top:1px solid var(--line);padding:5px 6px;text-align:left;overflow-wrap:anywhere}
+    .hc-scroll{overflow-x:auto}
+    .hc-card small.hc-note{display:block;margin-top:10px;color:var(--muted)}
+    </style>
+    <div class="hc-card">
+      <h2 id="hc-title">🛟 관리자와 소통 · 내 정보 확인 · 자료 비교</h2>
+      <div class="hc-tabs" role="tablist" aria-label="소통·확인 탭">
+        <button type="button" role="tab" id="hc-t0" aria-controls="hc-p0" aria-selected="true">💬 관리자에게 문의</button>
+        <button type="button" role="tab" id="hc-t1" aria-controls="hc-p1" aria-selected="false">🔐 동의·업데이트 확인</button>
+        <button type="button" role="tab" id="hc-t2" aria-controls="hc-p2" aria-selected="false">📎 자료 비교</button>
+      </div>
+
+      <div class="hc-pane" id="hc-p0" role="tabpanel" aria-labelledby="hc-t0">
+        <p style="margin:0 0 8px">에러가 났거나 궁금한 점, 바라는 점을 관리자에게 보내요. 저는 사용자이고, 여기서 보낸 글은 관리자가 사이트 기록에서 확인합니다.</p>
+        <div class="hc-row">
+          <label for="hc-kind" class="hc-state" style="margin:0">종류</label>
+          <select id="hc-kind"><option value="에러 신고">🐞 에러 신고</option><option value="문의">❓ 문의</option><option value="건의">💡 건의</option></select>
+        </div>
+        <textarea id="hc-msg" maxlength="1200" placeholder="예: 사진 기록에서 ➕를 눌러도 사진이 안 올라가요 (휴대폰, 오후 3시쯤)"></textarea>
+        <div class="hc-row" style="margin-top:8px">
+          <button type="button" class="hc-btn main" id="hc-send">관리자에게 보내기</button>
+          <span class="hc-state" id="hc-send-state" aria-live="polite"></span>
+        </div>
+        <h3 style="font-size:1rem;margin:12px 0 0">내가 보낸 문의와 답</h3>
+        <ul class="hc-list" id="hc-asks"><li>불러오는 중…</li></ul>
+        <small class="hc-note">보내려면 로그인해야 해요. 보낸 문의는 다음 실행(매시 14분 또는 실행 버튼) 때 처리되고, 답이 이 목록에 나타나요. 페이지를 바꿔 달라는 글이 아니면 페이지는 바뀌지 않아요.</small>
+      </div>
+
+      <div class="hc-pane" id="hc-p1" role="tabpanel" aria-labelledby="hc-t1" hidden>
+        <p style="margin:0 0 8px">내 페이지는 제가 보낸 요청이 있을 때만 바뀌어요. 바뀐 내용을 하나씩 보고 <b>확인했어요</b>를 눌러 두면, 무엇을 확인했는지 언제든 다시 볼 수 있어요.</p>
+        <p class="hc-state" id="hc-up-sum" style="margin:0 0 4px"></p>
+        <ul class="hc-list" id="hc-ups"><li>불러오는 중…</li></ul>
+        <h3 style="font-size:1rem;margin:14px 0 0">내 정보는 어디에 쓰이나요</h3>
+        <ul class="hc-use">
+          <li><b>내 페이지</b> — 이 페이지에 올린 글·사진 기록·메모·스케줄은 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지지 않아요.</li>
+          <li><b>내가 보낸 프롬프트·문의</b> — 사이트 기록(sahm.txt, 공개 코드 저장소)에 이름·시각·내용이 남아요. 관리자와 함께 만드는 사람들이 볼 수 있어요.</li>
+          <li><b>내 Google Drive 폴더</b> — 아래 '김영숙 폴더'의 링크를 아는 사람은 파일을 보고 고칠 수 있어요.</li>
+          <li><b>방문자 목록</b> — 이름 옆 방문 표시는 이 기기에서 이 페이지를 연 기록이에요.</li>
+        </ul>
+        <div class="hc-row" style="margin-top:10px">
+          <button type="button" class="hc-btn" id="hc-consent">위 내용을 확인했고 동의해요</button>
+          <span class="hc-state" id="hc-consent-state" aria-live="polite"></span>
+        </div>
+        <small class="hc-note">'확인했어요'·'동의해요' 기록은 이 기기에만 저장돼요. 내 정보를 다른 곳에 쓰기를 원하지 않으면 💬 관리자에게 문의 탭으로 알려 주세요.</small>
+      </div>
+
+      <div class="hc-pane" id="hc-p2" role="tabpanel" aria-labelledby="hc-t2" hidden>
+        <p style="margin:0 0 8px">사진·동영상·문서·소리 파일을 여러 개 넣어 나란히 놓고 비교해 보세요. 파일은 이 기기 안에서만 열리고 어디에도 올라가지 않아요.</p>
+        <div class="hc-row">
+          <label class="hc-btn main" for="hc-files" role="button" tabindex="0">📎 자료 넣기 (여러 개)</label>
+          <input type="file" id="hc-files" multiple accept="image/*,video/*,audio/*,.pdf,.txt,.md,.csv,.json,.html,text/*" hidden>
+          <button type="button" class="hc-btn" id="hc-clear">모두 빼기</button>
+          <span class="hc-state" id="hc-f-state" aria-live="polite"></span>
+        </div>
+        <div class="hc-scroll"><table class="hc-table" id="hc-table" hidden><thead><tr><th>파일</th><th>종류</th><th>크기</th><th>정보</th></tr></thead><tbody></tbody></table></div>
+        <p class="hc-state" id="hc-cmp"></p>
+        <div class="hc-grid" id="hc-grid"></div>
+        <small class="hc-note">글 파일이 2개 이상이면 같은 줄·다른 줄 수와 함께 쓰인 낱말을 보여 줘요. 사이트 아래 프롬프트 창은 모두가 함께 쓰는 공용 부분이라 글만 보낼 수 있어요 — 비교한 결과를 글로 적어 프롬프트로 보내 주세요.</small>
+      </div>
+    </div>
+    <script>
+    /* 내 페이지 전용: 관리자 소통·동의 확인·자료 비교 (웹 프롬프트 Wmxkcn79k) */
+    (function(){
+      var SLUG='youngsook',CK='youngsook-checked-updates',CS='youngsook-consent';
+      function $(id){return document.getElementById(id);}
+      function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}}
+      function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+      var tabs=[$('hc-t0'),$('hc-t1'),$('hc-t2')];
+      tabs.forEach(function(t,i){t.addEventListener('click',function(){tabs.forEach(function(u,j){u.setAttribute('aria-selected',i===j?'true':'false');$('hc-p'+j).hidden=i!==j;});});});
+      function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}
+      var ASK=/^\[(에러 신고|문의|건의)\]/;
+      function loadLog(){
+        fetch('/api/log?person='+SLUG,{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
+          var ps=(d&&d.prompts)||[],asks=ps.filter(function(p){return ASK.test(p.text);}),ups=ps.filter(function(p){return !ASK.test(p.text)&&p.result&&p.result.status==='done';});
+          var ua=$('hc-asks');ua.textContent='';
+          if(!asks.length)ua.appendChild(el('li','아직 보낸 문의가 없어요.'));
+          asks.slice().reverse().forEach(function(p){var li=el('li');li.appendChild(el('span',p.at));li.appendChild(el('p',p.text));
+            var r=p.result;li.appendChild(el('p',r?(r.status==='running'?'⏳ 처리 중':'↳ 답 ('+r.at+'): '+r.note):'⏳ 아직 답이 없어요 — 다음 실행 때 처리돼요.','hc-ans'));ua.appendChild(li);});
+          var chk=ld(CK,{}),uu=$('hc-ups');uu.textContent='';
+          var n=ups.filter(function(p){return chk[p.id];}).length;
+          $('hc-up-sum').textContent='바뀐 내용 '+ups.length+'건 중 '+n+'건 확인함';
+          if(!ups.length)uu.appendChild(el('li','아직 바뀐 내용이 없어요.'));
+          ups.slice().reverse().forEach(function(p){var li=el('li');li.appendChild(el('span','요청 '+p.at+' · 반영 '+p.result.at));
+            li.appendChild(el('p','내 요청: '+p.text));li.appendChild(el('p','바뀐 것: '+p.result.note,'hc-ans'));
+            var lb=el('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!chk[p.id];
+            lb.appendChild(cb);lb.appendChild(document.createTextNode(chk[p.id]?' 확인했어요 ('+new Date(chk[p.id]).toLocaleString('ko-KR')+')':' 확인했어요'));
+            cb.addEventListener('change',function(){var c=ld(CK,{});if(cb.checked)c[p.id]=Date.now();else delete c[p.id];sv(CK,c);loadLog();});
+            li.appendChild(lb);uu.appendChild(li);});
+        }).catch(function(){$('hc-asks').textContent='기록을 불러오지 못했어요.';$('hc-ups').textContent='기록을 불러오지 못했어요.';});
+      }
+      loadLog();
+      $('hc-send').addEventListener('click',function(){
+        var m=$('hc-msg').value.trim(),st=$('hc-send-state');if(!m){st.textContent='내용을 먼저 써 주세요.';$('hc-msg').focus();return;}
+        st.textContent='보내는 중…';
+        fetch('/api/prompt',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:SLUG,text:'['+$('hc-kind').value+'] '+m})})
+          .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+          .then(function(x){if(!x.ok){st.textContent=(x.d&&x.d.error)||'보내지 못했어요.';return;}st.textContent='보냈어요 ('+x.d.id+'). 답은 아래 목록에 나타나요.';$('hc-msg').value='';setTimeout(loadLog,4000);})
+          .catch(function(){st.textContent='보내지 못했어요. 인터넷 연결을 확인해 주세요.';});
+      });
+      function showConsent(){var c=ld(CS,0);$('hc-consent-state').textContent=c?'동의함 · '+new Date(c).toLocaleString('ko-KR'):'아직 동의 기록이 없어요.';$('hc-consent').textContent=c?'동의 취소':'위 내용을 확인했고 동의해요';}
+      $('hc-consent').addEventListener('click',function(){if(ld(CS,0)){try{localStorage.removeItem(CS);}catch(e){}}else sv(CS,Date.now());showConsent();});
+      showConsent();
+      /* 자료 비교 */
+      var files=[],urls=[];
+      function size(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB';}
+      function kind(f){var t=f.type||'';if(t.indexOf('image/')===0)return '사진';if(t.indexOf('video/')===0)return '동영상';if(t.indexOf('audio/')===0)return '소리';if(t==='application/pdf'||/\.pdf$/i.test(f.name))return 'PDF 문서';if(t.indexOf('text/')===0||/\.(txt|md|csv|json|html?)$/i.test(f.name))return '글 문서';return '기타';}
+      function render(){
+        urls.forEach(function(u){URL.revokeObjectURL(u);});urls=[];
+        var g=$('hc-grid'),tb=$('hc-table'),body=tb.querySelector('tbody');g.textContent='';body.textContent='';tb.hidden=!files.length;$('hc-cmp').textContent='';
+        $('hc-f-state').textContent=files.length?files.length+'개 넣음':'';
+        var texts=[],done=0;
+        files.forEach(function(f,i){
+          var k=kind(f),box=el('div',null,'hc-item'),tr=document.createElement('tr'),info=el('td','');
+          tr.appendChild(el('td',f.name));tr.appendChild(el('td',k));tr.appendChild(el('td',size(f.size)));tr.appendChild(info);body.appendChild(tr);
+          var u=URL.createObjectURL(f);urls.push(u);
+          if(k==='사진'){var im=new Image();im.alt=f.name;im.onload=function(){info.textContent=im.naturalWidth+'×'+im.naturalHeight+' 픽셀';};im.src=u;box.appendChild(im);}
+          else if(k==='동영상'||k==='소리'){var v=document.createElement(k==='동영상'?'video':'audio');v.controls=true;v.preload='metadata';v.onloadedmetadata=function(){var s=Math.round(v.duration||0);info.textContent='길이 '+Math.floor(s/60)+'분 '+(s%60)+'초'+(v.videoWidth?' · '+v.videoWidth+'×'+v.videoHeight:'');};v.src=u;box.appendChild(v);}
+          else if(k==='PDF 문서'){var fr=document.createElement('iframe');fr.title=f.name;fr.src=u;box.appendChild(fr);info.textContent='PDF';}
+          else if(k==='글 문서'){var pre=el('pre','읽는 중…');box.appendChild(pre);var rd=new FileReader();rd.onload=function(){var s=String(rd.result||'');pre.textContent=s.slice(0,5000);var lines=s.split(/\r?\n/);info.textContent=lines.length+'줄 · 글자 '+s.length+'개';texts[i]={name:f.name,s:s};compare();};rd.readAsText(f);}
+          else{box.appendChild(el('small','이 종류는 미리 볼 수 없어요.'));}
+          box.appendChild(el('b',f.name));box.appendChild(el('small',k+' · '+size(f.size)+' · '+new Date(f.lastModified).toLocaleDateString('ko-KR')));
+          g.appendChild(box);
+        });
+        function compare(){
+          var t=texts.filter(Boolean);if(t.length<2)return;
+          var a=t[0],b=t[1],la=a.s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean),lb=b.s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
+          var sb={};lb.forEach(function(x){sb[x]=1;});var same=la.filter(function(x){return sb[x];}).length;
+          function words(s){var m={};(s.match(/[가-힣A-Za-z0-9]{2,}/g)||[]).forEach(function(w){m[w]=1;});return m;}
+          var wa=words(a.s),wb=words(b.s),common=Object.keys(wa).filter(function(w){return wb[w];});
+          $('hc-cmp').textContent='글 비교 ('+a.name+' ↔ '+b.name+'): 같은 줄 '+same+'개 · 첫 파일에만 있는 줄 '+(la.length-same)+'개 · 함께 쓰인 낱말 '+common.length+'개'+(common.length?' — '+common.slice(0,15).join(', '):'');
+        }
+      }
+      $('hc-files').addEventListener('change',function(e){files=files.concat([].slice.call(e.target.files||[])).slice(0,12);e.target.value='';render();});
+      $('hc-clear').addEventListener('click',function(){files=[];render();});
+      document.querySelector('label[for="hc-files"]').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('hc-files').click();}});
+    })();
+    </script>
+  </section>
   <section class="wrap drive-folder" aria-labelledby="drive-title">
     <h2 id="drive-title">내 Google Drive 폴더</h2>
     <p>김영숙님의 자료 폴더입니다. 링크가 있으면 누구나 파일을 올리고 고칠 수 있어요(편집 권한).</p>
@@ -1099,7 +1267,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 한 번에 고른 사진 한 묶음으로, 노래 제목 숨김 (웹 프롬프트 Wmxkcjvng)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 관리자 문의·동의 확인·자료 비교 탭 (웹 프롬프트 Wmxkcn79k)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
