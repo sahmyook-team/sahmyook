@@ -381,11 +381,29 @@ main a:focus-visible,main button:focus-visible{outline:3px solid var(--care);out
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 최동석 목사의 작은 쉼터 — 접힌 옛 자료 영역 빼기 (웹 프롬프트 Wmxjx35q5)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 프롬프트 입력칸 안내 문구 바꾸기 (웹 프롬프트 Wmxjxgyq9)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
 
+<script>
+  /* 프롬프트 입력칸 안내 문구 — 이 페이지에서만 (웹 프롬프트 Wmxjxgyq9) */
+  (function () {
+    var TEXT = '내 페이지에 듣고 싶은 노래를 적어 주세요.';
+    function apply() {
+      var ta = document.querySelector('section.term textarea.term-input');
+      if (ta && ta.placeholder !== TEXT) ta.placeholder = TEXT;
+      return !!ta;
+    }
+    function start() {
+      var main = document.querySelector('main');
+      if (!main) return;
+      apply();
+      new MutationObserver(apply).observe(main, { childList: true, subtree: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
 <script src="/app.js" defer></script>
 </body>
 </html>
