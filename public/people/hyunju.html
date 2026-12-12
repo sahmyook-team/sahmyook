@@ -46,6 +46,18 @@
 .ds-legend li{font-size:.88rem;border-radius:999px;padding:3px 10px}
 /* 내 페이지 전용 (웹 프롬프트 Wmxkicdm4): 요일을 고르면 오늘 한 일 · 못한 일 칸의 할 일이 그 요일 할 일로 바뀜 */
 .td-day-box{margin:10px 0 0}
+/* 내 페이지 전용 (웹 프롬프트 Wmxkj0q3u): 오늘 한 일 · 못한 일 칸에 일~토 요일별 일정과 시간을 한눈에 보여 줌 */
+.td-week{margin:10px 0 0;border:2px solid var(--care);border-radius:14px;background:var(--card);padding:8px 12px}
+.td-week summary{font-weight:800;font-size:1.05rem;cursor:pointer;min-height:40px;display:flex;align-items:center}
+.td-week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0 4px}
+.td-wd{border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.td-wd.on{border-color:var(--care);background:var(--care-soft)}
+.td-wd h4{margin:0 0 6px;font-size:1rem}
+.td-wd h4.sun{color:#d23c3c}.td-wd h4.sat{color:#2f6fd6}
+.td-wd ol{margin:0;padding:0;list-style:none}
+.td-wd li{display:flex;gap:6px;align-items:baseline;font-size:.92rem;line-height:1.45;padding:2px 0;overflow-wrap:anywhere}
+.td-wd li .t{flex:0 0 auto;font-weight:800;white-space:nowrap}
+.td-wd li span{min-width:0}
 /* 내 페이지 전용: 오늘 한 일 · 못한 일 표시 칸 (꽃다발 · 상어 상자) */
 .td-wrap{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;margin-top:12px;align-items:start}
 .td-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -530,7 +542,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 오늘 한 일 · 못한 일 칸의 할 일마다 시간 표시 (웹 프롬프트 Wmxkiuh9r)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 오늘 한 일 · 못한 일 칸에 일~토 요일별 일정 시간 표시 (웹 프롬프트 Wmxkj0q3u)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1489,9 +1501,18 @@
     5:['아침 8시','오전 10시','오전 11시 30분','점심 12시 30분','오후 3시 30분','오후 4시','저녁 6시','밤 10시','밤 10시 10분'],
     6:['아침 8시','아침 8시 30분','오전 10시','오전 11시','점심 12시','오후 2시','오후 4시','밤 10시','밤 10시 10분']};
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  /* 웹 프롬프트 Wmxkj0q3u: 일~토 요일별 일정을 시간과 함께 한눈에 보여 줌(고른 요일은 강조) */
+  var week=document.createElement('details');week.className='td-week';week.open=true;
+  week.innerHTML='<summary>🗓️ 일~토 요일별 일정 · 시간 한눈에 보기</summary><div class="td-week-grid">'+[0,1,2,3,4,5,6].map(function(i){
+    var tm=TIME[i]||WT;
+    return '<div class="td-wd" data-wd="'+i+'"><h4'+(i===0?' class="sun"':i===6?' class="sat"':'')+'>'+DN.charAt(i)+'요일 · '+esc(DAY[i][0])+'</h4><ol>'+
+      DAY[i][2].map(function(x,j){return '<li><b class="t">⏰ '+esc(tm[j]||'')+'</b><span>'+x[0]+' '+esc(x[1])+'</span></li>';}).join('')+'</ol></div>';
+  }).join('')+'</div><small>⏰ 하루 스케줄을 바탕으로 한 대략적인 시간이에요.</small>';
+  head.parentNode.insertBefore(week,head.nextSibling);
   function show(d,date){
     d=+d; if(!(d>=0&&d<=6))d=new Date().getDay();
     var D=DAY[d], items=D[2];
+    week.querySelectorAll('.td-wd').forEach(function(w){w.classList.toggle('on',+w.getAttribute('data-wd')===d);});
     head.innerHTML='<b>📅 '+DN.charAt(d)+'요일 할 일 · '+esc(D[0])+'</b> · '+esc(D[1])+'<small>💡 '+esc(D[3])+'</small><small>⏰ 할 일 옆의 시간은 하루 스케줄을 바탕으로 한 대략적인 시간이에요.</small><small>위의 일~토 요일을 누르면 그 요일 할 일로 바뀌어요.</small>';
     list.querySelectorAll('.td-row').forEach(function(r){
       var x=items[+r.getAttribute('data-td')]; if(!x)return;
