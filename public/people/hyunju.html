@@ -362,6 +362,24 @@
 .cj-msg{font-weight:700;color:#2f7a3a;margin:4px 0}
 .cj-add{font:inherit;font-size:.9rem;font-weight:700;border:2px dashed #e0795f;background:none;color:inherit;border-radius:10px;padding:6px 12px;cursor:pointer}
 .cj-pv{display:none}
+.cj-tm{margin-top:12px;border:2px solid #e9b9a8;border-radius:14px;padding:12px;background:var(--bg)}
+.cj-tm h4{margin:0 0 6px;font-size:1rem;line-height:1.4}
+.cj-tm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.cj-tm svg{width:100%;height:auto;max-width:420px;display:block;margin:0 auto}
+.cj-tm svg text{fill:var(--fg);font-family:inherit}
+.cj-tm-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.cj-tm-bars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cj-tm-bars li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 8px;align-items:center;font-size:.9rem}
+.cj-tm-bars .lv{display:flex;gap:3px}.cj-tm-bars .lv i{flex:1;height:12px;border-radius:4px;background:var(--line)}
+.cj-tm-bars .lv i.on{background:#e0795f}.cj-tm-bars li.dep .lv i.on{background:#c0392b}.cj-tm-bars li.hold .lv i{background:repeating-linear-gradient(45deg,var(--line) 0 4px,transparent 4px 8px)}
+.cj-tm-bars li>b{white-space:nowrap}.cj-tm-bars small{grid-column:2;color:var(--muted);font-size:.8rem;line-height:1.4}
+.cj-tm-wrap{overflow-x:auto;margin-top:10px}
+.cj-tm table{border-collapse:collapse;width:100%;min-width:480px;font-size:.84rem}
+.cj-tm th,.cj-tm td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.cj-tm td:first-child,.cj-tm th:first-child{text-align:left}
+.cj-tm tfoot td{font-weight:700}
+.cj-tm .dot{display:inline-block;width:14px;height:14px;border-radius:50%}
+@media (max-width:620px){.cj-tm-grid{grid-template-columns:1fr}}
 @media (max-width:620px){.cj-cmp-2{grid-template-columns:1fr}.cj-rep{grid-template-columns:auto minmax(0,1fr)}.cj-rep textarea{grid-column:1/-1}.cj-cond .cj-chip{min-width:58px}}
 @media print{
   body.cj-printing{background:#fff;color:#000}
@@ -507,6 +525,77 @@
         <h3 id="cj-s3">🤝 유바라님의 주요 동행인 및 신뢰관계 순위 <small>(❤️ 를 눌러 신뢰 정도 1~5 표시 — 많을수록 믿고 편안해함)</small></h3>
         <ol class="cj-rank" id="cj-rank"></ol>
         <p class="cj-hand">💡 이름은 예시예요. 실제 동행인으로 고쳐 쓰고, ❤️ 수가 많은 순서대로 자동으로 1·2·3위가 정해져요.</p>
+        <div class="cj-tm" aria-labelledby="cj-tm-h">
+          <h4 id="cj-tm-h">📊 신뢰도 그림 — 「지역사회 이용 장소와 의존인」 자료로 본 바라님의 관계 <small style="font-weight:600;color:var(--muted)">(사회복지사용)</small></h4>
+          <p class="cj-hand" style="margin-top:0">가운데가 바라님이에요. 바라님과 가까운 원일수록, 선이 굵을수록 신뢰(의존)가 큰 사람이에요. 순위는 바라님이 직접 매긴 것이 아니라 학습일지의 행동(아버지를 찾는 행동, 정서적 안정, 친밀감 표현, 지원 수용)으로 추정한 것이에요.</p>
+          <div class="cj-tm-grid">
+            <div>
+              <svg viewBox="0 0 360 360" role="img" aria-label="신뢰관계 동심원 그림: 1순위 아버지(의존·애착), 2순위 지원인001(정서적 안정), 3순위 이지원인006, 4순위 김지원인009, 판단 보류 어머니·조지원인005·한외부지원인003·큰이모">
+                <circle cx="180" cy="180" r="168" fill="none" stroke="#b9b0a6" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <circle cx="180" cy="180" r="118" fill="none" stroke="#e9b9a8" stroke-width="1.5"/>
+                <circle cx="180" cy="180" r="72" fill="none" stroke="#e0795f" stroke-width="1.5"/>
+                <line x1="180" y1="180" x2="180" y2="108" stroke="#c0392b" stroke-width="9" stroke-linecap="round"/>
+                <line x1="180" y1="180" x2="242" y2="216" stroke="#2f9e5a" stroke-width="7" stroke-linecap="round"/>
+                <line x1="180" y1="180" x2="78" y2="239" stroke="#e0795f" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="180" y1="180" x2="282" y2="121" stroke="#e0795f" stroke-width="3" stroke-linecap="round"/>
+                <g stroke="#9a9086" stroke-width="1.5" stroke-dasharray="4 4"><line x1="180" y1="180" x2="61" y2="61"/><line x1="180" y1="180" x2="299" y2="299"/><line x1="180" y1="180" x2="61" y2="299"/><line x1="180" y1="180" x2="180" y2="348"/></g>
+                <circle cx="180" cy="180" r="30" fill="#ffd9cc" stroke="#e0795f" stroke-width="3"/>
+                <text x="180" y="176" text-anchor="middle" font-size="20" style="fill:#4a2a10">🙂</text><text x="180" y="196" text-anchor="middle" font-size="11" font-weight="700" style="fill:#4a2a10">바라님</text>
+                <g font-size="11" font-weight="700" text-anchor="middle">
+                  <circle cx="180" cy="108" r="22" fill="#fde2df" stroke="#c0392b" stroke-width="3"/><text x="180" y="105" style="fill:#7a1d12">🥇</text><text x="180" y="119" style="fill:#7a1d12">아버지</text>
+                  <text x="180" y="78" font-size="10" style="fill:#c0392b">의존·애착</text>
+                  <circle cx="242" cy="216" r="22" fill="#dcf3e4" stroke="#2f9e5a" stroke-width="3"/><text x="242" y="213" style="fill:#14532d">🥈</text><text x="242" y="227" font-size="9.5" style="fill:#14532d">지원인001</text>
+                  <text x="242" y="252" font-size="10" style="fill:#2f9e5a">정서적 안정</text>
+                  <circle cx="78" cy="239" r="22" fill="#fbe7dc" stroke="#e0795f" stroke-width="2.5"/><text x="78" y="236" style="fill:#4a2a10">🥉</text><text x="78" y="250" font-size="9" style="fill:#4a2a10">이지원인006</text>
+                  <text x="78" y="275" font-size="10" style="fill:#b5532f">일상 지원</text>
+                  <circle cx="282" cy="121" r="22" fill="#fbe7dc" stroke="#e0795f" stroke-width="2"/><text x="282" y="118" style="fill:#4a2a10">4️⃣</text><text x="282" y="132" font-size="9" style="fill:#4a2a10">김지원인009</text>
+                  <text x="282" y="94" font-size="10" style="fill:#b5532f">이전 활동지원사</text>
+                </g>
+                <g font-size="9.5" text-anchor="middle">
+                  <circle cx="61" cy="61" r="20" fill="#f1ede8" stroke="#9a9086" stroke-dasharray="3 3"/><text x="61" y="58" style="fill:#3b342e">❔</text><text x="61" y="71" style="fill:#3b342e">어머니</text>
+                  <circle cx="299" cy="299" r="20" fill="#f1ede8" stroke="#9a9086" stroke-dasharray="3 3"/><text x="299" y="296" style="fill:#3b342e">❔</text><text x="299" y="309" font-size="8.5" style="fill:#3b342e">조지원인005</text>
+                  <circle cx="61" cy="299" r="20" fill="#f1ede8" stroke="#9a9086" stroke-dasharray="3 3"/><text x="61" y="296" style="fill:#3b342e">❔</text><text x="61" y="309" font-size="7.5" style="fill:#3b342e">한외부지원인003</text>
+                  <circle cx="180" cy="338" r="18" fill="#f1ede8" stroke="#9a9086" stroke-dasharray="3 3"/><text x="180" y="335" style="fill:#3b342e">❔</text><text x="180" y="348" style="fill:#3b342e">큰이모</text>
+                </g>
+              </svg>
+              <div class="cj-tm-leg"><span><span class="dot" style="background:#c0392b"></span> 의존·애착</span><span><span class="dot" style="background:#2f9e5a"></span> 정서적 안정·신뢰</span><span><span class="dot" style="background:#e0795f"></span> 일상생활 지원</span><span>❔ 판단 보류(근거 부족)</span></div>
+            </div>
+            <ul class="cj-tm-bars" aria-label="신뢰관계 순위 막대">
+              <li class="dep"><b>🥇 1순위</b><span><b>👨 아버지</b> · 주 양육자<span class="lv" aria-label="5칸 중 5칸"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span><small>불안하거나 일상에 변화가 생기면 가장 먼저 찾음. 의존도는 가장 높지만 높은 의존이 곧 높은 정서적 안정은 아님.</small></li>
+              <li><b>🥈 2순위</b><span><b>👩‍💼 지원인001</b> · 담당 지원인<span class="lv" aria-label="5칸 중 4칸"><i class="on" style="background:#2f9e5a"></i><i class="on" style="background:#2f9e5a"></i><i class="on" style="background:#2f9e5a"></i><i class="on" style="background:#2f9e5a"></i><i></i></span></span><small>먼저 이름 부르며 인사·악수. 2025.10.23 수영 후 울며 나오다 지원인001을 보고 울음·소리지름을 멈춤 → 정서적 안정이 관찰된 사람.</small></li>
+              <li><b>🥉 3순위</b><span><b>👩‍🏫 이지원인006</b> · 활동지원사<span class="lv" aria-label="5칸 중 3칸"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span><small>출퇴근·수영장 이동, 단기 주거체험, 쇼핑·여가를 함께하며 원하는 음식·음료를 표현함.</small></li>
+              <li><b>4️⃣ 4순위</b><span><b>👩‍🏫 김지원인009</b> · 이전 활동지원사<span class="lv" aria-label="5칸 중 2칸"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span><small>수영장·지역사회 이동과 일상 루틴을 함께하며 친밀한 관계가 형성됨.</small></li>
+              <li class="hold"><b>❔ 보류</b><span><b>어머니 · 조지원인005(근로지원인) · 한외부지원인003(행동지원 전문가) · 큰이모</b><span class="lv" aria-label="판단 보류"><i></i><i></i><i></i><i></i><i></i></span></span><small>관계는 있으나 신뢰 정도를 비교할 근거가 부족함.</small></li>
+            </ul>
+          </div>
+          <div class="cj-tm-wrap">
+            <table>
+              <caption style="text-align:left;font-weight:700;padding:4px 0">📍 지역사회 이용 장소별 동행인 (● = 함께 감)</caption>
+              <thead><tr><th scope="col">이용 장소 · 활동</th><th scope="col">👨 아버지</th><th scope="col">👩‍💼 지원인001</th><th scope="col">👩‍🏫 활동지원사</th><th scope="col">그 밖의 동행인</th></tr></thead>
+              <tbody>
+                <tr><td>🏠 본가 · 일상생활</td><td>●</td><td></td><td></td><td>어머니</td></tr>
+                <tr><td>💼 송파장애인부모연대 · 근로</td><td></td><td></td><td>●</td><td>근로지원인</td></tr>
+                <tr><td>🏊 곰두리체육센터 · 수영</td><td>●</td><td></td><td>●</td><td></td></tr>
+                <tr><td>🎤 강남장애인복지관 · 합창단</td><td>●</td><td></td><td>●</td><td></td></tr>
+                <tr><td>🏦 하나은행 송파점 · 입금·통장정리</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+                <tr><td>🏦 하나은행 가락점 · 은행 업무</td><td></td><td>●</td><td></td><td></td></tr>
+                <tr><td>📮 송파우체국 · 입금·통장정리</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+                <tr><td>🍙 류가네 김밥 · 점심</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+                <tr><td>🏥 서울병원 · 검진·진료</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+                <tr><td>🏥 사과나무정신과의원 · 정기진료</td><td></td><td>●</td><td></td><td></td></tr>
+                <tr><td>📚 송파책박물관 · 문화체험</td><td></td><td>●</td><td>●</td><td></td></tr>
+                <tr><td>🛒 롯데마트 · 쇼핑·식사</td><td>●</td><td></td><td>●</td><td></td></tr>
+                <tr><td>☕ 카페 · 음료 선택·휴식</td><td></td><td>●</td><td>●</td><td></td></tr>
+                <tr><td>🧺 시장·마트 · 장보기</td><td></td><td>●</td><td>●</td><td></td></tr>
+                <tr><td>👵 큰이모 집 · 가족 방문</td><td></td><td></td><td>●</td><td>한외부지원인003</td></tr>
+                <tr><td>🎶 합창대회(양평·인천) · 대회</td><td>●</td><td></td><td></td><td></td></tr>
+              </tbody>
+              <tfoot><tr><td>함께 간 장소 수</td><td>10곳</td><td>9곳</td><td>12곳</td><td>각 1곳</td></tr></tfoot>
+            </table>
+          </div>
+          <p class="cj-hand">🔎 사회복지사 메모: 아버지는 가장 <b>의존</b>하는 사람, 지원인001은 <b>정서적 안정</b>이 관찰되는 사람이에요. 활동지원사가 가장 많은 장소(12곳)를 함께해요. 자립생활을 위해 아버지 중심 관계망에서 벗어나 은행원·체육센터 직원·합창단 등 지역사회 사람들과 신뢰 관계를 넓히고, 바라님의 선택과 자기결정 기회를 늘리는 것이 필요해요.</p>
+          <p class="cj-hand" style="margin-top:2px">자료: sahmyook 폴더 「지역사회 이용 장소와 의존인_유바람님」(학습일지_유바람 바탕). 가명으로 작성되었으며 본인 동의를 받은 자료를 바탕으로 함. (웹 프롬프트 Wmxkryfav)</p>
+        </div>
       </section>
 
       <section class="cj-sec" aria-labelledby="cj-s4">
@@ -721,7 +810,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 즐거운 하루 일과 다음에 사례관리 진행일지 추가 (웹 프롬프트 Wmxknftkz)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 사례관리 진행일지에 지역사회 이용 장소와 의존인 신뢰도 그림 추가 (웹 프롬프트 Wmxkryfav)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1884,6 +1973,7 @@
     L.push('','🌡️ 오늘 컨디션: '+((COND.filter(function(c){return c[1]===S.cond;})[0]||[''])[0]+' '+(S.cond||'')).trim()+(v('cond_t')?' — '+v('cond_t'):''));
     L.push('','🤝 주요 동행인 및 신뢰관계 순위');
     S.rank.slice().sort(function(a,b){return (b.h||0)-(a.h||0);}).forEach(function(o,i){L.push((i+1)+'위 '+(o.e?o.e+' ':'')+o.name+' '+new Array((o.h||0)+1).join('❤️'));});
+    L.push('📊 신뢰도 그림(「지역사회 이용 장소와 의존인」 자료 추정): 1순위 아버지(의존·애착) / 2순위 지원인001(정서적 안정) / 3순위 이지원인006(일상 지원) / 4순위 김지원인009(이전 활동지원사) / 판단 보류: 어머니·조지원인005·한외부지원인003·큰이모');
     L.push('','👩‍🏫 활동지원인이 느낀 활동별 모습 (활동지원인: '+v('aw')+')');
     S.acts.forEach(function(o){var a=act(o.a);L.push((o.t||'--:--')+' '+a[1]+' '+a[2]+' '+(o.imp||[]).join('')+' — '+(o.txt||''));});
     L.push('','⚠️ 활동 중 특이사항: '+(S.evt||[]).map(function(x){return (EVT.filter(function(e){return e[1]===x;})[0]||[''])[0]+x;}).join(', '));
