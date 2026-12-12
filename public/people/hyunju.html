@@ -551,7 +551,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 즐거운 하루 일과를 좋아하는 것과 싫어하는 것 위로 옮김 (웹 프롬프트 Wmxkms5lc)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 즐거운 하루 일과에서 1개만 해도 빵빠레 (웹 프롬프트 Wmxkmycij)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -996,11 +996,13 @@
     if(vp){var sl=+vp.getAttribute('data-vpick'),v=vp.getAttribute('data-v'),V=(A.via||[]).slice();if(sl>=V.length)V.push(v);else V[sl]=v;A.via=V;vEdit=null;vJust=sl;
       if(readOn)say(cn(sl)+' 이동 장소, '+v+'. 이대로 할까요?');upd();var rw=document.getElementById('fd-vrow'+sl);if(rw)rw.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
     var c=e.target.closest('.fd-chip');
-    if(c){var k=c.getAttribute('data-k'),v=c.getAttribute('data-v'),arr=A[k]||[],at=arr.indexOf(v);
+    if(c){var k=c.getAttribute('data-k'),v=c.getAttribute('data-v'),arr=A[k]||[],at=arr.indexOf(v),didBefore=k==='did'?real('did').length:-1;
       if(SINGLE[k]||/^hospT_/.test(k))arr=at>-1?[]:[v];else if(at>-1)arr.splice(at,1);else{
         if(NEGX.indexOf(v)>-1)arr=[];else arr=arr.filter(function(x){return NEGX.indexOf(x)<0;});arr.push(v);}
       A[k]=arr;if(/^hospT_/.test(k)&&arr.length){delete A[k+'_t'];var ti=stage.querySelector('[data-t="'+k+'_t"]');if(ti)ti.value='';}stage.querySelectorAll('.fd-chip[data-k="'+k+'"]').forEach(function(b){b.setAttribute('aria-pressed',String(arr.indexOf(b.getAttribute('data-v'))>-1));});
-      if(readOn)say(arr.indexOf(v)>-1?v+', 골랐어요':v+', 취소했어요');upd();return;}
+      if(readOn)say(arr.indexOf(v)>-1?v+', 골랐어요':v+', 취소했어요');upd();
+      /* 하루 일과를 1개만 해도 빵빠레 (웹 프롬프트 Wmxkmycij) */
+      if(k==='did'&&didBefore===0&&real('did').length>0)fanfare();return;}
     var m=e.target.closest('[data-mic]');if(m){listen(m.getAttribute('data-mic'),m);return;}
     var a=e.target.closest('[data-act]');if(!a)return;var act=a.getAttribute('data-act'),s=S[cur];
     if(act==='listen'){var extra=[].map.call(stage.querySelectorAll('.fd-chip:not([hidden])'),function(b){return b.closest('[hidden]')?'':b.getAttribute('data-v');}).filter(Boolean);say(stepText(s)+'. '+extra.join(', '));}
@@ -1013,7 +1015,7 @@
     else if(act==='say-end'){say(stage.getAttribute('data-msg'));}
     else if(act==='restart'){A={};hist=[];cur='mood';if(sum)sum.hidden=true;document.getElementById('fd-sum-open').hidden=true;render();say(stepText(S.mood));}
     else if(act==='go'){runRoute();}
-    else if(act==='alldid'){A.did=planned();render();if(readOn)say('전부 다 했어요! 정말 잘했어요');}
+    else if(act==='alldid'){var hadDid=real('did').length;A.did=planned();render();if(readOn)say('전부 다 했어요! 정말 잘했어요');if(!hadDid&&real('did').length)fanfare();}
     else if(act==='say-review'){say(reviewText().join(' '));}
     else if(act==='say-notice'){say(noticeText());}
     else if(act==='say-plan'){say(planText());}
