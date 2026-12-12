@@ -55,6 +55,32 @@
 .cb-choices span{border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-size:1.1rem;font-weight:700}
 .cb-blank{border-bottom:2px solid var(--line)}
 @media (max-width:720px){.cb-tr{grid-template-columns:1fr;gap:4px}}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0 18px}
+.mp-card,.rel-group{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);min-width:0;overflow-wrap:anywhere}
+.mp-card h4,.rel-group h4,.mw-box h4{margin:0 0 8px;font-size:1.02rem}
+.mp-card ul,.rel-group ul{margin:0;padding-left:1.1em}
+.mp-card li,.rel-group li{margin:0 0 6px}
+.mp-card i{color:var(--muted);font-style:normal;font-size:.9rem}
+.mp-mine,.rel-group.gm{border-style:dashed}
+.rel-map{display:flex;justify-content:center;margin:12px 0}
+.rel-ring{border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:1}
+.rel-ring.r3{width:min(100%,360px);background:#eef6f1;border:2px solid #3a9d6e}
+.rel-ring.r2{width:72%;background:#fdf3e6;border:2px solid #d9a23c}
+.rel-ring.r1{width:58%;background:#fbe9e2;border:2px solid #d9773c}
+.rel-ring-label{position:absolute;top:5%;left:50%;transform:translateX(-50%);font-size:.78rem;font-weight:700;white-space:nowrap;color:#333}
+.r1>.rel-ring-label{top:10%}
+.rel-me{width:52%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid var(--care);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.3;color:#333}
+.rel-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0 18px}
+.rel-group.g1{border-top:5px solid #d9773c}.rel-group.g2{border-top:5px solid #d9a23c}.rel-group.g3{border-top:5px solid #3a9d6e}
+.mw-box{border:2px solid var(--line);border-radius:18px;padding:16px;margin:10px 0 18px;min-width:0}
+.mw-row{display:grid;grid-template-columns:1.2fr 1.2fr 1fr auto;gap:8px;align-items:end;margin:0 0 14px}
+.mw-row label,.mw-fields label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.92rem;min-width:0}
+.mw-row input,.mw-row select,.mw-fields textarea{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;width:100%;box-sizing:border-box;min-width:0}
+.mw-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mw-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.mw-del{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;padding:0 4px}
+@media (max-width:720px){.mw-row,.mw-fields{grid-template-columns:1fr}}
+@media print{.site-header,.people-nav,footer,.drive-folder,.mw-actions{display:none!important}}
 </style>
 </head>
 <body>
@@ -219,8 +245,8 @@
     <article class="sermon imp mq" id="baram-more" aria-labelledby="mq-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
       <h2 id="mq-title">🙋 바람님! 더 궁금해요</h2>
-      <p>바람님을 더 잘 알고 싶은 사람을 위한 칸입니다. 바람님이 <b>어떻게 마음을 전하는지(의사소통 차트)</b>와 <b>어떤 날이 좋은 하루이고 어떤 날이 나쁜 하루인지</b>를 학습일지 기록으로 정리했습니다.</p>
-      <div class="mq-jump"><a href="#mq-chart">💬 의사소통 차트</a><a href="#mq-days">🌤️ 좋은 하루 나쁜 하루</a></div>
+      <p>바람님을 더 잘 알고 싶은 사람을 위한 칸입니다. 바람님이 <b>어떻게 마음을 전하는지(의사소통 차트)</b>와 <b>어떤 날이 좋은 하루이고 어떤 날이 나쁜 하루인지</b>, <b>지역에서 어디에 가는지</b>와 <b>누구와 가까운지(관계도)</b>를 학습일지 기록으로 정리했고, 새로 알게 된 것을 직접 적을 수 있는 칸도 있습니다.</p>
+      <div class="mq-jump"><a href="#mq-chart">💬 의사소통 차트</a><a href="#mq-days">🌤️ 좋은 하루 나쁜 하루</a><a href="#mq-places">📍 지역에서 가는 곳</a><a href="#mq-rel">🤝 관계도</a><a href="#mq-write">✍️ 더 적어 보기</a></div>
 
       <h3 id="mq-chart">💬 의사소통 차트</h3>
       <p class="cb-small">왼쪽부터 “이럴 때 → 바람님은 이렇게 해요 → 이런 뜻일 거예요 → 이렇게 해 주세요” 순서로 읽습니다. 뜻은 기록을 보고 짐작한 것이니, 바람님께 직접 확인하며 고쳐 주세요.</p>
@@ -280,7 +306,116 @@
         <li><b>힘들 때는 기다리기</b><span>질문을 쏟아내거나 몸을 만지지 않고 안전한 거리에서 이름을 부르며, 진정되면 다음 일정을 알려 줍니다.</span></li>
         <li><b>고를 수 있게 하기</b><span>두 가지 중에서 직접 고르게 하고, 익숙한 순서 안에 좋아하는 것을 하나 넣습니다.</span></li>
       </ul>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(임규완 폴더 학습일지_유바람, kyoung 폴더 학습일지)를 바탕으로 함. 기록에 없는 내용은 짐작하지 않았습니다. (웹 프롬프트 Wmxjam80e)</p>
+
+      <h3 id="mq-places">📍 바람님은 지역에서 어디에 가요?</h3>
+      <p class="cb-small">학습일지에 나온 곳을 무엇을 하러 가는지로 묶었습니다. ⭐는 거의 매일 가는 ‘루틴’ 장소입니다. 바뀐 곳이 있으면 아래 ‘✍️ 더 적어 보기’에 남겨 주세요.</p>
+      <div class="mp-grid">
+        <section class="mp-card"><h4>💼 일하러</h4><ul>
+          <li><b>송파장애인부모연대 사무실</b> — 예전 근무지. 점심 뒤 버스로 출근 <i>(2025년, 7월 말 근로 종료)</i></li>
+          <li><b>서울장애인일자리센터</b> — 취업 상담·이력서 제출 <i>(2026.6)</i></li>
+          <li><b>동서울자립생활일자리센터</b> — 새 일터, 아버님과 첫 출근 <i>(2026.8)</i></li>
+        </ul></section>
+        <section class="mp-card"><h4>💰 돈·생활 ⭐</h4><ul>
+          <li><b>하나은행(송파점)</b> — 1,000원 입금 · 통장 정리</li>
+          <li><b>송파우체국</b> — 1,000원 입금 · 통장 정리</li>
+          <li><b>약국</b> — 진료 뒤 먼저 앞장서서 가서 기다림</li>
+        </ul></section>
+        <section class="mp-card"><h4>🍙 먹으러</h4><ul>
+          <li><b>류가네김밥</b> ⭐ — 김밥 2줄, 늘 먹는 점심</li>
+          <li><b>숙소 근처 돈까스집</b> — 치즈돈까스를 무척 좋아함</li>
+          <li><b>롯데마트 식품관</b> — 떡볶이 세트·초콜릿, 하루는 “햄버거!” 하고 직접 고름</li>
+          <li><b>카페</b> — 합창 전 음료를 골라 쉬기</li>
+        </ul></section>
+        <section class="mp-card"><h4>🏊 운동·노래</h4><ul>
+          <li><b>곰두리체육센터</b> ⭐ — 퇴근 뒤 수영(“곰돌이 가요”)</li>
+          <li><b>강남장애인복지관 액티브합창단</b> — 합창 연습·공연, 2025.11 전국장애인합창대회 참가</li>
+          <li><b>NC백화점 스포츠 매장 · 문정체육관</b> — 물안경 사러, 바람님이 먼저 길을 앎</li>
+        </ul></section>
+        <section class="mp-card"><h4>🎈 놀러·구경</h4><ul>
+          <li><b>잠실학생체육관</b> — SK 농구 응원, 국민의례도 순서대로</li>
+          <li><b>삼성역 별마당도서관</b> — 2층에서 사람 구경하며 무척 즐거워함</li>
+          <li><b>아쿠아리움</b> — 작은 물고기·수족관 터널을 좋아함</li>
+          <li><b>석촌호수</b> — 꽃구경, 롯데월드 놀이기구를 오래 바라봄</li>
+          <li><b>방이복지관</b> — 원데이클래스(두쫀쿠 만들기)</li>
+          <li><b>다이소</b> — 강아지 인형을 직접 고름</li>
+        </ul></section>
+        <section class="mp-card"><h4>🏥 건강</h4><ul>
+          <li><b>서울병원</b> — 건강검진·혈액검사</li>
+          <li><b>사과나무 신경정신과의원</b> — 정기 진료(질문·대답 순서가 루틴)</li>
+        </ul></section>
+        <section class="mp-card"><h4>🚌 어떻게 가요</h4><ul>
+          <li><b>버스</b> — 정류장 이름을 말하고 한 정거장 전에 벨</li>
+          <li><b>지하철</b> — 오금역 환승, “마천행!” 방향을 미리 알려 주면 앞장서 감</li>
+          <li><b>차</b> — 아버님·활동지원사님 차로 체육센터·병원</li>
+        </ul></section>
+        <section class="mp-card mp-mine"><h4>➕ 내가 더한 곳</h4><ul id="mp-mine-list"><li class="cb-small">아직 없어요. 아래 ‘✍️ 더 적어 보기’에서 더할 수 있어요.</li></ul></section>
+      </div>
+
+      <h3 id="mq-rel">🤝 바람님 관계도</h3>
+      <p class="cb-small">가운데가 바람님, 안쪽 원일수록 자주 만나고 가까운 사람입니다. 학습일지의 가명·역할 이름을 그대로 썼습니다.</p>
+      <div class="rel-map" role="img" aria-label="바람님 관계도: 가족, 매일 함께하는 지원자, 지역에서 만나는 사람">
+        <div class="rel-ring r3"><span class="rel-ring-label">지역에서 만나는 사람</span>
+          <div class="rel-ring r2"><span class="rel-ring-label">매일·매주 함께하는 사람</span>
+            <div class="rel-ring r1"><span class="rel-ring-label">가족</span>
+              <div class="rel-me">🙂<br>바람님</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rel-list">
+        <section class="rel-group g1"><h4>❤️ 가족</h4><ul>
+          <li><b>아버님</b> — 가장 가까운 사람. 출근·합창대회에 동행하고 지원주택·자립을 함께 고민. 루틴이 깨지면 아버님께 힘든 마음이 가장 크게 나오기도 함</li>
+          <li><b>어머님</b> — 함께 사는 가족. 씻기 등 생활 돌봄을 맡다 힘든 순간이 있었음</li>
+        </ul></section>
+        <section class="rel-group g2"><h4>🤲 매일·매주 함께하는 사람</h4><ul>
+          <li><b>활동지원사님들</b>(김지원인009 · 이지원인006 · 김지원인007) — 출근·수영·식사를 함께. 친해지면 아버님께 하듯 가깝게 대하므로 거리와 약속을 분명히</li>
+          <li><b>지원인001 선생님</b> — 단기체험·병원·면접을 동행하는 코디네이터. 보면 먼저 이름을 부르고 악수를 청함</li>
+          <li><b>창희님</b> — 함께 치즈돈까스를 먹고 농구를 본 사이, 바나나우유를 같이 마시고 같이 일어남</li>
+          <li><b>조지원인005 근로지원인</b> — 일터에서 함께함</li>
+        </ul></section>
+        <section class="rel-group g3"><h4>🏘️ 지역에서 만나는 사람</h4><ul>
+          <li><b>센터장님</b>(전순민·전경철) — 면담·서비스평가로 가족과 만남</li>
+          <li><b>액티브합창단 단원·선생님</b> — 노래하는 친구들</li>
+          <li><b>일자리센터 담당자·직무지도원</b> — 일 찾기와 적응을 도움</li>
+          <li><b>사과나무 주치의</b>, <b>은평긴급돌봄센터 선생님들</b>(2026.3 단기 입소)</li>
+          <li><b>곰두리체육센터 데스크 직원</b> — 수영 갈 때마다 만남</li>
+        </ul></section>
+        <section class="rel-group gm"><h4>➕ 내가 더한 사람</h4><ul id="rel-mine-list"><li class="cb-small">아직 없어요.</li></ul></section>
+      </div>
+
+      <h3 id="mq-write">✍️ 더 적어 보기</h3>
+      <p class="cb-small">바람님을 만나며 새로 알게 된 것을 적는 칸입니다. 적은 내용은 <b>이 기기(브라우저)에만</b> 저장됩니다. 다른 사람과 나누려면 ‘복사하기’로 옮겨 Drive 폴더나 회의 자료에 붙여 주세요. 바람님께 “적어도 돼요?” 하고 먼저 물어봐 주세요.</p>
+      <div class="mw-box">
+        <h4>📍 새로 가 본 곳 더하기</h4>
+        <div class="mw-row">
+          <label>장소<input id="mw-place" type="text" placeholder="예: ○○ 공원"></label>
+          <label>무엇을 했나요<input id="mw-place-what" type="text" placeholder="예: 산책, 사진 찍기"></label>
+          <label>바람님 반응<select id="mw-place-mood"><option>😊 좋아했어요</option><option>😐 보통이었어요</option><option>😣 힘들어했어요</option><option>❓ 잘 모르겠어요</option></select></label>
+          <button type="button" class="btn ghost" id="mw-place-add">더하기</button>
+        </div>
+        <h4>🤝 새로 알게 된 사람 더하기</h4>
+        <div class="mw-row">
+          <label>이름·역할<input id="mw-person" type="text" placeholder="예: 합창단 친구 ○○님"></label>
+          <label>어떤 사이<input id="mw-person-what" type="text" placeholder="예: 연습 때 옆자리"></label>
+          <label>가까운 정도<select id="mw-person-ring"><option>가족처럼 가까움</option><option>자주 만남</option><option>가끔 만남</option></select></label>
+          <button type="button" class="btn ghost" id="mw-person-add">더하기</button>
+        </div>
+        <div class="mw-fields">
+          <label>💚 새로 알게 된 좋아하는 것<textarea data-mw="like" rows="2" placeholder="예: 바나나우유, 작은 물고기"></textarea></label>
+          <label>🧡 새로 알게 된 싫어하거나 힘든 것<textarea data-mw="dislike" rows="2"></textarea></label>
+          <label>💬 새로 본 의사소통(이럴 때 → 이렇게 해요 → 이런 뜻)<textarea data-mw="talk" rows="2"></textarea></label>
+          <label>🌤️ 오늘 좋은 하루였나요, 나쁜 하루였나요? 왜 그랬나요?<textarea data-mw="day" rows="2"></textarea></label>
+          <label>🙋 바람님께 직접 물어본 것과 대답<textarea data-mw="ask" rows="2" placeholder="예: “카페 또 갈래요?” → “네!”"></textarea></label>
+          <label>🔎 다음에 확인할 것<textarea data-mw="next" rows="2"></textarea></label>
+        </div>
+        <div class="mw-actions">
+          <button type="button" class="btn" id="mw-copy">복사하기</button>
+          <button type="button" class="btn ghost" id="mw-print">인쇄하기</button>
+          <button type="button" class="btn ghost" id="mw-clear">모두 지우기</button>
+          <span class="cb-small" id="mw-status" aria-live="polite"></span>
+        </div>
+      </div>
+      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(임규완 폴더 학습일지_유바람, kyoung 폴더 학습일지)를 바탕으로 함. 기록에 없는 내용은 짐작하지 않았습니다. (웹 프롬프트 Wmxjam80e, Wmxju5zle)</p>
     </article>
     <a class="back" href="/#people">← 함께 만든 사람으로 돌아가기</a>
   </section>
@@ -293,11 +428,43 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 카페 가기 그림을 사진으로 바꾸고 '바람님! 더 궁금해요'(의사소통 차트·좋은 하루 나쁜 하루) 칸 추가 (웹 프롬프트 Wmxjam80e)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: '바람님! 더 궁금해요'에 지역에서 가는 곳·관계도·직접 적는 칸 추가 (웹 프롬프트 Wmxju5zle)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
 
+<script>
+(function(){
+  var KEY='gyuwan-baram-more-v1', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+  st.places=st.places||[];st.people=st.people||[];st.notes=st.notes||{};
+  function save(msg){try{localStorage.setItem(KEY,JSON.stringify(st));say(msg||'이 기기에 저장했어요.')}catch(e){say('이 브라우저에서는 저장할 수 없어요. 복사하기로 옮겨 두세요.')}}
+  function say(m){var el=document.getElementById('mw-status');if(el)el.textContent=m}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function render(){
+    var pl=document.getElementById('mp-mine-list'),pe=document.getElementById('rel-mine-list');
+    pl.innerHTML=st.places.length?st.places.map(function(p,i){return '<li><b>'+esc(p.n)+'</b> — '+esc(p.w||'')+' '+esc(p.m)+' <button type="button" class="mw-del" data-k="places" data-i="'+i+'" aria-label="지우기">✕</button></li>'}).join(''):'<li class="cb-small">아직 없어요. 아래 ‘✍️ 더 적어 보기’에서 더할 수 있어요.</li>';
+    pe.innerHTML=st.people.length?st.people.map(function(p,i){return '<li><b>'+esc(p.n)+'</b> — '+esc(p.w||'')+' ('+esc(p.r)+') <button type="button" class="mw-del" data-k="people" data-i="'+i+'" aria-label="지우기">✕</button></li>'}).join(''):'<li class="cb-small">아직 없어요.</li>';
+  }
+  function v(id){return document.getElementById(id).value.trim()}
+  document.getElementById('mw-place-add').onclick=function(){var n=v('mw-place');if(!n){say('장소 이름을 적어 주세요.');return}st.places.push({n:n,w:v('mw-place-what'),m:v('mw-place-mood')});document.getElementById('mw-place').value='';document.getElementById('mw-place-what').value='';render();save('장소를 더했어요.')};
+  document.getElementById('mw-person-add').onclick=function(){var n=v('mw-person');if(!n){say('이름이나 역할을 적어 주세요.');return}st.people.push({n:n,w:v('mw-person-what'),r:v('mw-person-ring')});document.getElementById('mw-person').value='';document.getElementById('mw-person-what').value='';render();save('사람을 더했어요.')};
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mw-del');if(!b)return;st[b.dataset.k].splice(+b.dataset.i,1);render();save('지웠어요.')});
+  var tas=document.querySelectorAll('[data-mw]');
+  tas.forEach(function(t){t.value=st.notes[t.dataset.mw]||'';t.addEventListener('input',function(){st.notes[t.dataset.mw]=t.value;save()})});
+  function text(){
+    var out=['바람님! 더 궁금해요 — 더 적어 보기 ('+new Date().toLocaleDateString('ko-KR')+')'];
+    if(st.places.length){out.push('','[새로 가 본 곳]');st.places.forEach(function(p){out.push('- '+p.n+' : '+(p.w||'')+' '+p.m)})}
+    if(st.people.length){out.push('','[새로 알게 된 사람]');st.people.forEach(function(p){out.push('- '+p.n+' : '+(p.w||'')+' ('+p.r+')')})}
+    tas.forEach(function(t){if(t.value.trim())out.push('','['+t.parentNode.firstChild.textContent.trim()+']',t.value.trim())});
+    return out.join('\n');
+  }
+  document.getElementById('mw-copy').onclick=function(){var t=text();if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){say('복사했어요.')},function(){say('복사하지 못했어요.')})}else say('이 브라우저에서는 복사할 수 없어요.')};
+  document.getElementById('mw-print').onclick=function(){window.print()};
+  document.getElementById('mw-clear').onclick=function(){if(!confirm('이 기기에 적은 내용을 모두 지울까요?'))return;st={places:[],people:[],notes:{}};tas.forEach(function(t){t.value=''});render();save('모두 지웠어요.')};
+  render();
+})();
+</script>
 <script src="/app.js" defer></script>
 </body>
 </html>
