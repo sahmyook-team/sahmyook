@@ -55,6 +55,7 @@
 .td-name{min-width:0;overflow-wrap:anywhere;line-height:1.5}
 .td-name b{font-size:1.5rem;margin-right:4px;vertical-align:middle}
 .td-name small{display:block;font-size:.78rem;opacity:.75}
+.td-time{display:table;margin:2px 0 4px;font-size:.95rem;font-weight:800;color:var(--on-accent);background:var(--ai);border-radius:999px;padding:2px 10px;vertical-align:middle;white-space:nowrap}
 .td-btns{display:flex;gap:6px}
 .td-btn{font:inherit;font-size:1.6rem;line-height:1;width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .td-btn span{font-size:.62rem;font-weight:700}
@@ -489,15 +490,15 @@
       <div class="td-cheer" id="td-cheer" hidden aria-live="polite"></div>
       <div class="td-wrap">
         <ul class="td-list">
-        <li class="td-row" data-td="0"><div class="td-name"><b aria-hidden="true">🍳</b>아침 먹고 뉴스 보기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="아침 먹고 뉴스 보기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="아침 먹고 뉴스 보기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
-        <li class="td-row" data-td="1"><div class="td-name"><b aria-hidden="true">🎀</b>머리 짱짱하게 묶기<small>🚫 느슨한 머리를 싫어해요</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="머리 짱짱하게 묶기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="머리 짱짱하게 묶기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
-        <li class="td-row" data-td="2"><div class="td-name"><b aria-hidden="true">🏦</b>은행·우체국 1천 원 입금<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="은행·우체국 1천 원 입금 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="은행·우체국 1천 원 입금 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
-        <li class="td-row" data-td="3"><div class="td-name"><b aria-hidden="true">🥢</b>점심 김밥 2줄 먹기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="점심 김밥 2줄 먹기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="점심 김밥 2줄 먹기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
-        <li class="td-row" data-td="4"><div class="td-name"><b aria-hidden="true">🚌</b>버스 타고 출근해서 일하기<small>🚫 내릴 정류장 놓치지 않기</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="버스 타고 출근해서 일하기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="버스 타고 출근해서 일하기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
-        <li class="td-row" data-td="5"><div class="td-name"><b aria-hidden="true">🎤</b>노래 「우산 셋이 나란히」 부르기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="노래 「우산 셋이 나란히」 부르기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="노래 「우산 셋이 나란히」 부르기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
-        <li class="td-row" data-td="6"><div class="td-name"><b aria-hidden="true">🏊</b>곰두리체육센터 수영<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="곰두리체육센터 수영 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="곰두리체육센터 수영 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
-        <li class="td-row" data-td="7"><div class="td-name"><b aria-hidden="true">💊</b>밤 10시 약 스스로 먹기<small>💖 늘 같은 순서</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="밤 10시 약 스스로 먹기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="밤 10시 약 스스로 먹기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
-        <li class="td-row" data-td="8"><div class="td-name"><b aria-hidden="true">🪥</b>꼼꼼하게 양치하기<small>🚫 싫어하지만 꼭 해야 해요</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="꼼꼼하게 양치하기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="꼼꼼하게 양치하기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="0"><div class="td-name"><b aria-hidden="true">🍳</b><span class="td-time">⏰ 아침 8시</span>아침 먹고 뉴스 보기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="아침 먹고 뉴스 보기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="아침 먹고 뉴스 보기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="1"><div class="td-name"><b aria-hidden="true">🎀</b><span class="td-time">⏰ 아침 8시 30분</span>머리 짱짱하게 묶기<small>🚫 느슨한 머리를 싫어해요</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="머리 짱짱하게 묶기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="머리 짱짱하게 묶기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="2"><div class="td-name"><b aria-hidden="true">🏦</b><span class="td-time">⏰ 오전 10시</span>은행·우체국 1천 원 입금<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="은행·우체국 1천 원 입금 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="은행·우체국 1천 원 입금 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="3"><div class="td-name"><b aria-hidden="true">🥢</b><span class="td-time">⏰ 점심 12시</span>점심 김밥 2줄 먹기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="점심 김밥 2줄 먹기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="점심 김밥 2줄 먹기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="4"><div class="td-name"><b aria-hidden="true">🚌</b><span class="td-time">⏰ 낮 1시</span>버스 타고 출근해서 일하기<small>🚫 내릴 정류장 놓치지 않기</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="버스 타고 출근해서 일하기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="버스 타고 출근해서 일하기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="5"><div class="td-name"><b aria-hidden="true">🎤</b><span class="td-time">⏰ 오후 4시 30분</span>노래 「우산 셋이 나란히」 부르기<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="노래 「우산 셋이 나란히」 부르기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="노래 「우산 셋이 나란히」 부르기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="6"><div class="td-name"><b aria-hidden="true">🏊</b><span class="td-time">⏰ 오후 5시</span>곰두리체육센터 수영<small>💖 좋아하는 것</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="곰두리체육센터 수영 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="곰두리체육센터 수영 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="7"><div class="td-name"><b aria-hidden="true">💊</b><span class="td-time">⏰ 밤 10시</span>밤 10시 약 스스로 먹기<small>💖 늘 같은 순서</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="밤 10시 약 스스로 먹기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="밤 10시 약 스스로 먹기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
+        <li class="td-row" data-td="8"><div class="td-name"><b aria-hidden="true">🪥</b><span class="td-time">⏰ 밤 10시 10분</span>꼼꼼하게 양치하기<small>🚫 싫어하지만 꼭 해야 해요</small></div><div class="td-btns"><button type="button" class="td-btn td-yes" aria-pressed="false" aria-label="꼼꼼하게 양치하기 — 오늘 했어요">😊<span>했어요</span></button><button type="button" class="td-btn td-no" aria-pressed="false" aria-label="꼼꼼하게 양치하기 — 오늘 못했어요">😢<span>못했어요</span></button></div></li>
         </ul>
         <div class="td-boxes">
           <div class="td-box td-box1" aria-live="polite"><h3>1️⃣ 오늘 한 일 상자 <span class="td-count" id="td-c1">0개</span></h3><div class="td-items" id="td-i1"></div><p class="td-msg" id="td-m1"></p><a class="td-song" id="td-s1" href="https://www.youtube.com/results?search_query=%EC%9A%B0%EC%82%B0+%EC%85%8B%EC%9D%B4+%EB%82%98%EB%9E%80%ED%9E%88+%EB%8F%99%EC%9A%94" target="_blank" rel="noopener" hidden>🎵 ‘우산 셋이 나란히’ 노래 듣기</a></div>
@@ -529,7 +530,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 오늘 한 일 · 못한 일 칸의 날씨 주의사항 삭제, 이모티콘 더 크게 (웹 프롬프트 Wmxkikx6p)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 오늘 한 일 · 못한 일 칸의 할 일마다 시간 표시 (웹 프롬프트 Wmxkiuh9r)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1311,7 +1312,7 @@
     ta.value=(ta.value?ta.value.replace(/\s+$/,'')+' ':'')+b.textContent;p(MKEY,ta.value);review();say(b.textContent);});});
   ta.addEventListener('input',function(){p(MKEY,ta.value);drawMore();});
   function drawMore(){var v=ta.value.trim();show.hidden=!v;show.textContent='💬 바라님이 더 하고 싶은 말: '+v;}
-  function name(r){var n=r.querySelector('.td-name').cloneNode(true);n.querySelectorAll('b,small').forEach(function(x){x.remove();});return n.textContent.trim();}
+  function name(r){var n=r.querySelector('.td-name').cloneNode(true);n.querySelectorAll('b,small,.td-time').forEach(function(x){x.remove();});return n.textContent.trim();}
   var lastSay='';
   function review(){
     if(!fin||!list||!ta)return;
@@ -1481,17 +1482,24 @@
       ['🎤','강남장애인복지관 합창','💖 노래를 좋아해요',''],['☕','카페에서 음료 고르고 쉬기',L,''],
       ['💊','밤 10시 약 스스로 먹기','💖 늘 같은 순서','night'],['🪥','꼼꼼하게 양치하기','🚫 싫어하지만 꼭 해야 해요','night']],'내일(일)은 아버님과 당구장 가요.']
   };
+  /* 웹 프롬프트 Wmxkiuh9r: 할 일마다 하루 스케줄을 바탕으로 한 시간(대략)을 함께 보여 줌 */
+  var WT=['아침 8시','아침 8시 30분','오전 10시','점심 12시','낮 1시','오후 4시 30분','오후 5시','밤 10시','밤 10시 10분'];
+  var TIME={0:['아침 8시','아침 8시 30분','아침 9시','낮 1시','오후 4시','저녁 7시','저녁 8시','밤 10시','밤 10시 10분'],
+    1:WT,2:WT,3:WT,4:WT,
+    5:['아침 8시','오전 10시','오전 11시 30분','점심 12시 30분','오후 3시 30분','오후 4시','저녁 6시','밤 10시','밤 10시 10분'],
+    6:['아침 8시','아침 8시 30분','오전 10시','오전 11시','점심 12시','오후 2시','오후 4시','밤 10시','밤 10시 10분']};
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function show(d,date){
     d=+d; if(!(d>=0&&d<=6))d=new Date().getDay();
     var D=DAY[d], items=D[2];
-    head.innerHTML='<b>📅 '+DN.charAt(d)+'요일 할 일 · '+esc(D[0])+'</b> · '+esc(D[1])+'<small>💡 '+esc(D[3])+'</small><small>위의 일~토 요일을 누르면 그 요일 할 일로 바뀌어요.</small>';
+    head.innerHTML='<b>📅 '+DN.charAt(d)+'요일 할 일 · '+esc(D[0])+'</b> · '+esc(D[1])+'<small>💡 '+esc(D[3])+'</small><small>⏰ 할 일 옆의 시간은 하루 스케줄을 바탕으로 한 대략적인 시간이에요.</small><small>위의 일~토 요일을 누르면 그 요일 할 일로 바뀌어요.</small>';
     list.querySelectorAll('.td-row').forEach(function(r){
       var x=items[+r.getAttribute('data-td')]; if(!x)return;
+      var tm=(TIME[d]||WT)[+r.getAttribute('data-td')]||'';
       r.setAttribute('data-k',x[3]);
-      r.querySelector('.td-name').innerHTML='<b aria-hidden="true">'+x[0]+'</b>'+esc(x[1])+'<small>'+esc(x[2])+'</small>';
-      r.querySelector('.td-yes').setAttribute('aria-label',x[1]+' — 오늘 했어요');
-      r.querySelector('.td-no').setAttribute('aria-label',x[1]+' — 오늘 못했어요');
+      r.querySelector('.td-name').innerHTML='<b aria-hidden="true">'+x[0]+'</b>'+(tm?'<span class="td-time">⏰ '+esc(tm)+'</span>':'')+esc(x[1])+'<small>'+esc(x[2])+'</small>';
+      r.querySelector('.td-yes').setAttribute('aria-label',(tm?tm+' ':'')+x[1]+' — 오늘 했어요');
+      r.querySelector('.td-no').setAttribute('aria-label',(tm?tm+' ':'')+x[1]+' — 오늘 못했어요');
     });
     if(date&&window.hyunjuTdDay)window.hyunjuTdDay(date);
     try{document.dispatchEvent(new Event('ds-photo'));}catch(e){}
