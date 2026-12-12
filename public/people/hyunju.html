@@ -505,7 +505,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 오늘 한 일 상자 노래를 ‘우산 셋이 나란히’로 바꾸기 (웹 프롬프트 Wmxk62if2)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 10번 느낀 점을 시작할 때(사회복지사)·수행할 때(동행자)·끝날 때(사회복지사)로 나누기 (웹 프롬프트 Wmxk7z4go)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -705,10 +705,11 @@
   var UNEASY=[['🔀','갑자기 바뀌었을 때'],['❓','질문을 많이 받을 때'],['✋','누가 만졌을 때'],['🔊','시끄러울 때'],['🚏','내릴 곳을 놓칠 뻔했을 때']];
   var REVIEW=[['🤩','최고였어요'],['😊','좋았어요'],['😐','그냥 그랬어요'],['😢','아쉬웠어요']];
   var CSTART=[['🤗','기대하는 모습이었어요'],['😌','편안해 보였어요'],['😟','긴장해 보였어요'],['😴','피곤해 보였어요'],['🙅','하기 싫어 보였어요'],['💬','이야기를 많이 했어요']];
+  var CMID=[['🙂','즐겁게 참여했어요'],['🙋','스스로 먼저 해 보려 했어요'],['🤝','도움을 잘 요청했어요'],['🗣','함께한 사람과 이야기를 나눴어요'],['😣','힘들어하는 순간이 있었어요'],['🧘','쉬고 나서 다시 했어요']];
   var CEND=[['🤩','아주 즐거워 보였어요'],['😊','만족해 보였어요'],['💪','자신감이 생겼어요'],['😌','편안해졌어요'],['😫','지쳐 보였어요'],['😢','아쉬워 보였어요']];
   var NODID='하나도 못 했어요';
   var SINGLE={start:1,from:1,to:1,mode:1,funYN:1,badYN:1,uneasyYN:1,review:1};
-  var ALL={};[MOOD,BF,START,NOWHY,WHO,WHOWHY,MODE,CARE,BASECARE,BASEPREP,PREPX,YN,TIMES,FUNWHY,BADWHY,WITH,ODO,OGO,UNEASY,REVIEW,CSTART,CEND].forEach(function(l){l.forEach(function(x){ALL[x[1]]=x[0];});});
+  var ALL={};[MOOD,BF,START,NOWHY,WHO,WHOWHY,MODE,CARE,BASECARE,BASEPREP,PREPX,YN,TIMES,FUNWHY,BADWHY,WITH,ODO,OGO,UNEASY,REVIEW,CSTART,CMID,CEND].forEach(function(l){l.forEach(function(x){ALL[x[1]]=x[0];});});
   Object.keys(WHAT).forEach(function(k){WHAT[k].forEach(function(x){ALL[x[1]]=x[0];});});Object.keys(NEED).forEach(function(k){NEED[k][0].concat(NEED[k][1]).forEach(function(x){ALL[x[1]]=x[0];});});ALL['교통카드']='💳';PLACES.forEach(function(x){ALL[x[1]]=x[0];});ALL[NODID]='🙅';
   function chips(k,list,no){return '<div class="fd-grid">'+list.map(function(x){var on=(A[k]||[]).indexOf(x[1])>-1;
     return '<button type="button" class="fd-chip'+(no?' fd-no':'')+'" data-k="'+k+'" data-v="'+esc(x[1])+'" aria-pressed="'+on+'"><span class="fd-e" aria-hidden="true">'+x[0]+'</span>'+esc(x[1])+'</button>';}).join('')+'</div>';}
@@ -808,8 +809,8 @@
       b:function(){return (allDone()?'<div class="fd-fanfare">🎺🎉 빰빠밤~ 빰바라빰바바~! 바람님, 오늘 하루 일과를 전부 다 했어요! 🎉🎺</div><div class="fd-row" style="justify-content:center;margin:-4px 0 10px"><button type="button" class="fd-pill" data-act="fanfare">🎺 빵빠레 다시 듣기</button></div>':'')+
         '<div class="fd-review"><p><b>📝 바람님의 오늘 총평</b> <button type="button" class="fd-pill" data-act="say-review">🔈 총평 듣기</button></p>'+reviewText().map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div>'+
         '<h4>💬 오늘 하루를 한마디로 하면?</h4>'+chips('review',REVIEW)+txt('review_t','오늘 하루를 한마디로 말해요');},ok:function(){return n('review')||!!A.review_t;},next:'counsel'},
-    counsel:{n:10,q:'상담자 느낀 점 (선택하기)',h:'지원인·상담자가 적어요. 즐거운 하루 일과를 시작할 때와 끝날 때 바람님을 보며 느낀 점을 골라요. 안 골라도 돼요.',
-      b:function(){return '<h4>🌅 시작할 때 느낀 점</h4>'+chips('cstart',CSTART)+txt('cstart_t','시작할 때 느낀 점을 적어요')+'<h4>🌙 끝날 때 느낀 점</h4>'+chips('cend',CEND)+txt('cend_t','끝날 때 느낀 점을 적어요');},ok:function(){return true;},next:'FIN',go:'다 했어요 🎉'}
+    counsel:{n:10,q:'느낀 점 (선택하기)',h:'시작할 때와 끝날 때는 사회복지사가, 일과를 수행할 때는 함께한 동행자가 바람님을 보며 느낀 점을 골라요. 직접 적어도 되고, 안 골라도 돼요.',
+      b:function(){return '<h4>🌅 시작할 때 느낀 점 <small>(작성자: 사회복지사)</small></h4>'+chips('cstart',CSTART)+txt('cstart_t','시작할 때 느낀 점을 적어요 (사회복지사)')+'<h4>🚶 일과를 수행할 때 느낀 점 <small>(동행자: 함께한 사람)</small></h4>'+chips('cmid',CMID)+txt('cmid_t','일과를 수행할 때 느낀 점을 적어요 (함께한 사람)')+'<h4>🌙 끝날 때 느낀 점 <small>(작성자: 사회복지사)</small></h4>'+chips('cend',CEND)+txt('cend_t','끝날 때 느낀 점을 적어요 (사회복지사)');},ok:function(){return true;},next:'FIN',go:'다 했어요 🎉'}
   };
   var ORDER=['mood','bf','start','what','who','route','care','ready','done','fun','bad','with','odo','ogo','uneasy','review','counsel'];
   var NO_MSG='괜찮아요, 바람님. 하기 싫은 마음을 말해 줘서 정말 고마워요. 오늘은 여기까지 해요. 다음에는 분명히 잘할 수 있어요. 바람님, 힘내요!';
@@ -1034,7 +1035,7 @@
     h+=line('6. 더 추가한 주의 사항','care','care_t')+line('6. 더 챙길 준비물','prep','prep_t')+line('8. 오늘 한 하루 일과'+(planned().length?' ('+real('did').length+'/'+planned().length+(allDone()?' · 전부 다 했어요 🎺':'')+')':''),'did')+line('8. 가장 즐거웠던 것','funYN')+line('　언제','funT')+line('　즐거웠던 이유','funW','funW_t')+line('8. 가장 하기 싫었던 것','badYN')+line('　언제','badT')+line('　하기 싫었던 이유','badW','badW_t')+
       line('8. 함께한 사람과는','with','with_t')+line('8. 다른 것 하고 싶었던 것','odo','odo_t')+line('8. 다른 곳 가고 싶은 장소','ogo','ogo_t')+line('8. 마음이 불편한 적','uneasyYN')+line('　언제','uneasyW','uneasy_t')+line('9. 총평','review','review_t');
     if(cur==='review'||cur==='counsel'||A.review||A.review_t)h+='<h5>9. 자세한 총평</h5>'+reviewText().map(function(x){return '<p>'+esc(x)+'</p>';}).join('');
-    h+=line('10. 상담자 · 시작할 때 느낀 점','cstart','cstart_t')+line('10. 상담자 · 끝날 때 느낀 점','cend','cend_t');
+    h+=line('10. 시작할 때 느낀 점 (작성자: 사회복지사)','cstart','cstart_t')+line('10. 일과를 수행할 때 느낀 점 (동행자: 함께한 사람)','cmid','cmid_t')+line('10. 끝날 때 느낀 점 (작성자: 사회복지사)','cend','cend_t');
     var d0=new Date();return '<p><b>📅 작성 날짜: '+esc(kstDate())+'</b> · 유바람님이 직접 고른 내용</p>'+(h||'<p>아직 고른 것이 없어요.</p>');}
   /* 7. 한눈에 보기 — 다음 장: 지도와 이동 동선(시간 순서) (웹 프롬프트 Wmxh01oio) */
   var p2Key='';
