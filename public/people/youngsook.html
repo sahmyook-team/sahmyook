@@ -1116,13 +1116,19 @@
     .hc-item img,.hc-item video{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:#0001}
     .hc-item audio{width:100%}
     .hc-item iframe{width:100%;height:220px;border:0;border-radius:8px;background:#fff}
-    .hc-item pre{margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;font-size:.8rem;overflow-wrap:anywhere}
+    .hc-item pre{margin:0;max-height:420px;overflow:auto;white-space:pre-wrap;font-size:.8rem;overflow-wrap:anywhere}
     .hc-item b{display:block;font-size:.88rem;overflow-wrap:anywhere}
     .hc-item small{display:block;color:var(--muted);font-size:.8rem}
     .hc-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
     .hc-table th,.hc-table td{border-top:1px solid var(--line);padding:5px 6px;text-align:left;overflow-wrap:anywhere}
     .hc-scroll{overflow-x:auto}
     .hc-card small.hc-note{display:block;margin-top:10px;color:var(--muted)}
+    /* 프롬프트 창 파일 넣기 (웹 프롬프트 Wmxkd90jm) */
+    .pf-box{margin:10px 0 0;padding:12px 14px;border:2px dashed var(--ai);border-radius:12px;background:var(--card);min-width:0}
+    .pf-box.over,.term-input.pf-over{outline:3px solid var(--ai);outline-offset:2px}
+    .pf-box p{margin:0 0 8px;font-size:.92rem}
+    .pf-box .hc-btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;font-weight:700}
+    .pf-box .hc-btn.main{background:var(--ai);border-color:var(--ai);color:var(--on-accent)}
     </style>
     <div class="hc-card">
       <h2 id="hc-title">🛟 관리자와 소통 · 내 정보 확인 · 자료 비교</h2>
@@ -1170,14 +1176,14 @@
         <p style="margin:0 0 8px">사진·동영상·문서·소리 파일을 여러 개 넣어 나란히 놓고 비교해 보세요. 파일은 이 기기 안에서만 열리고 어디에도 올라가지 않아요.</p>
         <div class="hc-row">
           <label class="hc-btn main" for="hc-files" role="button" tabindex="0">📎 자료 넣기 (여러 개)</label>
-          <input type="file" id="hc-files" multiple accept="image/*,video/*,audio/*,.pdf,.txt,.md,.csv,.json,.html,text/*" hidden>
+          <input type="file" id="hc-files" multiple hidden>
           <button type="button" class="hc-btn" id="hc-clear">모두 빼기</button>
           <span class="hc-state" id="hc-f-state" aria-live="polite"></span>
         </div>
         <div class="hc-scroll"><table class="hc-table" id="hc-table" hidden><thead><tr><th>파일</th><th>종류</th><th>크기</th><th>정보</th></tr></thead><tbody></tbody></table></div>
         <p class="hc-state" id="hc-cmp"></p>
         <div class="hc-grid" id="hc-grid"></div>
-        <small class="hc-note">글 파일이 2개 이상이면 같은 줄·다른 줄 수와 함께 쓰인 낱말을 보여 줘요. 사이트 아래 프롬프트 창은 모두가 함께 쓰는 공용 부분이라 글만 보낼 수 있어요 — 비교한 결과를 글로 적어 프롬프트로 보내 주세요.</small>
+        <small class="hc-note">글 파일이 2개 이상이면 같은 줄·다른 줄 수와 함께 쓰인 낱말을 보여 줘요. 아래 프롬프트 창에 파일을 끌어다 놓아도 그 아래에서 통째로 볼 수 있어요. 프롬프트는 글로 보내지니, 확인한 결과를 글로 적어 보내 주세요.</small>
       </div>
     </div>
     <script>
@@ -1238,7 +1244,7 @@
           if(k==='사진'){var im=new Image();im.alt=f.name;im.onload=function(){info.textContent=im.naturalWidth+'×'+im.naturalHeight+' 픽셀';};im.src=u;box.appendChild(im);}
           else if(k==='동영상'||k==='소리'){var v=document.createElement(k==='동영상'?'video':'audio');v.controls=true;v.preload='metadata';v.onloadedmetadata=function(){var s=Math.round(v.duration||0);info.textContent='길이 '+Math.floor(s/60)+'분 '+(s%60)+'초'+(v.videoWidth?' · '+v.videoWidth+'×'+v.videoHeight:'');};v.src=u;box.appendChild(v);}
           else if(k==='PDF 문서'){var fr=document.createElement('iframe');fr.title=f.name;fr.src=u;box.appendChild(fr);info.textContent='PDF';}
-          else if(k==='글 문서'){var pre=el('pre','읽는 중…');box.appendChild(pre);var rd=new FileReader();rd.onload=function(){var s=String(rd.result||'');pre.textContent=s.slice(0,5000);var lines=s.split(/\r?\n/);info.textContent=lines.length+'줄 · 글자 '+s.length+'개';texts[i]={name:f.name,s:s};compare();};rd.readAsText(f);}
+          else if(k==='글 문서'){var pre=el('pre','읽는 중…');box.appendChild(pre);var rd=new FileReader();rd.onload=function(){var s=String(rd.result||'');pre.textContent=s;var lines=s.split(/\r?\n/);info.textContent=lines.length+'줄 · 글자 '+s.length+'개';texts[i]={name:f.name,s:s};compare();};rd.readAsText(f);}
           else{box.appendChild(el('small','이 종류는 미리 볼 수 없어요.'));}
           box.appendChild(el('b',f.name));box.appendChild(el('small',k+' · '+size(f.size)+' · '+new Date(f.lastModified).toLocaleDateString('ko-KR')));
           g.appendChild(box);
@@ -1252,8 +1258,42 @@
           $('hc-cmp').textContent='글 비교 ('+a.name+' ↔ '+b.name+'): 같은 줄 '+same+'개 · 첫 파일에만 있는 줄 '+(la.length-same)+'개 · 함께 쓰인 낱말 '+common.length+'개'+(common.length?' — '+common.slice(0,15).join(', '):'');
         }
       }
-      $('hc-files').addEventListener('change',function(e){files=files.concat([].slice.call(e.target.files||[])).slice(0,12);e.target.value='';render();});
+      $('hc-files').addEventListener('change',function(e){var p2=$('hc-p2'),nt=p2.querySelector('small.hc-note');[$('hc-table').parentNode,$('hc-cmp'),$('hc-grid')].forEach(function(x){p2.insertBefore(x,nt);});files=files.concat([].slice.call(e.target.files||[])).slice(0,12);e.target.value='';render();});
       $('hc-clear').addEventListener('click',function(){files=[];render();});
+      /* 프롬프트 창에 파일 넣기 (웹 프롬프트 Wmxkd90jm): 프롬프트 창에 끌어다 놓거나 붙여넣은 파일을 바로 아래에 통째로 보여 줌 */
+      function addFiles(list){list=[].slice.call(list||[]);if(!list.length)return;files=files.concat(list).slice(0,12);render();
+        var pf=document.querySelector('.pf-box');if(pf){pf.appendChild($('hc-table').parentNode);pf.appendChild($('hc-cmp'));pf.appendChild($('hc-grid'));pf.querySelector('.pf-state').textContent=files.length+'개 넣음 — 아래에서 통째로 볼 수 있어요.';}}
+      document.addEventListener('dragover',function(e){if(e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],'Files')>=0)e.preventDefault();});
+      document.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();addFiles(e.dataTransfer.files);document.querySelectorAll('.pf-over,.over').forEach(function(x){x.classList.remove('pf-over','over');});}});
+      function hookTerm(){
+        var form=document.querySelector('.term .term-form');if(!form)return false;
+        var ta=form.querySelector('.term-input');
+        var box=el('div',null,'pf-box');box.setAttribute('aria-label','프롬프트 창 파일 넣기');
+        box.appendChild(el('p','📎 사진·동영상·소리·PDF·글·문서 파일을 위 프롬프트 칸이나 이 상자에 끌어다 놓거나(또는 붙여넣기) [파일 넣기]를 누르면, 이 아래에 파일이 통째로 열려요. 파일은 이 기기 안에서만 열리고 어디에도 올라가지 않아요.'));
+        var row=el('div',null,'hc-row'),fi=document.createElement('input');fi.type='file';fi.multiple=true;fi.hidden=true;fi.id='pf-files';
+        var pick=el('button','📎 파일 넣기','hc-btn main');pick.type='button';pick.addEventListener('click',function(){fi.click();});
+        fi.addEventListener('change',function(){addFiles(fi.files);fi.value='';});
+        var put=el('button','글 파일 내용을 프롬프트에 넣기','hc-btn');put.type='button';
+        put.addEventListener('click',function(){
+          var st=box.querySelector('.pf-state');if(!ta||ta.disabled){st.textContent='로그인한 페이지 주인만 프롬프트에 쓸 수 있어요.';return;}
+          var parts=files.map(function(f){return '['+kind(f)+'] '+f.name+' ('+size(f.size)+')';});
+          var tf=files.filter(function(f){return kind(f)==='글 문서';});
+          var add=function(extra){var t=(ta.value?ta.value+'\n':'')+'넣은 파일: '+parts.join(', ')+(extra?'\n'+extra:'');var max=+ta.getAttribute('maxlength')||1500;ta.value=t.slice(0,max);ta.dispatchEvent(new Event('input',{bubbles:true}));st.textContent=t.length>max?'프롬프트는 '+max+'자까지라 앞부분만 넣었어요.':'프롬프트에 넣었어요.';};
+          if(!files.length){st.textContent='먼저 파일을 넣어 주세요.';return;}
+          if(!tf.length){add('');return;}
+          var rd=new FileReader();rd.onload=function(){add('--- '+tf[0].name+' ---\n'+String(rd.result||''));};rd.readAsText(tf[0]);
+        });
+        var clr=el('button','모두 빼기','hc-btn');clr.type='button';clr.addEventListener('click',function(){files=[];render();box.querySelector('.pf-state').textContent='';});
+        row.appendChild(pick);row.appendChild(fi);row.appendChild(put);row.appendChild(clr);row.appendChild(el('span','','hc-state pf-state'));
+        box.appendChild(row);
+        box.appendChild(el('small','프롬프트는 글로 보내져요. 사진·동영상·PDF는 여기서 보고 확인한 내용을 글로 적어 보내 주세요(글 파일은 위 단추로 내용을 프롬프트에 넣을 수 있어요, 1500자까지).','hc-note'));
+        form.after(box);
+        [ta,box].forEach(function(t){if(!t)return;t.addEventListener('dragenter',function(){t.classList.add(t===ta?'pf-over':'over');});t.addEventListener('dragleave',function(){t.classList.remove('pf-over','over');});});
+        if(ta)ta.addEventListener('paste',function(e){var f=e.clipboardData&&e.clipboardData.files;if(f&&f.length){e.preventDefault();addFiles(f);}});
+        box.addEventListener('paste',function(e){var f=e.clipboardData&&e.clipboardData.files;if(f&&f.length){e.preventDefault();addFiles(f);}});
+        return true;
+      }
+      if(!hookTerm()){var tries=0,iv=setInterval(function(){if(hookTerm()||++tries>60)clearInterval(iv);},250);}
       document.querySelector('label[for="hc-files"]').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('hc-files').click();}});
     })();
     </script>
@@ -1267,7 +1307,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 관리자 문의·동의 확인·자료 비교 탭 (웹 프롬프트 Wmxkcn79k)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 프롬프트 창에 파일 넣어 통째로 보기 (웹 프롬프트 Wmxkd90jm)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
