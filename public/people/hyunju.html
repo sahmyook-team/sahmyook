@@ -38,6 +38,10 @@
 .ds-tags li{font-size:.88rem;border-radius:999px;padding:3px 10px;line-height:1.5;overflow-wrap:anywhere}
 .ds-like{background:var(--care-soft);border:1px solid var(--care)}
 .ds-dis{background:var(--ai-soft);border:1px dashed var(--ai)}
+/* 내 페이지 전용 (웹 프롬프트 Wmxki6pml): 요일을 고르면 하루 스케줄이 그 요일 일정으로 바뀜 */
+.dsd{margin:12px 0 0;padding:10px 12px;border:2px solid var(--care);border-radius:14px;background:var(--care-soft);line-height:1.55;overflow-wrap:anywhere}
+.dsd b{font-size:1.05rem}
+.dsd small{display:block;font-size:.86rem;opacity:.85;margin-top:2px}
 .ds-legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
 .ds-legend li{font-size:.88rem;border-radius:999px;padding:3px 10px}
 /* 내 페이지 전용: 오늘 한 일 · 못한 일 표시 칸 (꽃다발 · 상어 상자) */
@@ -407,7 +411,9 @@
         <li class="ds-like">💖 + 이모티콘 = 좋아하는 것</li>
         <li class="ds-dis">🚫 + 이모티콘 = 싫어하는 것 · 조심할 것</li>
       </ul>
-      <ol class="ds-list">
+      <div class="dsd" id="ds-day" aria-live="polite"></div>
+      <ol class="ds-list" id="ds-alt" hidden></ol>
+      <ol class="ds-list" id="ds-base">
         <li class="ds-item"><div class="ds-pic" data-ds="morning"><span class="ds-dot" aria-hidden="true">🌅</span><button type="button" class="ds-photo-btn">📷 진짜 사진</button></div><div class="ds-body">
           <span class="ds-time">아침</span><h3>일어나 아침 먹기 · 뉴스 보기</h3>
           <p>토스트, 누룽지, 계란 요리 같은 아침을 먹고 TV로 YTN 뉴스를 봅니다. 머리를 묶고 나갈 준비를 합니다.</p>
@@ -507,7 +513,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 하루 스케줄·오늘 한 일 칸의 일~토 요일별 일정 삭제 (웹 프롬프트 Wmxkhlj82)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 하루 스케줄에서 요일을 고르면 그 요일 스케줄로 바뀜 (웹 프롬프트 Wmxki6pml)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1271,6 +1277,7 @@
         var nb=box.querySelector('.dw-day[data-i="'+i+'"]');if(nb)nb.focus({preventScroll:true});say(label(st.date));});});
       var w=wxBox(scope);if(w)renderWx(w,st.date);
       if(scope==='td')review();
+      try{box.setAttribute('data-day',wd);document.dispatchEvent(new CustomEvent('hyunju-dw',{detail:{scope:scope,day:wd,date:st.date}}));}catch(e){}
     }
     draw();
   });
@@ -1377,6 +1384,55 @@
   box.addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var q=b.getAttribute('data-q');
     if(q==='say')say(msg);else if(q==='more')quit(true);else if(q==='resume')resume();});
   try{if(localStorage.getItem(KEY+day)==='1')quit(false);}catch(e){}
+})();
+</script>
+<script>
+/* 내 페이지 전용 (웹 프롬프트 Wmxki6pml): 하루 스케줄 위 일~토 요일을 고르면 아래 스케줄 내용이 그 요일 일정으로 바뀜.
+   월~목은 원래 하루 스케줄(일하는 날), 일·금·토는 학습일지를 바탕으로 한 그날 일정. 가명 · 본인 동의 자료(kyoung 폴더 학습일지) */
+(function(){
+  var DN='일월화수목금토', base=document.getElementById('ds-base'), alt=document.getElementById('ds-alt'), head=document.getElementById('ds-day');
+  if(!base||!alt||!head)return;
+  var DAY={
+    0:['쉬는 날','🏡 본가(아버님 집)',[
+      ['🌄','아침','일찍 일어나 아버님과 인사','“오늘 뭐 해요?” 물으면 천천히 같은 말로 대답해 주세요.'],
+      ['🥟','아침','아침 먹기 · 뉴스 보기','좋아하는 아침(만두 등)을 먹고 TV 뉴스를 봐요.'],
+      ['🎱','낮','아버님과 당구장 가기','일요일마다 가는 즐거운 시간이에요.'],
+      ['🛒','오후','마트 다녀오기','먹고 싶은 것 하나를 골라 봐요.'],
+      ['💻','저녁','집에서 컴퓨터로 영상 보기','“집이 제일 좋아요” — 편하게 쉬어요.'],
+      ['💊','밤 10시','약 먹고 씻고 잠자리','내일(월)은 숙소로 가서 은행·김밥·출근해요.']]],
+    1:['일하는 날','🏠 숙소(지원주택)',null,'주말을 보내고 새 주를 시작해요. 아침에 오늘 할 일을 순서대로 미리 말해 주세요.'],
+    2:['일하는 날','🏠 숙소(지원주택)',null,'은행·김밥·출근·수영 — 늘 같은 순서의 하루예요.'],
+    3:['일하는 날','🏠 숙소(지원주택)',null,'은행·김밥·출근·수영 — 늘 같은 순서의 하루예요.'],
+    4:['일하는 날','🏠 숙소(지원주택)',null,'“내일(금) 사과나무 가요, 금요일 집에 가요”를 여러 번 물어요. 같은 말로 대답해 주세요.'],
+    5:['병원 가는 날','🏠 숙소 → 🏡 본가',[
+      ['🌅','8시','일어나 아침 먹기 · 머리 짱짱하게 묶기','오늘 병원 가는 날이라고 미리 말해 주세요.'],
+      ['🍎','오전','지하철 타고 사과나무정신과의원 진료','진료 뒤 약국 — 바라님이 앞장서서 잘 가요.'],
+      ['🏦','오전','하나은행·송파우체국 1천 원 입금','통장 정리가 늦으면 “조금 기다려요” 미리 말해 주세요.'],
+      ['🥢','점심','김밥 2줄','“김밥 2줄 주세요”'],
+      ['🏊','오후 4시','곰두리체육센터 수영','「우산 셋이 나란히」 부르고 수영해요.'],
+      ['🚗','저녁','본가 집으로 가요','아버님께 인계 — 주말은 집에서 지내요.']]],
+    6:['합창 하는 날','🏡 본가(아버님 집)',[
+      ['🌅','8시','일어나 아침 먹기','오늘 갈 곳을 순서대로 말해 주세요.'],
+      ['🛒','오전','롯데마트 식품관 구경','🍫 늘 먹는 초콜릿 하나 고르기'],
+      ['🍢','점심','떡볶이 세트 (가끔 햄버거)','먹고 싶은 것을 스스로 골라요.'],
+      ['🎤','오후','강남장애인복지관 합창 (연습·공연)','노래를 좋아해요 — 꾸준히 이어 가요.'],
+      ['☕','오후','카페에서 음료 고르고 쉬기','시간이 남으면 천천히 쉬어요.'],
+      ['💊','밤 10시','저녁 먹고 약 먹고 잠자리','내일(일)은 아버님과 당구장 가요.']]]
+  };
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function show(d){
+    d=+d; if(!(d>=0&&d<=6))d=new Date().getDay();
+    var D=DAY[d], L=D[2];
+    head.innerHTML='<b>📅 '+DN.charAt(d)+'요일 스케줄 · '+esc(D[0])+'</b> · '+esc(D[1])+
+      (D[3]?'<small>💡 '+esc(D[3])+'</small>':'')+'<small>위의 일~토 요일을 누르면 그 요일 스케줄로 바뀌어요.</small>';
+    if(!L){alt.hidden=true;alt.innerHTML='';base.hidden=false;return;}
+    alt.innerHTML=L.map(function(x){return '<li class="ds-item"><div class="ds-pic"><span class="ds-dot" aria-hidden="true">'+x[0]+'</span></div><div class="ds-body">'+
+      '<span class="ds-time">'+esc(x[1])+'</span><h3>'+esc(x[2])+'</h3><p>'+esc(x[3])+'</p></div></li>';}).join('');
+    base.hidden=true; alt.hidden=false;
+  }
+  document.addEventListener('hyunju-dw',function(e){if(e.detail&&e.detail.scope==='ds')show(e.detail.day);});
+  var box=document.querySelector('.dw[data-dw="ds"]');
+  show(box?box.getAttribute('data-day'):null);
 })();
 </script>
 <script src="/app.js" defer></script>
