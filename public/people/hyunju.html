@@ -14,7 +14,7 @@
 .term-clock-below{margin:12px 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-variant-numeric:tabular-nums}
 .term-clock-below small{opacity:.7;font-size:.85rem}
 .term-clock-below b{font-size:1.25rem;font-weight:700}
-/* 내 페이지 전용: 유바람님 하루 스케줄 (시간 순 · 좋아하는 것/싫어하는 것 이모티콘) */
+/* 내 페이지 전용: 유바라님 하루 스케줄 (시간 순 · 좋아하는 것/싫어하는 것 이모티콘) */
 .ds-list{list-style:none;margin:14px 0 0;padding:0;position:relative}
 .ds-list::before{content:"";position:absolute;left:45px;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--line)}
 .ds-item{position:relative;display:grid;grid-template-columns:94px minmax(0,1fr);gap:12px;margin:0 0 16px}
@@ -92,7 +92,7 @@
   .td-btn{width:46px;height:46px;font-size:1.4rem}
 }
 @media (prefers-reduced-motion:reduce){.td-items span{animation:none}}
-/* 내 페이지 전용: 유바람님의 즐거운 하루 일과 (웹 프롬프트 Wmxgc9phq) */
+/* 내 페이지 전용: 유바라님의 즐거운 하루 일과 (웹 프롬프트 Wmxgc9phq) */
 .fd{margin-top:20px}
 .fd-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .fd-prog{flex:1 1 200px;min-width:0;height:14px;border-radius:999px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}
@@ -322,8 +322,8 @@
 <main>
   <section class="wrap fd" id="fun-day" aria-labelledby="fd-title">
     <article class="sermon imp">
-      <p class="sermon-label">유바람님이 직접 고르는 하루 · 가명</p>
-      <h2 id="fd-title">🌈 유바람님의 즐거운 하루 일과</h2>
+      <p class="sermon-label">유바라님이 직접 고르는 하루 · 가명</p>
+      <h2 id="fd-title">🌈 유바라님의 즐거운 하루 일과</h2>
       <p class="fd-hint">🖐 큰 그림을 눌러서 골라요. 한 번 더 누르면 취소돼요. 🔈 를 누르면 소리로 들어요. 소리가 나는 중에는 ⏹ <b>소리 멈추기</b>를 누르면 바로 멈춰요. ✋ <b>그만하고 싶어요</b>를 누르면 언제든지 멈춰요.</p>
       <p class="fd-date" id="fd-date">📅 작성 날짜</p>
       <div class="wx" data-wx="fd" aria-live="polite"></div>
@@ -337,10 +337,10 @@
       <div id="fd-stage" aria-live="polite"></div>
       <details class="fd-check">
         <summary>🛡 사람 중심 검증 기준 — 돌봄테크 제품을 자기결정 · 권리와 사생활 · 전문성의 세 축으로 묻는 12개 항목</summary>
-        <h4>🙋 제1축 자기결정 — 바람님이 주인이에요</h4>
+        <h4>🙋 제1축 자기결정 — 바라님이 주인이에요</h4>
         <ol start="1">
-          <li>🔀 <b>선택지의 방향</b> — 정해진 답 하나가 아니라 여러 그림 중에서 바람님이 고르고, 여러 개를 함께 고를 수도 있어요.</li>
-          <li>⏯ <b>통제의 소재 ★</b> — 모든 단계에 “그만하고 싶어요”가 있어 바람님이 언제든지 멈출 수 있고, 읽어 주기도 켜고 끌 수 있어요.</li>
+          <li>🔀 <b>선택지의 방향</b> — 정해진 답 하나가 아니라 여러 그림 중에서 바라님이 고르고, 여러 개를 함께 고를 수도 있어요.</li>
+          <li>⏯ <b>통제의 소재 ★</b> — 모든 단계에 “그만하고 싶어요”가 있어 바라님이 언제든지 멈출 수 있고, 읽어 주기도 켜고 끌 수 있어요.</li>
           <li>🙅 <b>인식과 이의</b> — “하기 싫어요”를 고를 수 있고, 싫은 이유를 말하면 그 마음을 존중해 거기서 멈춰요.</li>
           <li>🛠 <b>설계의 참여</b> — 목록에 없는 것은 직접 적거나 말로 할 수 있고, 총평과 속마음이 다음 하루 일과를 고치는 데 쓰여요.</li>
         </ol>
@@ -349,14 +349,14 @@
           <li>🎯 <b>목적 제한</b> — 오늘 하루 일과를 고르는 데 필요한 것만 물어요. 이름·위치·사진은 모으지 않아요(하루 스케줄에서 이 기기에 넣은 사진만 함께 보여 줘요).</li>
           <li>👍 <b>진행형 동의 ★</b> — 한 단계씩 물어보고, 멈추면 뒤의 내용은 모두 사라져요.</li>
           <li>📂 <b>데이터 주권</b> — 고른 내용은 이 화면에만 있고 어디로도 보내지 않아요(지도는 그림과, 예시 장소 사이의 길만 불러와요). 창을 닫거나 새로 고치면 지워져요.</li>
-          <li>👀 <b>시선의 대칭</b> — “한눈에 보기” 창은 바람님이 먼저 보고, 인쇄해서 지원인에게 줄지는 바람님이 정해요.</li>
-          <li>🤝 <b>관계로의 귀결</b> — 주의 사항과 속마음은 감시가 아니라, 지원인이 바람님 곁에서 더 잘 돕기 위한 이야기예요.</li>
+          <li>👀 <b>시선의 대칭</b> — “한눈에 보기” 창은 바라님이 먼저 보고, 인쇄해서 지원인에게 줄지는 바라님이 정해요.</li>
+          <li>🤝 <b>관계로의 귀결</b> — 주의 사항과 속마음은 감시가 아니라, 지원인이 바라님 곁에서 더 잘 돕기 위한 이야기예요.</li>
         </ol>
         <h4>👩‍🏫 제3축 전문성 — 사람의 판단을 돕는 도구예요</h4>
         <ol start="10">
           <li>🧭 <b>판단의 지원</b> — 이동 경로 그림은 예시예요. 실제 길은 지도 앱과 지원인이 함께 확인해요.</li>
-          <li>⏰ <b>시간의 재배치</b> — 묻고 적는 시간을 줄여, 바람님과 이야기하고 함께하는 시간을 늘려요.</li>
-          <li>🧩 <b>공동 책무</b> — 고르기는 바람님, 돕기는 지원인·가족, 안전하게 고치고 지키기는 기관(sahmyook)이 함께 맡아요.</li>
+          <li>⏰ <b>시간의 재배치</b> — 묻고 적는 시간을 줄여, 바라님과 이야기하고 함께하는 시간을 늘려요.</li>
+          <li>🧩 <b>공동 책무</b> — 고르기는 바라님, 돕기는 지원인·가족, 안전하게 고치고 지키기는 기관(sahmyook)이 함께 맡아요.</li>
         </ol>
       </details>
       <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. 고른 내용은 저장하지 않고 이 화면에만 보입니다. 이동 경로의 시간과 정류장 수, 지도 위 장소 위치는 대략적인 예시이고, 빨간 선은 실제 도로·길을 따라 그린 길입니다(지도 그림: OpenStreetMap, 길 찾기: OSRM). 버스·지하철의 정확한 노선 번호는 지도 앱에서 확인합니다. (웹 프롬프트 Wmxgc9phq, Wmxglxvra, Wmxh01oio)</p>
@@ -376,7 +376,7 @@
     </div>
     <article class="sermon imp" aria-labelledby="likes-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
-      <h2 id="likes-title">유바람님이 좋아하는 것과 싫어하는 것</h2>
+      <h2 id="likes-title">유바라님이 좋아하는 것과 싫어하는 것</h2>
       <h3>좋아하는 것</h3>
       <ul class="imp-list">
         <li><b>노래 · 합창</b><span>합창단 공연과 「우산 셋이 나란히」 부르기를 무척 좋아합니다.</span></li>
@@ -398,11 +398,11 @@
     </article>
     <article class="sermon imp" aria-labelledby="ds-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
-      <h2 id="ds-title">🕒 유바람님의 하루 스케줄</h2>
+      <h2 id="ds-title">🕒 유바라님의 하루 스케줄</h2>
       <div class="dw" data-dw="ds"></div>
       <div class="wx" data-wx="ds" aria-live="polite"></div>
-      <p>유바람님의 하루를 시간 순으로 정리했습니다. 각 시간에 <b>좋아하는 것</b>과 <b>싫어하는 것</b>을 종목에 맞는 이모티콘으로 표시했어요.</p>
-      <p class="ds-photo-note">📷 <b>진짜 사진으로 바꾸기:</b> 각 시간의 그림 아래 <b>‘📷 진짜 사진’</b>을 누르고 바람님의 실제 아침상·은행·김밥·버스·수영장 사진을 고르면 그림이 그 사진으로 바뀝니다. 사진은 이 기기 브라우저에만 저장되고 어디로도 보내지 않아요(되돌리려면 ‘↺ 그림으로’). 넣은 사진은 아래 <b>오늘 한 일 · 못한 일 표시 칸</b>과 위쪽 <b>즐거운 하루 일과</b>에도 저절로 함께 나와요.</p>
+      <p>유바라님의 하루를 시간 순으로 정리했습니다. 각 시간에 <b>좋아하는 것</b>과 <b>싫어하는 것</b>을 종목에 맞는 이모티콘으로 표시했어요.</p>
+      <p class="ds-photo-note">📷 <b>진짜 사진으로 바꾸기:</b> 각 시간의 그림 아래 <b>‘📷 진짜 사진’</b>을 누르고 바라님의 실제 아침상·은행·김밥·버스·수영장 사진을 고르면 그림이 그 사진으로 바뀝니다. 사진은 이 기기 브라우저에만 저장되고 어디로도 보내지 않아요(되돌리려면 ‘↺ 그림으로’). 넣은 사진은 아래 <b>오늘 한 일 · 못한 일 표시 칸</b>과 위쪽 <b>즐거운 하루 일과</b>에도 저절로 함께 나와요.</p>
       <ul class="ds-legend" aria-label="표시 방법">
         <li class="ds-like">💖 + 이모티콘 = 좋아하는 것</li>
         <li class="ds-dis">🚫 + 이모티콘 = 싫어하는 것 · 조심할 것</li>
@@ -490,7 +490,7 @@
         <button type="button" class="wx-say" id="td-review-say">🔈 총평 듣기</button>
         <h3 style="margin-top:12px">💬 더 하고 싶은 말</h3>
         <div class="wx-pick" id="td-more-chips"></div>
-        <label for="td-more" class="wx-sub" style="display:block">바람님이 더 하고 싶은 말을 적거나 위에서 골라요.</label>
+        <label for="td-more" class="wx-sub" style="display:block">바라님이 더 하고 싶은 말을 적거나 위에서 골라요.</label>
         <textarea id="td-more" placeholder="예: 오늘 수영이 제일 재미있었어요"></textarea>
         <p class="td-more-show" id="td-more-show" hidden></p>
       </div>
@@ -507,7 +507,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 즐거운 하루 일과 4~11번을 6~13번으로 번호 바꿈 (웹 프롬프트 Wmxkceq2q)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 즐거운 하루 일과 4번 병원 예약·5번 약 먹기 추가, 11번 빵빠레·응원, 12번 동행자·지원자, 이름 유바라님 (웹 프롬프트 Wmxkdr8yn)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -645,7 +645,7 @@
 })();
 </script>
 <script>
-/* 내 페이지 전용: 유바람님의 즐거운 하루 일과 (웹 프롬프트 Wmxgc9phq) — 저장하지 않고 이 화면에서만 동작 */
+/* 내 페이지 전용: 유바라님의 즐거운 하루 일과 (웹 프롬프트 Wmxgc9phq) — 저장하지 않고 이 화면에서만 동작 */
 (function(){
   var stage=document.getElementById('fd-stage'); if(!stage) return;
   var A={}, hist=[], cur='mood', readOn=true, sum=null, timer=null;
@@ -671,7 +671,7 @@
   var DEST=[['🏊','곰두리체육센터 수영장',15,6,37.5530,127.1660],['🏦','하나은행',8,3,37.5052,127.1088],['📮','송파우체국',10,4,37.4985,127.1210],['💼','일하는 곳',18,7,37.4925,127.1180],['🛍️','다이소',9,3,37.5110,127.1000],['📚','별마당도서관',25,9,37.5104,127.0600],['🐠','수족관',22,8,37.5133,127.1040],['♿','강남 장애인 복지관',20,8,37.4893,127.0846]];
   var FOOD=[['🍙','김밥집',6,3,37.5031,127.1102],['🍛','치즈돈까스 가게',9,4,37.5072,127.1148],['🍔','햄버거 가게',10,4,37.5086,127.1052],['🍳','김치볶음밥 식당',8,3,37.5019,127.1163],['🥛','편의점(바나나우유·과자)',3,2,37.5050,127.1128]];
   var PLACES=[HOME].concat(DEST,FOOD);
-  function placeChips(k){return chips(k,[HOME].concat(DEST))+'<p class="fd-hint" style="margin:6px 0 2px"><b>🍽 음식점</b> — 바람님이 좋아하는 음식 (예시 위치)</p>'+chips(k,FOOD);}
+  function placeChips(k){return chips(k,[HOME].concat(DEST))+'<p class="fd-hint" style="margin:6px 0 2px"><b>🍽 음식점</b> — 바라님이 좋아하는 음식 (예시 위치)</p>'+chips(k,FOOD);}
   function place(name){return PLACES.filter(function(x){return x[1]===name;})[0];}
   function kstDate(){try{return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'.charAt(d.getDay())+'요일';}}
   (function(){var el=document.getElementById('fd-date');if(el)el.textContent='📅 작성 날짜: '+kstDate();})();
@@ -698,6 +698,9 @@
     goList().forEach(function(d){if(DEST2DO[d]&&acts.indexOf(DEST2DO[d])<0)acts.push(DEST2DO[d]);});
     prep.concat(care).forEach(function(x){seen[x[1]]=1;});
     if(isTransit()&&!seen['교통카드']){prep.push(['💳','교통카드']);seen['교통카드']=1;}
+    if(has('hospYN','있어요')&&hospList().length){[['🪪','신분증·진료카드'],['📋','진료 때 물어볼 것 쪽지']].forEach(function(x){if(!seen[x[1]]){seen[x[1]]=1;prep.push(x);}});
+      hospLines().forEach(function(x){care.push(['⏰',x[1]+' 예약'+(x[2]?' '+x[2]:'')+' — 늦지 않게 미리 출발해요']);});}
+    if(has('medYN','있어요')){var mt=real('medT','medT_t');if(!seen['약']){seen['약']=1;prep.push(['💊','약']);}care.push(['💊','약 먹는 시간: '+(mt.length?mt.join(', '):'잊지 말고 챙겨요')]);}
     acts.forEach(function(a){var z=NEED[a];if(!z)return;z[0].forEach(function(x){if(!seen[x[1]]){seen[x[1]]=1;prep.push(x);}});z[1].forEach(function(x){if(!seen[x[1]]){seen[x[1]]=1;care.push(x);}});});
     return {prep:prep,care:care};}
   function noticeHTML(){var N=autoNeed();function ul(l){return '<ul>'+l.map(function(x){return '<li>'+x[0]+' '+esc(x[1])+'</li>';}).join('')+'</ul>';}
@@ -716,6 +719,23 @@
   var CSTART=[['🤗','기대하는 모습이었어요'],['😌','편안해 보였어요'],['😟','긴장해 보였어요'],['😴','피곤해 보였어요'],['🙅','하기 싫어 보였어요'],['💬','이야기를 많이 했어요']];
   var CMID=[['🙂','즐겁게 참여했어요'],['🙋','스스로 먼저 해 보려 했어요'],['🤝','도움을 잘 요청했어요'],['🗣','함께한 사람과 이야기를 나눴어요'],['😣','힘들어하는 순간이 있었어요'],['🧘','쉬고 나서 다시 했어요']];
   var CEND=[['🤩','아주 즐거워 보였어요'],['😊','만족해 보였어요'],['💪','자신감이 생겼어요'],['😌','편안해졌어요'],['😫','지쳐 보였어요'],['😢','아쉬워 보였어요']];
+  /* 4번 병원 예약·5번 약 먹기 (웹 프롬프트 Wmxkdr8yn) */
+  var HOSP=[['🏥','서울병원'],['🍎','사과나무정신과의원']];
+  var HTIME=[['🕘','오전 9시'],['🕙','오전 10시'],['🕚','오전 11시'],['🕐','오후 1시'],['🕑','오후 2시'],['🕒','오후 3시'],['🕓','오후 4시'],['🕔','오후 5시']];
+  var MEDT=[['🌅','아침 먹고'],['☀️','점심 먹고'],['🌇','저녁 먹고'],['🌙','자기 전']];
+  function hospKey(name){var i=HOSP.map(function(x){return x[1];}).indexOf(name);return 'hospT_'+(i<0?'x':i);}
+  function hospList(){var o=(A.hosp||[]).slice();if(A.hosp_t)o.push(A.hosp_t);return o;}
+  function hospTime(name){var k=hospKey(name);return A[k+'_t']||(A[k]||[])[0]||'';}
+  function hospLines(){return hospList().map(function(h){var t=hospTime(h);return [ALL[h]||'🏥',h,t];});}
+  function hospTimesHTML(){var L=hospList();if(!L.length)return '';return L.map(function(h){var k=hospKey(h);
+    return '<h4>⏰ '+(ALL[h]||'🏥')+' '+esc(h)+' 예약 시간은 언제예요?</h4>'+chips(k,HTIME)+'<div class="fd-say"><label style="font-weight:700">🕰 직접 고르기 <input type="time" class="fd-text" style="max-width:150px" data-t="'+k+'_t" value="'+esc(A[k+'_t']||'')+'"></label></div>';}).join('');}
+  function hospShow(){var e=document.getElementById('fd-hosp-show');if(!e)return;var L=hospLines();
+    e.innerHTML=L.length?'<div class="fd-plan"><h4>📅 오늘 병원 예약</h4>'+L.map(function(x){return '<p><span class="fd-plan-i">'+x[0]+' '+esc(x[1])+'</span><span class="fd-plan-i">'+(x[2]?'⏰ '+esc(x[2]):'⏰ 시간을 골라요')+'</span></p>';}).join('')+'</div>':'';}
+  function courageHTML(){var u=undone();if(!u.length||!planned().length)return '';
+    return '<div class="fd-plan" aria-live="polite"><h4>💪 아직 못한 일과도 할 수 있어요! <button type="button" class="fd-pill" data-act="say-courage">🔈 응원 듣기</button></h4><p>'+u.map(function(x){return '<span class="fd-plan-i">'+(ALL[x]||'✔')+' '+esc(x)+'</span>';}).join('')+'</p><p>'+esc(courageText())+'</p></div>';}
+  function courageText(){var u=undone();return (didSome()?'바라님, 벌써 '+real('did').length+'개나 해냈어요. ':'바라님, 오늘은 조금 힘들었지요. ')+'아직 못한 '+u.join(', ')+'도 조금씩 해 보면 꼭 완성할 수 있어요. 지금 한 가지만 더 해 보거나, 내일 다시 도전해요. 바라님은 할 수 있어요! 힘내요!';}
+  function didSome(){return real('did').length>0;}
+  function undone(){return planned().filter(function(v){return !has('did',v);});}
   var NODID='하나도 못 했어요';
   /* 부정을 고르면 이유를 고를 수 있게 (웹 프롬프트 Wmxk895q2) */
   var NEGX=['없어요','안 먹었어요','먹기 싫어요',NODID];
@@ -729,8 +749,8 @@
   function moodNeg(){return (A.mood||[]).some(function(x){return MOODNEG.indexOf(x)>-1;});}
   function bfNeg(){return has('bf','안 먹었어요')||has('bf','먹기 싫어요');}
   function didNeg(){return planned().length>0&&n('did')&&!allDone();}
-  var SINGLE={who_fam:1,start:1,from:1,to:1,mode:1,funYN:1,badYN:1,uneasyYN:1,review:1};
-  var ALL={};[MOOD,BF,START,NOWHY,MOODWHY,BFWHY,DIDWHY,WITHWHY,WHO,FAM,SUP,WHOWHY,MODE,CARE,BASECARE,BASEPREP,PREPX,YN,TIMES,FUNWHY,BADWHY,WITH,ODO,OGO,UNEASY,REVIEW,CSTART,CMID,CEND].forEach(function(l){l.forEach(function(x){ALL[x[1]]=x[0];});});
+  var SINGLE={hospYN:1,medYN:1,who_fam:1,start:1,from:1,to:1,mode:1,funYN:1,badYN:1,uneasyYN:1,review:1};
+  var ALL={};[HOSP,HTIME,MEDT,MOOD,BF,START,NOWHY,MOODWHY,BFWHY,DIDWHY,WITHWHY,WHO,FAM,SUP,WHOWHY,MODE,CARE,BASECARE,BASEPREP,PREPX,YN,TIMES,FUNWHY,BADWHY,WITH,ODO,OGO,UNEASY,REVIEW,CSTART,CMID,CEND].forEach(function(l){l.forEach(function(x){ALL[x[1]]=x[0];});});
   Object.keys(WHAT).forEach(function(k){WHAT[k].forEach(function(x){ALL[x[1]]=x[0];});});Object.keys(NEED).forEach(function(k){NEED[k][0].concat(NEED[k][1]).forEach(function(x){ALL[x[1]]=x[0];});});ALL['교통카드']='💳';PLACES.forEach(function(x){ALL[x[1]]=x[0];});ALL[NODID]='🙅';
   function chips(k,list,no){return '<div class="fd-grid">'+list.map(function(x){var on=(A[k]||[]).indexOf(x[1])>-1;
     return '<button type="button" class="fd-chip'+(no?' fd-no':'')+'" data-k="'+k+'" data-v="'+esc(x[1])+'" aria-pressed="'+on+'"><span class="fd-e" aria-hidden="true">'+x[0]+'</span>'+esc(x[1])+'</button>';}).join('')+'</div>';}
@@ -744,14 +764,14 @@
   /* 9. 총평 — 오늘 경험·감정·다음 바람을 엮어 4~5줄로 */
   function reviewText(){var o=[],v,w;
     var mood=real('mood'),bf=real('bf','bf_t');
-    o.push('오늘 바람님은 '+(mood.length?q(mood)+' 마음으로':'바람님다운 마음으로')+(bf.length?' 아침에 '+q(bf)+' 메뉴를 먹고':'')+' 스스로 고른 즐거운 하루 일과를 시작했어요.');
+    o.push('오늘 바라님은 '+(mood.length?q(mood)+' 마음으로':'바라님다운 마음으로')+(bf.length?' 아침에 '+q(bf)+' 메뉴를 먹고':'')+' 스스로 고른 즐거운 하루 일과를 시작했어요.');
     var p=planned(),d=real('did'),f=(A.from||[])[0],ds=goList().filter(function(x){return x!==f;}),who=whoList(),s2='';
     if(who.length)s2+=q(who)+'와(과) 함께 ';
     if(ds.length&&n('mode'))s2+=modeVerb()+' '+ds.join(', ')+'에 다녀오며 ';
     if(p.length){if(allDone())s2+='하기로 한 일과 '+p.length+'가지('+p.join(', ')+')를 전부 해냈어요. 정말 대단해요!';
       else if(d.length)s2+='하기로 한 일과 '+p.length+'가지 중 '+q(d)+'을(를) 해냈어요. 한 만큼 충분히 잘했어요.';
       else s2+='오늘은 하기로 한 일과를 하지 못했지만, 해 보려고 한 마음이 소중해요.';}
-    else s2+=(s2?'하루를 보냈어요.':'하루 일과를 바람님 속도대로 보냈어요.');
+    else s2+=(s2?'하루를 보냈어요.':'하루 일과를 바라님 속도대로 보냈어요.');
     o.push(s2);
     var s3='';
     if(has('funYN','있어요')){var t=real('funT');w=real('funW','funW_t');s3+='가장 즐거웠던 때는 '+(t.length?q(t)+' 시간':'오늘 하루')+(w.length?'이고, '+q(w)+' 그래서 마음이 환해졌어요.':'이었어요.');}
@@ -759,12 +779,12 @@
     var hard=[];if(has('badYN','있어요'))hard=hard.concat(real('badW','badW_t'));if(has('uneasyYN','있어요'))hard=hard.concat(real('uneasyW','uneasy_t'));
     if(hard.length||has('badYN','있어요')||has('uneasyYN','있어요'))s3+=(s3?' ':'')+(hard.length?q(hard)+' 때문에 ':'')+'힘든 순간도 있었지만, 그 마음을 말로 표현하고 잘 이겨 냈어요.';
     var wt=real('with','with_t');if(wt.length)s3+=(s3?' ':'')+'함께한 사람과는 '+q(wt)+' 느낌이었어요.';
-    if(!s3)s3='오늘 느낀 마음을 하나씩 돌아보며, 바람님이 무엇을 좋아하는지 더 잘 알게 되었어요.';
+    if(!s3)s3='오늘 느낀 마음을 하나씩 돌아보며, 바라님이 무엇을 좋아하는지 더 잘 알게 되었어요.';
     o.push(s3);
     var od=real('odo','odo_t'),og=real('ogo','ogo_t');
     if(od.length||og.length)o.push('다음에는 '+(od.length?q(od)+'을(를) 하고':'')+(od.length&&og.length?' ':'')+(og.length?q(og)+'에 가 보고':'')+' 싶다고 했으니, 다음 하루 일과에 꼭 넣어서 함께 계획해 볼게요.');
-    else o.push('다음 하루 일과도 바람님이 하고 싶은 것과 가고 싶은 곳을 직접 골라 함께 계획해 볼게요.');
-    o.push(allDone()?'빵빠레! 스스로 고르고 끝까지 해낸 오늘은 바람님이 한 뼘 더 자란 멋진 하루예요. 최고예요!':'스스로 고르고 마음을 말해 준 것만으로도 오늘은 의미 있는 하루였어요. 내일도 바람님 속도대로 즐겁게 해요!');
+    else o.push('다음 하루 일과도 바라님이 하고 싶은 것과 가고 싶은 곳을 직접 골라 함께 계획해 볼게요.');
+    o.push(allDone()?'빵빠레! 스스로 고르고 끝까지 해낸 오늘은 바라님이 한 뼘 더 자란 멋진 하루예요. 최고예요!':didSome()?'빵빠레! 오늘 '+real('did').length+'가지를 해낸 바라님, 정말 잘했어요. 아직 못한 '+undone().join(', ')+'도 조금씩 하면 꼭 완성할 수 있어요. 힘내요!':'스스로 고르고 마음을 말해 준 것만으로도 오늘은 의미 있는 하루였어요. 내일도 바라님 속도대로 즐겁게 해요!');
     return o;}
   /* 빵빠레 — 빰빠밤~ 빰바라빰바바 (두 번, 크게) */
   function fanfare(){try{var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -789,35 +809,47 @@
   function planHTML(){var rows='',tips=[];
     Object.keys(WHAT).forEach(function(t){var v=A['what_'+t]||[];
       rows+='<p><span class="fd-plan-t">'+TI[t]+' '+t+'</span>'+(v.length?v.map(function(x){if(DO2DEST[x])tips.push(x+' → '+(ALL[DO2DEST[x]]||'')+' '+DO2DEST[x]);return '<span class="fd-plan-i">'+(ALL[x]||'')+' '+esc(x)+'</span>';}).join(''):'<span class="fd-plan-tip">고른 것 없음</span>')+'</p>';});
-    return '<div class="fd-plan" aria-live="polite"><h4>📋 바람님이 3번에서 고른 오늘 하고 싶은 일 <button type="button" class="fd-pill" data-act="say-plan">🔈 듣기</button></h4>'+rows+
+    return '<div class="fd-plan" aria-live="polite"><h4>📋 바라님이 3번에서 고른 오늘 하고 싶은 일 <button type="button" class="fd-pill" data-act="say-plan">🔈 듣기</button></h4>'+rows+
       (tips.length?'<p class="fd-plan-tip">💡 이 일을 하려면 이런 곳에 가요: '+tips.map(esc).join(' · ')+'</p>':'')+'</div>';}
-  function planText(){var o=[];Object.keys(WHAT).forEach(function(t){var v=A['what_'+t]||[];o.push(t+'에는 '+(v.length?v.join(', '):'고른 것이 없어요'));});return '바람님이 고른 오늘 하고 싶은 일이에요. '+o.join('. ')+'.';}
+  function planText(){var o=[];Object.keys(WHAT).forEach(function(t){var v=A['what_'+t]||[];o.push(t+'에는 '+(v.length?v.join(', '):'고른 것이 없어요'));});return '바라님이 고른 오늘 하고 싶은 일이에요. '+o.join('. ')+'.';}
   /* 10번 '언제였어요?'에서 고른 때의 3번 일과를 보여 주고, 함께한 사람을 표시 (웹 프롬프트 Wmxkbxdek) */
   function whenActs(k){var T=A[k]||[];if(!T.length)return '';
-    return '<div class="fd-plan"><h4>📋 그때 바람님이 3번에서 고른 일과</h4>'+T.map(function(t){var v=A['what_'+t]||[];
+    return '<div class="fd-plan"><h4>📋 그때 바라님이 3번에서 고른 일과</h4>'+T.map(function(t){var v=A['what_'+t]||[];
       return '<p><span class="fd-plan-t">'+(TI[t]||'')+' '+esc(t)+'</span>'+(v.length?v.map(function(x){return '<span class="fd-plan-i">'+(ALL[x]||'')+' '+esc(x)+'</span>';}).join(''):'<span class="fd-plan-tip">고른 일과 없음</span>')+'</p>';}).join('')+'</div>';}
   function showWhen(k){var e=document.getElementById('fd-when-'+k);if(e)e.innerHTML=whenActs(k);}
   function withPeople(){var o=[];(A.who||[]).forEach(function(w){
       if(w==='가족'&&n('who_fam'))A.who_fam.forEach(function(x){o.push([ALL[x]||'👨‍👩‍👧',x]);});
       else if(w==='지원인'&&n('who_sup'))A.who_sup.forEach(function(x){o.push([ALL[x]||'👩‍🏫',x]);});
       else if(w==='기타'&&A.who_t)o.push(['✨',A.who_t]);else o.push([ALL[w]||'',w]);});return o;}
-  function withHTML(){var o=withPeople();return '<div class="fd-plan"><h4>👥 오늘 함께 하루 일과를 한 사람</h4><p>'+(o.length?o.map(function(x){return '<span class="fd-plan-i">'+x[0]+' '+esc(x[1])+'</span>';}).join(''):'<span class="fd-plan-tip">4번에서 고른 사람이 없어요</span>')+'</p></div>';}
+  function mateText(){var o=withPeople().map(function(x){return x[1];});return o.length?o.join(', '):'일과를 함께한 사람';}
+  function withHTML(){var o=withPeople();return '<div class="fd-plan"><h4>👥 오늘 함께 하루 일과를 한 사람</h4><p>'+(o.length?o.map(function(x){return '<span class="fd-plan-i">'+x[0]+' '+esc(x[1])+'</span>';}).join(''):'<span class="fd-plan-tip">6번에서 고른 사람이 없어요</span>')+'</p></div>';}
   var S={
     mood:{n:1,q:'오늘 기분이 어때요?',h:'여러 개 골라도 돼요.',b:function(){return chips('mood',MOOD)+whyBox('moodwhy','왜 그런 마음이에요? 이유를 골라요 (여러 개)','moodW',MOODWHY,'moodW_t');},upd:function(){showWhy('moodwhy',moodNeg(),'moodW','moodW_t');},ok:function(){return n('mood');},next:'bf'},
     bf:{n:2,q:'오늘 아침에 뭐 먹었어요?',h:'여러 개 골라도 돼요.',b:function(){return chips('bf',BF)+txt('bf_t','다른 것을 먹었으면 적어요')+whyBox('bfwhy','왜 안 먹었어요? 이유를 골라요 (여러 개)','bfW',BFWHY,'bfW_t');},upd:function(){showWhy('bfwhy',bfNeg(),'bfW','bfW_t');},ok:function(){return n('bf')||!!A.bf_t;},next:'start'},
     start:{n:3,q:'“오늘 즐거운 하루 일과”를 시작해 볼까요?',h:'하나를 골라요.',b:function(){return chips('start',START);},ok:function(){return n('start');},next:function(){return has('start','하기 싫어요')?'nowhy':'what';}},
     nowhy:{n:3,q:'하기 싫은 이유는 뭐예요?',h:'이유를 고르면 여기서 멈춰요. 여러 개 골라도 돼요.',b:function(){return chips('nowhy',NOWHY,1)+txt('nowhy_t','다른 이유가 있으면 적어요');},ok:function(){return n('nowhy')||!!A.nowhy_t;},next:'STOP_NO',go:'여기서 멈추기 ⏹'},
-    what:{n:3,q:'오늘 무엇을 하고 싶어요?',h:'아침·점심·저녁에서 여러 개 골라도 돼요.',b:function(){return Object.keys(WHAT).map(function(t){return '<h4>'+TI[t]+' '+t+'</h4>'+chips('what_'+t,WHAT[t]);}).join('');},ok:function(){return n('what_아침')||n('what_점심')||n('what_저녁');},next:'who'},
+    what:{n:3,q:'오늘 무엇을 하고 싶어요?',h:'아침·점심·저녁에서 여러 개 골라도 돼요.',b:function(){return Object.keys(WHAT).map(function(t){return '<h4>'+TI[t]+' '+t+'</h4>'+chips('what_'+t,WHAT[t]);}).join('');},ok:function(){return n('what_아침')||n('what_점심')||n('what_저녁');},next:'hosp'},
+    hosp:{n:4,q:'오늘 병원에 예약된 일정이 있나요?',h:'없어요 또는 있어요를 골라요. 있어요를 고르면 병원과 예약 시간을 골라요.',
+      b:function(){return chips('hospYN',YN)+'<div data-if="hosp"><h4>🏥 어느 병원에 가요?</h4>'+chips('hosp',HOSP)+txt('hosp_t','다른 병원이면 적어요')+'<div id="fd-hosp-times">'+hospTimesHTML()+'</div><div id="fd-hosp-show"></div></div>';},
+      upd:function(){var on=has('hospYN','있어요'),e=stage.querySelector('[data-if="hosp"]');if(e)e.hidden=!on;
+        if(!on)Object.keys(A).forEach(function(k){if(/^hosp(_t|T_.*)?$/.test(k))delete A[k];});
+        var L=hospList().map(hospKey);Object.keys(A).forEach(function(k){var b=k.replace(/_t$/,'');if(/^hospT_/.test(k)&&L.indexOf(b)<0)delete A[k];});
+        var tw=document.getElementById('fd-hosp-times');if(tw)tw.innerHTML=hospTimesHTML();hospShow();},
+      ok:function(){if(!n('hospYN'))return false;if(!has('hospYN','있어요'))return true;var L=hospList();return L.length>0&&L.every(function(h){return !!hospTime(h);});},next:'med'},
+    med:{n:5,q:'오늘 먹어야 되는 약은 있나요?',h:'없어요 또는 있어요를 골라요. 있어요를 고르면 약 먹는 시간을 골라요. 여러 개 골라도 돼요.',
+      b:function(){return chips('medYN',YN)+'<div data-if="med"><h4>💊 약 먹는 시간은 언제예요? (여러 개)</h4>'+chips('medT',MEDT)+txt('medT_t','다른 시간이면 적어요 (예: 오후 3시)')+'</div>';},
+      upd:function(){var on=has('medYN','있어요'),e=stage.querySelector('[data-if="med"]');if(e)e.hidden=!on;if(!on){delete A.medT;delete A.medT_t;}},
+      ok:function(){return n('medYN')&&(!has('medYN','있어요')||n('medT')||!!A.medT_t);},next:'who'},
     who:{n:6,q:'“오늘 즐거운 하루 일과”를 누구와 함께 하고 싶어요?',h:'고르면 고른 이유도 알려 주세요.',b:function(){return chips('who',WHO)+'<div id="fd-who-more"><div data-if="가족"><h4>👨‍👩‍👧 어떤 가족과 함께 해요?</h4>'+chips('who_fam',FAM)+'</div><div data-if="지원인"><h4>👩‍🏫 어떤 지원인과 함께 해요? (여러 명 골라도 돼요)</h4>'+chips('who_sup',SUP)+'</div><div data-if="기타">'+txt('who_t','기타: 누구와 함께 하고 싶어요?')+'</div><h4>💭 왜 그 사람과 함께 하고 싶어요?</h4>'+chips('whowhy',WHOWHY)+txt('whowhy_t','다른 이유가 있으면 적어요')+'</div>';},
       upd:function(){var m=document.getElementById('fd-who-more');if(m)m.hidden=!n('who');var e=stage.querySelector('[data-if="기타"]');if(e)e.hidden=!has('who','기타');
         [['가족','who_fam'],['지원인','who_sup']].forEach(function(z){var d=stage.querySelector('[data-if="'+z[0]+'"]');if(d)d.hidden=!has('who',z[0]);if(!has('who',z[0]))delete A[z[1]];});},ok:function(){return n('who');},next:'route'},
-    route:{n:7,q:'어디로, 무엇을 타고 가요?',h:'먼저 3번에서 고른 하고 싶은 일을 확인해요. 출발지·① ② ③ 이동 장소(계속 추가)·도착지와 탈 것을 고르면 실제 길을 따라 지도에 그려 줘요. ▶ 출발을 누르면 바람님이 시간에 맞춰 움직여요.',
+    route:{n:7,q:'어디로, 무엇을 타고 가요?',h:'먼저 3번에서 고른 하고 싶은 일을 확인해요. 출발지·① ② ③ 이동 장소(계속 추가)·도착지와 탈 것을 고르면 실제 길을 따라 지도에 그려 줘요. ▶ 출발을 누르면 바라님이 시간에 맞춰 움직여요.',
       b:function(){if(!A.from)A.from=['집'];return planHTML()+'<h4 id="fd-h-from">🏠 출발지 — 어디에서 출발해요?</h4>'+placeChips('from')+
         '<h4 id="fd-h-via">🔁 이동 장소 — 가는 길에 들르는 곳을 ① ② ③… 순서대로 계속 추가해요 (없으면 안 골라도 돼요)</h4>'+viaHTML()+
         '<h4 id="fd-h-to">🏁 도착지 — 마지막에 가는 곳</h4>'+placeChips('to')+'<h4 id="fd-h-mode">🚦 무엇을 타고 가요?</h4>'+chips('mode',MODE)+
         '<div data-if="mode-etc">'+txt('mode_t','기타: 어떻게 가요? (예: 자전거, 택시, 장애인 콜택시)')+'</div><div id="fd-route"></div>';},
       upd:function(){var e=stage.querySelector('[data-if="mode-etc"]');if(e)e.hidden=md()!=='기타';rOk=false;var rc=document.getElementById('fd-rconf');if(rc)rc.remove();refreshVia();drawRoute();},ok:function(){return true;},next:'care'},
-    care:{n:8,q:'유바람님의 일과를 할 때 주의 사항과 준비물',h:'고른 일과와 장소에 맞춰 주의 사항과 준비물을 먼저 알려 드려요. 그 밖에 더 추가할 것이 있으면 골라요. 안 골라도 돼요.',
+    care:{n:8,q:'유바라님의 일과를 할 때 주의 사항과 준비물',h:'고른 일과와 장소에 맞춰 주의 사항과 준비물을 먼저 알려 드려요. 그 밖에 더 추가할 것이 있으면 골라요. 안 골라도 돼요.',
       b:function(){return noticeHTML()+'<h4>➕ 그 밖에 더 추가할 주의 사항</h4>'+chips('care',CARE)+txt('care_t','다른 주의 사항이 있으면 적어요')+'<h4>➕ 그 밖에 더 챙길 준비물</h4>'+chips('prep',PREPX)+txt('prep_t','다른 준비물이 있으면 적어요');},ok:function(){return true;},next:'ready',go:'다 확인했어요 ✔'},
     ready:{n:9,q:'잘했어요! 고른 것을 한눈에 보는 창을 열었어요.',h:'창은 위쪽 막대를 잡고 옮기고, 오른쪽 아래 모서리를 끌어서 크기를 바꿔요. 🖨 를 누르면 A4로 인쇄해요. 하루를 다 보낸 뒤 “오늘 하루 일과는 다 했나요?”와 “속마음 알아보기”를 해요.',
       b:function(){return '<div class="fd-end"><p class="fd-big" aria-hidden="true">📋✨</p><p>오른쪽 “한눈에 보기” 창을 확인해 보세요.</p></div>';},ok:function(){return true;},next:'done',go:'일과 확인·속마음 알아보기 시작 ▶'},
@@ -838,16 +870,16 @@
       b:function(){return chips('uneasyYN',YN)+'<div data-if="un"><h4>💭 언제 불편했어요?</h4>'+chips('uneasyW',UNEASY,1)+txt('uneasy_t','더 말하고 싶은 것을 적거나 말해요')+'</div>';},
       upd:function(){var e=stage.querySelector('[data-if="un"]');if(e)e.hidden=!has('uneasyYN','있어요');},ok:function(){return n('uneasyYN');},next:'review'},
     review:{n:11,q:'“오늘 즐거운 하루 일과” 총평',h:'오늘 경험한 것과 느낀 마음으로 자세한 총평을 만들었어요. 그리고 하나를 고르거나, 직접 적거나 말해도 돼요.',
-      b:function(){return (allDone()?'<div class="fd-fanfare">🎺🎉 빰빠밤~ 빰바라빰바바~! 바람님, 오늘 하루 일과를 전부 다 했어요! 🎉🎺</div><div class="fd-row" style="justify-content:center;margin:-4px 0 10px"><button type="button" class="fd-pill" data-act="fanfare">🎺 빵빠레 다시 듣기</button></div>':'')+
-        '<div class="fd-review"><p><b>📝 바람님의 오늘 총평</b> <button type="button" class="fd-pill" data-act="say-review">🔈 총평 듣기</button></p>'+reviewText().map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div>'+
+      b:function(){return (didSome()?'<div class="fd-fanfare">🎺🎉 빰빠밤~ 빰바라빰바바~! 바라님, '+(allDone()?'오늘 하루 일과를 전부 다 했어요!':'오늘 하루 일과를 '+real('did').length+'개 해냈어요!')+' 🎉🎺</div><div class="fd-row" style="justify-content:center;margin:-4px 0 10px"><button type="button" class="fd-pill" data-act="fanfare">🎺 빵빠레 다시 듣기</button></div>':'')+courageHTML()+
+        '<div class="fd-review"><p><b>📝 바라님의 오늘 총평</b> <button type="button" class="fd-pill" data-act="say-review">🔈 총평 듣기</button></p>'+reviewText().map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div>'+
         '<h4>💬 오늘 하루를 한마디로 하면?</h4>'+chips('review',REVIEW)+txt('review_t','오늘 하루를 한마디로 말해요');},ok:function(){return n('review')||!!A.review_t;},next:'counsel'},
-    counsel:{n:12,q:'느낀 점 (선택하기)',h:'시작할 때와 끝날 때는 사회복지사가, 일과를 수행할 때는 함께한 동행자가 바람님을 보며 느낀 점을 골라요. 직접 적어도 되고, 안 골라도 돼요.',
-      b:function(){return '<h4>🌅 시작할 때 느낀 점 <small>(작성자: 사회복지사)</small></h4>'+chips('cstart',CSTART)+txt('cstart_t','시작할 때 느낀 점을 적어요 (사회복지사)')+'<h4>🚶 일과를 수행할 때 느낀 점 <small>(동행자: 함께한 사람)</small></h4>'+chips('cmid',CMID)+txt('cmid_t','일과를 수행할 때 느낀 점을 적어요 (함께한 사람)')+'<h4>🌙 끝날 때 느낀 점 <small>(작성자: 사회복지사)</small></h4>'+chips('cend',CEND)+txt('cend_t','끝날 때 느낀 점을 적어요 (사회복지사)');},ok:function(){return true;},next:'FIN',go:'다 했어요 🎉'}
+    counsel:{n:12,q:'느낀 점 (선택하기)',h:'시작할 때와 끝날 때는 지원자(사회복지사)가, 일과를 수행할 때는 함께한 동행자가 바라님을 보며 느낀 점을 골라요. 직접 적어도 되고, 안 골라도 돼요.',
+      b:function(){return '<h4>🌅 시작할 때 느낀 점 <small>(지원자: 사회복지사)</small></h4>'+chips('cstart',CSTART)+txt('cstart_t','시작할 때 느낀 점을 적어요 (사회복지사)')+'<h4>🚶 일과를 수행할 때 느낀 점 <small>(동행자: '+esc(mateText())+')</small></h4>'+withHTML()+chips('cmid',CMID)+txt('cmid_t','일과를 수행할 때 느낀 점을 적어요 (동행자: '+mateText()+')')+'<h4>🌙 끝날 때 느낀 점 <small>(지원자: 사회복지사)</small></h4>'+chips('cend',CEND)+txt('cend_t','끝날 때 느낀 점을 적어요 (사회복지사)');},ok:function(){return true;},next:'FIN',go:'다 했어요 🎉'}
   };
-  var ORDER=['mood','bf','start','what','who','route','care','ready','done','fun','bad','with','odo','ogo','uneasy','review','counsel'];
-  var NO_MSG='괜찮아요, 바람님. 하기 싫은 마음을 말해 줘서 정말 고마워요. 오늘은 여기까지 해요. 다음에는 분명히 잘할 수 있어요. 바람님, 힘내요!';
-  var QUIT_MSG='알겠어요, 여기서 멈출게요. 바람님이 여기까지 한 것도 정말 잘했어요. 쉬고 나서 다음에 또 같이 해 봐요. 바람님은 잘할 수 있어요!';
-  var FIN_MSG='와, 바람님! 오늘 즐거운 하루 일과를 끝까지 다 했어요. 정말 멋져요. 내일도 즐거운 하루 보내요!';
+  var ORDER=['mood','bf','start','what','hosp','med','who','route','care','ready','done','fun','bad','with','odo','ogo','uneasy','review','counsel'];
+  var NO_MSG='괜찮아요, 바라님. 하기 싫은 마음을 말해 줘서 정말 고마워요. 오늘은 여기까지 해요. 다음에는 분명히 잘할 수 있어요. 바라님, 힘내요!';
+  var QUIT_MSG='알겠어요, 여기서 멈출게요. 바라님이 여기까지 한 것도 정말 잘했어요. 쉬고 나서 다음에 또 같이 해 봐요. 바라님은 잘할 수 있어요!';
+  var FIN_MSG='와, 바라님! 오늘 즐거운 하루 일과를 끝까지 다 했어요. 정말 멋져요. 내일도 즐거운 하루 보내요!';
   function stepText(s){return s.q+'. '+s.h;}
   function render(){
     var s=S[cur];clearInterval(timer);
@@ -859,7 +891,7 @@
       '<button type="button" class="fd-pill fd-go" data-act="next">'+(s.go||'다음 ▶')+'</button>'+
       '<button type="button" class="fd-pill fd-stop" data-act="quit">✋ 그만하고 싶어요</button></div></div>';
     upd();
-    if(cur==='review'&&allDone())fanfare();
+    if(cur==='review'&&didSome())fanfare();
   }
   function upd(){var s=S[cur];if(s&&s.upd)s.upd();var b=stage.querySelector('[data-act="next"]');if(b&&s)b.disabled=!s.ok();refreshSum();}
   function keysOf(id){var html=S[id].b();var m=html.match(/data-(?:k|t)="([^"]+)"/g)||[];var r=m.map(function(x){return x.replace(/^data-(k|t)="|"$/g,'');});
@@ -871,7 +903,8 @@
       later.forEach(function(id){keysOf(id).forEach(function(k){delete A[k];});});if(i>-1&&i<=6)delete A.dep;}
     var msg=kind==='no'?NO_MSG:kind==='quit'?QUIT_MSG:FIN_MSG;
     if(kind==='fin'&&allDone()){msg='빵빠레! '+msg+' 하기로 한 하루 일과도 전부 다 했어요!';fanfare();}
-    stage.innerHTML='<div class="fd-end"><p class="fd-big" aria-hidden="true">'+(kind==='fin'?(allDone()?'🎺🎉🌈👏':'🎉🌈👏'):'🤗💐⭐')+'</p><p>'+esc(msg)+'</p>'+
+    else if(kind==='fin'&&didSome()){msg='빵빠레! '+msg+' 하루 일과를 '+real('did').length+'개 해냈어요! 아직 못한 '+undone().join(', ')+'도 다음에 꼭 완성해 봐요. 힘내요!';fanfare();}
+    stage.innerHTML='<div class="fd-end"><p class="fd-big" aria-hidden="true">'+(kind==='fin'?(didSome()?'🎺🎉🌈👏':'🎉🌈👏'):'🤗💐⭐')+'</p><p>'+esc(msg)+'</p>'+
       '<div class="fd-row" style="justify-content:center"><button type="button" class="fd-pill" data-act="say-end">🔈 다시 듣기</button><button type="button" class="fd-pill fd-go" data-act="restart">🔄 처음부터 다시 하기</button></div></div>';
     stage.setAttribute('data-msg',msg);document.getElementById('fd-prog').style.width=kind==='fin'?'100%':'0';
     refreshSum();say(msg);
@@ -882,9 +915,9 @@
       if(readOn)say(cn(sl)+' 이동 장소, '+v+'. 이대로 할까요?');upd();var rw=document.getElementById('fd-vrow'+sl);if(rw)rw.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
     var c=e.target.closest('.fd-chip');
     if(c){var k=c.getAttribute('data-k'),v=c.getAttribute('data-v'),arr=A[k]||[],at=arr.indexOf(v);
-      if(SINGLE[k])arr=at>-1?[]:[v];else if(at>-1)arr.splice(at,1);else{
+      if(SINGLE[k]||/^hospT_/.test(k))arr=at>-1?[]:[v];else if(at>-1)arr.splice(at,1);else{
         if(NEGX.indexOf(v)>-1)arr=[];else arr=arr.filter(function(x){return NEGX.indexOf(x)<0;});arr.push(v);}
-      A[k]=arr;stage.querySelectorAll('.fd-chip[data-k="'+k+'"]').forEach(function(b){b.setAttribute('aria-pressed',String(arr.indexOf(b.getAttribute('data-v'))>-1));});
+      A[k]=arr;if(/^hospT_/.test(k)&&arr.length){delete A[k+'_t'];var ti=stage.querySelector('[data-t="'+k+'_t"]');if(ti)ti.value='';}stage.querySelectorAll('.fd-chip[data-k="'+k+'"]').forEach(function(b){b.setAttribute('aria-pressed',String(arr.indexOf(b.getAttribute('data-v'))>-1));});
       if(readOn)say(arr.indexOf(v)>-1?v+', 골랐어요':v+', 취소했어요');upd();return;}
     var m=e.target.closest('[data-mic]');if(m){listen(m.getAttribute('data-mic'),m);return;}
     var a=e.target.closest('[data-act]');if(!a)return;var act=a.getAttribute('data-act'),s=S[cur];
@@ -903,6 +936,7 @@
     else if(act==='say-notice'){say(noticeText());}
     else if(act==='say-plan'){say(planText());}
     else if(act==='fanfare'){fanfare();}
+    else if(act==='say-courage'){say(courageText());}
     else if(act==='print-route'){printRoute();}
     else if(act==='vadd'||act==='vmore'){vEdit='add';vJust=null;refreshVia();var pk=stage.querySelector('.fd-vpick');if(pk)pk.scrollIntoView({block:'nearest',behavior:'smooth'});if(readOn)say(cn((A.via||[]).length)+' 이동 장소를 골라요');}
     else if(act==='vedit'){vEdit=+a.getAttribute('data-i');vJust=null;refreshVia();var pk2=stage.querySelector('.fd-vpick');if(pk2)pk2.scrollIntoView({block:'nearest',behavior:'smooth'});if(readOn)say(cn(vEdit)+' 이동 장소를 무엇으로 바꿀까요? 아래에서 골라요');}
@@ -921,7 +955,8 @@
       if(act==='map-reset'){mapH=null;mapW=null;mp.style.height='';wr.style.width='';}else{mapH=Math.max(180,Math.min(900,mp.getBoundingClientRect().height+(act==='map-big'?100:-100)));mp.style.height=mapH+'px';}
       if(fdMap){try{fdMap.invalidateSize();fdMap.fitBounds(fdMap._fdB,{padding:[30,30],maxZoom:15});}catch(_){}}}
   });
-  stage.addEventListener('input',function(e){var k=e.target.getAttribute('data-t');if(k){A[k]=e.target.value.trim();var b=stage.querySelector('[data-act="next"]');if(b)b.disabled=!S[cur].ok();refreshSum();}});
+  stage.addEventListener('input',function(e){var k=e.target.getAttribute('data-t');if(k){A[k]=e.target.value.trim();if(cur==='hosp'){if(/^hospT_.*_t$/.test(k)&&A[k])delete A[k.replace(/_t$/,'')];if(/^hospT_/.test(k)){var kb=k.replace(/_t$/,'');stage.querySelectorAll('.fd-chip[data-k="'+kb+'"]').forEach(function(b){b.setAttribute('aria-pressed','false');});}hospShow();}var b=stage.querySelector('[data-act="next"]');if(b)b.disabled=!S[cur].ok();refreshSum();}});
+  stage.addEventListener('change',function(e){if(cur==='hosp'&&e.target.getAttribute('data-t')==='hosp_t')upd();});
   function listen(k,btn){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return;try{var r=new R();r.lang='ko-KR';btn.textContent='🎙 듣고 있어요…';
     r.onresult=function(ev){var t=ev.results[0][0].transcript;A[k]=((A[k]?A[k]+' ':'')+t).trim();var inp=stage.querySelector('[data-t="'+k+'"]');if(inp)inp.value=A[k];upd();};
     r.onend=function(){btn.textContent='🎤 말로 하기';};r.start();}catch(err){btn.textContent='🎤 말로 하기';}}
@@ -1033,7 +1068,7 @@
     var t=startMin(),li='',ic='',dep=[],depv=[];L.forEach(function(x,i){if(x[2]===0&&x[0]!=='⏳')arr[x[3]]=hm(t);if(x[0]==='⏳'){dep[x[3]]=hm(t+x[2]);depv[x[3]]=hhmm(t+x[2]);}li+='<li data-i="'+i+'"><b class="fd-le" aria-hidden="true">'+x[0]+'</b><span><b>'+hm(t)+'</b> · '+esc(x[1])+(x[2]?' (약 '+x[2]+'분)':'')+'</span></li>';
       ic+='<span class="fd-stop-ic" style="left:'+(i/(L.length-1)*100)+'%" aria-hidden="true">'+x[0]+'</span>';t+=x[2];});
     var times=arr.slice(),SG=segMin(L),mv=SG.slice(1).reduce(function(a,b){return a+b;},0),me=modeIc();
-    box.innerHTML='<div class="fd-route"><div class="fd-print-only"><h3 style="margin:0 0 4px">🗺 유바람님의 이동 경로와 지도</h3><p style="margin:0 0 6px"><b>📅 '+esc(kstDate())+'</b> · '+esc(modeName())+' · '+hm(startMin())+' 출발</p></div>'+
+    box.innerHTML='<div class="fd-route"><div class="fd-print-only"><h3 style="margin:0 0 4px">🗺 유바라님의 이동 경로와 지도</h3><p style="margin:0 0 6px"><b>📅 '+esc(kstDate())+'</b> · '+esc(modeName())+' · '+hm(startMin())+' 출발</p></div>'+
       '<div class="fd-row fd-noprint" style="margin:0 0 8px"><button type="button" class="fd-pill" data-act="print-route">🖨 이동 경로·지도만 A4로 인쇄</button></div>'+
       '<p class="fd-order">🧭 가는 순서: '+P.map(function(x,k){return (k?' → <span class="fd-seg">'+me+' 약 '+SG[k]+'분</span> → ':'')+x[0]+' '+esc(x[1])+(k?' ('+times[k]+' 도착'+(dep[k]?' · '+dep[k]+' 출발':'')+')':' ('+times[0]+' 출발)');}).join('')+'</p>'+
       '<p class="fd-order">⏱ 이동하는 데 걸리는 시간: 모두 약 '+mv+'분'+(P.length>2?' ('+P.slice(1).map(function(d,k){return (k+1)+'번째 '+esc(d[1])+'까지 약 '+SG[k+1]+'분';}).join(', ')+')':'')+'</p>'+
@@ -1041,10 +1076,10 @@
       '<div class="fd-row fd-noprint fd-mapsz"><span>🔍 지도 크기: 오른쪽 아래 ⤡ 를 마우스로 끌어서 바꿔요</span><button type="button" class="fd-pill" data-act="map-big">➕ 크게</button><button type="button" class="fd-pill" data-act="map-small">➖ 작게</button><button type="button" class="fd-pill" data-act="map-reset">↺ 원래 크기</button></div>'+
       '<div class="fd-legend">'+(md()==='도보'?'<span><i class="walk"></i>빨간 점선 = 실제 길을 따라 걸어가는 길</span>':'<span><i></i>빨간 굵은 선 = 실제 도로를 따라 '+esc(modeName())+'(으)로 가는 길</span>')+(isTransit()?'<span>🚏🚇 = 타는 곳·내리는 곳'+(md()==='버스+지하철'?' · 🔁 = 갈아타는 곳':'')+'</span>':'')+'</div>'+
       '<p class="fd-hint">📌 빨간 선은 실제 도로·길을 따라 그렸어요. 장소 위치와 걸리는 시간은 예시이고, 버스·지하철의 정확한 노선 번호는 아래 지도 앱 길찾기로 확인해요. 경유지는 시간 순서대로 1번째, 2번째로 보여 줘요.</p><div class="fd-say fd-noprint"><label>⏰ 출발 시각 <input class="fd-text" type="time" data-t="dep" value="'+esc(A.dep)+'" style="width:auto"></label>'+
-      '<button type="button" class="fd-pill fd-go fd-noprint" data-act="go">▶ 바람님 출발!</button><span class="fd-clock fd-noprint" id="fd-clock">'+hm(startMin())+'</span></div>'+
+      '<button type="button" class="fd-pill fd-go fd-noprint" data-act="go">▶ 바라님 출발!</button><span class="fd-clock fd-noprint" id="fd-clock">'+hm(startMin())+'</span></div>'+
       ((A.via||[]).length?'<div class="fd-say fd-noprint fd-vdeps"><span style="font-weight:800">🔁 경유지 출발 시각 (비워 두면 1시간 있다가 출발):</span>'+(A.via||[]).map(function(v,i){var j=P.vi.indexOf(i);if(j<1)return '';
         return '<label>'+cn(i)+' '+esc(v)+' <small>('+(times[j]||'')+' 도착)</small> 출발 <input class="fd-text" type="time" data-t="vdep'+i+'" value="'+esc(A['vdep'+i]||depv[j]||'')+'" style="width:auto"></label>';}).join('')+'</div>':'')+
-      '<div class="fd-track fd-noprint" style="margin:8px 28px 4px"><div class="fd-track-fill" id="fd-fill"></div>'+ic+'<div class="fd-me" id="fd-me" aria-hidden="true">🚶‍♀️<small>바람님</small></div></div>'+
+      '<div class="fd-track fd-noprint" style="margin:8px 28px 4px"><div class="fd-track-fill" id="fd-fill"></div>'+ic+'<div class="fd-me" id="fd-me" aria-hidden="true">🚶‍♀️<small>바라님</small></div></div>'+
       '<ol class="fd-legs">'+li+'</ol><p class="fd-hint">⏱ 일과 시간까지 모두 약 '+(t-startMin())+'분 걸려요(이동만 약 '+mv+'분, 예시). 🗺 지도 앱에서 지금 가장 빠른 길 찾기: '+
       P.slice(1).map(function(d,k){var a=P[k];return '<a href="https://map.kakao.com/link/from/'+encodeURIComponent(a[1])+','+a[4]+','+a[5]+'/to/'+encodeURIComponent(d[1])+','+d[4]+','+d[5]+'" target="_blank" rel="noopener">'+esc(a[1])+' → '+esc(d[1])+' 길찾기 ↗</a>';}).join(' · ')+'</p></div>';
     drawMap(P,times,SG);}
@@ -1061,14 +1096,16 @@
     return '<h5>'+title+'</h5><p>'+v.map(function(x){return (ALL[x]?'<span class="fd-sum-e">'+ALL[x]+'</span> ':'')+esc(x);}).join(' · ')+'</p>';}
   function sumHTML(){var h='';h+=line('1. 오늘 기분','mood')+line('　그런 마음인 이유','moodW','moodW_t')+line('2. 아침에 먹은 것','bf','bf_t')+line('　안 먹은 이유','bfW','bfW_t')+line('3. 하루 일과 시작','start')+line('　하기 싫은 이유','nowhy','nowhy_t');
     Object.keys(WHAT).forEach(function(t){h+=line('3. 하고 싶은 일 · '+TI[t]+' '+t,'what_'+t);});
+    if(n('hospYN'))h+='<h5>4. 오늘 병원 예약</h5><p>'+(has('hospYN','있어요')?hospLines().map(function(x){return '<span class="fd-sum-e">'+x[0]+'</span> '+esc(x[1])+(x[2]?' · ⏰ '+esc(x[2]):'');}).join(' / '):'🙅 없어요')+'</p>';
+    h+=line('5. 오늘 먹어야 되는 약','medYN')+line('　약 먹는 시간','medT','medT_t');
     h+=line('6. 함께 하고 싶은 사람','who','who_t')+line('　함께할 가족','who_fam')+line('　함께할 지원인','who_sup')+line('　그 이유','whowhy','whowhy_t');
     var L=legs();if(L){var P=seq(),TL=timeline();var SG=segMin(L),last=P.length-1;h+='<h5>7. 이동 (출발지 → 경유지 → 도착지 · 걸리는 시간)</h5><p>'+P.map(function(d,k){return (k?' → ('+esc(modeName())+' 약 '+SG[k]+'분) → ':'')+'<span class="fd-sum-e">'+d[0]+'</span> '+(k===0?'출발 ':k===last?'도착 ':'경유 ')+esc(d[1])+(k&&k<last&&TL.dep[k]?' ('+TL.arr[k]+' 도착·'+TL.dep[k]+' 출발)':'');}).join('')+' · '+hm(startMin())+' 출발 · 이동 모두 약 '+SG.slice(1).reduce(function(a,b){return a+b;},0)+'분 · 🖨 인쇄하면 다음 장에 지도와 이동 동선이 나와요</p>';}
     var NN=autoNeed();h+='<h5>8. 먼저 알린 주의 사항</h5><p>'+NN.care.map(function(x){return '<span class="fd-sum-e">'+x[0]+'</span> '+esc(x[1]);}).join(' · ')+'</p><h5>8. 준비물</h5><p>'+NN.prep.map(function(x){return '<span class="fd-sum-e">'+x[0]+'</span> '+esc(x[1]);}).join(' · ')+'</p>';
     h+=line('8. 더 추가한 주의 사항','care','care_t')+line('8. 더 챙길 준비물','prep','prep_t')+line('10. 오늘 한 하루 일과'+(planned().length?' ('+real('did').length+'/'+planned().length+(allDone()?' · 전부 다 했어요 🎺':'')+')':''),'did')+line('　못 한 이유','didW','didW_t')+line('10. 가장 즐거웠던 것','funYN')+line('　언제','funT')+line('　즐거웠던 이유','funW','funW_t')+line('10. 가장 하기 싫었던 것','badYN')+line('　언제','badT')+line('　하기 싫었던 이유','badW','badW_t')+
       line('10. 함께한 사람과는','with','with_t')+line('　힘들었던 이유','withW','withW_t')+line('10. 다른 것 하고 싶었던 것','odo','odo_t')+line('10. 다른 곳 가고 싶은 장소','ogo','ogo_t')+line('10. 마음이 불편한 적','uneasyYN')+line('　언제','uneasyW','uneasy_t')+line('11. 총평','review','review_t');
     if(cur==='review'||cur==='counsel'||A.review||A.review_t)h+='<h5>11. 자세한 총평</h5>'+reviewText().map(function(x){return '<p>'+esc(x)+'</p>';}).join('');
-    h+=line('12. 시작할 때 느낀 점 (작성자: 사회복지사)','cstart','cstart_t')+line('12. 일과를 수행할 때 느낀 점 (동행자: 함께한 사람)','cmid','cmid_t')+line('12. 끝날 때 느낀 점 (작성자: 사회복지사)','cend','cend_t');
-    var d0=new Date();return '<p><b>📅 작성 날짜: '+esc(kstDate())+'</b> · 유바람님이 직접 고른 내용</p>'+(h||'<p>아직 고른 것이 없어요.</p>');}
+    h+=line('12. 시작할 때 느낀 점 (지원자: 사회복지사)','cstart','cstart_t')+line('12. 일과를 수행할 때 느낀 점 (동행자: '+esc(mateText())+')','cmid','cmid_t')+line('12. 끝날 때 느낀 점 (지원자: 사회복지사)','cend','cend_t');
+    var d0=new Date();return '<p><b>📅 작성 날짜: '+esc(kstDate())+'</b> · 유바라님이 직접 고른 내용</p>'+(h||'<p>아직 고른 것이 없어요.</p>');}
   /* 7. 한눈에 보기 — 다음 장: 지도와 이동 동선(시간 순서) (웹 프롬프트 Wmxh01oio) */
   var p2Key='';
   function p2HTML(){var L=legs();if(!L)return '';var t=startMin(),P=seq();
@@ -1084,8 +1121,8 @@
     window.addEventListener('afterprint',fin);
     if(fdMap2&&m&&!sum.querySelector('.fd-sum-p2').hidden){m.style.width='680px';try{fdMap2.invalidateSize();fdMap2.fitBounds(fdMap2._fdB,{padding:[30,30],maxZoom:15});}catch(e){}
       setTimeout(function(){window.print();setTimeout(fin,800);},900);}else{window.print();setTimeout(fin,500);}}
-  function openSum(){if(!sum){sum=document.createElement('div');sum.className='fd-sum';sum.setAttribute('role','dialog');sum.setAttribute('aria-label','유바람님의 즐거운 하루 일과 한눈에 보기');
-      sum.innerHTML='<div class="fd-sum-head"><b>📋 유바람님의 즐거운 하루 일과</b><button type="button" data-s="read">🔈</button><button type="button" data-s="print">🖨 A4 인쇄</button><button type="button" data-s="close" aria-label="창 닫기">✕</button></div><div class="fd-sum-body"><div class="fd-sum-main"></div><div class="fd-sum-p2" hidden><div class="fd-p2-text"></div><div class="fd-map" id="fd-map2" role="img" aria-label="출발지에서 경유지를 거쳐 도착지까지 실제 길을 그린 지도"></div></div></div>';
+  function openSum(){if(!sum){sum=document.createElement('div');sum.className='fd-sum';sum.setAttribute('role','dialog');sum.setAttribute('aria-label','유바라님의 즐거운 하루 일과 한눈에 보기');
+      sum.innerHTML='<div class="fd-sum-head"><b>📋 유바라님의 즐거운 하루 일과</b><button type="button" data-s="read">🔈</button><button type="button" data-s="print">🖨 A4 인쇄</button><button type="button" data-s="close" aria-label="창 닫기">✕</button></div><div class="fd-sum-body"><div class="fd-sum-main"></div><div class="fd-sum-p2" hidden><div class="fd-p2-text"></div><div class="fd-map" id="fd-map2" role="img" aria-label="출발지에서 경유지를 거쳐 도착지까지 실제 길을 그린 지도"></div></div></div>';
       document.body.appendChild(sum);
       sum.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var s=b.getAttribute('data-s');
         if(s==='close'){sum.hidden=true;}else if(s==='read'){say(sum.querySelector('.fd-sum-body').innerText.replace(/\n+/g,'. '));}
@@ -1248,7 +1285,7 @@
   document.querySelectorAll('#td-more-chips .wx-chip').forEach(function(b){b.addEventListener('click',function(){
     ta.value=(ta.value?ta.value.replace(/\s+$/,'')+' ':'')+b.textContent;p(MKEY,ta.value);review();say(b.textContent);});});
   ta.addEventListener('input',function(){p(MKEY,ta.value);drawMore();});
-  function drawMore(){var v=ta.value.trim();show.hidden=!v;show.textContent='💬 바람님이 더 하고 싶은 말: '+v;}
+  function drawMore(){var v=ta.value.trim();show.hidden=!v;show.textContent='💬 바라님이 더 하고 싶은 말: '+v;}
   function name(r){var n=r.querySelector('.td-name').cloneNode(true);n.querySelectorAll('b,small').forEach(function(x){x.remove();});return n.textContent.trim();}
   var lastSay='';
   function review(){
@@ -1271,7 +1308,7 @@
     document.getElementById('td-review').innerHTML=h;
     lastSay=label(day)+'. '+T+'가지 중 '+N+'가지를 했어요. '+msg.replace(/[^가-힣\s.,!0-9]/g,'');
   }
-  document.getElementById('td-review-say').addEventListener('click',function(){var v=ta.value.trim();say(lastSay+(v?' 바람님이 더 하고 싶은 말. '+v:''));});
+  document.getElementById('td-review-say').addEventListener('click',function(){var v=ta.value.trim();say(lastSay+(v?' 바라님이 더 하고 싶은 말. '+v:''));});
   new MutationObserver(function(){review();}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
   review();
 })();
@@ -1313,11 +1350,11 @@
 (function(){
   var btn=document.getElementById('td-quit'),box=document.getElementById('td-cheer'),wrap=document.querySelector('.td-wrap');if(!btn||!box||!wrap)return;
   var KEY='hyunju-td-quit-',day;try{day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());}catch(e){day=new Date().toISOString().slice(0,10);}
-  var CHEER=['괜찮아요, 바람님. 그만하고 싶다고 말해 줘서 고마워요. 여기까지 한 것도 정말 잘했어요!',
-    '멈추는 것도 용기예요. 바람님 마음이 제일 중요해요. 쉬었다가 하고 싶을 때 다시 하면 돼요.',
-    '바람님은 오늘도 열심히 했어요. 천천히 해도 괜찮아요. 바람님은 할 수 있어요!',
-    '힘들 때는 쉬어 가요. 바람님 곁에서 언제나 응원해요. 사랑해요, 유바람님!',
-    '오늘 못한 일은 내일 다시 해 보면 돼요. 바람님은 멋진 사람이에요. 힘내요!'];
+  var CHEER=['괜찮아요, 바라님. 그만하고 싶다고 말해 줘서 고마워요. 여기까지 한 것도 정말 잘했어요!',
+    '멈추는 것도 용기예요. 바라님 마음이 제일 중요해요. 쉬었다가 하고 싶을 때 다시 하면 돼요.',
+    '바라님은 오늘도 열심히 했어요. 천천히 해도 괜찮아요. 바라님은 할 수 있어요!',
+    '힘들 때는 쉬어 가요. 바라님 곁에서 언제나 응원해요. 사랑해요, 유바라님!',
+    '오늘 못한 일은 내일 다시 해 보면 돼요. 바라님은 멋진 사람이에요. 힘내요!'];
   var EMO=['🤗💐⭐','💪🌈✨','👏😊🌟','💖🫶🌷','🌞🍀🎈'];
   var idx=-1,msg='';
   function say(t){try{var s=window.speechSynthesis;if(!s||!t)return;s.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.88;u.pitch=1.2;
@@ -1335,7 +1372,7 @@
     if(speak)say(msg);
   }
   function resume(){box.hidden=true;box.innerHTML='';wrap.classList.remove('td-paused');wrap.removeAttribute('aria-hidden');btn.hidden=false;
-    try{localStorage.removeItem(KEY+day);}catch(e){}say('좋아요, 바람님! 다시 해 봐요. 할 수 있어요!');}
+    try{localStorage.removeItem(KEY+day);}catch(e){}say('좋아요, 바라님! 다시 해 봐요. 할 수 있어요!');}
   btn.addEventListener('click',function(){quit(true);});
   box.addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var q=b.getAttribute('data-q');
     if(q==='say')say(msg);else if(q==='more')quit(true);else if(q==='resume')resume();});
