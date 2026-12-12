@@ -92,12 +92,6 @@ main a:focus-visible,main button:focus-visible{outline:3px solid var(--care);out
 .ds-credit{display:block;font-size:.85rem}
 .ds-addnote{margin:12px 0 0;font-size:.92rem;color:var(--muted)}
 .ds-post .sermon{margin:0;box-shadow:none;border:0;padding:0}
-/* 기존 학습자료 (기본 접힘) */
-.ds-archive{border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
-.ds-archive>summary{cursor:pointer;padding:18px 22px;font-weight:700;list-style-position:inside}
-.ds-archive[open]>summary{border-bottom:1px solid var(--line)}
-.ds-archive-body{padding:4px clamp(10px,3vw,22px) 22px}
-.ds-archive-body .sermon{margin-top:20px}
 /* 운영 영역 */
 .ds-ops{max-width:780px;margin:0 auto;padding:clamp(34px,6vw,56px) 20px 0}
 .ds-ops h2{margin:0 0 8px;font-size:1.25rem}
@@ -367,94 +361,6 @@ main a:focus-visible,main button:focus-visible{outline:3px solid var(--care);out
   })();
   </script>
 
-  <section class="ds-sec" id="archive" aria-labelledby="archive-title">
-    <h2 id="archive-title">기존 학습자료</h2>
-    <p class="ds-lead">이전에 이 페이지에서 정리한 돌봄 학습자료입니다. 내용은 그대로 보관되어 있으며, 펼쳐서 볼 수 있습니다.</p>
-    <details class="ds-archive">
-      <summary>기존 학습자료 펼치기</summary>
-      <div class="ds-archive-body">
-    <article class="sermon imp" aria-labelledby="friend-title">
-      <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
-      <h2 id="friend-title">유바람님의 친구</h2>
-      <ul class="imp-list">
-        <li><b>창희님 — 함께 다니는 친구</b><span>농구 경기를 함께 보러 가고, 치즈돈까스를 같이 먹고, 사무실에서 바나나우유를 나란히 마시는 친구입니다. 평소엔 우유를 다 마시면 바로 일어나던 바람님이 창희님이 다 마실 때까지 기다려 주었고, 창희님이 일어나자 함께 일어나 쓰레기를 버리러 갔습니다. 오랜만에 만나면 먼저 손을 내밀어 악수합니다.</span></li>
-        <li><b>액티브 합창단 단원들</b><span>강남장애인종합복지관 합창단에서 오랫동안 함께 연습하고 대회와 공연에 나간 동료들입니다.</span></li>
-        <li><b>일터의 동료들</b><span>새 일터 오리엔테이션에서 이름·나이·주소를 또박또박 소개해 동료들에게 박수를 받았고, 앞자리 동료와 인사도 나누었습니다.</span></li>
-        <li><b>곰두리체육센터 사람들</b><span>간식을 먹으면서도 아는 사람을 만나면 먼저 인사합니다.</span></li>
-        <li><b>반가운 선생님들</b><span>지원인과 활동지원사 선생님을 보면 “선생님 안녕하세요!” 하며 이름을 부르고 악수를 청합니다.</span></li>
-      </ul>
-      <p><b>친구 관계를 넓히려면</b> — 바람님은 먼저 다가가기보다 권유받으면 인사를 잘합니다. 함께 먹고 함께 응원하는 활동(농구 관람, 식사)을 친구와 꾸준히 이어 가면 관계가 깊어집니다.</p>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (sahm_all 요청 24)</p>
-    </article>
-    <article class="sermon imp" aria-labelledby="faith-title">
-      <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
-      <h2 id="faith-title">유바람님의 종교</h2>
-      <p><b>학습일지에는 유바람님의 종교가 적혀 있지 않습니다.</b> 일지 전체(2025년 10월~2026년 9월 기록)를 찾아보았지만 예배·미사·기도 같은 종교 활동이나 믿는 종교에 대한 기록은 없었습니다.</p>
-      <ul class="imp-list">
-        <li><b>일지에 나오는 것</b><span>노래 부르기를 좋아해 강남장애인종합복지관 액티브 합창단에서 오랫동안 활동하고 있습니다. 이 합창단은 복지관 합창단이며 종교 모임은 아닙니다. 일요일에는 마트에 다녀오거나 아버님과 당구장에 가는 모습이 적혀 있습니다.</span></li>
-        <li><b>예수님을 믿나요? (다시 확인)</b><span>일지 전체에서 예수님·하나님·교회 예배·기도·찬송 같은 기록을 다시 찾아보았지만, 바람님이 예수님을 믿는다거나 교회에 다닌다는 기록은 <b>없습니다</b>. 2026년 1월 아버님과의 면담 장소가 장지교회였다는 기록이 한 번 있지만, 이것은 만난 장소일 뿐 바람님의 신앙을 말해 주지는 않습니다.</span></li>
-        <li><b>알고 싶을 때</b><span>종교는 짐작해서 적지 않습니다. 바람님 본인과 가족에게 직접 여쭈어 확인하고, 믿는 종교가 있거나 가 보고 싶은 곳이 있으면 그 뜻에 맞게 지원합니다.</span></li>
-      </ul>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmwnfjnen, Wmxhldmu0)</p>
-    </article>
-    <article class="sermon imp" id="baram-song" aria-labelledby="bsong-title">
-      <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
-      <h2 id="bsong-title">유바람님이 좋아하는 노래</h2>
-      <p><b>바람님은 노래 부르기를 아주 좋아합니다.</b> 다만 학습일지에는 “가장 좋아하는 노래”의 제목이나 가수는 적혀 있지 않습니다(짐작해서 적지 않음).</p>
-      <ul class="imp-list">
-        <li><b>오래 해 온 합창</b><span>강남장애인종합복지관 <b>액티브 합창단</b> 단원으로 오랫동안 합창 연습을 하고 대회와 공연에 나가고 있습니다. 2026년 2월에는 합창단 단원 오디션도 보았습니다.</span></li>
-        <li><b>전국장애인합창대회</b><span>2025년 11월 11~12일, 1박 2일로 양평 전야제와 인천 경연에 아버님과 함께 참가했습니다. 11월 22일에는 복지관 합창 공연에도 나갔습니다.</span></li>
-        <li><b>생일 노래</b><span>2026년 6월 자조 모임 생일잔치에서 케이크 앞에서 생일 노래를 함께 부르고, 노래가 끝나자마자 초를 바로 껐습니다.</span></li>
-        <li><b>지원할 때</b><span>일지는 “노래 부르는 것을 좋아하고 합창 참여를 꾸준히 해 왔으므로 계속 유지되어야 한다”고 적고 있습니다. 좋아하는 곡은 바람님 본인, 아버님, 합창단 선생님께 여쭈어 보면 알 수 있습니다(합창단에서 부르는 곡이 좋은 출발점).</span></li>
-      </ul>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxhl8qxq)</p>
-    </article>
-    <article class="sermon imp" id="baram-day" aria-labelledby="bday-title">
-      <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
-      <h2 id="bday-title">유바람님의 하루 일과</h2>
-      <p>학습일지(2025년 11월 단기체험, 2026년 6월 주택 입주 뒤 기록)에 적힌 바람님의 <b>평일 하루</b>입니다. 날마다 조금씩 다를 수 있습니다.</p>
-      <ol class="imp-list">
-        <li><b>아침 8~9시 · 일어나기</b><span>평소 9시쯤 일어나고, 일찍 일어나는 날도 있습니다. 아침밥(토스트·만두 등)을 먹고 잠시 쉽니다. 수저 놓기·그릇 싱크대에 두기를 함께 합니다.</span></li>
-        <li><b>오전 10~11시 · 나갈 준비</b><span>혼자 옷을 입고 출근 준비를 해서 나갑니다.</span></li>
-        <li><b>오전 · 은행과 우체국</b><span>하나은행에 들러 1,000원을 넣고, 송파우체국에서 통장 정리를 합니다(매일 하는 루틴).</span></li>
-        <li><b>점심 · 김밥집</b><span>류가네 김밥에서 김밥 2줄을 시켜 먹는 것이 루틴입니다.</span></li>
-        <li><b>낮 · 일터</b><span>송파장애인부모연대 사무실로 출근하고, 2026년 8월부터는 새 일터(동서울센터)에도 출근했습니다.</span></li>
-        <li><b>오후 4시쯤 · 수영</b><span>일을 마치면 곰두리체육센터로 가서 수영을 합니다(수영복·오리발을 꼭 챙김).</span></li>
-        <li><b>저녁 · 집</b><span>집(지원주택)에 와서 저녁을 맛있게 먹고, 컴퓨터 검색이나 뉴스를 보고 씻습니다.</span></li>
-        <li><b>밤 10시쯤 · 잠자기</b><span>“약 먹어요!” 하며 취침 약을 먹고, “안녕히 주무세요” 인사를 하고 잡니다.</span></li>
-      </ol>
-      <ul class="imp-list">
-        <li><b>쉬는 날·주말</b><span>롯데마트 구경, 강남장애인종합복지관 합창 연습·공연, 아버님과 당구장에 가는 모습이 적혀 있습니다.</span></li>
-        <li><b>지원할 때</b><span>바람님은 <b>일정표</b>와 예측할 수 있는 하루에서 편안함을 느낍니다. 일정이 바뀌면 미리 알려 주고 일정표로 보여 주세요. 비가 오거나 흐린 날에는 기분이 가라앉을 수 있어 더 살펴 줍니다.</span></li>
-      </ul>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxhlbn4s)</p>
-    </article>
-    <article class="sermon imp" id="baram-surgery" aria-labelledby="bsurg-title">
-      <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
-      <h2 id="bsurg-title">유바람님은 성형수술을 했나요?</h2>
-      <p><b>학습일지에는 바람님이 성형수술을 했다는 기록이 없습니다.</b> 일지 전체(2025년 10월~2026년 9월 기록)에서 성형·수술·시술 같은 낱말을 찾아보았지만 하나도 나오지 않았습니다.</p>
-      <ul class="imp-list">
-        <li><b>일지에 나오는 병원 기록</b><span>건강검진(치과 검진 포함), 내과 혈액검사·정기 진료, 정신건강의학과 정기 진료처럼 평소 건강을 살피는 기록만 있고, 수술을 받았다는 기록은 없습니다. 바람님은 병원과 검사에 거부감이 없고 차분하게 잘 받는다고 적혀 있습니다.</span></li>
-        <li><b>알고 싶을 때</b><span>외모나 수술 이야기는 바람님에게 아주 개인적인 일이라 짐작해서 적지 않습니다. 꼭 필요할 때(예: 건강·지원 계획)만 바람님 본인과 아버님께 정중히 여쭈어 확인합니다.</span></li>
-      </ul>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxhmu2s9)</p>
-    </article>
-    <article class="sermon imp" id="baram-award" aria-labelledby="baward-title">
-      <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
-      <h2 id="baward-title">유바람님이 받은 상 중에서 가장 큰 상은?</h2>
-      <p><b>학습일지에는 바람님이 상을 받았다는 기록이 없습니다.</b> 일지 전체(2025년 10월~2026년 9월 기록)에서 상·상장·수상·입상·표창·메달 같은 낱말을 찾아보았지만 나오지 않아, 어떤 상이 가장 큰 상인지는 알 수 없습니다(짐작해서 적지 않음).</p>
-      <ul class="imp-list">
-        <li><b>가장 큰 무대 — 전국장애인합창대회</b><span>2025년 11월 11~12일, 강남장애인종합복지관 <b>액티브 합창단</b> 단원으로 1박 2일 동안 양평 전야제와 인천 경연에 아버님과 함께 참가했습니다. 일지에 나오는 가장 큰 대회이지만, 대회 결과(상을 받았는지)는 적혀 있지 않습니다.</span></li>
-        <li><b>그 밖의 대회</b><span>2026년 7월 17일 곰두리체육센터 수영 대회가 일정표에 있었지만 그날 바람님이 “안 가요”라고 해서 참가하지 않았습니다. 2026년 9월 29일에는 일터(동서울센터) 체육대회에 다녀왔습니다(결과 기록 없음).</span></li>
-        <li><b>상 대신 받은 박수</b><span>새 일터 오리엔테이션에서 이름·나이·주소를 또박또박 소개해 동료들에게 박수를 받았습니다. 오랫동안 합창 연습과 공연을 꾸준히 이어 온 것 자체가 바람님의 큰 자랑입니다.</span></li>
-        <li><b>알고 싶을 때</b><span>합창대회 결과나 그동안 받은 상장은 바람님 본인, 아버님, 합창단 선생님께 여쭈어 보면 알 수 있습니다. 상장이 있다면 바람님과 함께 보며 칭찬해 주세요.</span></li>
-      </ul>
-      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmxhoxmhx)</p>
-    </article>
-      </div>
-    </details>
-  </section>
-
   <section class="ds-ops" id="ops" aria-labelledby="ops-title">
     <h2 id="ops-title">페이지 운영</h2>
     <p>소개 글은 Google 문서 <b>sahm_all</b>에 적거나, 로그인한 뒤 이 페이지 아래 프롬프트 창으로 요청하면 반영됩니다.</p>
@@ -475,7 +381,7 @@ main a:focus-visible,main button:focus-visible{outline:3px solid var(--care);out
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 최동석 목사의 작은 쉼터 — 사진 6장 이야기 게시판과 글 목록 (웹 프롬프트 Wmxjwtiet)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 최동석 목사의 작은 쉼터 — 접힌 옛 자료 영역 빼기 (웹 프롬프트 Wmxjx35q5)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
