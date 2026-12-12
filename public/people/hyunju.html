@@ -98,6 +98,20 @@
   .td-btn{width:46px;height:46px;font-size:1.4rem}
 }
 @media (prefers-reduced-motion:reduce){.td-items span{animation:none}}
+/* 내 페이지 전용 (웹 프롬프트 Wmxkikx6p): 오늘 한 일 · 못한 일 칸의 날씨 주의사항을 지우고 이모티콘을 더 크게 */
+.td-name b{font-size:2.3rem;margin-right:6px}
+.td-name b img{width:58px;height:58px}
+.td-btn{width:66px;height:66px;font-size:2.3rem;border-radius:16px}
+.td-btn span{font-size:.7rem}
+.td-items{font-size:2.7rem}
+.td-box h3{font-size:1rem}
+.td-day-box{font-size:1.05rem}
+@media (max-width:640px){
+  .td-name b{font-size:2rem}
+  .td-name b img{width:50px;height:50px}
+  .td-btn{width:58px;height:58px;font-size:2rem}
+  .td-items{font-size:2.2rem}
+}
 /* 내 페이지 전용: 유바라님의 즐거운 하루 일과 (웹 프롬프트 Wmxgc9phq) */
 .fd{margin-top:20px}
 .fd-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
@@ -464,7 +478,6 @@
       <p class="sermon-label">하루 스케줄에서 · 좋아하는 것 / 싫어하는 것</p>
       <h2 id="td-title">✅ 오늘 한 일 · 못한 일 표시 칸</h2>
       <div class="dw" data-dw="td"></div>
-      <div class="wx" data-wx="td" aria-live="polite"></div>
       <p>하루 스케줄의 좋아하는 것·싫어하는 것 중 <b>오늘 해야 할 일</b>입니다. 한 일은 <b>😊 했어요</b>, 못한 일은 <b>😢 못했어요</b>를 눌러 주세요.</p>
       <ul class="ds-legend" aria-label="누르면 일어나는 일">
         <li class="ds-like">😊 했어요 → 1번 상자에 💐 꽃다발 + “사랑해요 유바라님” + 🎵 우산 셋이 나란히</li>
@@ -516,7 +529,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 오늘 한 일 · 못한 일 칸에서 요일을 고르면 그 요일 할 일로 바뀜 (웹 프롬프트 Wmxkicdm4)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 오늘 한 일 · 못한 일 칸의 날씨 주의사항 삭제, 이모티콘 더 크게 (웹 프롬프트 Wmxkikx6p)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
