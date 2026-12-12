@@ -1,4 +1,4 @@
-// sahmyook v4.8 — 로그인 표시, 로그인 페이지, 사람 페이지 프롬프트 창·실행 버튼·터미널
+// sahmyook v4.9 — 로그인 표시, 로그인 페이지, 사람 페이지 프롬프트 창·실행 버튼·터미널
 (() => {
   const $ = (sel, el = document) => el.querySelector(sel);
   const h = (tag, attrs = {}, ...kids) => {
@@ -282,8 +282,8 @@
     if (isShared && isOwner) note = 'careworld-in은 모두가 함께 쓰는 공동 공간입니다. 로그인한 누구나 여기서 careworld-in(메인페이지)을 고치는 프롬프트를 보낼 수 있습니다. [프롬프트 보냄]을 누르면 sahm.txt에 저장되어 매시 14분 예약 실행 때 처리되고, [프롬프트 실행]을 누르면 지금 바로 실행합니다.';
     else if (isShared) note = h('span', {}, 'careworld-in은 모두가 함께 쓰는 공동 공간입니다. ', h('a', { href: '/login' }, '로그인'), '하면 여기서 careworld-in을 고치는 프롬프트를 보낼 수 있습니다.');
     else if (isOwner) note = '이 페이지는 내 공간입니다. 프롬프트로는 내 페이지만 바꿀 수 있고, careworld-in(메인페이지)은 그곳의 공동 프롬프트 창으로 요청합니다. [프롬프트 보냄]을 누르면 sahm.txt에 저장되어 매시 14분 예약 실행 때 처리되고, [프롬프트 실행]을 누르면 지금 바로 실행합니다.';
-    else if (me.name) note = `${me.name}님으로 로그인되어 있습니다. 프롬프트는 본인 페이지에서만 보낼 수 있어요. 아래 터미널에서 이 페이지의 진행 상황은 볼 수 있습니다.`;
-    else note = h('span', {}, h('a', { href: '/login' }, '로그인'), '하면 내 페이지에서 프롬프트를 보내고 실행할 수 있습니다. 아래 터미널에서 진행 상황은 누구나 볼 수 있습니다.');
+    else if (me.name) note = `${me.name}님으로 로그인되어 있습니다. 이 페이지는 누구나 들어와서 둘러보고 기능을 써 볼 수 있지만, 페이지를 바꾸는 프롬프트는 이 페이지 주인만 보낼 수 있어요. 내 페이지는 위쪽 '${me.name}님' 메뉴로 갈 수 있고, 아래 터미널에서 이 페이지의 진행 상황은 볼 수 있습니다.`;
+    else note = h('span', {}, '이 페이지는 누구나 들어와서 둘러보고 써 볼 수 있습니다. ', h('a', { href: '/login' }, '로그인'), '하면 내 페이지에서 프롬프트를 보내고 실행할 수 있습니다(페이지 바꾸기는 주인만). 아래 터미널에서 진행 상황은 누구나 볼 수 있습니다.');
 
     const box = h('section', { class: 'wrap term', 'aria-labelledby': 'term-title' },
       h('h2', { id: 'term-title' }, isShared ? 'careworld-in 공동 프롬프트 창 · 터미널' : '프롬프트 창 · 터미널'),
@@ -296,6 +296,15 @@
     );
     if (!ready) box.querySelector('.term-note').after(readyNote());
     main.append(box);
+    if (!isShared && !isOwner) { // 다른 사람 페이지: 둘러보기 안내 (careworld-in 프롬프트 Cmxjtab0e)
+      const link = $(`.people-nav a[href="/people/${slug}"]`);
+      const owner = link ? link.textContent.trim() : '이 페이지 주인';
+      const who = link ? `${owner}님` : owner;
+      main.prepend(h('div', { class: 'wrap' }, h('p', { class: 'visit-note', role: 'note' },
+        h('b', {}, `👀 ${who}의 페이지를 둘러보는 중입니다.`),
+        ` 누구나 들어와서 이 페이지의 기능을 써 볼 수 있어요. 페이지를 바꾸는 프롬프트는 ${who}만 보낼 수 있습니다.`,
+        me.name ? h('span', {}, ' 내 페이지: ', h('a', { href: `/people/${me.slug}` }, `${me.name}님 페이지 →`)) : h('span', {}, ' ', h('a', { href: '/login' }, '로그인')))));
+    }
     if (!isShared && me.isAdmin && me.slug === slug) main.append(signupBox(), pinResetBox());
 
     const say = (t, bad) => { status.textContent = t; status.classList.toggle('bad', !!bad); };
