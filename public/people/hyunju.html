@@ -262,6 +262,7 @@
 .wx-pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .wx-chip,.wx-say{font:inherit;font-size:.88rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
 .wx-chip[aria-pressed="true"]{border-color:var(--ai);box-shadow:0 0 0 2px var(--ai) inset;font-weight:800}
+.wx-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;overflow-wrap:anywhere}
 .wx-care{margin:6px 0;padding-left:1.2em;line-height:1.6}
 .wx-care li{overflow-wrap:anywhere}
 .td-final{margin-top:14px;padding:12px 14px;border-radius:16px;border:3px solid var(--care);background:var(--card)}
@@ -504,7 +505,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 날짜 옆 날씨에 이모티콘과 고르는 화살표 넣기 (웹 프롬프트 Wmxk5hu13)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 날씨 이모티콘·고르는 화살표를 파란 박스 안으로 옮기고 주의사항 위 줄 지우기 (웹 프롬프트 Wmxk5scs6)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1160,28 +1161,23 @@
     var scope=box.getAttribute('data-wx'),KEY='hyunju-wxpick-'+scope+'-'+day,pick=g(KEY)||[];
     var a=auto(day),keys=pick.length?pick:(a?a.keys:[]),list=[];
     list=careList(keys);
-    /* 작성 날짜 칸이 있으면 날씨는 날짜 옆에 간단히 (웹 프롬프트 Wmxk56tq1)
-       날씨 옆 이모티콘 + 고르는 화살표(드롭다운), '직접 골라요' 안내와 이모티콘 버튼들은 뺌 (웹 프롬프트 Wmxk5hu13) */
+    /* 날씨 이모티콘·고르는 화살표는 세 칸 모두 파란색 박스 안에만, 주의사항 제목 줄에 함께 둠.
+       날짜 옆 날씨와 주의사항 위의 2~3줄(오늘의 날씨·예보 설명)은 지움 (웹 프롬프트 Wmxk5scs6) */
     var dwx=document.querySelector('.dw[data-dw="'+scope+'"] .dw-wx'),h='';
+    if(dwx){dwx.innerHTML='';dwx.removeAttribute('title');}
     var pk=pick.length?pick[pick.length-1]:'',pc=null;CHIPS.forEach(function(c){if(c[0]===pk)pc=c;});
     var emo=pc?pc[1].split(' ')[0]:(a?a.big:'🌈');
     function selHtml(){return '<select class="wx-sel" aria-label="날씨 고르기"><option value="">'+(a?esc(a.big+' 예보대로'):'🌈 예보대로')+'</option>'+
       CHIPS.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===pk?' selected':'')+'>'+esc(c[1])+'</option>';}).join('')+'</select>';}
     box._short=pc?pc[1]+(a?' '+a.short.replace(/^.*\s(\S+)$/,'$1'):''):(a?a.short:'');
-    if(dwx){
-      var txt=pc?pc[1].replace(/^\S+\s/,''):(a?a.short.replace(/^\S+\s/,''):(WX?'예보 없음':'날씨 불러오는 중…'));
-      if(pc&&a)txt+=' '+a.short.replace(/^.*\s(\S+)$/,'$1');
-      dwx.innerHTML='<span class="dw-emo" aria-hidden="true">'+esc(emo)+'</span><span>'+esc(txt)+'</span>'+selHtml();
-      dwx.title=a?a.text+' (서울 송파 기준 예보)':'';}
-    else{h+='<div class="wx-now"><span class="wx-big" aria-hidden="true">'+esc(emo)+'</span><span>오늘의 날씨 · '+esc(label(day))+'</span>'+selHtml()+'</div>';
-    h+='<p class="wx-sub">'+(a?esc(a.text)+' (서울 송파 기준 예보)':(WX?'이 날짜의 날씨 예보는 아직 없어요(오늘부터 16일 뒤까지, 지난 한 달만 나와요).':'날씨를 불러오는 중이에요…'))+'</p>';}
-    h+='<b>⚠️ 날씨에 따른 주의사항</b>'+(list.length?'<ul class="wx-care">'+list.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>':'<p class="wx-sub">날씨를 고르면 주의사항이 나와요.</p>');
+    h+='<div class="wx-head"'+(a?' title="'+esc(a.text+' (서울 송파 기준 예보)')+'"':'')+'><b>⚠️ 날씨에 따른 주의사항</b><span class="dw-emo" aria-hidden="true">'+esc(emo)+'</span>'+selHtml()+'</div>'+
+      (list.length?'<ul class="wx-care">'+list.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>':'<p class="wx-sub">'+(WX?'날씨를 고르면 주의사항이 나와요.':'날씨를 불러오는 중이에요…')+'</p>');
     h+='<button type="button" class="wx-say">🔈 날씨와 주의사항 듣기</button>';
     box.innerHTML=h; box._say=(pc?pc[1].replace(/^\S+\s/,'')+'. ':'')+(a?a.text.replace(/·/g,','):'')+'. '+list.join(' ');
     box._day=day;
-    var sel=(dwx||box).querySelector('.wx-sel');
+    var sel=box.querySelector('.wx-sel');
     if(sel)sel.addEventListener('change',function(){p(KEY,sel.value?[sel.value]:[]);renderWx(box,day);
-      var ns=(document.querySelector('.dw[data-dw="'+scope+'"] .dw-wx')||box).querySelector('.wx-sel');if(ns)ns.focus({preventScroll:true});});
+      var ns=box.querySelector('.wx-sel');if(ns)ns.focus({preventScroll:true});});
     box.querySelector('.wx-say').addEventListener('click',function(){say(box._say);});
     if(!WX)loadWx(function(){renderWx(box,box._day);});
   }
