@@ -169,6 +169,8 @@
 .mp-flo span{display:flex;gap:6px}
 .mp-fab .mp-flo button{min-width:0;height:30px;padding:0 10px;font-size:.82rem;border:1px solid var(--line)}
 .mp-title.flo{color:var(--ai)}
+/* 노래 플레이에 노래 제목(아리랑·반짝반짝 등) 보이지 않게 (웹 프롬프트 Wmxkcjvng) */
+#mp-title,#ph-tools .mp-fab .mp-title,#ph-tools .mp-fab.mini .mp-title{display:none!important}
 /* 내 페이지 전용: 오늘의 철학이야기 · 메모장 */
 .ph-card,.memo-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
 .ph-card h2,.memo-card h2{margin:0 0 8px;font-size:1.15rem}
@@ -288,7 +290,7 @@
     ];
     var AC=window.AudioContext||window.webkitAudioContext,ctx=null,gain=null,idx=0,playing=false,timer=null,gen=0;
     var flo='';try{flo=localStorage.getItem('youngsook-flo-title')||'';}catch(e){}
-    function show(){tt.textContent=(flo&&!playing)?('FLO · '+flo):songs[idx].t;tt.classList.toggle('flo',!!(flo&&!playing));tt.title=tt.textContent;bt.innerHTML=playing?'⏸<span class="mp-word"> 멈춤</span>':'▶<span class="mp-word"> 노래</span>';bp.title=songs[idx].t;bp.setAttribute('aria-pressed',playing?'true':'false');
+    function show(){tt.textContent=(flo&&!playing)?('FLO · '+flo):songs[idx].t;tt.classList.toggle('flo',!!(flo&&!playing));tt.title=tt.textContent;bt.innerHTML=playing?'⏸<span class="mp-word"> 멈춤</span>':'▶<span class="mp-word"> 노래</span>';bp.title='노래';bp.setAttribute('aria-pressed',playing?'true':'false');
       bp.setAttribute('aria-label',playing?'노래 멈추기':'노래 틀기');fab.classList.toggle('on',playing);}
     function tone(midi,at,len){var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=440*Math.pow(2,(midi-69)/12);
       g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(0.9,at+0.03);g.gain.exponentialRampToValueAtTime(0.0001,at+len*0.95);
@@ -830,13 +832,13 @@
     </style>
     <div class="pa-card" aria-labelledby="pa-title">
       <div class="pa-head"><h2 id="pa-title">📷 사진 기록</h2><label class="pa-plus" for="pa-file" title="사진 넣기 (한 번에 20장까지)" role="button" tabindex="0" aria-label="사진 넣기, 한 번에 20장까지">➕</label></div>
-      <p class="pa-state">사진만 넣는 칸이에요. ➕를 눌러 사진을 한 번에 20장까지 함께 고를 수 있어요. 고른 사진은 아래에 올라가고, 사진 밑에 그날의 기록을 쓸 수 있어요.</p>
+      <p class="pa-state">사진만 넣는 칸이에요. ➕를 눌러 사진을 한 번에 20장까지 함께 고를 수 있어요. 한 번에 고른 사진은 한 묶음으로 올라가고, 사진 밑에 그날의 기록을 쓸 수 있어요.</p>
       <div class="pa-bar">
         <input type="file" id="pa-file" class="pa-hidden-file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
         <span class="pa-state" id="pa-state" aria-live="polite"></span>
       </div>
       <ul class="pa-grid" id="pa-grid" aria-label="넣은 사진과 기록"></ul>
-      <small>사진만 넣을 수 있습니다(동영상·문서는 안 돼요). 사진과 기록은 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(사진은 크기를 줄여 저장, 최대 100장). 다른 기기에서도 보려면 사진을 <a href="https://drive.google.com/drive/folders/1TKxoHdmx1rbH-0B5Vc8cy9P_9YR7gM2x" target="_blank" rel="noopener">김영숙 Drive 폴더</a>에도 올려 두세요.</small>
+      <small>사진만 넣을 수 있습니다(동영상·문서는 안 돼요). 사진과 기록은 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(사진은 크기를 줄여 저장, 최대 100묶음). 다른 기기에서도 보려면 사진을 <a href="https://drive.google.com/drive/folders/1TKxoHdmx1rbH-0B5Vc8cy9P_9YR7gM2x" target="_blank" rel="noopener">김영숙 Drive 폴더</a>에도 올려 두세요.</small>
     </div>
     <div class="pa-view" id="pa-view" hidden role="dialog" aria-label="사진 크게 보기"><img id="pa-big" alt=""></div>
     <script>
@@ -912,11 +914,12 @@
         file.value='';
         if(!fs.length){ st.textContent='사진 파일만 넣을 수 있어요.'; return; }
         all(function(v){
-          var room=100-((v&&v.length)||0); if(room<=0){ st.textContent='사진은 100장까지예요. 오래된 사진을 지워 주세요.'; return; }
-          fs=fs.slice(0,room); st.textContent='사진 '+fs.length+'장을 넣는 중…';
+          var room=100-((v&&v.length)||0); if(room<=0){ st.textContent='사진 묶음은 100개까지예요. 오래된 사진을 지워 주세요.'; return; }
+          /* 한 번에 고른 여러 장은 한 묶음(한 기록)으로 넣기: 첫 장은 크게, 나머지는 그 아래 작은 사진 (웹 프롬프트 Wmxkcjvng) */
+          st.textContent='사진 '+fs.length+'장을 한 묶음으로 넣는 중…'; var bs=[];
           (function next(i){
-            if(i>=fs.length){ st.textContent=n+'장을 넣었어요.'+(skip?' 사진이 아닌 파일 '+skip+'개는 뺐어요.':'')+(over?' 한 번에 20장까지라 '+over+'장은 넣지 않았어요. 다시 ➕로 넣어 주세요.':''); show(); return; }
-            shrink(fs[i],function(b){ if(!b) return next(i+1); put({id:Date.now()+i,img:b,note:''},function(ok){ if(ok) n++; next(i+1); }); });
+            if(i>=fs.length){ if(!bs.length){ st.textContent='사진을 넣지 못했어요.'; return; } put({id:Date.now(),img:bs[0],more:bs.slice(1),note:''},function(ok){ st.textContent=ok?(bs.length+'장을 한 묶음으로 넣었어요.'+(skip?' 사진이 아닌 파일 '+skip+'개는 뺐어요.':'')+(over?' 한 번에 20장까지라 '+over+'장은 넣지 않았어요. 다시 ➕로 넣어 주세요.':'')):'저장하지 못했어요.'; show(); }); return; }
+            shrink(fs[i],function(b){ if(b) bs.push(b); next(i+1); });
           })(0);
         });
       });
@@ -1096,7 +1099,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-09 내 페이지: 나의 스케줄 칸 추가 (웹 프롬프트 Wmxg8ii10)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 한 번에 고른 사진 한 묶음으로, 노래 제목 숨김 (웹 프롬프트 Wmxkcjvng)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
