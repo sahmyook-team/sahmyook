@@ -312,6 +312,70 @@
 .td-final textarea{font:inherit;width:100%;box-sizing:border-box;min-height:70px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit}
 .td-more-show{padding:8px 12px;border-radius:12px;background:var(--care-soft);font-weight:700}
 .td-wait{margin-top:10px;font-size:.9rem;opacity:.8}
+/* 사례관리 진행일지 (웹 프롬프트 Wmxknftkz) */
+.cj h2{margin-bottom:6px}
+.cj .cj-n{width:4.2em;font:inherit;font-weight:800;text-align:center;padding:2px 4px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.cj-sec{border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:var(--card)}
+.cj-sec h3{margin:0 0 10px;font-size:1.08rem;line-height:1.4}
+.cj-sec h3 small{font-weight:600;color:var(--muted);font-size:.85rem}
+.cj-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.cj label.cj-f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.92rem;min-width:0}
+.cj input[type=text],.cj input[type=date],.cj input[type=time],.cj select,.cj textarea{font:inherit;font-size:.95rem;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);min-width:0}
+.cj textarea{min-height:76px;resize:vertical;line-height:1.5}
+.cj textarea::placeholder,.cj input::placeholder{color:var(--muted);opacity:.85}
+.cj-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cj-chip{font:inherit;font-size:.9rem;padding:6px 10px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.cj-chip[aria-pressed=true]{border-color:#e0795f;background:#fde3da;color:#7a2a14;font-weight:800}
+.cj-cond .cj-chip{flex-direction:column;font-size:.85rem;padding:6px 8px;border-radius:14px;min-width:64px}
+.cj-cond .cj-chip b{font-size:1.9rem;line-height:1.1}
+.cj-small .cj-chip{font-size:.82rem;padding:4px 8px}
+.cj-small .cj-chip b{font-size:1.05rem}
+.cj-rank{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cj-rank li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--bg)}
+.cj-rank li.cj-r1{background:#fff3c4;color:#4a3a00}.cj-rank li.cj-r2{background:#eef0f4;color:#2b2f38}.cj-rank li.cj-r3{background:#f6e3d3;color:#4a2a10}
+.cj-rank .cj-medal{font-size:1.5rem;text-align:center}
+.cj-rank input[type=text]{padding:6px 8px}
+.cj-hearts{display:flex;gap:0;white-space:nowrap}
+.cj-hearts button{font-size:1.15rem;background:none;border:0;padding:2px;cursor:pointer;line-height:1}
+.cj-row{border:1px dashed var(--line);border-radius:12px;padding:10px;margin:8px 0;background:var(--bg)}
+.cj-row-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.cj-row-head input[type=time]{width:auto}
+.cj-row-head b{font-size:1.05rem}
+.cj-row-head .cj-del{margin-left:auto}
+.cj-del{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;padding:4px 8px;cursor:pointer}
+.cj-imp .cj-chip{font-size:.8rem;padding:3px 8px}
+.cj-flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.88rem;margin:4px 0 8px;color:var(--muted)}
+.cj-flow span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--fg)}
+.cj-rep{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+.cj-cmp{display:grid;gap:8px}
+.cj-cmp-row{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.cj-cmp-row h4{margin:0 0 6px}
+.cj-cmp-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cj-cmp-2 textarea{min-height:60px}
+.cj-hand{margin-top:6px;font-size:.85rem;color:var(--muted)}
+.cj-hand i{display:block;border-bottom:1px solid var(--muted);height:1.7em;opacity:.6}
+.cj-bara{white-space:pre-wrap;font-size:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;max-height:220px;overflow:auto}
+.cj-memo{border:2px solid var(--fg);border-radius:12px;padding:10px 12px}
+.cj-memo .cj-lines i{display:block;border-bottom:1px solid var(--muted);height:2.1em}
+.cj-acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cj-acts .cj-chip{font-size:1rem;padding:10px 14px}
+.cj-msg{font-weight:700;color:#2f7a3a;margin:4px 0}
+.cj-add{font:inherit;font-size:.9rem;font-weight:700;border:2px dashed #e0795f;background:none;color:inherit;border-radius:10px;padding:6px 12px;cursor:pointer}
+.cj-pv{display:none}
+@media (max-width:620px){.cj-cmp-2{grid-template-columns:1fr}.cj-rep{grid-template-columns:auto minmax(0,1fr)}.cj-rep textarea{grid-column:1/-1}.cj-cond .cj-chip{min-width:58px}}
+@media print{
+  body.cj-printing{background:#fff;color:#000}
+  body.cj-printing .cj-pr-hide,body.cj-printing .cj-noprint,body.cj-printing .site-header,body.cj-printing footer{display:none!important}
+  body.cj-printing .cj{border:0;box-shadow:none;padding:0;margin:0;background:#fff;color:#000}
+  body.cj-printing .cj *{color:#000!important}
+  body.cj-printing .cj-sec,body.cj-printing .cj-row,body.cj-printing .cj-cmp-row{background:#fff;border-color:#555;break-inside:avoid}
+  body.cj-printing .cj textarea,body.cj-printing .cj input,body.cj-printing .cj select{background:#fff;border-color:#888}
+  body.cj-printing .cj textarea::placeholder,body.cj-printing .cj input::placeholder{color:transparent}
+  body.cj-printing .cj textarea{display:none}
+  body.cj-printing .cj .cj-pv{display:block;white-space:pre-wrap;min-height:3em;border:1px solid #888;border-radius:6px;padding:6px 8px;font-size:.92rem}
+  body.cj-printing .cj-chip[aria-pressed=false]{opacity:.45}
+  body.cj-printing details.cj-check{display:block}
+}
 </style>
 </head>
 <body>
@@ -417,6 +481,112 @@
         <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. 고른 내용은 저장하지 않고 이 화면에만 보입니다. 이동 경로의 시간과 정류장 수, 지도 위 장소 위치는 대략적인 예시이고, 빨간 선은 실제 도로·길을 따라 그린 길입니다(지도 그림: OpenStreetMap, 길 찾기: OSRM). 버스·지하철의 정확한 노선 번호는 지도 앱에서 확인합니다. 위쪽 ‘📷 그림을 진짜 사진으로 바꾸기’를 켜고 그림을 누르면 그 그림을 바라님의 진짜 사진으로 바꿀 수 있어요(사진은 이 기기 브라우저에만 저장되고 하루 스케줄·오늘 한 일 · 못한 일의 같은 그림도 함께 바뀌어요). (웹 프롬프트 Wmxgc9phq, Wmxglxvra, Wmxh01oio, Wmxkl5e9w)</p>
       </article>
     </div>
+    <article class="sermon imp cj" id="case-journal" aria-labelledby="cj-title">
+      <p class="sermon-label">지원인(사회복지사)이 쓰는 기록 · 가명</p>
+      <h2 id="cj-title">📒 사례관리 진행일지 <span style="white-space:nowrap">( 총 <input class="cj-n" type="number" min="0" max="99" inputmode="numeric" data-k="total" aria-label="이번 달 진행일지 총 횟수" placeholder="  "> 번 / 1개월)</span></h2>
+      <p class="fd-hint">✍ 지원인(사회복지사)이 바라님과 함께한 하루를 적는 일지예요. 회색 글씨는 <b>예시</b>예요. 지우고 직접 적어 주세요. 적은 내용은 이 기기 브라우저에만 임시 저장돼요.</p>
+
+      <section class="cj-sec" aria-labelledby="cj-s1">
+        <h3 id="cj-s1">🌈 유바람님의 즐거운 하루 일과 ( <input class="cj-n" type="number" min="0" max="99" inputmode="numeric" data-k="times" aria-label="몇 회째" placeholder="  "> 회) — 지원인(사회복지사)가 느낀 모습</h3>
+        <div class="cj-meta">
+          <label class="cj-f">📅 작성일자<input type="date" data-k="date" id="cj-date"></label>
+          <label class="cj-f">🗓️ 요일<select data-k="dow" id="cj-dow"><option value="">고르기</option><option>일요일</option><option>월요일</option><option>화요일</option><option>수요일</option><option>목요일</option><option>금요일</option><option>토요일</option></select></label>
+          <label class="cj-f">⏰ 작성시간<input type="time" data-k="time" id="cj-time"></label>
+          <label class="cj-f">👩‍💼 지원인(사회복지사)<input type="text" data-k="sw" placeholder="예: 김OO 사회복지사"></label>
+        </div>
+        <label class="cj-f">📝 지원인(사회복지사) 작성칸<textarea data-k="sw_note" placeholder="예: 오늘 바라님은 아침부터 “수영 가요?” 하고 먼저 물어보며 기대하는 모습이었다. 은행에서 직원이 이름을 불러 주자 웃으며 악수했고, 김밥집에서는 “김밥 2줄 주세요”를 스스로 말했다. 오후에 버스 노선이 바뀌어 잠시 당황했지만 미리 말해 주자 금방 안정되었다."></textarea></label>
+      </section>
+
+      <section class="cj-sec" aria-labelledby="cj-s2">
+        <h3 id="cj-s2">🌡️ 지원인(사회복지사)가 느낀 유바라님의 오늘 컨디션 <small>(하나 고르기)</small></h3>
+        <div class="cj-chips cj-cond" data-one="cond" role="group" aria-labelledby="cj-s2"></div>
+        <input type="text" data-k="cond_t" placeholder="예: 잠을 잘 자서 표정이 밝음 / 감기 기운으로 조금 피곤해 보임">
+      </section>
+
+      <section class="cj-sec" aria-labelledby="cj-s3">
+        <h3 id="cj-s3">🤝 유바라님의 주요 동행인 및 신뢰관계 순위 <small>(❤️ 를 눌러 신뢰 정도 1~5 표시 — 많을수록 믿고 편안해함)</small></h3>
+        <ol class="cj-rank" id="cj-rank"></ol>
+        <p class="cj-hand">💡 이름은 예시예요. 실제 동행인으로 고쳐 쓰고, ❤️ 수가 많은 순서대로 자동으로 1·2·3위가 정해져요.</p>
+      </section>
+
+      <section class="cj-sec" aria-labelledby="cj-s4">
+        <h3 id="cj-s4">👩‍🏫 활동지원인이 느낀 유바라님의 활동별 모습 <small>(시간 순서대로)</small></h3>
+        <label class="cj-f" style="margin-bottom:8px">👩‍🏫 활동지원인<input type="text" data-k="aw" placeholder="예: 박OO 활동지원인"></label>
+        <p class="cj-hand" style="margin-top:0">활동을 누르면 아래에 작성칸이 생겨요. 시간을 바꾸면 시간 순서대로 다시 놓여요. ⭐ ❗ 💖 🚫 로 중요한 점을 표시해요.</p>
+        <div class="cj-chips cj-noprint" id="cj-actpick"></div>
+        <div id="cj-acts"></div>
+      </section>
+
+      <section class="cj-sec" aria-labelledby="cj-s5">
+        <h3 id="cj-s5">⚠️ 활동 중 특이사항 <small>(여러 개 고르기)</small></h3>
+        <div class="cj-chips cj-small" data-many="evt" role="group" aria-labelledby="cj-s5"></div>
+        <textarea data-k="evt_t" placeholder="예: 오후 3시 10분 버스 정류장에서 버스가 늦게 오자 “왜 안 와!” 하고 크게 고함을 지름(약 2분). 사람들의 시선에 더 불안해해 조용한 벤치로 옮겨 앉고, 다음 버스 시간을 그림 카드로 보여 주자 안정됨. 다친 사람 없음."></textarea>
+      </section>
+
+      <section class="cj-sec" aria-labelledby="cj-s6">
+        <h3 id="cj-s6">📞 특이사항이 발생한 후 보고체계는 어떻게 행하였는가? <small>(시간 순서대로)</small></h3>
+        <div class="cj-flow" aria-label="보고 순서 예시"><span>👩‍🏫 활동지원인</span>➡️<span>👩‍💼 담당 사회복지사</span>➡️<span>🧑‍💼 팀장·기관</span>➡️<span>👨‍👩‍👧 가족(보호자)</span>➡️<span>📝 기록·회의</span></div>
+        <div id="cj-reps"></div>
+        <button type="button" class="cj-add cj-noprint" id="cj-rep-add">➕ 보고 단계 더하기</button>
+      </section>
+
+      <section class="cj-sec" aria-labelledby="cj-s7">
+        <h3 id="cj-s7">🎯 다음 활동 지원 계획 및 목표</h3>
+        <textarea data-k="plan" placeholder="예: 버스 노선이 바뀔 때 전날 그림 카드로 미리 알려 주기. 목표 — 정류장에서 기다릴 때 스스로 시간표를 보고 기다려 보기(2주)."></textarea>
+      </section>
+
+      <section class="cj-sec" aria-labelledby="cj-s8">
+        <h3 id="cj-s8">🧭 사례개입에 대한 지원자(사회복지사) 자신의 역할</h3>
+        <textarea data-k="role" placeholder="예: 바라님이 스스로 고른 하루 일과를 존중하도록 활동지원인과 일정을 맞추고, 특이사항이 생기면 기록을 모아 가족·기관과 함께 지원 방법을 의논하는 연결자 역할을 했다. 다음에는 바라님에게 먼저 묻고 기다리는 시간을 더 늘리겠다."></textarea>
+      </section>
+
+      <section class="cj-sec" aria-labelledby="cj-s9">
+        <h3 id="cj-s9">⚖️ 유바라님이 생각한 즐거운 하루 일과 ↔ 지원인(사회복지사)가 느낀 모습 비교</h3>
+        <button type="button" class="cj-chip cj-noprint" id="cj-load">🌈 위 ‘즐거운 하루 일과’에서 바라님이 고른 내용 불러오기</button>
+        <p class="cj-msg" id="cj-load-msg" aria-live="polite" hidden></p>
+        <div class="cj-bara" id="cj-bara" hidden></div>
+        <div class="cj-cmp" id="cj-cmp"></div>
+      </section>
+
+      <section class="cj-sec cj-memo" aria-labelledby="cj-s10">
+        <h3 id="cj-s10">🖊️ 비고란 <small>— ✍ 반드시 수기(손글씨)로 작성할 것 · 의견 또는 방법론 제시</small></h3>
+        <p class="cj-hand" style="margin-top:0">화면에는 적을 수 없어요. 🖨 인쇄한 뒤 펜으로 적어 주세요.</p>
+        <div class="cj-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <div class="cj-acts cj-noprint">
+        <button type="button" class="cj-chip" id="cj-copy">📋 사례관리 진행일지 복사</button>
+        <button type="button" class="cj-chip" id="cj-print">🖨️ 사례관리 진행일지 인쇄</button>
+        <button type="button" class="cj-chip" id="cj-clear">🧹 모두 지우기</button>
+      </div>
+      <p class="cj-msg cj-noprint" id="cj-msg" aria-live="polite" hidden></p>
+
+      <details class="fd-check cj-check">
+        <summary>🛡 사람 중심 검증 기준 — 돌봄테크 제품을 자기결정 · 권리와 사생활 · 전문성의 세 축으로 묻는 12개 항목 (사례관리 진행일지)</summary>
+        <h4>🙋 제1축 자기결정 — 바라님이 주인이에요</h4>
+        <ol start="1">
+          <li>🔀 <b>선택지의 방향</b> — 일지는 지원인의 평가가 아니라 바라님이 고른 ‘즐거운 하루 일과’를 먼저 놓고 비교해요.</li>
+          <li>⏯ <b>통제의 소재 ★</b> — 무엇을 적고 누구와 나눌지는 바라님과 함께 정해요. 바라님이 싫다고 하면 적지 않아요.</li>
+          <li>🙅 <b>인식과 이의</b> — 바라님은 일지 내용을 읽어 달라고 하고, 다르다고 말할 수 있어요. 다른 생각은 비교 칸에 그대로 적어요.</li>
+          <li>🛠 <b>설계의 참여</b> — 다음 활동 계획과 목표는 바라님의 의견을 듣고 함께 세워요.</li>
+        </ol>
+        <h4>🔒 제2축 권리와 사생활 — 지켜보기가 아니라 돌봄이에요</h4>
+        <ol start="5">
+          <li>🎯 <b>목적 제한</b> — 더 잘 돕는 데 필요한 것만 적어요. 몸·가족·병원 이야기는 꼭 필요할 때만 적어요.</li>
+          <li>👍 <b>진행형 동의 ★</b> — 일지를 쓸 때마다, 나눌 때마다 다시 물어봐요.</li>
+          <li>📂 <b>데이터 주권</b> — 적은 내용은 이 기기 브라우저에만 임시로 남고 어디로도 보내지 않아요. 🧹 모두 지우기로 바로 지울 수 있어요.</li>
+          <li>👀 <b>시선의 대칭</b> — 지원인이 본 바라님만이 아니라, 바라님이 본 하루도 같은 무게로 나란히 적어요.</li>
+          <li>🤝 <b>관계로의 귀결</b> — 특이사항과 보고는 벌주거나 감시하려는 것이 아니라 바라님 곁에서 더 잘 돕기 위한 거예요.</li>
+        </ol>
+        <h4>👩‍🏫 제3축 전문성 — 사람의 판단을 돕는 도구예요</h4>
+        <ol start="10">
+          <li>🧭 <b>판단의 지원</b> — 이모티콘과 순위는 한눈에 보기 위한 표시예요. 최종 판단은 사회복지사의 관찰과 회의로 해요.</li>
+          <li>⏰ <b>시간의 재배치</b> — 고르고 복사·인쇄하는 시간을 줄여, 바라님 곁에 있는 시간을 늘려요.</li>
+          <li>🧩 <b>공동 책무</b> — 기록은 활동지원인, 정리와 연결은 사회복지사, 확인과 지원은 기관·가족이 함께 맡아요. 비고란은 손글씨로 책임 있게 적어요.</li>
+        </ol>
+      </details>
+      <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. 회색 글씨와 동행인 이름은 예시이며, 적은 내용은 이 기기 브라우저에만 임시 저장되고 어디로도 보내지 않습니다. (웹 프롬프트 Wmxknftkz)</p>
+    </article>
     <article class="sermon imp" aria-labelledby="likes-title">
       <p class="sermon-label">학습일지를 바탕으로 정리 · 가명</p>
       <h2 id="likes-title">유바라님이 좋아하는 것과 싫어하는 것</h2>
@@ -551,7 +721,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 오늘 한 일 · 못한 일 표시 칸 이모티콘 0.5배만큼 작게 (웹 프롬프트 Wmxkn4jlf)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 즐거운 하루 일과 다음에 사례관리 진행일지 추가 (웹 프롬프트 Wmxknftkz)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1605,6 +1775,145 @@
   });
   var box=document.querySelector('.dw[data-dw="td"]');
   show(box?box.getAttribute('data-day'):null, box?box.getAttribute('data-date'):null);
+})();
+</script>
+<script>
+/* 사례관리 진행일지 (웹 프롬프트 Wmxknftkz) — 이 기기 브라우저에만 임시 저장 */
+(function(){
+  var root=document.getElementById('case-journal');if(!root)return;
+  var KEY='hj-casejournal-v1',S;
+  function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  load();
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var COND=[['😄','아주 좋아요'],['🙂','좋아요'],['😐','보통'],['😟','조금 힘들어요'],['😢','힘들어요'],['😠','화나요'],['😴','피곤해요'],['🤒','아파요']];
+  var EVT=[['💥','돌발행동'],['📢','고함지르기'],['😭','울음'],['🏃','이탈(뛰쳐나감)'],['✊','자기 몸 때리기'],['🙅','활동 거부'],['🔁','같은 말 반복'],['😡','화내기'],['🙉','귀 막기'],['🛑','멈춰 서기'],['🌀','갑작스러운 변화에 당황'],['🤒','몸 불편']];
+  var IMP=[['⭐','중요'],['❗','주의'],['💖','좋아함'],['🚫','싫어함']];
+  var ACTS=[
+    ['morning','🌅','아침 먹기 · 뉴스 보기','08:00','예: 계란후라이를 먹으며 YTN 뉴스를 보고 날씨 이야기를 먼저 꺼냄. 머리 묶기를 스스로 하려고 함.'],
+    ['bank','🏦','은행과 우체국','10:00','예: 하나은행 직원이 이름을 불러 주자 웃으며 악수함. 1천 원 입금과 통장 정리를 순서대로 스스로 함.'],
+    ['lunch','🍙','점심 김밥 2줄','12:00','예: 김밥집에서 “김밥 2줄 주세요”를 또렷하게 말하고 계산까지 함. 바나나우유를 더 사고 싶어 함.'],
+    ['work','🚌','버스 타고 출근 · 일하기','13:00','예: 내릴 정류장을 놓칠까 봐 안내 방송에 귀를 기울임. 일터에서 익숙한 순서대로 일함.'],
+    ['home','🏠','퇴근','16:00','예: 4시쯤 같은 길로 퇴근. 길이 공사로 바뀌어 미리 말해 주니 “알았어요” 하고 따라옴.'],
+    ['swim','🏊','간식 · 노래 · 수영','17:00','예: 과자와 두유를 먹고 「우산 셋이 나란히」를 부른 뒤 곰두리체육센터에서 즐겁게 수영함.'],
+    ['dinner','🍽️','저녁 · 컴퓨터 검색','18:30','예: 김치볶음밥을 먹고 컴퓨터로 농구 경기를 찾아봄. 고구마 반찬은 밀어 냄.'],
+    ['night','🌙','약 먹고 씻고 잠자리','22:00','예: 스스로 약을 챙겨 먹고 “잘 자요” 인사를 함. 양치 지도에는 “아니야” 하며 짧게 함.'],
+    ['etc','✏️','기타 활동','','예: 활동 이름과 바라님의 모습을 적어 주세요.']];
+  var CMP=[['😊','기분'],['🧑‍🤝‍🧑','함께한 사람'],['🎯','한 활동'],['🎉','즐거웠던 것'],['😣','힘들었던 것']];
+  var RANKDEF=[['👩‍🏫','활동지원인',5],['👨‍👩‍👧','가족(엄마)',4],['👩‍💼','담당 사회복지사',4],['🏦','은행·우체국 직원',3],['🏊','수영장 선생님',3]];
+  var METH=['📞 전화','💬 문자','🗣️ 직접 만나서','📝 기록·보고서','👥 회의'];
+  function kstNow(){return new Date(Date.now()+9*3600e3);}
+  function pad(n){return(n<10?'0':'')+n;}
+  /* 칩 만들기 */
+  function chips(box,list,many){var k=box.getAttribute(many?'data-many':'data-one');
+    box.innerHTML=list.map(function(x){var on=many?((S[k]||[]).indexOf(x[1])>=0):S[k]===x[1];return '<button type="button" class="cj-chip" aria-pressed="'+on+'" data-v="'+esc(x[1])+'"><b aria-hidden="true">'+x[0]+'</b>'+esc(x[1])+'</button>';}).join('');
+    box.addEventListener('click',function(e){var b=e.target.closest('.cj-chip');if(!b)return;var v=b.getAttribute('data-v');
+      if(many){var a=S[k]||[],i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);S[k]=a;}else S[k]=S[k]===v?'':v;
+      save();chips2(box,list,many);});}
+  function chips2(box,list,many){var k=box.getAttribute(many?'data-many':'data-one');[].forEach.call(box.children,function(b){var v=b.getAttribute('data-v');b.setAttribute('aria-pressed',String(many?((S[k]||[]).indexOf(v)>=0):S[k]===v));});}
+  chips(root.querySelector('[data-one="cond"]'),COND,false);
+  chips(root.querySelector('[data-many="evt"]'),EVT,true);
+  /* 글 칸 */
+  function grow(t){if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=Math.max(76,t.scrollHeight+2)+'px';}}
+  function bindFields(scope){[].forEach.call(scope.querySelectorAll('[data-k]'),function(el){var k=el.getAttribute('data-k');if(S[k]!=null&&S[k]!=='')el.value=S[k];grow(el);});}
+  if(!S.date){var n=kstNow();S.date=n.getUTCFullYear()+'-'+pad(n.getUTCMonth()+1)+'-'+pad(n.getUTCDate());S.dow=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'][n.getUTCDay()];S.time=pad(n.getUTCHours())+':'+pad(n.getUTCMinutes());}
+  bindFields(root);
+  root.addEventListener('input',function(e){var el=e.target,k=el.getAttribute('data-k');grow(el);
+    if(k){S[k]=el.value;if(k==='date'&&el.value){var d=new Date(el.value+'T00:00:00Z');if(!isNaN(d)){S.dow=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'][d.getUTCDay()];document.getElementById('cj-dow').value=S.dow;}}save();return;}
+    var r=el.closest('[data-i]');if(!r)return;var arr=S[r.getAttribute('data-list')],o=arr&&arr[+r.getAttribute('data-i')];if(!o)return;o[el.getAttribute('data-f')]=el.value;save();
+    if(r.getAttribute('data-list')==='rank'&&el.getAttribute('data-f')==='name'){}});
+  root.addEventListener('change',function(e){var el=e.target;if(el.getAttribute('data-f')==='t'){var r=el.closest('[data-i]');if(r&&r.getAttribute('data-list')==='acts'){S.acts.sort(byT);save();drawActs();}if(r&&r.getAttribute('data-list')==='reps'){S.reps.sort(byT);save();drawReps();}}
+    if(el.tagName==='SELECT'){var rr=el.closest('[data-i]');if(rr){S[rr.getAttribute('data-list')][+rr.getAttribute('data-i')][el.getAttribute('data-f')]=el.value;save();}}});
+  function byT(a,b){return (a.t||'99:99')<(b.t||'99:99')?-1:(a.t||'99:99')>(b.t||'99:99')?1:0;}
+  /* 동행인 순위 */
+  if(!S.rank)S.rank=RANKDEF.map(function(x){return{e:x[0],name:x[1],h:x[2]};});
+  function drawRank(){var ol=document.getElementById('cj-rank'),M=['🥇','🥈','🥉','4️⃣','5️⃣'];
+    var idx=S.rank.map(function(o,i){return i;}).sort(function(a,b){return (S.rank[b].h||0)-(S.rank[a].h||0)||a-b;});
+    ol.innerHTML=idx.map(function(i,p){var o=S.rank[i],hs='';for(var j=1;j<=5;j++)hs+='<button type="button" data-h="'+j+'" aria-label="신뢰 '+j+'">'+(j<=(o.h||0)?'❤️':'🤍')+'</button>';
+      return '<li class="cj-r'+(p+1)+'" data-list="rank" data-i="'+i+'"><span class="cj-medal" aria-label="'+(p+1)+'위">'+M[p]+'</span><input type="text" data-f="name" value="'+esc(o.e+' '+o.name).trim()+'" aria-label="'+(p+1)+'위 동행인 이름"><span class="cj-hearts" role="group" aria-label="신뢰 정도">'+hs+'</span></li>';}).join('');}
+  document.getElementById('cj-rank').addEventListener('click',function(e){var b=e.target.closest('[data-h]');if(!b)return;var r=b.closest('[data-i]'),o=S.rank[+r.getAttribute('data-i')],h=+b.getAttribute('data-h');o.h=o.h===h?h-1:h;save();drawRank();});
+  document.getElementById('cj-rank').addEventListener('input',function(e){var r=e.target.closest('[data-i]');if(!r)return;var o=S.rank[+r.getAttribute('data-i')];o.e='';o.name=e.target.value;save();});
+  drawRank();
+  /* 활동별 모습 */
+  if(!S.acts)S.acts=[];
+  document.getElementById('cj-actpick').innerHTML=ACTS.map(function(a){return '<button type="button" class="cj-chip" data-a="'+a[0]+'"><b aria-hidden="true">'+a[1]+'</b>'+esc(a[2])+' ➕</button>';}).join('');
+  document.getElementById('cj-actpick').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=ACTS.filter(function(x){return x[0]===b.getAttribute('data-a');})[0];
+    S.acts.push({a:a[0],t:a[3],txt:'',imp:[]});S.acts.sort(byT);save();drawActs();});
+  function act(id){return ACTS.filter(function(x){return x[0]===id;})[0]||ACTS[ACTS.length-1];}
+  function drawActs(){var box=document.getElementById('cj-acts');
+    box.innerHTML=S.acts.length?S.acts.map(function(o,i){var a=act(o.a);return '<div class="cj-row" data-list="acts" data-i="'+i+'"><div class="cj-row-head"><input type="time" data-f="t" value="'+esc(o.t)+'" aria-label="시간"><b>'+a[1]+' '+esc(a[2])+'</b>'+
+      '<span class="cj-chips cj-imp">'+IMP.map(function(m){return '<button type="button" class="cj-chip" data-imp="'+m[0]+'" aria-pressed="'+((o.imp||[]).indexOf(m[0])>=0)+'">'+m[0]+' '+m[1]+'</button>';}).join('')+'</span>'+
+      '<button type="button" class="cj-del cj-noprint" data-del="acts">✕ 빼기</button></div><textarea data-f="txt" placeholder="'+esc(a[4])+'">'+esc(o.txt)+'</textarea></div>';}).join(''):'<p class="cj-hand">아직 고른 활동이 없어요. 위에서 활동을 눌러 주세요.</p>';
+    [].forEach.call(box.querySelectorAll('textarea'),grow);}
+  document.getElementById('cj-acts').addEventListener('click',function(e){var r=e.target.closest('[data-i]');if(!r)return;var i=+r.getAttribute('data-i');
+    var m=e.target.closest('[data-imp]');if(m){var arr=S.acts[i].imp=S.acts[i].imp||[],v=m.getAttribute('data-imp'),k=arr.indexOf(v);if(k>=0)arr.splice(k,1);else arr.push(v);save();m.setAttribute('aria-pressed',String(k<0));return;}
+    if(e.target.closest('[data-del]')){S.acts.splice(i,1);save();drawActs();}});
+  drawActs();
+  /* 보고체계 */
+  if(!S.reps)S.reps=[{t:'',to:'',m:'',txt:''},{t:'',to:'',m:'',txt:''},{t:'',to:'',m:'',txt:''}];
+  var REPEX=[['15:15','예: 활동지원인 → 담당 사회복지사','예: 정류장에서 고함 2분, 다친 사람 없음, 벤치로 옮겨 안정됨을 바로 알림.'],['15:40','예: 담당 사회복지사 → 팀장','예: 상황과 대응을 보고하고, 노선 변경 안내가 필요하다고 의논함.'],['18:00','예: 담당 사회복지사 → 가족(엄마)','예: 오늘 있었던 일과 지금은 편안히 수영을 마쳤다는 것을 알림.'],['','예: 기록 · 사례회의','예: 특이사항 기록지를 쓰고 다음 사례회의 안건으로 올림.']];
+  function drawReps(){var box=document.getElementById('cj-reps');
+    box.innerHTML=S.reps.map(function(o,i){var ex=REPEX[Math.min(i,REPEX.length-1)];return '<div class="cj-row" data-list="reps" data-i="'+i+'"><div class="cj-row-head"><b>'+(i+1)+'단계</b><input type="time" data-f="t" value="'+esc(o.t)+'" aria-label="보고 시간" title="'+esc(ex[0]?'예: '+ex[0]:'')+'">'+
+      '<select data-f="m" aria-label="보고 방법"><option value="">방법 고르기</option>'+METH.map(function(m){return '<option'+(o.m===m?' selected':'')+'>'+m+'</option>';}).join('')+'</select><button type="button" class="cj-del cj-noprint" data-del="reps">✕ 빼기</button></div>'+
+      '<div class="cj-rep" style="grid-template-columns:1fr"><input type="text" data-f="to" value="'+esc(o.to)+'" placeholder="'+esc(ex[1])+'" aria-label="누가 누구에게"><textarea data-f="txt" placeholder="'+esc(ex[2])+'" aria-label="보고 내용">'+esc(o.txt)+'</textarea></div></div>';}).join('');
+    [].forEach.call(box.querySelectorAll('textarea'),grow);}
+  document.getElementById('cj-reps').addEventListener('click',function(e){if(!e.target.closest('[data-del]'))return;var r=e.target.closest('[data-i]');S.reps.splice(+r.getAttribute('data-i'),1);save();drawReps();});
+  document.getElementById('cj-rep-add').addEventListener('click',function(){S.reps.push({t:'',to:'',m:'',txt:''});save();drawReps();});
+  drawReps();
+  /* 비교 */
+  if(!S.cmp)S.cmp=CMP.map(function(){return{b:'',s:'',same:''};});
+  var CMPEX=[['예: 😄 신나요','예: 처음엔 들떠 있었고 오후에 잠시 불안해함'],['예: 👩‍🏫 활동지원인과 함께','예: 활동지원인과 함께하며 편안해 보임'],['예: 🏊 수영, 🏦 은행','예: 은행·김밥집·수영을 순서대로 함'],['예: 수영이 제일 재미있었어요','예: 수영과 노래할 때 가장 밝게 웃음'],['예: 버스가 늦어서 싫었어요','예: 버스 지연으로 고함, 미리 안내가 필요함']];
+  function drawCmp(){document.getElementById('cj-cmp').innerHTML=CMP.map(function(c,i){var o=S.cmp[i]||(S.cmp[i]={b:'',s:'',same:''});
+    return '<div class="cj-cmp-row" data-list="cmp" data-i="'+i+'"><h4>'+c[0]+' '+c[1]+'</h4><div class="cj-cmp-2"><label class="cj-f">🙋 유바라님이 생각한 것<textarea data-f="b" placeholder="'+esc(CMPEX[i][0])+'">'+esc(o.b)+'</textarea></label><label class="cj-f">👩‍💼 지원인(사회복지사)가 느낀 모습<textarea data-f="s" placeholder="'+esc(CMPEX[i][1])+'">'+esc(o.s)+'</textarea></label></div>'+
+      '<div class="cj-chips"><button type="button" class="cj-chip" data-same="같아요" aria-pressed="'+(o.same==='같아요')+'">🟢 같아요</button><button type="button" class="cj-chip" data-same="조금 달라요" aria-pressed="'+(o.same==='조금 달라요')+'">🟡 조금 달라요</button><button type="button" class="cj-chip" data-same="달라요" aria-pressed="'+(o.same==='달라요')+'">🟠 달라요</button></div>'+
+      '<div class="cj-hand">✍ 비고(수기)<i></i></div></div>';}).join('');
+    [].forEach.call(document.querySelectorAll('#cj-cmp textarea'),grow);}
+  document.getElementById('cj-cmp').addEventListener('click',function(e){var b=e.target.closest('[data-same]');if(!b)return;var r=b.closest('[data-i]'),o=S.cmp[+r.getAttribute('data-i')],v=b.getAttribute('data-same');o.same=o.same===v?'':v;save();drawCmp();});
+  drawCmp();
+  if(S.bara){var bb=document.getElementById('cj-bara');bb.textContent=S.bara;bb.hidden=false;}
+  function msg(id,t){var m=document.getElementById(id);m.textContent=t;m.hidden=false;clearTimeout(m._t);m._t=setTimeout(function(){m.hidden=true;},4000);}
+  document.getElementById('cj-load').addEventListener('click',function(){var sm=document.querySelector('.fd-sum .fd-sum-main');var t=sm?sm.innerText.trim():'';
+    if(!t){msg('cj-load-msg','🌈 먼저 위 ‘즐거운 하루 일과’를 바라님과 끝까지 고르고 ‘📋 한눈에 보기 창’을 연 뒤 다시 눌러 주세요. 직접 적어도 괜찮아요.');return;}
+    S.bara='🙋 바라님이 고른 즐거운 하루 일과\n'+t;save();var bb=document.getElementById('cj-bara');bb.textContent=S.bara;bb.hidden=false;msg('cj-load-msg','✅ 바라님이 고른 내용을 불러왔어요. 아래 칸과 비교해 적어 주세요.');});
+  /* 복사 */
+  function text(){var L=[],v=function(k){return (S[k]||'').trim();};
+    L.push('📒 사례관리 진행일지 ( 총 '+(v('total')||'  ')+' 번 / 1개월)');
+    L.push('','🌈 유바람님의 즐거운 하루 일과 ( '+(v('times')||'  ')+' 회) — 지원인(사회복지사)가 느낀 모습');
+    L.push('작성일자: '+v('date')+'  요일: '+v('dow')+'  작성시간: '+v('time')+'  지원인(사회복지사): '+v('sw'));
+    L.push(v('sw_note'));
+    L.push('','🌡️ 오늘 컨디션: '+((COND.filter(function(c){return c[1]===S.cond;})[0]||[''])[0]+' '+(S.cond||'')).trim()+(v('cond_t')?' — '+v('cond_t'):''));
+    L.push('','🤝 주요 동행인 및 신뢰관계 순위');
+    S.rank.slice().sort(function(a,b){return (b.h||0)-(a.h||0);}).forEach(function(o,i){L.push((i+1)+'위 '+(o.e?o.e+' ':'')+o.name+' '+new Array((o.h||0)+1).join('❤️'));});
+    L.push('','👩‍🏫 활동지원인이 느낀 활동별 모습 (활동지원인: '+v('aw')+')');
+    S.acts.forEach(function(o){var a=act(o.a);L.push((o.t||'--:--')+' '+a[1]+' '+a[2]+' '+(o.imp||[]).join('')+' — '+(o.txt||''));});
+    L.push('','⚠️ 활동 중 특이사항: '+(S.evt||[]).map(function(x){return (EVT.filter(function(e){return e[1]===x;})[0]||[''])[0]+x;}).join(', '));
+    L.push(v('evt_t'));
+    L.push('','📞 특이사항 발생 후 보고체계');
+    S.reps.forEach(function(o,i){if(o.t||o.to||o.m||o.txt)L.push((i+1)+'단계 '+(o.t||'')+' '+(o.to||'')+' '+(o.m||'')+' — '+(o.txt||''));});
+    L.push('','🎯 다음 활동 지원 계획 및 목표',v('plan'));
+    L.push('','🧭 사례개입에 대한 지원자(사회복지사) 자신의 역할',v('role'));
+    L.push('','⚖️ 유바라님이 생각한 즐거운 하루 일과 ↔ 지원인(사회복지사)가 느낀 모습');
+    if(S.bara)L.push(S.bara);
+    CMP.forEach(function(c,i){var o=S.cmp[i]||{};L.push(c[0]+' '+c[1]+': 바라님 — '+(o.b||'')+' / 지원인 — '+(o.s||'')+(o.same?' ('+o.same+')':''));});
+    L.push('','🖊️ 비고란 (반드시 수기로 작성 · 의견 또는 방법론 제시)','________________________________','________________________________');
+    L.push('','※ 가명으로 작성되었으며 본인 동의를 받은 자료를 바탕으로 함.');
+    return L.join('\n');}
+  document.getElementById('cj-copy').addEventListener('click',function(){var t=text();
+    function ok(){msg('cj-msg','📋 사례관리 진행일지를 복사했어요. 붙여 넣기 하면 돼요.');}
+    function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){msg('cj-msg','복사하지 못했어요. 인쇄를 이용해 주세요.');}ta.remove();}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();});
+  /* 인쇄 — 진행일지만 */
+  document.getElementById('cj-print').addEventListener('click',function(){var hid=[],el=root,det=root.querySelector('details.cj-check'),wasOpen=det.open;
+    [].forEach.call(root.querySelectorAll('textarea'),function(t){var p=document.createElement('div');p.className='cj-pv';p.textContent=t.value;t.parentNode.insertBefore(p,t.nextSibling);});
+    while(el&&el!==document.body){var par=el.parentElement;if(!par)break;[].forEach.call(par.children,function(c){if(c!==el&&!c.classList.contains('cj-pr-hide')){c.classList.add('cj-pr-hide');hid.push(c);}});el=par;}
+    det.open=true;document.body.classList.add('cj-printing');var done=false;
+    function fin(){if(done)return;done=true;document.body.classList.remove('cj-printing');hid.forEach(function(c){c.classList.remove('cj-pr-hide');});det.open=wasOpen;[].forEach.call(root.querySelectorAll('.cj-pv'),function(p){p.remove();});window.removeEventListener('afterprint',fin);}
+    window.addEventListener('afterprint',fin);window.print();setTimeout(fin,1500);});
+  document.getElementById('cj-clear').addEventListener('click',function(){if(!confirm('사례관리 진행일지에 적은 내용을 모두 지울까요?'))return;try{localStorage.removeItem(KEY);}catch(e){}
+    S={};var n=kstNow();[].forEach.call(root.querySelectorAll('[data-k]'),function(el){el.value='';grow(el);});
+    S.date=n.getUTCFullYear()+'-'+pad(n.getUTCMonth()+1)+'-'+pad(n.getUTCDate());S.dow=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'][n.getUTCDay()];S.time=pad(n.getUTCHours())+':'+pad(n.getUTCMinutes());
+    S.rank=RANKDEF.map(function(x){return{e:x[0],name:x[1],h:x[2]};});S.acts=[];S.reps=[{t:'',to:'',m:'',txt:''},{t:'',to:'',m:'',txt:''},{t:'',to:'',m:'',txt:''}];S.cmp=CMP.map(function(){return{b:'',s:'',same:''};});S.bara='';
+    document.getElementById('cj-bara').hidden=true;bindFields(root);chips2(root.querySelector('[data-one="cond"]'),COND,false);chips2(root.querySelector('[data-many="evt"]'),EVT,true);drawRank();drawActs();drawReps();drawCmp();save();msg('cj-msg','🧹 모두 지웠어요.');});
 })();
 </script>
 <script src="/app.js" defer></script>
