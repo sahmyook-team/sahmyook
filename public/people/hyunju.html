@@ -366,7 +366,6 @@
       <p class="fd-hint">🖐 큰 그림을 눌러서 골라요. 한 번 더 누르면 취소돼요. 🔈 를 누르면 소리로 들어요. 소리가 나는 중에는 ⏹ <b>소리 멈추기</b>를 누르면 바로 멈춰요. ✋ <b>그만하고 싶어요</b>를 누르면 언제든지 멈춰요.</p>
       <p class="fd-date" id="fd-date">📅 작성 날짜</p>
       <div class="wx" data-wx="fd" aria-live="polite"></div>
-      <div class="ph-strip" id="fd-photos" hidden></div>
       <div class="fd-phbar">
         <button type="button" class="fd-pill" id="fd-ph-pick" aria-pressed="false">📷 그림을 진짜 사진으로 바꾸기</button>
         <button type="button" class="fd-pill" id="fd-ph-reset" aria-pressed="false">↺ 사진을 그림으로 되돌리기</button>
@@ -508,7 +507,6 @@
         <li class="ds-dis">😢 못했어요 → 2번 상자에 🦈 상어 + “힘내세요 유바라님” + 🎵 아기상어</li>
       </ul>
       <div class="dsd td-day-box" id="td-day" aria-live="polite"></div>
-      <div class="ph-strip" id="td-photos" hidden></div>
       <div class="td-quitbar"><button type="button" class="td-quit" id="td-quit">✋ 그만하고 싶어요</button><small>언제든지 눌러도 괜찮아요. 쉬었다가 다시 할 수 있어요.</small></div>
       <div class="td-cheer" id="td-cheer" hidden aria-live="polite"></div>
       <div class="td-wrap">
@@ -553,7 +551,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 즐거운 하루 일과 6번 지원인을 활동지원인으로 바꿈 (웹 프롬프트 Wmxklg4ud)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 하루 스케줄 진짜 사진 모음 상자 두 곳을 지움 (웹 프롬프트 Wmxkmku1b)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1428,7 +1426,7 @@
     var ek=window.hyunjuEmojiKey?window.hyunjuEmojiKey(tmp.textContent):'';var src=ph(ek)||ph(FD[b.getAttribute('data-v')]);setImg(el,src);});}
   function all(){
     document.querySelectorAll('.td-row').forEach(function(r){var k=r.hasAttribute('data-k')?r.getAttribute('data-k'):TD[+r.getAttribute('data-td')];if(k)setImg(r.querySelector('.td-name b'),ph(k));});
-    strip('td-photos','하루 스케줄에서 넣은 진짜 사진');strip('fd-photos','하루 스케줄에서 넣은 진짜 사진 — 그림 대신 사진으로 보여요');fdChips();
+    fdChips(); /* 웹 프롬프트 Wmxkmku1b: 진짜 사진 모음 상자 두 곳은 지움 */
   }
   /* 웹 프롬프트 Wmxkl5e9w: 즐거운 하루 일과에서 바로 그림을 골라 진짜 사진으로 바꾸기 (하루 스케줄·오늘 한 일 · 못한 일과 같은 사진을 함께 씀, 이 기기에만 저장) */
   (function(){
