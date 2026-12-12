@@ -245,6 +245,8 @@
 /* 내 페이지 전용: 작성 날짜·요일 선택, 날씨와 주의사항, 오늘의 총평 (웹 프롬프트 Wmxh2h0ks) */
 .dw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 6px;padding:10px 12px;border-radius:16px;background:var(--care-soft);border:2px solid var(--care)}
 .dw-label{font-weight:800;font-size:1.05rem;overflow-wrap:anywhere}
+.dw-wx{font-weight:700;font-size:.95rem;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
+.dw-wx:empty{display:none}
 .dw input[type=date]{font:inherit;font-size:1rem;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;max-width:100%}
 .dw-days{display:flex;gap:4px;width:100%;max-width:420px}
 .dw-day{font:inherit;font-weight:800;font-size:1rem;flex:1 1 0;min-width:0;padding:0;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
@@ -499,7 +501,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 날씨 주의사항을 날씨에 관한 것만 3줄로 (웹 프롬프트 Wmxk0bt11)</span>
+    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 날씨를 작성 날짜 옆에 간단히 표시 (웹 프롬프트 Wmxk56tq1)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -1149,14 +1151,19 @@
     if(uv!=null&&uv>=6)k.push('uv'); if(aq&&(aq.pm10>80||aq.pm25>35))k.push('dust');
     var t=inf[0]+' '+inf[1]+' · 🌡 '+Math.round(mn)+'° ~ '+Math.round(mx)+'°'+(pp!=null?' · ☔ 비 올 확률 '+pp+'%':'');
     if(aq)t+=' · 😷 미세먼지 '+(aq.pm10>150||aq.pm25>75?'매우 나쁨':aq.pm10>80||aq.pm25>35?'나쁨':aq.pm10>30||aq.pm25>15?'보통':'좋음');
-    return {keys:k,text:t,big:inf[0]};
+    return {keys:k,text:t,big:inf[0],short:inf[0]+' '+inf[1]+' '+Math.round(mn)+'°~'+Math.round(mx)+'°'};
   }
   function renderWx(box,day){
     var scope=box.getAttribute('data-wx'),KEY='hyunju-wxpick-'+scope+'-'+day,pick=g(KEY)||[];
     var a=auto(day),keys=pick.length?pick:(a?a.keys:[]),list=[];
     list=careList(keys);
-    var h='<div class="wx-now"><span class="wx-big" aria-hidden="true">'+(a?a.big:'🌈')+'</span><span>오늘의 날씨 · '+esc(label(day))+'</span></div>';
-    h+='<p class="wx-sub">'+(a?esc(a.text)+' (서울 송파 기준 예보)':(WX?'이 날짜의 날씨 예보는 아직 없어요(오늘부터 16일 뒤까지, 지난 한 달만 나와요).':'날씨를 불러오는 중이에요…'))+' 날씨가 다르면 아래에서 직접 골라요.</p>';
+    /* 작성 날짜 칸이 있으면 날씨는 날짜 옆에 간단히 (웹 프롬프트 Wmxk56tq1) */
+    var dwx=document.querySelector('.dw[data-dw="'+scope+'"] .dw-wx'),h='';
+    box._short=a?a.short:'';
+    if(dwx){dwx.textContent=a?a.short:(WX?'🌈 예보 없음':'날씨 불러오는 중…');dwx.title=a?a.text+' (서울 송파 기준 예보)':'';
+      h+='<p class="wx-sub">날씨가 다르면 직접 골라요.</p>';}
+    else{h+='<div class="wx-now"><span class="wx-big" aria-hidden="true">'+(a?a.big:'🌈')+'</span><span>오늘의 날씨 · '+esc(label(day))+'</span></div>';
+    h+='<p class="wx-sub">'+(a?esc(a.text)+' (서울 송파 기준 예보)':(WX?'이 날짜의 날씨 예보는 아직 없어요(오늘부터 16일 뒤까지, 지난 한 달만 나와요).':'날씨를 불러오는 중이에요…'))+' 날씨가 다르면 아래에서 직접 골라요.</p>';}
     h+='<div class="wx-pick" role="group" aria-label="날씨 직접 고르기">'+CHIPS.map(function(c){return '<button type="button" class="wx-chip" data-k="'+c[0]+'" aria-pressed="'+(pick.indexOf(c[0])>=0)+'">'+c[1]+'</button>';}).join('')+'</div>';
     h+='<b>⚠️ 날씨에 따른 주의사항</b>'+(list.length?'<ul class="wx-care">'+list.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>':'<p class="wx-sub">날씨를 고르면 주의사항이 나와요.</p>');
     h+='<button type="button" class="wx-say">🔈 날씨와 주의사항 듣기</button>';
@@ -1178,7 +1185,7 @@
     if(!st.date||st.saved!==today()){st={date:today(),saved:today()};}
     function draw(){
       var d=pd(st.date),wd=d.getDay();DATES[scope]=st.date;
-      box.innerHTML='<span class="dw-label">📅 작성 날짜: '+esc(label(st.date))+'</span>'+
+      box.innerHTML='<span class="dw-label">📅 작성 날짜: '+esc(label(st.date))+'</span><span class="dw-wx" aria-label="이날 날씨"></span>'+
         '<input type="date" aria-label="작성 날짜 고르기" value="'+st.date+'">'+
         '<div class="dw-days" role="group" aria-label="요일 고르기 (일요일~토요일)">'+WD.split('').map(function(c,i){
           return '<button type="button" class="dw-day'+(i===0?' sun':i===6?' sat':'')+'" data-i="'+i+'" aria-pressed="'+(i===wd)+'" aria-label="'+c+'요일">'+c+'</button>';}).join('')+'</div>';
@@ -1221,7 +1228,7 @@
     if(miss.length)h+='<p>🦈 <b>내일 다시 해 볼 일:</b> '+esc(miss.join(', '))+'</p>';
     if(miss.some(function(m){return /양치/.test(m);}))h+='<p>🪥 양치는 싫어도 꼭 해야 해요. 내일은 짧게 한 번 더 연습해 봐요.</p>';
     if(miss.some(function(m){return /약/.test(m);}))h+='<p>💊 약은 꼭 먹어야 해요. 지원자가 밤 10시에 한 번 더 알려 주세요.</p>';
-    var w=wxBox('td');if(w&&w._say)h+='<p class="wx-sub">🌈 이날 날씨: '+esc((w.querySelector('.wx-sub')||{}).textContent||'').split(' (서울')[0]+'</p>';
+    var w=wxBox('td');if(w&&w._short)h+='<p class="wx-sub">🌈 이날 날씨: '+esc(w._short)+'</p>';
     document.getElementById('td-review').innerHTML=h;
     lastSay=label(day)+'. '+T+'가지 중 '+N+'가지를 했어요. '+msg.replace(/[^가-힣\s.,!0-9]/g,'');
   }
