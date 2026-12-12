@@ -423,7 +423,7 @@
       <div class="dw" data-dw="ds"></div>
       <div class="wx" data-wx="ds" aria-live="polite"></div>
       <p>유바라님의 하루를 시간 순으로 정리했습니다. 각 시간에 <b>좋아하는 것</b>과 <b>싫어하는 것</b>을 종목에 맞는 이모티콘으로 표시했어요.</p>
-      <p class="ds-photo-note">📷 <b>진짜 사진으로 바꾸기:</b> 각 시간의 그림 아래 <b>‘📷 진짜 사진’</b>을 누르고 바라님의 실제 아침상·은행·김밥·버스·수영장 사진을 고르면 그림이 그 사진으로 바뀝니다. 사진은 이 기기 브라우저에만 저장되고 어디로도 보내지 않아요(되돌리려면 ‘↺ 그림으로’). 넣은 사진은 아래 <b>오늘 한 일 · 못한 일 표시 칸</b>과 위쪽 <b>즐거운 하루 일과</b>에도 저절로 함께 나와요.</p>
+      <p class="ds-photo-note">📷 <b>진짜 사진으로 바꾸기:</b> 각 시간의 그림 아래 <b>‘📷 진짜 사진’</b>을 누르고 바라님의 실제 아침상·은행·김밥·버스·수영장 사진을 고르면 그림이 그 사진으로 바뀝니다. 일~토 어느 요일을 골라도 모든 칸에 ‘📷 진짜 사진’ 단추가 있고, 아침·은행·김밥·수영·잠자리처럼 같은 활동은 한 번 넣으면 다른 요일에도 같은 사진이 나와요. 사진은 이 기기 브라우저에만 저장되고 어디로도 보내지 않아요(되돌리려면 ‘↺ 그림으로’). 넣은 사진은 아래 <b>오늘 한 일 · 못한 일 표시 칸</b>과 위쪽 <b>즐거운 하루 일과</b>에도 저절로 함께 나와요.</p>
       <ul class="ds-legend" aria-label="표시 방법">
         <li class="ds-like">💖 + 이모티콘 = 좋아하는 것</li>
         <li class="ds-dis">🚫 + 이모티콘 = 싫어하는 것 · 조심할 것</li>
@@ -530,7 +530,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 오늘 한 일 · 못한 일 칸의 일~토 요일별 일정 · 시간 한눈에 보기 삭제 (웹 프롬프트 Wmxkjd0ex)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 하루 스케줄의 모든 요일에서 이모티콘을 진짜 사진으로 바꾸기 (웹 프롬프트 Wmxkjkyjn)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -555,26 +555,40 @@
 })();
 </script>
 <script>
-/* 내 페이지 전용: 하루 스케줄 그림을 진짜 사진으로 바꾸기 (이 기기에만 저장) */
+/* 내 페이지 전용: 하루 스케줄 그림을 진짜 사진으로 바꾸기 (이 기기에만 저장)
+   웹 프롬프트 Wmxkjkyjn: 일·금·토처럼 요일을 바꿨을 때 나오는 스케줄 칸에도 '📷 진짜 사진' 단추가 나오게 하고,
+   같은 활동(아침·은행·김밥·수영·잠자리)은 어느 요일에서 넣어도 같은 사진이 함께 바뀌게 함 */
 (function(){
   var KEY='hyunju-ds-photo-';
   function get(k){try{return localStorage.getItem(KEY+k)}catch(e){return null}}
   function set(k,v){try{if(v)localStorage.setItem(KEY+k,v);else localStorage.removeItem(KEY+k);return true}catch(e){return false}}
-  document.querySelectorAll('.ds-pic').forEach(function(box){
-    var k=box.getAttribute('data-ds'),dot=box.querySelector('.ds-dot'),btn=box.querySelector('.ds-photo-btn'),def=dot.innerHTML;
+  var mem={};
+  function cur(k){return mem.hasOwnProperty(k)?mem[k]:get(k);}
+  function refreshAll(k){
+    var src=cur(k);
+    window.hyunjuDsPhoto=window.hyunjuDsPhoto||{};if(src)window.hyunjuDsPhoto[k]=src;else delete window.hyunjuDsPhoto[k];
+    document.querySelectorAll('.ds-pic[data-ds]').forEach(function(b){if(b.getAttribute('data-ds')===k&&b._dsShow)b._dsShow(src);});
+    try{document.dispatchEvent(new CustomEvent('ds-photo'));}catch(e){}
+  }
+  function bind(box){
+    if(box._dsShow)return;
+    var k=box.getAttribute('data-ds'),dot=box.querySelector('.ds-dot');if(!k||!dot)return;
+    var btn=box.querySelector('.ds-photo-btn');
+    if(!btn){btn=document.createElement('button');btn.type='button';btn.className='ds-photo-btn';btn.textContent='📷 진짜 사진';box.appendChild(btn);}
+    var def=dot.innerHTML;
     var reset=document.createElement('button');reset.type='button';reset.className='ds-photo-btn ds-reset';reset.textContent='↺ 그림으로';
-    var input=document.createElement('input');input.type='file';input.accept='image/*';input.hidden=true;
+    var input=document.createElement('input');input.type='file';input.accept='image/*';
+    input.style.cssText='position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0';
+    input.setAttribute('aria-hidden','true');input.tabIndex=-1;
     box.appendChild(reset);box.appendChild(input);
-    function show(src){
-      window.hyunjuDsPhoto=window.hyunjuDsPhoto||{};if(src)window.hyunjuDsPhoto[k]=src;else delete window.hyunjuDsPhoto[k];
-      try{document.dispatchEvent(new CustomEvent('ds-photo'));}catch(e){}
+    box._dsShow=function(src){
       dot.textContent='';
       if(src){var im=new Image();im.src=src;im.alt='';dot.appendChild(im);reset.hidden=false;btn.textContent='📷 바꾸기'}
       else{dot.innerHTML=def;reset.hidden=true;btn.textContent='📷 진짜 사진'}
-    }
-    show(get(k));
+    };
+    box._dsShow(cur(k));
     btn.addEventListener('click',function(){input.click()});
-    reset.addEventListener('click',function(){set(k,null);show(null)});
+    reset.addEventListener('click',function(){set(k,null);delete mem[k];refreshAll(k)});
     input.addEventListener('change',function(){
       var f=input.files&&input.files[0];if(!f)return;
       var r=new FileReader();
@@ -586,13 +600,20 @@
           c.getContext('2d').drawImage(im,sx,sy,m,m,0,0,S,S);
           var url=c.toDataURL('image/jpeg',0.82);
           if(!set(k,url))alert('사진을 저장할 공간이 부족해요. 화면에는 지금만 보여요.');
-          show(url);
+          mem[k]=url;refreshAll(k);
         };
+        im.onerror=function(){alert('이 사진은 열 수 없어요. 다른 사진(JPG·PNG)을 골라 주세요.');};
         im.src=r.result;
       };
       r.readAsDataURL(f);input.value='';
     });
-  });
+  }
+  function scan(root){(root||document).querySelectorAll('.ds-pic[data-ds]').forEach(bind);}
+  window.hyunjuDsBind=scan;
+  scan();
+  var keys={};document.querySelectorAll('.ds-pic[data-ds]').forEach(function(b){keys[b.getAttribute('data-ds')]=1;});
+  window.hyunjuDsPhoto=window.hyunjuDsPhoto||{};Object.keys(keys).forEach(function(k){var v=cur(k);if(v)window.hyunjuDsPhoto[k]=v;});
+  try{document.dispatchEvent(new CustomEvent('ds-photo'));}catch(e){}
 })();
 </script>
 <script>
@@ -1445,10 +1466,13 @@
     head.innerHTML='<b>📅 '+DN.charAt(d)+'요일 스케줄 · '+esc(D[0])+'</b> · '+esc(D[1])+
       (D[3]?'<small>💡 '+esc(D[3])+'</small>':'')+'<small>위의 일~토 요일을 누르면 그 요일 스케줄로 바뀌어요.</small>';
     if(!L){alt.hidden=true;alt.innerHTML='';base.hidden=false;return;}
-    alt.innerHTML=L.map(function(x){return '<li class="ds-item"><div class="ds-pic"><span class="ds-dot" aria-hidden="true">'+x[0]+'</span></div><div class="ds-body">'+
+    alt.innerHTML=L.map(function(x,i){var k=(SAME[x[0]]&&!(d===0&&x[0]==='🌅'))?SAME[x[0]]:'d'+d+'-'+i;return '<li class="ds-item"><div class="ds-pic" data-ds="'+k+'"><span class="ds-dot" aria-hidden="true">'+x[0]+'</span></div><div class="ds-body">'+
       '<span class="ds-time">'+esc(x[1])+'</span><h3>'+esc(x[2])+'</h3><p>'+esc(x[3])+'</p></div></li>';}).join('');
     base.hidden=true; alt.hidden=false;
+    if(window.hyunjuDsBind)window.hyunjuDsBind(alt);
   }
+  /* 웹 프롬프트 Wmxkjkyjn: 다른 요일에도 있는 같은 활동은 같은 사진을 함께 씀 (아침·은행·김밥·수영·잠자리) */
+  var SAME={'🌅':'morning','🥟':'morning','🏦':'bank','🥢':'lunch','🏊':'swim','💊':'night'};
   document.addEventListener('hyunju-dw',function(e){if(e.detail&&e.detail.scope==='ds')show(e.detail.day);});
   var box=document.querySelector('.dw[data-dw="ds"]');
   show(box?box.getAttribute('data-day'):null);
