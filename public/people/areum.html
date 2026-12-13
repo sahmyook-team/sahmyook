@@ -722,6 +722,99 @@
       </ul>
       <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmwnfa9qk)</p>
     </article>
+    <article class="sermon aset" id="settings" aria-labelledby="settings-title">
+      <style>
+        .aset h2{margin-bottom:4px}
+        .aset .as-help{margin:0 0 12px;color:var(--muted)}
+        .aset .as-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+        .aset .as-btn{min-height:56px;padding:8px 14px;border:2px solid var(--care);border-radius:14px;background:var(--care);color:#fff;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
+        .aset .as-btn.del{background:transparent;color:#d93025;border-color:#d93025}
+        .aset .as-btn.ghost{background:transparent;color:var(--fg);border-color:var(--line);min-height:44px;font-size:1rem}
+        .aset .as-panel{margin-top:14px;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--bg)}
+        .aset .as-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+        .aset .as-head b{font-size:1.15rem}
+        .aset .as-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+        .aset .as-cal .wd{font-weight:800;color:var(--muted);font-size:.9rem}
+        .aset .as-day{min-height:48px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:.95rem;line-height:1.1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+        .aset .as-day.has{border:2px solid var(--care);background:var(--care-soft);font-weight:800}
+        .aset .as-day.today{outline:3px solid var(--ai)}
+        .aset .as-day[aria-pressed="true"]{background:var(--care);color:#fff}
+        .aset .as-day small{font-size:.8rem}
+        .aset .as-detail{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
+        .aset .as-detail ul{margin:6px 0 0;padding-left:1.2em}
+        .aset .as-del label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700}
+        .aset .as-del input{width:22px;height:22px}
+        .aset .as-msg{min-height:1.4em;margin:10px 0 0;font-weight:700}
+      </style>
+      <p class="sermon-label">설정</p>
+      <h2 id="settings-title">⚙️ 내 기록 설정</h2>
+      <p class="as-help">지금까지 남긴 기록을 달력으로 다시 보거나, 내 기록을 지울 수 있어요.</p>
+      <div class="as-btns">
+        <button type="button" class="as-btn" id="as-cal-btn" aria-expanded="false">📅 지난 기록 달력으로 보기</button>
+        <button type="button" class="as-btn del" id="as-del-btn" aria-expanded="false">🗑️ 내 기록 지우기</button>
+      </div>
+      <div class="as-panel" id="as-cal-panel" hidden>
+        <div class="as-head"><button type="button" class="as-btn ghost" id="as-prev" aria-label="이전 달">◀</button><b id="as-month"></b><button type="button" class="as-btn ghost" id="as-next" aria-label="다음 달">▶</button></div>
+        <div class="as-cal" id="as-cal"></div>
+        <p class="as-help" style="margin:8px 0 0">색칠된 날은 기록이 있는 날이에요. 날짜를 누르면 그날 기록을 볼 수 있어요.</p>
+        <div class="as-detail" id="as-detail" aria-live="polite">날짜를 눌러 보세요.</div>
+      </div>
+      <div class="as-panel as-del" id="as-del-panel" hidden>
+        <p style="margin:0 0 6px;font-weight:800">무엇을 지울까요?</p>
+        <label><input type="checkbox" value="myday" checked> 📝 나의 하루(몸 체크·할 일·기분)</label>
+        <label><input type="checkbox" value="rest" checked> 😴 쉬고 싶어요 기록</label>
+        <label><input type="checkbox" value="budget"> 💰 쓴 돈 기록</label>
+        <label><input type="checkbox" value="relmap"> 🗺️ 관계지도 사람</label>
+        <label><input type="checkbox" value="share"> 👀 보여 줄 범위 선택</label>
+        <div class="as-btns" style="margin-top:8px">
+          <button type="button" class="as-btn del" id="as-del-go">🗑️ 고른 기록 지우기</button>
+          <button type="button" class="as-btn ghost" id="as-del-cancel">그만두기</button>
+        </div>
+        <p class="as-help" style="margin:8px 0 0">지운 기록은 되살릴 수 없어요. 이 기기(브라우저)에 저장된 내 기록만 지워요.</p>
+      </div>
+      <p class="as-msg" id="as-msg" aria-live="polite"></p>
+      <script>
+      (function(){
+        var $=function(i){return document.getElementById(i)};
+        function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.9;speechSynthesis.speak(u);}catch(e){}}
+        function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+        function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+        function keys(){var a=[];try{for(var i=0;i<localStorage.length;i++)a.push(localStorage.key(i));}catch(e){}return a;}
+        function pad(n){return (n<10?'0':'')+n;}
+        var REST={};
+        function collect(){var R={};function add(day,t){(R[day]=R[day]||[]).push(t);}
+          keys().forEach(function(k){var m;
+            if((m=/^areum-myday-(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(k))){try{var o=JSON.parse(get(k)||'{}'),day=m[1]+'-'+pad(+m[2])+'-'+pad(+m[3]);
+              var c=o.cond||{},cs=Object.keys(c).map(function(x){return c[x]});if(cs.length)add(day,'🩺 몸 체크: '+cs.join(', '));
+              (o.plan||[]).forEach(function(a){add(day,(a.em||'📝')+' '+(a.w||'')+' '+a.t+(a.done?' — '+a.done:''));});
+              if(o.feel)add(day,'💛 기분: '+o.feel);if(o.best)add(day,'⭐ 제일 좋았던 것: '+o.best);}catch(e){}}
+            else if((m=/^areum-rest-(\d{4}-\d{2}-\d{2})$/.exec(k))){var v=get(k);if(v)add(m[1],'😴 쉬고 싶어요: '+v);}});
+          try{var b=JSON.parse(get('areum-budget')||'null');if(b&&b.e)b.e.forEach(function(x){if(x.d)add(x.d,'💰 '+(x.c||'')+' '+(x.w?x.w+' ':'')+(x.a||0).toLocaleString('ko-KR')+'원');});}catch(e){}
+          return R;}
+        var R={},now=new Date(Date.now()+9*3600e3),Y=now.getUTCFullYear(),M=now.getUTCMonth(),TD=now.toISOString().slice(0,10),pick='';
+        function render(){$('as-month').textContent=Y+'년 '+(M+1)+'월';var h='';['일','월','화','수','목','금','토'].forEach(function(w){h+='<div class="wd">'+w+'</div>';});
+          var first=new Date(Date.UTC(Y,M,1)).getUTCDay(),n=new Date(Date.UTC(Y,M+1,0)).getUTCDate();for(var i=0;i<first;i++)h+='<div></div>';
+          for(var d=1;d<=n;d++){var k=Y+'-'+pad(M+1)+'-'+pad(d),r=R[k];h+='<button type="button" class="as-day'+(r?' has':'')+(k===TD?' today':'')+'" data-k="'+k+'" aria-pressed="'+(k===pick)+'" aria-label="'+(M+1)+'월 '+d+'일'+(r?', 기록 '+r.length+'개':', 기록 없음')+'">'+d+(r?'<small>●'+r.length+'</small>':'')+'</button>';}
+          $('as-cal').innerHTML=h;$('as-cal').querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){pick=b.getAttribute('data-k');show();render();};});}
+        function show(){var r=R[pick]||[],p=pick.split('-'),t=(+p[1])+'월 '+(+p[2])+'일';
+          $('as-detail').innerHTML='<b>'+t+' 기록</b>'+(r.length?'<ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p style="margin:6px 0 0">이날은 남긴 기록이 없어요.</p>');
+          say(t+'. '+(r.length?r.join('. '):'기록이 없어요'));}
+        $('as-prev').onclick=function(){M--;if(M<0){M=11;Y--;}render();};
+        $('as-next').onclick=function(){M++;if(M>11){M=0;Y++;}render();};
+        function toggle(open,btn,other,obtn){var p=$(open);p.hidden=!p.hidden;$(btn).setAttribute('aria-expanded',String(!p.hidden));$(other).hidden=true;$(obtn).setAttribute('aria-expanded','false');return !p.hidden;}
+        $('as-cal-btn').onclick=function(){if(toggle('as-cal-panel','as-cal-btn','as-del-panel','as-del-btn')){R=collect();render();var c=Object.keys(R).length;$('as-msg').textContent=c?'📅 기록이 있는 날이 '+c+'일 있어요.':'📅 아직 남긴 기록이 없어요.';say('지난 기록 달력이에요.');}};
+        $('as-del-btn').onclick=function(){if(toggle('as-del-panel','as-del-btn','as-cal-panel','as-cal-btn'))say('지울 기록을 골라 주세요.');};
+        $('as-del-cancel').onclick=function(){$('as-del-panel').hidden=true;$('as-del-btn').setAttribute('aria-expanded','false');$('as-msg').textContent='';};
+        $('as-del-go').onclick=function(){var sel=[].map.call(document.querySelectorAll('#as-del-panel input:checked'),function(x){return x.value});
+          if(!sel.length){$('as-msg').textContent='지울 기록을 하나 이상 골라 주세요.';return;}
+          if(!confirm('고른 기록을 정말 지울까요? 지우면 되살릴 수 없어요.'))return;
+          var n=0;keys().forEach(function(k){var hit=sel.some(function(s){return s==='myday'?/^areum-myday-/.test(k):s==='rest'?/^areum-rest-/.test(k):s==='budget'?k==='areum-budget':s==='relmap'?k==='areum-relmap':k==='areum-share-scope';});
+            if(hit){try{localStorage.removeItem(k);n++;}catch(e){}}});
+          $('as-msg').textContent='🗑️ 기록 '+n+'개를 지웠어요. 잠시 뒤 페이지를 새로 불러와요.';say('기록을 지웠어요.');setTimeout(function(){location.reload();},1500);};
+      })();
+      </script>
+      <p class="imp-note">기록은 이 기기(브라우저)에만 저장되어 있고, 달력 보기와 지우기도 이 기기 안에서만 해요. (웹 프롬프트 Wmxlxbqwu)</p>
+    </article>
     <a class="back" href="/#people">← 함께 만든 사람으로 돌아가기</a>
   </section>
   <section class="wrap drive-folder" aria-labelledby="drive-title">
@@ -733,7 +826,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 관계지도 인물을 누르면 전화·문자·도움 요청 카드 보내기 버튼 (웹 프롬프트 Wmxlxa2vd)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 아래쪽 '내 기록 설정'에 지난 기록 달력 보기·내 기록 지우기 버튼 (웹 프롬프트 Wmxlxbqwu)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
