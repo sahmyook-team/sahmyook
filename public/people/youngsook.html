@@ -726,10 +726,16 @@
     .sc-list button{padding:4px 12px;font-size:.85rem;flex:none}
     .sc-empty{color:var(--muted);padding:8px 0}
     .sc-card small{display:block;margin-top:10px;color:var(--muted)}
-    @media (max-width:640px){.sc-form{grid-template-columns:1fr 1fr}.sc-form .sc-what{grid-column:1/-1}.sc-form button{grid-column:1/-1}}
+    .sc-badge{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--ai);color:var(--on-accent);vertical-align:middle}
+    .sc-badge.open{background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+    .sc-lock{margin:4px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);color:var(--muted)}
+    .gs-form{grid-template-columns:minmax(0,110px) minmax(0,150px) minmax(0,110px) minmax(0,1fr) auto}
+    @media (max-width:640px){.sc-form,.gs-form{grid-template-columns:1fr 1fr}.sc-form .sc-what{grid-column:1/-1}.sc-form button{grid-column:1/-1}}
     </style>
     <div class="sc-card" id="schedule" aria-labelledby="sc-title">
-      <h2 id="sc-title">🗓️ 나의 스케줄</h2>
+      <h2 id="sc-title">🗓️ 나의 스케줄 <span class="sc-badge">🔒 김영숙님만</span></h2>
+      <p class="sc-lock" id="sc-lock" aria-live="polite">로그인 확인 중…</p>
+      <div id="sc-owner" hidden>
       <form class="sc-form" id="sc-form">
         <label>날짜<input type="date" id="sc-date" required></label>
         <label>시간<input type="time" id="sc-time"></label>
@@ -744,7 +750,22 @@
       </div>
       <p class="sc-state" id="sc-state" aria-live="polite"></p>
       <ul class="sc-list" id="sc-list" aria-label="나의 스케줄 목록"></ul>
-      <small>스케줄은 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(200개까지). 끝난 일은 ☑로 표시하세요.</small>
+      </div>
+      <small>나의 스케줄은 김영숙님이 로그인했을 때만 보이고 넣기·끝냄·삭제를 할 수 있어요(웹 프롬프트 Wmxls2zwg). 손님은 아래 <b>🙋 방문자 스케줄</b> 칸에 써 주세요. 스케줄은 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(200개까지). 끝난 일은 ☑로 표시하세요.</small>
+    </div>
+    <div class="sc-card" id="guest-schedule" aria-labelledby="gs-title">
+      <h2 id="gs-title">🙋 방문자 스케줄 <span class="sc-badge open">누구나 쓰기</span></h2>
+      <p style="margin:0 0 8px">찾아온 손님이 김영숙님과 함께할 일정(방문·약속)을 남기는 칸이에요. 여기 쓴 일정은 <b>나의 스케줄과 따로</b> 저장되고, 나의 스케줄을 바꿀 수 없어요.</p>
+      <form class="sc-form gs-form" id="gs-form">
+        <label>이름<input id="gs-who" maxlength="20" placeholder="손님 이름" required autocomplete="off"></label>
+        <label>날짜<input type="date" id="gs-date" required></label>
+        <label>시간<input type="time" id="gs-time"></label>
+        <label class="sc-what">일정 내용<input id="gs-what" maxlength="100" placeholder="예: 오후에 방문해서 함께 산책" required autocomplete="off"></label>
+        <button type="submit" class="main">➕ 남기기</button>
+      </form>
+      <p class="sc-state" id="gs-state" aria-live="polite"></p>
+      <ul class="sc-list" id="gs-list" aria-label="방문자 스케줄 목록"></ul>
+      <small>방문자 스케줄도 이 기기(브라우저)에만 저장돼요(100개까지). 손님은 자기가 남긴 일정을 지울 수 있고, 김영숙님이 로그인하면 '📥 내 스케줄로 옮기기'로 나의 스케줄에 넣을 수 있어요.</small>
     </div>
     <script>
     /* 내 페이지 전용: 나의 스케줄 (이 기기에만 저장, 웹 프롬프트 Wmxg8ii10) */
@@ -777,12 +798,49 @@
       function setV(n){ v=n; tabs.forEach(function(b){ b.setAttribute('aria-selected',b.getAttribute('data-v')===n?'true':'false'); }); show(); }
       tabs.forEach(function(b){ b.addEventListener('click',function(){ setV(b.getAttribute('data-v')); }); });
       dI.value=kst(0);
-      f.addEventListener('submit',function(e){ e.preventDefault();
+      /* 나의 스케줄은 본인(김영숙) 로그인 때만 보이고 쓰기 (웹 프롬프트 Wmxls2zwg) */
+      var owner=false;
+      fetch('/api/me',{credentials:'same-origin'}).then(function(r){return r.json();}).catch(function(){return {};}).then(function(m){
+        owner=!!(m&&m.slug==='youngsook'); document.getElementById('sc-owner').hidden=!owner;
+        document.getElementById('sc-lock').textContent=owner?'':(m&&m.name?'🔒 나의 스케줄은 김영숙님만 보고 쓸 수 있어요. 손님은 아래 🙋 방문자 스케줄에 남겨 주세요.':'🔒 나의 스케줄은 김영숙님이 로그인했을 때만 보이고 쓸 수 있어요. 손님은 아래 🙋 방문자 스케줄에 남겨 주세요.');
+        document.getElementById('sc-lock').hidden=owner; if(owner) show(); window.dispatchEvent(new CustomEvent('ys-owner',{detail:owner})); });
+      window.ysAddSchedule=function(x){ if(!owner) return false; var a=load(); if(a.length>=200) return false; a.push({d:x.d,t:x.t||'',w:String(x.w).slice(0,100),ok:false}); var ok=save(a); show(); return ok; };
+      f.addEventListener('submit',function(e){ e.preventDefault(); if(!owner){ st.textContent='김영숙님이 로그인해야 넣을 수 있어요.'; return; }
         var w=wI.value.trim(),d=dI.value; if(!d||!w){ st.textContent='날짜와 할 일을 넣어 주세요.'; return; }
         var a=load(); if(a.length>=200){ st.textContent='200개까지 넣을 수 있어요. 지난 일정을 지워 주세요.'; return; }
         a.push({d:d,t:tI.value||'',w:w.slice(0,100),ok:false});
         st.textContent=save(a)?dayLabel(d)+' '+(tI.value||'')+' 일정을 넣었어요.':'이 브라우저에서는 저장할 수 없어요.';
         wI.value=''; tI.value=''; if(d<kst(0)) setV('past'); else if(d>kst(6)&&v!=='all') setV('all'); else show(); wI.focus(); });
+    })();
+    </script>
+    <script>
+    /* 방문자 스케줄: 나의 스케줄과 분리된 손님용 칸 (이 기기에만 저장, 웹 프롬프트 Wmxls2zwg) */
+    (function(){
+      var K='youngsook-guest-schedule',MY='youngsook-guest-mine',owner=false,f=document.getElementById('gs-form'),st=document.getElementById('gs-state'),ul=document.getElementById('gs-list');
+      function $(i){return document.getElementById(i);}
+      function ld(k){ try{ var x=JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(x)?x:[]; }catch(e){ return []; } }
+      function sv(k,x){ try{ localStorage.setItem(k,JSON.stringify(x)); return true; }catch(e){ return false; } }
+      function kst(){ return new Date(Date.now()+9*3600000).toISOString().slice(0,10); }
+      function show(){
+        var a=ld(K),mine=ld(MY); ul.textContent='';
+        if(!a.length){ var e=document.createElement('li'); e.className='sc-empty'; e.textContent='아직 남긴 방문자 일정이 없어요.'; ul.appendChild(e); return; }
+        a.map(function(x,i){x._i=i;return x;}).sort(function(p,q){return (p.d+(p.t||'99:99')).localeCompare(q.d+(q.t||'99:99'));}).forEach(function(x){
+          var li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p');
+          li.className='sc-item'+(x.d<kst()?' done':''); b.textContent=x.d.slice(5).replace('-','/')+' '+(x.t||'종일'); p.textContent='🙋 '+x.n+' · '+x.w; li.appendChild(b); li.appendChild(p);
+          if(owner){ var mv=document.createElement('button'); mv.type='button'; mv.textContent='📥 내 스케줄로 옮기기';
+            mv.addEventListener('click',function(){ if(window.ysAddSchedule&&window.ysAddSchedule({d:x.d,t:x.t,w:x.n+'님 방문: '+x.w})){ var c=ld(K); c.splice(x._i,1); sv(K,c); st.textContent='나의 스케줄로 옮겼어요.'; show(); } else st.textContent='옮기지 못했어요.'; }); li.appendChild(mv); }
+          if(owner||mine.indexOf(x.id)>=0){ var del=document.createElement('button'); del.type='button'; del.textContent='삭제'; del.setAttribute('aria-label',x.w+' 방문자 일정 삭제');
+            del.addEventListener('click',function(){ var c=ld(K); c.splice(x._i,1); sv(K,c); st.textContent='방문자 일정을 지웠어요.'; show(); }); li.appendChild(del); }
+          ul.appendChild(li); });
+      }
+      $('gs-date').value=kst();
+      f.addEventListener('submit',function(e){ e.preventDefault();
+        var n=$('gs-who').value.trim(),d=$('gs-date').value,w=$('gs-what').value.trim(); if(!n||!d||!w){ st.textContent='이름·날짜·일정 내용을 넣어 주세요.'; return; }
+        var a=ld(K); if(a.length>=100){ st.textContent='100개까지 남길 수 있어요.'; return; }
+        var id='g'+Date.now().toString(36); a.push({id:id,n:n.slice(0,20),d:d,t:$('gs-time').value||'',w:w.slice(0,100)});
+        var m=ld(MY); m.push(id); sv(MY,m.slice(-100));
+        st.textContent=sv(K,a)?'방문자 일정을 남겼어요. 나의 스케줄과는 따로 보관돼요.':'이 브라우저에서는 저장할 수 없어요.'; $('gs-what').value=''; $('gs-time').value=''; show(); });
+      window.addEventListener('ys-owner',function(ev){ owner=!!ev.detail; show(); });
       show();
     })();
     </script>
@@ -1175,6 +1233,13 @@
     .hc-list label{display:inline-flex;gap:6px;align-items:center;font-size:.88rem;cursor:pointer;margin-top:4px}
     .hc-use{margin:6px 0 0;padding-left:1.2em}
     .hc-use li{margin:4px 0;overflow-wrap:anywhere}
+    /* 모두 동의: 파란 체크가 하나씩 지나간 뒤 확인 (웹 프롬프트 Wmxls2zwg) */
+    .hc-all{margin:8px 0;padding:10px 12px;border:2px solid #2f6fd6;border-radius:12px;background:var(--card)}
+    .hc-all .hc-state{display:block;margin-top:6px}
+    .hc-card .hc-btn.blue,#hc-all-go,#hc-all-yes{background:#2f6fd6;border-color:#2f6fd6;color:#fff}
+    .hc-blue{outline:2px solid #2f6fd6;outline-offset:2px;border-radius:8px;background:rgba(47,111,214,.10);transition:background .3s}
+    .hc-blue-mark{color:#2f6fd6;font-weight:800;margin-right:4px}
+    #hc-ups input[type=checkbox],.hc-use input{accent-color:#2f6fd6}
     .hc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
     .hc-item{border:1px solid var(--line);border-radius:12px;padding:8px;min-width:0;background:var(--bg)}
     .hc-item img,.hc-item video{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:#0001}
@@ -1236,6 +1301,14 @@
       <div class="hc-pane" id="hc-p1" role="tabpanel" aria-labelledby="hc-t1" hidden>
         <p style="margin:0 0 8px">내 페이지는 제가 보낸 요청이 있을 때만 바뀌어요. 바뀐 내용을 하나씩 보고 <b>확인했어요</b>를 눌러 두면, 무엇을 확인했는지 언제든 다시 볼 수 있어요.</p>
         <p class="hc-state" id="hc-up-sum" style="margin:0 0 4px"></p>
+        <div class="hc-all" id="hc-all">
+          <button type="button" class="hc-btn main" id="hc-all-go">☑ 위 사항 모두 동의하기</button>
+          <span class="hc-state" id="hc-all-state" aria-live="polite">바뀐 내용 확인과 아래 '내 정보 쓰임' 동의를 한 번에 해요. 누르면 하나씩 파란 체크가 표시되고, 눈으로 확인한 뒤 전체 동의를 마쳐요.</span>
+          <div class="hc-row" id="hc-all-ok" hidden style="margin-top:8px">
+            <button type="button" class="hc-btn main" id="hc-all-yes">👀 눈으로 확인했어요 — 전체 동의</button>
+            <button type="button" class="hc-btn" id="hc-all-no">취소</button>
+          </div>
+        </div>
         <ul class="hc-list" id="hc-ups"><li>불러오는 중…</li></ul>
         <h3 style="font-size:1rem;margin:14px 0 0">내 정보는 어디에 쓰이나요</h3>
         <ul class="hc-use">
@@ -1320,7 +1393,7 @@
             var eb=el('button','✏️ 수정하기','hc-edit');eb.type='button';eb.addEventListener('click',function(){startEdit(p);});li.appendChild(eb);
             ua.appendChild(li);});
           var chk=ld(CK,{}),uu=$('hc-ups');uu.textContent='';
-          var n=ups.filter(function(p){return chk[p.id];}).length;
+          var n=ups.filter(function(p){return chk[p.id];}).length;window.__ysUps=ups.map(function(p){return p.id;});
           $('hc-up-sum').textContent='바뀐 내용 '+ups.length+'건 중 '+n+'건 확인함'+(ld(CS,0)&&ups.length>n?' · 👍 동의한 뒤 확인하지 않은 바뀐 내용이 '+(ups.length-n)+'건 있어요. 확인하고 계속 동의하는지 다시 살펴봐 주세요.':'');
           if(!ups.length)uu.appendChild(el('li','아직 바뀐 내용이 없어요.'));
           ups.slice().reverse().forEach(function(p){var li=el('li');li.appendChild(el('span','요청 '+p.at+' · 반영 '+p.result.at));
@@ -1344,6 +1417,24 @@
           .then(function(x){if(!x.ok){st.textContent=(x.d&&x.d.error)||'보내지 못했어요.';return;}st.textContent=(editId?'수정본을 보냈어요 (':'보냈어요 (')+x.d.id+'). 답은 아래 목록에 나타나요.';$('hc-msg').value='';endEdit();setTimeout(loadLog,4000);})
           .catch(function(){st.textContent='보내지 못했어요. 인터넷 연결을 확인해 주세요.';});
       });
+      /* 위 사항 모두 동의: 하나씩 파란 체크 → 눈으로 확인 → 전체 동의 (웹 프롬프트 Wmxls2zwg) */
+      var allRun=false;
+      function allReset(){allRun=false;$('hc-all-ok').hidden=true;$('hc-all-go').disabled=false;[].slice.call(document.querySelectorAll('.hc-blue')).forEach(function(n){n.classList.remove('hc-blue');});[].slice.call(document.querySelectorAll('.hc-blue-mark')).forEach(function(n){n.remove();});}
+      $('hc-all-go').addEventListener('click',function(){
+        if(allRun)return;allReset();allRun=true;$('hc-all-go').disabled=true;
+        var items=[].slice.call(document.querySelectorAll('#hc-ups > li')).filter(function(li){return li.querySelector('input[type=checkbox]');}).concat([].slice.call(document.querySelectorAll('.hc-use > li')));
+        var i=0;$('hc-all-state').textContent='파란 체크를 하나씩 표시하는 중… (0/'+items.length+')';
+        (function step(){ if(!allRun)return;
+          if(i>=items.length){$('hc-all-state').textContent='✔ '+items.length+'개 항목에 모두 파란 체크를 표시했어요. 눈으로 확인한 뒤 아래 단추를 눌러 전체 동의를 마쳐 주세요.';$('hc-all-ok').hidden=false;$('hc-all-yes').focus();return;}
+          var li=items[i++],cb=li.querySelector('input[type=checkbox]');li.classList.add('hc-blue');
+          if(cb)cb.checked=true;else{var mk=document.createElement('span');mk.className='hc-blue-mark';mk.textContent='✔';li.insertBefore(mk,li.firstChild);}
+          try{li.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}
+          $('hc-all-state').textContent='파란 체크를 하나씩 표시하는 중… ('+i+'/'+items.length+')';setTimeout(step,Math.max(60,Math.min(350,Math.round(3500/items.length))));})();
+      });
+      $('hc-all-no').addEventListener('click',function(){allReset();$('hc-all-state').textContent='전체 동의를 취소했어요. 아무것도 바뀌지 않았어요.';loadLog();});
+      $('hc-all-yes').addEventListener('click',function(){
+        var c=ld(CK,{}),now=Date.now();(window.__ysUps||[]).forEach(function(id){if(!c[id])c[id]=now;});sv(CK,c);sv(CS,now);
+        allReset();$('hc-all-state').textContent='✅ 전체 동의를 마쳤어요 · '+new Date(now).toLocaleString('ko-KR');showConsent();loadLog();});
       function showConsent(){var c=ld(CS,0);$('hc-consent-state').textContent=c?'동의함 · '+new Date(c).toLocaleString('ko-KR'):'아직 동의 기록이 없어요.';$('hc-consent').textContent=c?'동의 취소':'위 내용을 확인했고 동의해요';}
       $('hc-consent').addEventListener('click',function(){if(ld(CS,0)){try{localStorage.removeItem(CS);}catch(e){}}else sv(CS,Date.now());showConsent();});
       showConsent();
@@ -1496,7 +1587,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 관리자 답글 칸에 글 쓰기 (웹 프롬프트 Wmxlrqyx6)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 나의 스케줄·방문자 스케줄 분리, 모두 동의 단추 (웹 프롬프트 Wmxls2zwg)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
