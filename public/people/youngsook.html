@@ -622,6 +622,173 @@
       (function tick(){ var ms=86400000-((Date.now()+9*3600000)%86400000)+1000; setTimeout(function(){ if(off===0) show(); tick(); },Math.min(ms,3600000)); })();
     })();
     </script>
+    <!-- 내 페이지 전용: 오늘의 명화 (하루 한 점, 7일치 · 설명 열기 · 연관 그림 · 나라별 미술관) (웹 프롬프트 Wmxlsp1be) -->
+    <style>
+    .ar-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+    .ar-card h2{margin:0 0 8px;font-size:1.15rem}
+    .ar-card h3{margin:14px 0 6px;font-size:1rem}
+    .ar-date{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+    .ar-days{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 0 6px;list-style:none}
+    .ar-days button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+    .ar-days button[aria-pressed="true"]{background:#2b59c3;border-color:#2b59c3;color:#fff}
+    .ar-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+    .ar-fig{margin:0;min-width:0}
+    .ar-fig img{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:rgba(0,0,0,.05)}
+    .ar-fig figcaption{font-size:.78rem;color:var(--muted);margin-top:4px}
+    .ar-title{margin:0;font-size:1.2rem}
+    .ar-meta{margin:4px 0 10px;color:var(--muted);font-size:.9rem}
+    .ar-line{margin:0 0 4px;padding:10px 14px;border-left:4px solid #2b59c3;background:rgba(43,89,195,.07);border-radius:0 8px 8px 0;font-size:1.02rem}
+    .ar-who{margin:0 0 10px;color:var(--muted);font-size:.85rem;text-align:right}
+    .ar-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+    .ar-bar button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+    .ar-bar button.main{background:#2b59c3;border-color:#2b59c3;color:#fff}
+    .ar-story{margin-top:10px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;overflow-wrap:anywhere}
+    .ar-story ul{margin:4px 0 8px;padding-left:20px}
+    .ar-story p{margin:4px 0 8px}
+    .ar-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;list-style:none;margin:6px 0 0;padding:0}
+    .ar-rel a{display:block;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px;font-size:.85rem;height:100%;box-sizing:border-box}
+    .ar-rel a:hover{border-color:#2b59c3}
+    .ar-rel img{display:block;width:100%;height:96px;object-fit:cover;border-radius:6px;margin-bottom:4px;background:rgba(0,0,0,.05)}
+    .ar-rel .ar-noimg{display:flex;align-items:center;justify-content:center;height:96px;border-radius:6px;margin-bottom:4px;background:rgba(43,89,195,.08);font-size:1.8rem}
+    .ar-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+    .ar-tabs button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+    .ar-tabs button[aria-selected="true"]{background:#2b59c3;border-color:#2b59c3;color:#fff}
+    .ar-mus{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+    .ar-mus li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+    .ar-mus b a{color:inherit}
+    .ar-mus .ar-works{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+    .ar-mus .ar-works a{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:2px 8px;text-decoration:none;color:inherit}
+    .ar-card small{display:block;margin-top:10px;color:var(--muted)}
+    @media (max-width:640px){.ar-main{grid-template-columns:minmax(0,1fr)}.ar-card{padding:14px}}
+    </style>
+    <div class="ar-card" id="art" aria-labelledby="ar-h">
+      <h2 id="ar-h">🖼️ 오늘의 명화 — 하루 한 점</h2>
+      <p class="ar-date" id="ar-date">오늘의 명화</p>
+      <div class="ar-days" id="ar-days" role="group" aria-label="7일치 명화 고르기"></div>
+      <div class="ar-main">
+        <figure class="ar-fig"><img id="ar-img" alt="" loading="lazy" referrerpolicy="no-referrer"><figcaption id="ar-cap"></figcaption></figure>
+        <div style="min-width:0">
+          <p class="ar-title" id="ar-title"></p>
+          <p class="ar-meta" id="ar-meta"></p>
+          <blockquote class="ar-line" id="ar-line"></blockquote>
+          <p class="ar-who" id="ar-who"></p>
+          <div class="ar-bar">
+            <button type="button" class="main" id="ar-open" aria-expanded="false" aria-controls="ar-story">📖 설명.</button>
+            <button type="button" id="ar-say" aria-label="그림 이야기를 소리로 듣기">🔊 듣기</button>
+            <button type="button" id="ar-prev">◀ 어제 명화</button>
+            <button type="button" id="ar-today">오늘 명화</button>
+          </div>
+        </div>
+      </div>
+      <div class="ar-story" id="ar-story" hidden>
+        <h3>🔎 숨은 그림의 매력</h3>
+        <ul id="ar-hidden"></ul>
+        <h3>📚 이 그림의 모든 이야기</h3>
+        <div id="ar-all"></div>
+        <h3>🔗 함께 보면 좋은 그림 (눌러서 더 넓게 감상)</h3>
+        <ul class="ar-rel" id="ar-rel"></ul>
+      </div>
+      <h3 id="ar-mh">🌍 나라별 세계 미술관·박물관과 대표 작품</h3>
+      <div class="ar-tabs" id="ar-tabs" role="tablist" aria-labelledby="ar-mh"></div>
+      <ul class="ar-mus" id="ar-mus" role="tabpanel" aria-live="polite"></ul>
+      <small>한국시간으로 날짜가 바뀌면 7점의 명화가 하루에 한 점씩 차례로 나옵니다(오늘의 명언처럼 지난 7일치를 다시 볼 수 있음). 그림 이미지는 위키미디어 공용(Wikimedia Commons)의 저작권이 끝난(퍼블릭 도메인) 자료이고, 설명은 널리 알려진 미술사 내용을 쉽게 옮긴 것입니다. 작품·미술관 이름을 누르면 새 창에서 위키백과 설명이나 미술관 공식 누리집이 열립니다.</small>
+    </div>
+    <script>
+    /* 내 페이지 전용: 오늘의 명화 (웹 프롬프트 Wmxlsp1be) */
+    (function(){
+      var T='https://upload.wikimedia.org/wikipedia/commons/thumb/';
+      function W(q){ return 'https://ko.wikipedia.org/w/index.php?search='+encodeURIComponent(q); }
+      var A=[
+        {t:'별이 빛나는 밤',a:'빈센트 반 고흐 (네덜란드)',y:'1889년',m:'뉴욕 현대미술관(MoMA) · 미국',img:T+'e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/500px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg',
+         line:'별을 바라보면 나는 언제나 꿈을 꾸게 된다.',who:'— 빈센트 반 고흐 (동생 테오에게 보낸 편지에서)',
+         hid:['하늘의 소용돌이를 따라가 보세요. 바람과 별빛이 살아 움직이는 것처럼 굵은 붓질이 겹겹이 휘감겨 있어요.','왼쪽의 커다란 검은 나무는 사이프러스예요. 땅에서 하늘로 타오르는 불꽃처럼 그려 땅과 하늘을 이어 줍니다.','마을 한가운데 뾰족한 교회 첨탑은 프랑스 시골 교회보다 고흐의 고향 네덜란드 교회를 닮았다고 해요. 고향을 그리워한 마음이 숨어 있지요.','오른쪽 위의 밝은 별 가까이에 있는 큰 별은 그 무렵 새벽 하늘에 실제로 밝게 떠 있던 샛별(금성)로 알려져 있어요.'],
+         all:['고흐는 1889년 프랑스 남쪽 생레미의 요양원에 머물며 이 그림을 그렸어요. 방 창문으로 보이던 새벽 풍경을 바탕으로 했지만, 마을과 언덕은 기억과 상상을 더해 새로 꾸몄습니다. 밤에 밖에서 그린 것이 아니라 낮에 방 안에서 그렸다고 해요.','몸과 마음이 힘든 시기였지만, 고흐는 자연을 바라보며 위로를 얻었고 이 시기에 150점 가까운 작품을 남겼습니다. 정작 고흐 자신은 이 그림을 아주 만족스러워하지는 않았다고 편지에 적었어요.','지금은 미국 뉴욕 현대미술관(MoMA)의 대표 작품으로, 세계에서 가장 사랑받는 그림 가운데 하나입니다.'],
+         rel:[['밤의 카페 테라스 (1888)','https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Vincent_Willem_van_Gogh_-_Cafe_Terrace_at_Night_%28Yorck%29.jpg/500px-Vincent_Willem_van_Gogh_-_Cafe_Terrace_at_Night_%28Yorck%29.jpg','밤의 카페 테라스'],['론강의 별이 빛나는 밤 (1888, 오르세 미술관)','','론강의 별이 빛나는 밤'],['해바라기 연작','','해바라기 (고흐의 그림)'],['인상, 해돋이 — 모네 (1872)',T+'5/54/Claude_Monet%2C_Impression%2C_soleil_levant.jpg/500px-Claude_Monet%2C_Impression%2C_soleil_levant.jpg','인상, 해돋이']]},
+        {t:'모나리자',a:'레오나르도 다빈치 (이탈리아)',y:'1503~1519년 무렵',m:'루브르 박물관 · 프랑스 파리',img:T+'e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/500px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg',
+         line:'배움은 결코 마음을 지치게 하지 않는다.',who:'— 레오나르도 다빈치',
+         hid:['입꼬리와 눈가를 보세요. 윤곽선을 연기처럼 부드럽게 흐리는 ‘스푸마토’ 기법 때문에, 보는 자리와 눈길에 따라 미소가 짙어졌다 옅어졌다 해요.','눈썹과 속눈썹이 거의 보이지 않아요. 원래 옅게 그렸는데 오랜 세월 닦이고 바래서 사라졌다는 이야기가 있어요.','뒤쪽 풍경의 왼쪽과 오른쪽 수평선 높이가 서로 달라요. 그래서 인물이 더 살아 있는 듯 보인다고 해요.','두 손이 포개진 모습이 아주 편안하지요. 다빈치는 손을 얼굴만큼 정성 들여 그렸어요.'],
+         all:['모델은 이탈리아 피렌체 상인 프란체스코 델 조콘도의 부인 리자 게라르디니로 알려져 있어요. 그래서 이탈리아에서는 ‘라 조콘다’라고도 불러요.','다빈치는 이 그림을 의뢰인에게 주지 않고 평생 지니며 고쳐 그렸고, 프랑스로 가면서 함께 가져갔습니다. 그래서 지금 프랑스 루브르 박물관에 있어요. 캔버스가 아니라 포플러 나무판에 그렸습니다.','1911년 루브르에서 도난당했다가 2년 뒤 이탈리아에서 되찾았어요. 이 사건으로 온 세계 신문에 실리며 더욱 유명해졌지요. 지금은 두꺼운 보호 유리 안에 있습니다.'],
+         rel:[['흰 담비를 안은 여인 (폴란드 크라쿠프)',T+'b/bf/Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg/500px-Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg','흰 담비를 안은 여인'],['최후의 만찬 (이탈리아 밀라노)','','최후의 만찬 (레오나르도 다 빈치)'],['암굴의 성모','','암굴의 성모'],['진주 귀걸이를 한 소녀 — ‘북유럽의 모나리자’',T+'0/0f/1665_Girl_with_a_Pearl_Earring.jpg/500px-1665_Girl_with_a_Pearl_Earring.jpg','진주 귀걸이를 한 소녀']]},
+        {t:'진주 귀걸이를 한 소녀',a:'요하네스 페르메이르 (네덜란드)',y:'1665년 무렵',m:'마우리츠하위스 미술관 · 네덜란드 헤이그',img:T+'0/0f/1665_Girl_with_a_Pearl_Earring.jpg/500px-1665_Girl_with_a_Pearl_Earring.jpg',
+         line:'고개를 돌린 한순간에도 마음이 담겨 있어요.',who:'— 그림이 건네는 한마디',
+         hid:['진주 귀걸이를 가까이 보면 윤곽선이 없어요. 밝은 점 두 번의 붓질만으로 반짝이는 진주를 만들었어요.','파란 터번은 아주 비싼 보석 ‘청금석’을 갈아 만든 울트라마린 물감으로 칠했어요.','2018년 과학 조사에서 지금은 까만 배경이 원래 녹색 커튼이었고, 눈가에 가는 속눈썹도 있었다는 것이 밝혀졌어요.','입술과 눈동자의 작은 하얀 빛이 소녀가 막 무슨 말을 하려는 듯한 느낌을 줘요.'],
+         all:['이 그림은 실제 누구를 그린 초상화가 아니라, 상상 속 인물의 얼굴과 표정을 그린 ‘트로니’라는 그림이에요. 그래서 소녀가 누구인지는 아무도 몰라요.','페르메이르는 평생 30여 점만 남겼을 만큼 천천히, 빛을 아주 꼼꼼히 관찰하며 그린 화가예요. 창문으로 들어오는 부드러운 빛이 그의 그림의 특징입니다.','‘북유럽의 모나리자’라고도 불리며, 이 그림을 바탕으로 한 소설과 영화도 만들어졌어요.'],
+         rel:[['우유 따르는 여인 (암스테르담 국립미술관)',T+'2/20/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg/500px-Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg','우유 따르는 여인'],['델프트 풍경','','델프트 풍경'],['모나리자 — 다빈치',T+'e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/500px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg','모나리자']]},
+        {t:'가나가와 해변의 높은 파도 아래',a:'가쓰시카 호쿠사이 (일본)',y:'1831년 무렵 · 목판화',m:'도쿄국립박물관 · 메트로폴리탄 미술관 · 대영박물관 등 (여러 장 찍어 여러 곳에 있음)',img:T+'a/a5/Tsunami_by_hokusai_19th_century.jpg/500px-Tsunami_by_hokusai_19th_century.jpg',
+         line:'일흔셋이 되어서야 새와 짐승, 벌레와 물고기의 생김새를 조금 알게 되었다.',who:'— 가쓰시카 호쿠사이 (『후가쿠 100경』 뒷글에서)',
+         hid:['이 그림의 진짜 주인공은 파도 아래 멀리 있는 작은 후지산이에요. 파도 사이에 산이 쏙 들어가 있지요.','파도 끝을 보면 하얀 물보라가 손톱이나 발톱처럼 갈라져 바다가 배를 움켜쥐려는 것 같아요.','파도 아래 가늘고 긴 배 세 척에 노 젓는 사람들이 몸을 숙이고 있어요. 자연의 힘과 사람의 용기가 함께 보입니다.','짙은 파랑은 그 무렵 새로 들어온 ‘프러시안 블루’ 물감으로 찍어, 판화인데도 깊은 바다색이 나요.'],
+         all:['호쿠사이가 70살 무렵 만든 ‘후가쿠 36경(후지산 36경)’ 연작 가운데 하나예요. 붓으로 한 장 그린 그림이 아니라 나무판에 새겨 여러 장 찍은 판화라서, 지금도 세계 여러 박물관이 한 장씩 가지고 있어요.','이 판화는 유럽으로 건너가 모네, 고흐 같은 화가들에게 큰 영향을 주었고(이를 ‘자포니즘’이라고 해요), 작곡가 드뷔시의 관현악곡 ‘바다’ 악보 표지에도 쓰였어요.','호쿠사이는 90살 가까이 살며 3만 점이 넘는 작품을 남겼고, 늙어서도 “더 잘 그리고 싶다”고 했던 끝없는 배움의 화가예요.'],
+         rel:[['붉은 후지 (개풍쾌청)',T+'5/57/Red_Fuji_southern_wind_clear_morning.jpg/500px-Red_Fuji_southern_wind_clear_morning.jpg','개풍쾌청'],['후가쿠 36경 연작','','후가쿠 36경'],['별이 빛나는 밤 — 소용돌이치는 하늘',T+'e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/500px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg','별이 빛나는 밤']]},
+        {t:'비너스의 탄생',a:'산드로 보티첼리 (이탈리아)',y:'1485년 무렵',m:'우피치 미술관 · 이탈리아 피렌체',img:T+'0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/500px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg',
+         line:'아름다움은 바람을 타고 바다에서 태어난다.',who:'— 그림이 건네는 한마디',
+         hid:['비너스의 목이 길고 왼쪽 어깨가 비스듬히 흘러내려요. 실제 몸과는 다르지만 더 우아해 보이도록 일부러 그렇게 그렸어요.','비너스의 자세는 고대 그리스·로마 조각 ‘정숙한 비너스’의 자세를 따라 했어요.','왼쪽에서 볼을 부풀려 바람을 부는 신은 서풍의 신 제피로스예요. 함께 날아가는 요정과 함께 비너스를 바닷가로 밀어 줘요.','바람을 따라 분홍 장미꽃이 떠다니고, 오른쪽 여신은 꽃무늬 옷을 펼쳐 비너스에게 입혀 주려 해요.'],
+         all:['그리스 신화에서 사랑과 아름다움의 여신 비너스(아프로디테)가 바다 거품에서 태어나 조개껍데기를 타고 해안에 닿는 장면이에요.','그 무렵에는 나무판에 그리는 것이 흔했는데, 이 그림은 큰 캔버스에 달걀노른자로 물감을 갠 ‘템페라’로 그려 더 가볍고 맑은 빛이 나요.','피렌체의 메디치 가문 주변 사람들이 즐기던 그리스 신화와 철학을 담은 그림으로, 르네상스를 대표하는 작품입니다.'],
+         rel:[['봄 (프리마베라) — 같은 미술관',T+'3/3c/Botticelli-primavera.jpg/500px-Botticelli-primavera.jpg','프리마베라 (보티첼리)'],['우피치 미술관 둘러보기','','우피치 미술관'],['모나리자 — 같은 피렌체 출신 화가',T+'e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/500px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg','모나리자']]},
+        {t:'시녀들 (라스 메니나스)',a:'디에고 벨라스케스 (스페인)',y:'1656년',m:'프라도 미술관 · 스페인 마드리드',img:T+'3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/500px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg',
+         line:'그림 밖에 서 있는 나도 그림의 한 사람이 된다.',who:'— 그림이 건네는 한마디',
+         hid:['왼쪽에서 큰 캔버스 앞에 붓을 든 사람은 화가 벨라스케스 자신이에요.','뒤쪽 벽의 작은 거울을 보세요. 왕 펠리페 4세와 왕비가 비치고 있어요. 그러니까 지금 그림을 보는 우리가 왕과 왕비가 서 있는 자리에 있는 거예요.','화가 가슴의 붉은 십자가는 기사 훈장이에요. 그림을 다 그린 몇 해 뒤 기사가 된 뒤에 덧그려졌어요.','뒤쪽 열린 문가 계단에 서 있는 남자도 찾아보세요. 빛이 그쪽에서 들어와 방 안 깊이가 느껴져요.'],
+         all:['가운데의 어린 마르가리타 공주를 시녀들이 돌보고, 난쟁이 광대와 개도 함께 있는 왕궁의 한순간을 그렸어요.','누가 누구를 보고 있는지, 화가는 무엇을 그리고 있는지 수수께끼 같아서 ‘그림에 대한 그림’이라 불리며 많은 학자와 화가가 연구했어요.','피카소는 1957년 이 그림을 보고 58점의 변주 작품을 그렸고, 그 작품들은 스페인 바르셀로나 피카소 미술관에 있어요.'],
+         rel:[['피카소의 「시녀들」 연작 (1957)','','피카소 시녀들'],['프라도 미술관 둘러보기','','프라도 미술관'],['진주 귀걸이를 한 소녀 — 같은 시대의 빛',T+'0/0f/1665_Girl_with_a_Pearl_Earring.jpg/500px-1665_Girl_with_a_Pearl_Earring.jpg','진주 귀걸이를 한 소녀']]},
+        {t:'씨름 (『단원 풍속도첩』)',a:'김홍도 (조선, 한국)',y:'18세기 후반',m:'국립중앙박물관 · 한국 서울 (보물)',img:T+'e/ef/Danwon_Ssireum.jpg/500px-Danwon_Ssireum.jpg',
+         line:'둘러앉아 함께 웃는 자리, 그것이 우리의 잔치다.',who:'— 그림이 건네는 한마디',
+         hid:['구경꾼들이 동그랗게 둘러앉아 있어서 우리 눈길이 저절로 가운데 씨름꾼에게 모여요.','모두 씨름을 보는데, 엿장수 소년 혼자만 딴 곳을 보고 있어요. 장난스러운 숨은 재미예요.','아래쪽 구경꾼 한 사람의 손을 잘 보면 왼손과 오른손이 서로 바뀌어 그려져 있어요. 일부러인지 실수인지 지금도 이야깃거리예요.','오른쪽 아래 구경꾼들이 몸을 뒤로 젖히고 놀라는 표정이에요. 씨름꾼이 그쪽으로 넘어질 것 같다는 뜻이지요. 누가 이길지 맞혀 보세요!'],
+         all:['김홍도(호 단원)는 조선 정조 때 궁중 화원으로, 서민들의 일하고 노는 모습을 정답게 그린 풍속화로 유명해요.','『단원 풍속도첩』에는 씨름, 서당, 무동, 대장간 같은 그림 25점이 묶여 있고 보물로 지정되어 국립중앙박물관에 있어요.','배경을 비우고 사람만 그려, 표정과 몸짓만으로 이야기를 전하는 것이 김홍도 그림의 큰 매력입니다.'],
+         rel:[['서당 (같은 화첩)','','김홍도 서당'],['인왕제색도 — 정선','','인왕제색도'],['미인도 — 신윤복','','신윤복 미인도'],['국립중앙박물관 둘러보기','','국립중앙박물관']]}
+      ];
+      var MU=[
+        ['🇰🇷 한국',[['국립중앙박물관 (서울)','https://www.museum.go.kr',['씨름 — 김홍도','인왕제색도 — 정선','반가사유상']],['리움미술관 (서울)','https://www.leeum.org',['고려청자','조선 백자']],['간송미술관 (서울)','https://kansong.org',['미인도 — 신윤복','훈민정음 해례본']]]],
+        ['🇫🇷 프랑스',[['루브르 박물관 (파리)','https://www.louvre.fr',['모나리자 — 다빈치','밀로의 비너스','민중을 이끄는 자유의 여신 — 들라크루아']],['오르세 미술관 (파리)','https://www.musee-orsay.fr',['론강의 별이 빛나는 밤 — 고흐','풀밭 위의 점심 식사 — 마네','이삭 줍는 여인들 — 밀레']],['마르모탕 모네 미술관 (파리)','https://www.marmottan.fr',['인상, 해돋이 — 모네']]]],
+        ['🇮🇹 이탈리아',[['우피치 미술관 (피렌체)','https://www.uffizi.it',['비너스의 탄생 — 보티첼리','프리마베라 — 보티첼리']],['바티칸 박물관 (바티칸)','https://www.museivaticani.va',['시스티나 성당 천장화 — 미켈란젤로','아테네 학당 — 라파엘로']],['산타 마리아 델레 그라치에 (밀라노)','https://cenacolovinciano.org',['최후의 만찬 — 다빈치']]]],
+        ['🇳🇱 네덜란드',[['암스테르담 국립미술관','https://www.rijksmuseum.nl',['야경 — 렘브란트','우유 따르는 여인 — 페르메이르']],['반 고흐 미술관 (암스테르담)','https://www.vangoghmuseum.nl',['해바라기 — 고흐','아를의 침실 — 고흐']],['마우리츠하위스 (헤이그)','https://www.mauritshuis.nl',['진주 귀걸이를 한 소녀 — 페르메이르','델프트 풍경 — 페르메이르']]]],
+        ['🇪🇸 스페인',[['프라도 미술관 (마드리드)','https://www.museodelprado.es',['시녀들 — 벨라스케스','1808년 5월 3일 — 고야','쾌락의 정원 — 보스']],['레이나 소피아 미술관 (마드리드)','https://www.museoreinasofia.es',['게르니카 — 피카소']]]],
+        ['🇬🇧 영국',[['내셔널 갤러리 (런던)','https://www.nationalgallery.org.uk',['해바라기 — 고흐','아르놀피니 부부의 초상 — 얀 반 에이크']],['대영박물관 (런던)','https://www.britishmuseum.org',['로제타석','가나가와 해변의 높은 파도 아래 — 호쿠사이']]]],
+        ['🇺🇸 미국',[['메트로폴리탄 미술관 (뉴욕)','https://www.metmuseum.org',['가나가와 해변의 높은 파도 아래 — 호쿠사이','밀밭과 사이프러스 — 고흐']],['뉴욕 현대미술관 MoMA','https://www.moma.org',['별이 빛나는 밤 — 고흐','기억의 지속 — 달리']]]],
+        ['🇯🇵 일본',[['도쿄국립박물관','https://www.tnm.jp',['가나가와 해변의 높은 파도 아래 — 호쿠사이','송림도 병풍 — 하세가와 도하쿠']]]],
+        ['🇦🇹 오스트리아',[['벨베데레 궁전 미술관 (빈)','https://www.belvedere.at',['키스 — 클림트']],['빈 미술사 박물관','https://www.khm.at',['바벨탑 — 브뤼헐','눈 속의 사냥꾼 — 브뤼헐']]]],
+        ['🇷🇺 러시아',[['에르미타주 박물관 (상트페테르부르크)','https://www.hermitagemuseum.org',['춤 — 마티스','탕자의 귀환 — 렘브란트']]]]
+      ];
+      var $=function(i){return document.getElementById(i);};
+      var img=$('ar-img'),cap=$('ar-cap'),ti=$('ar-title'),me=$('ar-meta'),li=$('ar-line'),wh=$('ar-who'),dt=$('ar-date'),st=$('ar-story'),ob=$('ar-open'),days=$('ar-days'),off=0;
+      function dayNo(o){ return Math.floor((Date.now()+9*3600000)/86400000)+o; }
+      function label(o){ var d=new Date(dayNo(o)*86400000); return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'; }
+      function pick(o){ var n=dayNo(o); return A[((n%A.length)+A.length)%A.length]; }
+      function el(tag,txt){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; return e; }
+      function show(){
+        var x=pick(off);
+        img.src=x.img; img.alt=x.t+' — '+x.a; img.onerror=function(){ img.removeAttribute('src'); cap.textContent='그림을 불러오지 못했어요. 아래 📖 설명. 의 그림 링크로 볼 수 있어요.'; };
+        cap.textContent='이미지: 위키미디어 공용 (퍼블릭 도메인)';
+        ti.textContent=x.t; me.textContent=x.a+' · '+x.y+' · '+x.m; li.textContent='“'+x.line+'”'; wh.textContent=x.who;
+        dt.textContent=(off===0?'오늘':off===-1?'어제':(-off)+'일 전')+' · '+label(off)+'의 명화 (7점 가운데 '+(A.indexOf(x)+1)+'번째)';
+        var h=$('ar-hidden'); h.innerHTML=''; x.hid.forEach(function(s){ h.appendChild(el('li',s)); });
+        var al=$('ar-all'); al.innerHTML=''; x.all.forEach(function(s){ al.appendChild(el('p',s)); });
+        var more=el('p'); var ma=el('a','🔎 「'+x.t+'」 위키백과에서 더 읽기 ↗'); ma.href=W(x.t.replace(/ \(.*\)$/,'')); ma.target='_blank'; ma.rel='noopener'; more.appendChild(ma); al.appendChild(more);
+        var r=$('ar-rel'); r.innerHTML='';
+        x.rel.forEach(function(k){ var li2=el('li'),a=el('a'); a.href=W(k[2]); a.target='_blank'; a.rel='noopener';
+          if(k[1]){ var im=el('img'); im.src=k[1]; im.alt=k[0]; im.loading='lazy'; im.referrerPolicy='no-referrer'; im.onerror=function(){ var d=el('div','🖼️'); d.className='ar-noimg'; im.replaceWith(d); }; a.appendChild(im); } else { var d=el('div','🖼️'); d.className='ar-noimg'; a.appendChild(d); }
+          a.appendChild(el('span',k[0]+' ↗')); li2.appendChild(a); r.appendChild(li2); });
+        Array.prototype.forEach.call(days.children,function(b){ b.setAttribute('aria-pressed',String(+b.dataset.o===off)); });
+      }
+      for(var o=-6;o<=0;o++){ (function(o){ var b=el('button',(o===0?'오늘':label(o))+' · '+pick(o).t.replace(/ \(.*\)$/,'')); b.type='button'; b.dataset.o=o; b.addEventListener('click',function(){ off=o; show(); }); days.appendChild(b); })(o); }
+      ob.addEventListener('click',function(){ st.hidden=!st.hidden; ob.setAttribute('aria-expanded',String(!st.hidden)); ob.textContent=st.hidden?'📖 설명.':'📕 설명 접기'; });
+      $('ar-prev').addEventListener('click',function(){ if(off>-6) off--; show(); });
+      $('ar-today').addEventListener('click',function(){ off=0; show(); });
+      $('ar-say').addEventListener('click',function(){
+        var S=window.speechSynthesis,U=window.SpeechSynthesisUtterance,x=pick(off);
+        if(!S||!U){ cap.textContent='이 기기에서는 소리로 듣기를 지원하지 않아요.'; return; }
+        S.cancel(); var u=new U(x.t+'. '+x.a+'. '+x.line+'. '+x.hid.join(' ')+' '+x.all.join(' ')); u.lang='ko-KR'; u.rate=0.95; S.speak(u);
+      });
+      var tabs=$('ar-tabs'),mus=$('ar-mus');
+      function showMu(i){
+        Array.prototype.forEach.call(tabs.children,function(b,j){ b.setAttribute('aria-selected',String(i===j)); });
+        mus.innerHTML='';
+        MU[i][1].forEach(function(m){ var li3=el('li'),b=el('b'),a=el('a','🏛️ '+m[0]+' ↗'); a.href=m[1]; a.target='_blank'; a.rel='noopener'; b.appendChild(a); li3.appendChild(b);
+          var w=el('div'); w.className='ar-works'; m[2].forEach(function(s){ var wa=el('a','🖼️ '+s); wa.href=W(s.split(' — ')[0]); wa.target='_blank'; wa.rel='noopener'; w.appendChild(wa); }); li3.appendChild(w); mus.appendChild(li3); });
+      }
+      MU.forEach(function(c,i){ var b=el('button',c[0]); b.type='button'; b.setAttribute('role','tab'); b.addEventListener('click',function(){ showMu(i); }); tabs.appendChild(b); });
+      show(); showMu(0);
+      (function tick(){ var ms=86400000-((Date.now()+9*3600000)%86400000)+1000; setTimeout(function(){ if(off===0) show(); tick(); },Math.min(ms,3600000)); })();
+    })();
+    </script>
     <div class="hp-card" aria-labelledby="hp-title">
       <h2 id="hp-title">🔥 오늘의 핫플레이스 best5</h2>
       <p class="hp-a11y">♿ 장애인 방문 가능 장소 기준 — 휠체어 대여·엘리베이터·장애인 화장실·경사로가 있거나 평지로 다니기 쉬운 곳을 먼저 골랐어요.</p>
@@ -1635,7 +1802,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 메모장에서 썼던 메모 다시 고치기(✏️ 수정) (웹 프롬프트 Wmxlslwls)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 하루 한 점 오늘의 명화 7일치·설명·연관 그림·나라별 미술관 (웹 프롬프트 Wmxlsp1be)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
