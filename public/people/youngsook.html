@@ -1152,6 +1152,11 @@
     .hc-table th,.hc-table td{border-top:1px solid var(--line);padding:5px 6px;text-align:left;overflow-wrap:anywhere}
     .hc-scroll{overflow-x:auto}
     .hc-card small.hc-note{display:block;margin-top:10px;color:var(--muted)}
+    /* 보냈던 글 수정 (웹 프롬프트 Wmxlr65wu) */
+    .hc-list li .hc-edit{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:3px 10px;margin-top:4px}
+    .hc-list li.hc-old p.hc-txt{text-decoration:line-through;color:var(--muted)}
+    .hc-editing{display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;border:2px solid var(--ai);background:var(--bg);font-size:.9rem;overflow-wrap:anywhere}
+    .hc-editing.on{display:block}
     /* 프롬프트 창 파일 넣기 (웹 프롬프트 Wmxkd90jm) */
     .pf-box{margin:10px 0 0;padding:12px 14px;border:2px dashed var(--ai);border-radius:12px;background:var(--card);min-width:0}
     .pf-box.over,.term-input.pf-over{outline:3px solid var(--ai);outline-offset:2px}
@@ -1173,6 +1178,7 @@
           <label for="hc-kind" class="hc-state" style="margin:0">종류</label>
           <select id="hc-kind"><option value="에러 신고">🐞 에러 신고</option><option value="문의">❓ 문의</option><option value="건의">💡 건의</option></select>
         </div>
+        <p class="hc-editing" id="hc-editing" aria-live="polite"><span id="hc-editing-txt"></span> <button type="button" class="hc-btn" id="hc-edit-cancel">수정 취소</button></p>
         <textarea id="hc-msg" maxlength="1200" placeholder="예: 사진 기록에서 ➕를 눌러도 사진이 안 올라가요 (휴대폰, 오후 3시쯤)"></textarea>
         <div class="hc-row" style="margin-top:8px">
           <button type="button" class="hc-btn main" id="hc-send">관리자에게 보내기</button>
@@ -1180,7 +1186,7 @@
         </div>
         <h3 style="font-size:1rem;margin:12px 0 0">내가 보낸 문의와 답</h3>
         <ul class="hc-list" id="hc-asks"><li>불러오는 중…</li></ul>
-        <small class="hc-note">보내려면 로그인해야 해요. 보낸 문의는 다음 실행(매시 14분 또는 실행 버튼) 때 처리되고, 답이 이 목록에 나타나요. 페이지를 바꿔 달라는 글이 아니면 페이지는 바뀌지 않아요.</small>
+        <small class="hc-note">보낸 글 아래 <b>✏️ 수정하기</b>를 누르면 글이 위 칸에 다시 들어와요. 고친 뒤 '수정본 보내기'를 누르면 고친 글이 새로 보내지고, 처음 글은 '수정됨'으로 표시돼요(관리자는 수정본을 기준으로 처리해요. 사이트 기록에는 처음 글도 그대로 남아요). 보내려면 로그인해야 해요. 보낸 문의는 다음 실행(매시 14분 또는 실행 버튼) 때 처리되고, 답이 이 목록에 나타나요. 페이지를 바꿔 달라는 글이 아니면 페이지는 바뀌지 않아요.</small>
       </div>
 
       <div class="hc-pane" id="hc-p1" role="tabpanel" aria-labelledby="hc-t1" hidden>
@@ -1225,14 +1231,24 @@
       var tabs=[$('hc-t0'),$('hc-t1'),$('hc-t2')];
       tabs.forEach(function(t,i){t.addEventListener('click',function(){tabs.forEach(function(u,j){u.setAttribute('aria-selected',i===j?'true':'false');$('hc-p'+j).hidden=i!==j;});});});
       function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}
-      var ASK=/^\[(에러 신고|문의|건의)\]/;
+      var ASK=/^\[(에러 신고|문의|건의)\]/,EDIT=/^\[(에러 신고|문의|건의)\] \(수정: (W[0-9a-z]+)\) ?/,editId=null;
+      function plain(t){return t.replace(EDIT,'').replace(ASK,'').trim();}
+      function startEdit(p){var m=p.text.match(ASK);editId=p.id;if(m)$('hc-kind').value=m[1];$('hc-msg').value=plain(p.text);
+        $('hc-editing-txt').textContent='✏️ '+p.at+'에 보낸 글('+p.id+')을 고치는 중이에요. 고친 뒤 아래 단추를 눌러 주세요.';$('hc-editing').classList.add('on');$('hc-send').textContent='수정본 보내기';$('hc-send-state').textContent='';
+        $('hc-msg').focus();$('hc-editing').scrollIntoView({block:'center',behavior:'smooth'});}
+      function endEdit(){editId=null;$('hc-editing').classList.remove('on');$('hc-send').textContent='관리자에게 보내기';}
       function loadLog(){
         fetch('/api/log?person='+SLUG,{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
           var ps=(d&&d.prompts)||[],asks=ps.filter(function(p){return ASK.test(p.text);}),ups=ps.filter(function(p){return !ASK.test(p.text)&&p.result&&p.result.status==='done';});
           var ua=$('hc-asks');ua.textContent='';
           if(!asks.length)ua.appendChild(el('li','아직 보낸 문의가 없어요.'));
-          asks.slice().reverse().forEach(function(p){var li=el('li');li.appendChild(el('span',p.at));li.appendChild(el('p',p.text));
-            var r=p.result;li.appendChild(el('p',r?(r.status==='running'?'⏳ 처리 중':'↳ 답 ('+r.at+'): '+r.note):'⏳ 아직 답이 없어요 — 다음 실행 때 처리돼요.','hc-ans'));ua.appendChild(li);});
+          var newer={};asks.forEach(function(p){var m=p.text.match(EDIT);if(m)newer[m[2]]=p.id;});
+          asks.slice().reverse().forEach(function(p){var li=el('li'),m=p.text.match(EDIT);if(newer[p.id])li.className='hc-old';
+            li.appendChild(el('span',p.at+(m?' · ✏️ '+m[2]+' 수정본':'')+(newer[p.id]?' · 수정됨 → '+newer[p.id]:'')));
+            li.appendChild(el('p',m?p.text.replace(EDIT,'['+m[1]+'] '):p.text,'hc-txt'));
+            var r=p.result;li.appendChild(el('p',r?(r.status==='running'?'⏳ 처리 중':'↳ 답 ('+r.at+'): '+r.note):(newer[p.id]?'↳ 수정본으로 바뀌었어요.':'⏳ 아직 답이 없어요 — 다음 실행 때 처리돼요.'),'hc-ans'));
+            var eb=el('button','✏️ 수정하기','hc-edit');eb.type='button';eb.addEventListener('click',function(){startEdit(p);});li.appendChild(eb);
+            ua.appendChild(li);});
           var chk=ld(CK,{}),uu=$('hc-ups');uu.textContent='';
           var n=ups.filter(function(p){return chk[p.id];}).length;
           $('hc-up-sum').textContent='바뀐 내용 '+ups.length+'건 중 '+n+'건 확인함';
@@ -1246,12 +1262,13 @@
         }).catch(function(){$('hc-asks').textContent='기록을 불러오지 못했어요.';$('hc-ups').textContent='기록을 불러오지 못했어요.';});
       }
       loadLog();
+      $('hc-edit-cancel').addEventListener('click',function(){endEdit();$('hc-msg').value='';$('hc-send-state').textContent='수정을 취소했어요.';});
       $('hc-send').addEventListener('click',function(){
         var m=$('hc-msg').value.trim(),st=$('hc-send-state');if(!m){st.textContent='내용을 먼저 써 주세요.';$('hc-msg').focus();return;}
         st.textContent='보내는 중…';
-        fetch('/api/prompt',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:SLUG,text:'['+$('hc-kind').value+'] '+m})})
+        fetch('/api/prompt',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:SLUG,text:'['+$('hc-kind').value+'] '+(editId?'(수정: '+editId+') ':'')+m})})
           .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
-          .then(function(x){if(!x.ok){st.textContent=(x.d&&x.d.error)||'보내지 못했어요.';return;}st.textContent='보냈어요 ('+x.d.id+'). 답은 아래 목록에 나타나요.';$('hc-msg').value='';setTimeout(loadLog,4000);})
+          .then(function(x){if(!x.ok){st.textContent=(x.d&&x.d.error)||'보내지 못했어요.';return;}st.textContent=(editId?'수정본을 보냈어요 (':'보냈어요 (')+x.d.id+'). 답은 아래 목록에 나타나요.';$('hc-msg').value='';endEdit();setTimeout(loadLog,4000);})
           .catch(function(){st.textContent='보내지 못했어요. 인터넷 연결을 확인해 주세요.';});
       });
       function showConsent(){var c=ld(CS,0);$('hc-consent-state').textContent=c?'동의함 · '+new Date(c).toLocaleString('ko-KR'):'아직 동의 기록이 없어요.';$('hc-consent').textContent=c?'동의 취소':'위 내용을 확인했고 동의해요';}
@@ -1336,7 +1353,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 사진 여러 번 골라 한 묶음으로 올리기 (웹 프롬프트 Wmxlqxonn)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 관리자에게 보낸 글 수정하기 (웹 프롬프트 Wmxlr65wu)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
