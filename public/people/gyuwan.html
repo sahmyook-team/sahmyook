@@ -81,6 +81,17 @@
 .mw-del{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;padding:0 4px}
 @media (max-width:720px){.mw-row,.mw-fields{grid-template-columns:1fr}}
 @media print{.site-header,.people-nav,footer,.drive-folder,.mw-actions{display:none!important}}
+.fs-open{margin:14px 0 4px;border:1px solid #d9a23c;border-radius:14px;background:var(--bg);min-width:0}
+.fs-open>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.fs-open>summary::-webkit-details-marker{display:none}
+.fs-open>summary .fs-btn{border:1px solid #d9a23c;border-radius:999px;padding:2px 12px;font-size:.9rem;font-weight:600;white-space:nowrap}
+.fs-open[open]>summary .fs-btn::after{content:" (닫기)"}
+.fs-body{padding:0 14px 14px;min-width:0}
+.fs-body ul{margin:6px 0 10px;padding-left:1.2em}
+.fs-body li{overflow-wrap:anywhere}
+.fs-links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fs-links a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none}
+.fs-family-jump{border-color:#d9a23c!important;font-weight:700}
 </style>
 </head>
 <body>
@@ -144,7 +155,7 @@
       <p class="sermon-label">CareBuy 지원자용 프롬프트 · 카페 가기 예시 · 가명</p>
       <h2 id="cb-title">☕ 바람님과 카페 가기 — 지원자용 실행 안내</h2>
       <p>현장 지원자가 바람님의 <b>자기결정권과 존엄</b>을 지키며 동행하기 위한 안내입니다. 바람님 대신 정하거나 서두르지 않고, 바람님이 스스로 고르고 편하게 지낼 수 있도록 돕습니다. 아래에 <b>당사자용(쉬운 버전)</b>과 <b>가족용</b>도 함께 있습니다.</p>
-      <div class="cb-jump"><a href="#cb-support">지원자용</a><a href="#cb-self">당사자용(쉬운 버전)</a><a href="#cb-family">가족용</a></div>
+      <div class="cb-jump"><a href="#cb-support">지원자용</a><a href="#cb-self">당사자용(쉬운 버전)</a><a href="#cb-family">가족용</a><a class="fs-family-jump" href="#fs-support" data-fs-open>📂 가족용: 바람님 지원 내용 열어보기</a></div>
 
       <h3>핵심 원칙</h3>
       <ul class="imp-list">
@@ -232,6 +243,36 @@
 
       <div class="cb-fam" id="cb-family">
         <h3>🏠 가족용 — 바람님과 함께 살피기</h3>
+        <details class="fs-open" id="fs-support">
+          <summary>📂 바람님의 지원 내용 — 가족이 언제든지 열어보기 <span class="fs-btn">열기</span></summary>
+          <div class="fs-body">
+            <p class="cb-small">지원자가 바람님을 어떻게 돕고 있는지 한곳에 모았습니다. 이 단추는 늘 여기에 있어 가족이 언제든지 열어 볼 수 있고, 페이지 위쪽 ‘📂 가족용: 바람님 지원 내용 열어보기’를 눌러도 바로 열립니다.</p>
+            <h4>지원자가 지키는 약속</h4>
+            <ul>
+              <li><b>바람님이 직접 고르기</b> — 대신 정하거나 서두르지 않고, 두세 가지 사진·카드로 묻습니다. “모르겠어요 / 지금은 안 할래요 / 쉴래요 / 그만할래요”도 언제나 고를 수 있습니다.</li>
+              <li><b>“아니요”는 그대로 존중</b> — 고개 젓기, 자리에서 일어나기 같은 몸짓도 “아니요”로 받아들이고 더 조르지 않습니다.</li>
+              <li><b>추측해서 채우지 않기</b> — 기록에 없는 것은 ‘확인 어려움’으로 두고 바람님·가족에게 다시 묻습니다.</li>
+              <li><b>일정은 미리 알리기</b> — 바람님은 일정표가 있으면 편하고 갑자기 바뀌면 불안할 수 있어, 바뀐 일정은 일정표에 바로 고쳐 보여 줍니다. 수영(오후 5시 이후)은 꼭 지킵니다.</li>
+            </ul>
+            <h4>외출(카페 가기)에서 하는 지원</h4>
+            <ul>
+              <li><b>가기 전</b> — 갈지, 언제, 어느 카페, 누구랑, 어떻게 갈지를 한 번에 하나씩 묻습니다. 내릴 정류장은 바람님이 말해 보도록 기다립니다.</li>
+              <li><b>현장에서</b> — 자리·음료를 바람님이 고르고 직접 계산하도록 기다립니다. 시끄러워 보이면 “다른 자리 / 밖에서 / 집에 갈래요?”를 묻습니다.</li>
+              <li><b>불안해 보일 때</b> — 조용한 곳에서 쉬고, 익숙한 것(일정표·좋아하는 음료)으로 안심시킵니다. 진정되지 않으면 활동을 멈춥니다.</li>
+              <li><b>다녀온 뒤</b> — “좋았어요? / 또 갈래요?”를 묻고 바람님 대답을 그대로 적습니다. 지원자가 본 것과 생각은 따로 적습니다.</li>
+            </ul>
+            <h4>문제가 생기면 누가 연락하나요</h4>
+            <ul>
+              <li>동행 지원자가 그 자리에서 멈추고 → 담당 전담인력(지원인001)에게 알리고 → 필요하면 아버지(가족)에게 연락합니다. 건강 문제가 의심되면 119.</li>
+            </ul>
+            <h4>가족과 나누는 범위</h4>
+            <ul>
+              <li>바람님이 “가족한테 보여 줘도 돼요?”에 “네” 한 내용만 나눕니다. “아니요”로 바뀌면 그때부터 나누지 않습니다.</li>
+            </ul>
+            <p class="cb-small"><b>더 자세히 보기:</b></p>
+            <div class="fs-links"><a href="#cb-support">📋 지원자용 전체 안내</a><a href="#cb-self">🙂 당사자용(쉬운 버전)</a><a href="#mq-chart">💬 의사소통 차트</a><a href="#mq-days">🌤️ 좋은 하루 나쁜 하루</a><a href="#mq-places">📍 지역에서 가는 곳</a><a href="#mq-rel">🤝 관계도</a></div>
+          </div>
+        </details>
         <ul class="imp-list">
           <li><b>평소 일과 · 좋아하는 것 공유</b><span>기록에서 확인된 것: 일정표가 있으면 편함, 수영(오후 5시 이후)은 꼭 지킴, 두 가지 중 고르기를 잘함. <b>가족이 알려 주세요(확인 어려움):</b> 좋아하는 음료·자주 가는 카페·같이 가고 싶은 친구·싫어하는 소리나 장소.</span></li>
           <li><b>집이나 외출 중 함께 물을 쉬운 질문</b><span>“카페 갈래요? 네/아니요” · “이거? 저거?”(사진 두 장) · “쉴래요?” · “또 갈래요?”</span></li>
@@ -428,7 +469,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: '바람님! 더 궁금해요'에 지역에서 가는 곳·관계도·직접 적는 칸 추가 (웹 프롬프트 Wmxju5zle)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 가족용에 '바람님의 지원 내용' 언제든지 열어보기 추가 (웹 프롬프트 Wmxlexuc0)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
@@ -463,6 +504,14 @@
   document.getElementById('mw-print').onclick=function(){window.print()};
   document.getElementById('mw-clear').onclick=function(){if(!confirm('이 기기에 적은 내용을 모두 지울까요?'))return;st={places:[],people:[],notes:{}};tas.forEach(function(t){t.value=''});render();save('모두 지웠어요.')};
   render();
+})();
+</script>
+<script>
+(function(){
+  function openFs(){var d=document.getElementById('fs-support');if(d){d.open=true;}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-fs-open]');if(a)openFs();});
+  if(location.hash==='#fs-support')openFs();
+  window.addEventListener('hashchange',function(){if(location.hash==='#fs-support')openFs();});
 })();
 </script>
 <script src="/app.js" defer></script>
