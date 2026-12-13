@@ -171,6 +171,15 @@
 .mp-title.flo{color:var(--ai)}
 /* 노래 플레이에 노래 제목(아리랑·반짝반짝 등) 보이지 않게 (웹 프롬프트 Wmxkcjvng) */
 #mp-title,#ph-tools .mp-fab .mp-title,#ph-tools .mp-fab.mini .mp-title{display:none!important}
+/* 검색창 둘(사이트 안 종합검색 · GPT 종합검색), 마우스를 올리면 설명 말풍선, 음악은 🎧 만 (웹 프롬프트 Wmxlsayms) */
+#ph-tools #mp-play,#ph-tools #mp-next{display:none}
+#ph-tools .sr-form input{width:6.8em}
+.sr-tip{position:relative}
+.sr-tip::after{content:attr(data-tip);display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:70;box-sizing:border-box;width:max-content;max-width:min(240px,calc(100vw - 32px));padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.8rem;font-weight:600;line-height:1.45;white-space:normal;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.2);pointer-events:none}
+.sr-tip:hover::after,.sr-tip:focus-within::after{display:block}
+.sr-fab:has(.sr-panel:not([hidden])) .sr-tip::after{display:none}
+.sr-gpt-fab{display:flex}
+.sr-gpt-fab .sr-form input:focus{border-color:var(--ai)}
 /* 내 페이지 전용: 오늘의 철학이야기 · 메모장 */
 .ph-card,.memo-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
 .ph-card h2,.memo-card h2{margin:0 0 8px;font-size:1.15rem}
@@ -262,7 +271,7 @@
     <button type="button" class="mp-play" id="mp-play" aria-pressed="false" aria-label="노래 틀기"><span class="mp-note" aria-hidden="true">♪</span> <span id="mp-play-txt">▶<span class="mp-word"> 노래</span></span></button>
     <span class="mp-title" id="mp-title" aria-live="polite">아리랑</span>
     <button type="button" id="mp-next" aria-label="다음 노래" title="다음 노래">⏭</button>
-    <button type="button" id="mp-app" aria-expanded="false" aria-controls="mp-apps" aria-label="멜론·FLO 같은 음악 앱으로 듣기" title="멜론·FLO 로 듣기">🎧</button>
+    <button type="button" id="mp-app" aria-expanded="false" aria-controls="mp-apps" aria-label="멜론·FLO 같은 음악 앱으로 듣기" title="음악 듣기 — 멜론·FLO·유튜브 뮤직 열기">🎧</button>
     <div class="mp-apps" id="mp-apps" hidden>
       <a href="https://www.melon.com/" target="_blank" rel="noopener">멜론</a>
       <a href="https://www.music-flo.com/" target="_blank" rel="noopener">FLO</a>
@@ -315,8 +324,8 @@
   })();
   </script>
   <div class="sr-card sr-fab" id="sr-fab" role="search" aria-label="검색하기">
-    <form class="sr-form" id="sr-form">
-      <input type="search" id="sr-q" placeholder="🔍" enterkeyhint="search" aria-label="검색할 키워드를 넣고 Enter (예: 수영, 합창, 날씨)" title="키워드를 넣고 Enter 를 누르세요 (예: 수영, 합창, 날씨)" autocomplete="off" maxlength="60">
+    <form class="sr-form sr-tip" id="sr-form" data-tip="🔍 사이트 종합검색 — 이 페이지와 careworld-in·모든 사람 페이지 글에서 찾아요. 키워드를 넣고 Enter (예: 수영, 합창)">
+      <input type="search" id="sr-q" placeholder="🔍 사이트" enterkeyhint="search" aria-label="사이트 안 종합검색: 이 페이지와 careworld-in·사람 페이지에서 찾을 키워드를 넣고 Enter" autocomplete="off" maxlength="60">
     </form>
     <div class="sr-panel" id="sr-panel" hidden>
       <div class="sr-bar"><button type="button" id="sr-clear">지우기</button><button type="button" id="sr-close">닫기 ✕</button></div>
@@ -326,6 +335,19 @@
       <small>이 페이지 · careworld-in · 사람 페이지 전체에서 찾고, 인터넷 검색(네이버·구글·유튜브)은 새 창으로 열립니다. 검색어는 저장하지 않습니다.</small>
     </div>
   </div>
+  <div class="sr-gpt-fab" id="sr-gpt-fab" role="search" aria-label="GPT 종합검색">
+    <form class="sr-form sr-tip" id="sr-gpt" data-tip="🤖 GPT 종합검색 — 궁금한 것을 적고 Enter 를 누르면 ChatGPT 가 새 창에서 인터넷 전체를 바탕으로 답해 줘요. 사이트 글은 찾지 않아요.">
+      <input type="search" id="sr-gq" placeholder="🤖 GPT" enterkeyhint="search" aria-label="GPT 기반 종합검색: 질문을 넣고 Enter 를 누르면 ChatGPT 가 새 창에서 열립니다" autocomplete="off" maxlength="200">
+    </form>
+  </div>
+  <script>
+  /* GPT 기반 종합검색: 질문을 ChatGPT 새 창으로 보냄(검색어는 저장하지 않음) (웹 프롬프트 Wmxlsayms) */
+  (function(){
+    var f=document.getElementById('sr-gpt'),q=document.getElementById('sr-gq');
+    f.addEventListener('submit',function(e){e.preventDefault();var v=q.value.replace(/\s+/g,' ').trim();if(!v){q.focus();return;}
+      window.open('https://chatgpt.com/?q='+encodeURIComponent(v),'_blank','noopener');});
+  })();
+  </script>
   <script>
   /* 검색하기 창 자리: 노래 플레이 바로 아래칸 */
   (function(){
@@ -1158,7 +1180,8 @@
     /* 내 페이지 전용: 검색하기·노래 플레이를 오늘의 철학이야기 박스 오른쪽 위에 작게 가로로 놓기 (웹 프롬프트 Wmx7gekp7, 이전 Wmx7g3m1l 의 오른쪽 아래 고정 대신) */
     (function(){
       var pt=document.getElementById('ph-tools'),mp=document.getElementById('mp-fab'),sf=document.getElementById('sr-fab');
-      if(pt){ if(sf) pt.appendChild(sf); if(mp) pt.appendChild(mp); }
+      var gf=document.getElementById('sr-gpt-fab');
+      if(pt){ if(sf) pt.appendChild(sf); if(gf) pt.appendChild(gf); if(mp) pt.appendChild(mp); }
     })();
     </script>
     <button type="button" class="dg-reset" id="dg-reset" hidden title="옮긴 창들을 처음 자리로 되돌립니다">↺ 창 자리 되돌리기</button>
@@ -1591,7 +1614,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 메모장 글쓴이 표시 (웹 프롬프트 Wmxls62c4)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 검색창 둘(사이트·GPT)과 설명 말풍선, 음악은 🎧 만 (웹 프롬프트 Wmxlsayms)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
