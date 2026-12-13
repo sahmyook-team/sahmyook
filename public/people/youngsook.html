@@ -668,13 +668,15 @@
         <button type="button" class="emo" id="memo-clear" title="지우기" aria-label="지우기">🧹</button>
         <span class="memo-state" id="memo-state" aria-live="polite"></span>
       </div>
+      <p class="memo-state" id="memo-who" aria-live="polite">✍️ 글쓴이 확인 중…</p>
       <ul class="memo-list" id="memo-list" aria-label="저장한 메모"></ul>
-      <small>메모는 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(최근 50개까지). 쓰다 만 글도 자동으로 남아 있어요.</small>
+      <small>메모마다 ✍️ 글쓴이(저장할 때 로그인한 사람, 로그인하지 않았으면 '손님')가 함께 남아요. 메모는 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(최근 50개까지). 쓰다 만 글도 자동으로 남아 있어요.</small>
     </div>
     <script>
     /* 내 페이지 전용: 메모장 (이 기기에만 저장) */
     (function(){
-      var K='youngsook-memos',D='youngsook-memo-draft',ta=document.getElementById('memo-text'),st=document.getElementById('memo-state'),ul=document.getElementById('memo-list'),fmt;
+      var K='youngsook-memos',D='youngsook-memo-draft',ta=document.getElementById('memo-text'),st=document.getElementById('memo-state'),ul=document.getElementById('memo-list'),wh=document.getElementById('memo-who'),who='',fmt;
+      function getWho(cb){ fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ who=(j&&j.name)||''; }).catch(function(){}).then(function(){ wh.textContent=who?('✍️ 지금 쓰면 글쓴이: '+who):'✍️ 지금 쓰면 글쓴이: 손님(로그인하지 않음) — 이름을 남기려면 먼저 로그인하세요.'; if(cb) cb(); }); }
       try{ fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}); }catch(e){}
       function load(){ try{ var v=JSON.parse(localStorage.getItem(K)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
       function save(v){ try{ localStorage.setItem(K,JSON.stringify(v)); return true; }catch(e){ return false; } }
@@ -683,7 +685,7 @@
         if(!v.length){ var e=document.createElement('li'); e.textContent='아직 저장한 메모가 없어요.'; ul.appendChild(e); return; }
         v.forEach(function(m,i){
           var li=document.createElement('li'),p=document.createElement('p'),s=document.createElement('span'),b=document.createElement('button'),d=new Date(m.t);
-          s.textContent=fmt?fmt.format(d):d.toLocaleString(); p.textContent=String(m.x||'');
+          s.textContent=(fmt?fmt.format(d):d.toLocaleString())+' · ✍️ 글쓴이: '+(m.w?String(m.w):(m.w===''?'손님(로그인하지 않음)':'기록 없음(예전 메모)')); p.textContent=String(m.x||'');
           b.type='button'; b.textContent='삭제'; b.setAttribute('aria-label','이 메모 삭제');
           b.addEventListener('click',function(){ var w=load(); w.splice(i,1); save(w); show(); st.textContent='메모를 지웠어요.'; });
           li.appendChild(s); li.appendChild(p); li.appendChild(b); ul.appendChild(li);
@@ -693,12 +695,14 @@
       ta.addEventListener('input',function(){ try{ localStorage.setItem(D,ta.value); }catch(e){} });
       document.getElementById('memo-save').addEventListener('click',function(){
         var x=ta.value.trim(); if(!x){ st.textContent='메모를 먼저 써 주세요.'; ta.focus(); return; }
-        var v=load(); v.unshift({x:x,t:Date.now()}); v=v.slice(0,50);
-        st.textContent=save(v)?'저장했어요.':'이 브라우저에서는 저장할 수 없어요.';
-        ta.value=''; try{ localStorage.removeItem(D); }catch(e){} show();
+        getWho(function(){
+          var v=load(); v.unshift({x:x,t:Date.now(),w:who}); v=v.slice(0,50);
+          st.textContent=save(v)?('저장했어요 (글쓴이: '+(who||'손님')+').'):'이 브라우저에서는 저장할 수 없어요.';
+          ta.value=''; try{ localStorage.removeItem(D); }catch(e){} show();
+        });
       });
       document.getElementById('memo-clear').addEventListener('click',function(){ ta.value=''; try{ localStorage.removeItem(D); }catch(e){} st.textContent=''; ta.focus(); });
-      show();
+      show(); getWho();
     })();
     </script>
     <style>
@@ -1587,7 +1591,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 나의 스케줄·방문자 스케줄 분리, 모두 동의 단추 (웹 프롬프트 Wmxls2zwg)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 메모장 글쓴이 표시 (웹 프롬프트 Wmxls62c4)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
