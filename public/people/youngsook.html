@@ -199,6 +199,8 @@
 .memo-list li p{flex:1 1 200px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 .memo-list li span{flex-basis:100%;color:var(--muted);font-size:.85rem}
 .memo-list button{padding:4px 12px;font-size:.88rem}
+.memo-list li.memo-editing{background:color-mix(in srgb,var(--care) 12%,transparent);border-radius:10px;padding:10px 8px}
+.memo-list button:disabled{opacity:.6;cursor:default}
 .ph-card small,.memo-card small{display:block;margin-top:10px;color:var(--muted)}
 /* 내 페이지 전용: 오늘의 핫플레이스 best5 */
 .hp-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
@@ -692,7 +694,7 @@
       </div>
       <p class="memo-state" id="memo-who" aria-live="polite">✍️ 글쓴이 확인 중…</p>
       <ul class="memo-list" id="memo-list" aria-label="저장한 메모"></ul>
-      <small>메모마다 ✍️ 글쓴이(저장할 때 로그인한 사람, 로그인하지 않았으면 '손님')가 함께 남아요. 메모는 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(최근 50개까지). 쓰다 만 글도 자동으로 남아 있어요.</small>
+      <small>메모마다 ✍️ 글쓴이(저장할 때 로그인한 사람, 로그인하지 않았으면 '손님')가 함께 남아요. ✏️ 수정으로 썼던 메모를 다시 고칠 수 있어요(고친 시각·고친 사람도 남아요). 메모는 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(최근 50개까지). 쓰다 만 글도 자동으로 남아 있어요.</small>
     </div>
     <script>
     /* 내 페이지 전용: 메모장 (이 기기에만 저장) */
@@ -700,6 +702,10 @@
       var K='youngsook-memos',D='youngsook-memo-draft',ta=document.getElementById('memo-text'),st=document.getElementById('memo-state'),ul=document.getElementById('memo-list'),wh=document.getElementById('memo-who'),who='',fmt;
       function getWho(cb){ fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ who=(j&&j.name)||''; }).catch(function(){}).then(function(){ wh.textContent=who?('✍️ 지금 쓰면 글쓴이: '+who):'✍️ 지금 쓰면 글쓴이: 손님(로그인하지 않음) — 이름을 남기려면 먼저 로그인하세요.'; if(cb) cb(); }); }
       try{ fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}); }catch(e){}
+      /* 메모 다시 고치기 (웹 프롬프트 Wmxlslwls) */
+      var ed=null,sv=document.getElementById('memo-save'),cl=document.getElementById('memo-clear'),lb=document.querySelector('label[for="memo-text"]'),lbt=lb?lb.textContent:'';
+      function startEdit(m){ ed=m.t; ta.value=String(m.x||''); sv.textContent='💾 고친 내용 저장'; sv.setAttribute('aria-label','고친 내용 저장'); cl.textContent='✖ 수정 취소'; cl.setAttribute('aria-label','수정 취소'); if(lb) lb.textContent='✏️ 메모를 고치는 중이에요. 고친 뒤 \'고친 내용 저장\'을 누르세요.'; st.textContent=''; show(); ta.focus(); try{ ta.setSelectionRange(ta.value.length,ta.value.length); ta.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} }
+      function endEdit(){ ed=null; sv.textContent='💾'; sv.setAttribute('aria-label','저장'); cl.textContent='🧹'; cl.setAttribute('aria-label','지우기'); if(lb) lb.textContent=lbt; ta.value=''; try{ localStorage.removeItem(D); }catch(e){} }
       function load(){ try{ var v=JSON.parse(localStorage.getItem(K)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
       function save(v){ try{ localStorage.setItem(K,JSON.stringify(v)); return true; }catch(e){ return false; } }
       function show(){
@@ -708,9 +714,13 @@
         v.forEach(function(m,i){
           var li=document.createElement('li'),p=document.createElement('p'),s=document.createElement('span'),b=document.createElement('button'),d=new Date(m.t);
           s.textContent=(fmt?fmt.format(d):d.toLocaleString())+' · ✍️ 글쓴이: '+(m.w?String(m.w):(m.w===''?'손님(로그인하지 않음)':'기록 없음(예전 메모)')); p.textContent=String(m.x||'');
+          if(m.e){ s.textContent+=' · ✏️ 고침: '+(fmt?fmt.format(new Date(m.e)):new Date(m.e).toLocaleString())+(m.ew?(' ('+String(m.ew)+')'):''); }
+          var eb=document.createElement('button'); eb.type='button'; eb.textContent='✏️ 수정'; eb.setAttribute('aria-label','이 메모 수정');
+          if(ed===m.t){ li.className='memo-editing'; eb.textContent='고치는 중…'; eb.disabled=true; }
+          eb.addEventListener('click',function(){ startEdit(m); });
           b.type='button'; b.textContent='삭제'; b.setAttribute('aria-label','이 메모 삭제');
-          b.addEventListener('click',function(){ var w=load(); w.splice(i,1); save(w); show(); st.textContent='메모를 지웠어요.'; });
-          li.appendChild(s); li.appendChild(p); li.appendChild(b); ul.appendChild(li);
+          b.addEventListener('click',function(){ var w=load(); w.splice(i,1); save(w); if(ed===m.t) endEdit(); show(); st.textContent='메모를 지웠어요.'; });
+          li.appendChild(s); li.appendChild(p); li.appendChild(eb); li.appendChild(b); ul.appendChild(li);
         });
       }
       try{ ta.value=localStorage.getItem(D)||''; }catch(e){}
@@ -718,12 +728,19 @@
       document.getElementById('memo-save').addEventListener('click',function(){
         var x=ta.value.trim(); if(!x){ st.textContent='메모를 먼저 써 주세요.'; ta.focus(); return; }
         getWho(function(){
-          var v=load(); v.unshift({x:x,t:Date.now(),w:who}); v=v.slice(0,50);
+          var v=load();
+          if(ed!==null){
+            var k=-1; v.forEach(function(m,j){ if(m.t===ed) k=j; });
+            if(k<0){ st.textContent='고치던 메모가 없어져서 새 메모로 저장했어요.'; }
+            else { v[k].x=x; v[k].e=Date.now(); v[k].ew=who; st.textContent=save(v)?('메모를 고쳤어요 (고친 사람: '+(who||'손님')+').'):'이 브라우저에서는 저장할 수 없어요.'; endEdit(); show(); return; }
+            endEdit();
+          }
+          v.unshift({x:x,t:Date.now(),w:who}); v=v.slice(0,50);
           st.textContent=save(v)?('저장했어요 (글쓴이: '+(who||'손님')+').'):'이 브라우저에서는 저장할 수 없어요.';
           ta.value=''; try{ localStorage.removeItem(D); }catch(e){} show();
         });
       });
-      document.getElementById('memo-clear').addEventListener('click',function(){ ta.value=''; try{ localStorage.removeItem(D); }catch(e){} st.textContent=''; ta.focus(); });
+      document.getElementById('memo-clear').addEventListener('click',function(){ var was=ed!==null; endEdit(); ta.value=''; try{ localStorage.removeItem(D); }catch(e){} st.textContent=was?'수정을 취소했어요.':''; show(); ta.focus(); });
       show(); getWho();
     })();
     </script>
@@ -1090,6 +1107,10 @@
     (function(){
       var K='youngsook-visits',cEl=document.getElementById('visit-count'),lEl=document.getElementById('visit-list'),fmt;
       try{ fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}); }catch(e){}
+      /* 메모 다시 고치기 (웹 프롬프트 Wmxlslwls) */
+      var ed=null,sv=document.getElementById('memo-save'),cl=document.getElementById('memo-clear'),lb=document.querySelector('label[for="memo-text"]'),lbt=lb?lb.textContent:'';
+      function startEdit(m){ ed=m.t; ta.value=String(m.x||''); sv.textContent='💾 고친 내용 저장'; sv.setAttribute('aria-label','고친 내용 저장'); cl.textContent='✖ 수정 취소'; cl.setAttribute('aria-label','수정 취소'); if(lb) lb.textContent='✏️ 메모를 고치는 중이에요. 고친 뒤 \'고친 내용 저장\'을 누르세요.'; st.textContent=''; show(); ta.focus(); try{ ta.setSelectionRange(ta.value.length,ta.value.length); ta.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} }
+      function endEdit(){ ed=null; sv.textContent='💾'; sv.setAttribute('aria-label','저장'); cl.textContent='🧹'; cl.setAttribute('aria-label','지우기'); if(lb) lb.textContent=lbt; ta.value=''; try{ localStorage.removeItem(D); }catch(e){} }
       function load(){ try{ var v=JSON.parse(localStorage.getItem(K)||'{}'); if(!v||typeof v!=='object'||!Array.isArray(v.list)) v={count:0,list:[]}; v.count=+v.count||0; return v; }catch(e){ return {count:0,list:[]}; } }
       function save(v){ try{ localStorage.setItem(K,JSON.stringify(v)); }catch(e){} }
       function kst(t){ var d=new Date(t+9*3600000); return {day:d.toISOString().slice(0,10),hour:d.getUTCHours(),dow:(d.getUTCDay()+6)%7}; }
@@ -1614,7 +1635,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 검색창 둘(사이트·GPT)과 설명 말풍선, 음악은 🎧 만 (웹 프롬프트 Wmxlsayms)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 메모장에서 썼던 메모 다시 고치기(✏️ 수정) (웹 프롬프트 Wmxlslwls)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
