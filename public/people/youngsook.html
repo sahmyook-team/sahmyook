@@ -1313,14 +1313,17 @@
             ua.appendChild(li);});
           var chk=ld(CK,{}),uu=$('hc-ups');uu.textContent='';
           var n=ups.filter(function(p){return chk[p.id];}).length;
-          $('hc-up-sum').textContent='바뀐 내용 '+ups.length+'건 중 '+n+'건 확인함';
+          $('hc-up-sum').textContent='바뀐 내용 '+ups.length+'건 중 '+n+'건 확인함'+(ld(CS,0)&&ups.length>n?' · 👍 동의한 뒤 확인하지 않은 바뀐 내용이 '+(ups.length-n)+'건 있어요. 확인하고 계속 동의하는지 다시 살펴봐 주세요.':'');
           if(!ups.length)uu.appendChild(el('li','아직 바뀐 내용이 없어요.'));
           ups.slice().reverse().forEach(function(p){var li=el('li');li.appendChild(el('span','요청 '+p.at+' · 반영 '+p.result.at));
             li.appendChild(el('p','내 요청: '+p.text));li.appendChild(el('p','바뀐 것: '+p.result.note,'hc-ans'));
             var lb=el('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!chk[p.id];
             lb.appendChild(cb);lb.appendChild(document.createTextNode(chk[p.id]?' 확인했어요 ('+new Date(chk[p.id]).toLocaleString('ko-KR')+')':' 확인했어요'));
             cb.addEventListener('change',function(){var c=ld(CK,{});if(cb.checked)c[p.id]=Date.now();else delete c[p.id];sv(CK,c);loadLog();});
-            li.appendChild(lb);uu.appendChild(li);});
+            li.appendChild(lb);
+            /* 인식과 이의: 바뀐 내용마다 이의 말하기 (웹 프롬프트 Wmxlriqe7) */
+            var ob=el('button','🙅 이의 있어요','hc-edit');ob.type='button';ob.style.marginLeft='8px';ob.addEventListener('click',function(){$('hc-t0').click();$('hc-kind').value='문의';$('hc-msg').value=p.id+' 로 바뀐 내용에 이의가 있어요: ';$('hc-msg').focus();$('hc-msg').scrollIntoView({block:'center',behavior:'smooth'});});
+            li.appendChild(ob);uu.appendChild(li);});
         }).catch(function(){$('hc-asks').textContent='기록을 불러오지 못했어요.';$('hc-ups').textContent='기록을 불러오지 못했어요.';});
       }
       loadLog();
@@ -1406,6 +1409,76 @@
     })();
     </script>
   </section>
+  <section class="wrap tw-wrap" aria-labelledby="tw-title">
+    <style>
+    /* 내 페이지 전용: 사람 중심 검증 기준 12가지 점검 (웹 프롬프트 Wmxlriqe7) */
+    .tw-card{margin:16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}
+    .tw-card h2{margin:0 0 8px;font-size:1.15rem}
+    .tw-card h3{font-size:1rem;margin:14px 0 6px}
+    .tw-sum{margin:0 0 6px;font-weight:700}
+    .tw-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+    .tw-list li{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+    .tw-list li b{display:inline}
+    .tw-list li .tw-ok{color:var(--care);font-weight:700}
+    .tw-list li .tw-add{color:var(--ai);font-weight:700}
+    .tw-list li small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+    .tw-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+    .tw-row button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;font-weight:700}
+    .tw-row button.main{background:var(--ai);border-color:var(--ai);color:var(--on-accent)}
+    .tw-state{color:var(--muted);font-size:.9rem}
+    .tw-table{width:100%;border-collapse:collapse;font-size:.9rem}
+    .tw-table th,.tw-table td{border-top:1px solid var(--line);padding:6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+    </style>
+    <div class="tw-card">
+      <h2 id="tw-title">🛡 내 페이지 12가지 점검 — 자기결정 · 권리와 사생활 · 전문성</h2>
+      <p class="tw-sum">12개 항목 중 8개는 이미 있었고, 부족했던 4개(인식과 이의 · 진행형 동의 · 데이터 주권 · 공동 책무)를 이번에 채워 넣었어요.</p>
+      <h3>🙋 제1축 자기결정 — 내가 주인이에요</h3>
+      <ul class="tw-list">
+        <li><b>🔀 선택지의 방향</b> <span class="tw-ok">✅ 있음</span><small>메모장·스케줄·사진 기록에 무엇을 넣을지 내가 고르고, 오늘의 뉴스·철학·핫플레이스도 열고 닫는 것을 내가 정해요.</small></li>
+        <li><b>⏯ 통제의 소재</b> <span class="tw-ok">✅ 있음</span><small>내 페이지는 내가 보낸 요청이 있을 때만 바뀌어요. 칸의 자리도 끌어서 옮길 수 있어요.</small></li>
+        <li><b>🙅 인식과 이의</b> <span class="tw-add">➕ 이번에 채움</span><small>'🔐 동의·업데이트 확인' 탭의 바뀐 내용마다 <b>🙅 이의 있어요</b> 단추를 넣었어요. 누르면 관리자에게 이의를 바로 보낼 수 있어요.</small></li>
+        <li><b>🛠 설계의 참여</b> <span class="tw-ok">✅ 있음</span><small>이 페이지의 모든 칸은 제가 보낸 프롬프트·에러 신고로 만들어지고 고쳐졌어요.</small></li>
+      </ul>
+      <h3>🔒 제2축 권리와 사생활 — 지켜보기가 아니라 돌봄이에요</h3>
+      <ul class="tw-list">
+        <li><b>🎯 목적 제한</b> <span class="tw-ok">✅ 있음</span><small>'내 정보는 어디에 쓰이나요'에 기록마다 어디에 남고 누가 보는지 적어 두었어요.</small></li>
+        <li><b>👍 진행형 동의</b> <span class="tw-add">➕ 이번에 채움</span><small>한 번 동의하고 끝이 아니라, 동의한 뒤 확인하지 않은 바뀐 내용이 생기면 '다시 살펴봐 주세요'라고 알려 줘요.</small></li>
+        <li><b>📂 데이터 주권</b> <span class="tw-add">➕ 이번에 채움</span><small>이 기기에 남은 내 기록을 아래 단추로 <b>내려받거나</b> <b>모두 지울</b> 수 있어요.</small>
+          <div class="tw-row"><button type="button" class="main" id="tw-export">📦 내 기록 내려받기</button><button type="button" id="tw-wipe">🧹 이 기기 기록 모두 지우기</button><span class="tw-state" id="tw-state" aria-live="polite"></span></div></li>
+        <li><b>👀 시선의 대칭</b> <span class="tw-ok">✅ 있음</span><small>내가 관리자에게 보낸 글과 관리자의 답글이 같은 자리에 나란히 보여요.</small></li>
+        <li><b>🤝 관계로의 귀결</b> <span class="tw-ok">✅ 있음</span><small>문의 → 관리자 답글 → 수정본으로 이어져, 기록이 사람 사이의 대화로 돌아와요.</small></li>
+      </ul>
+      <h3>👩‍🏫 제3축 전문성 — 사람의 판단을 돕는 도구예요</h3>
+      <ul class="tw-list">
+        <li><b>🧭 판단의 지원</b> <span class="tw-ok">✅ 있음</span><small>뉴스·핫플레이스·철학 이야기는 읽을거리일 뿐, 무엇을 할지는 제가 정해요.</small></li>
+        <li><b>⏰ 시간의 재배치</b> <span class="tw-ok">✅ 있음</span><small>사진 20장 한 묶음 올리기, 메모·스케줄 바로 쓰기로 기록하는 시간을 줄여요.</small></li>
+        <li><b>🧩 공동 책무</b> <span class="tw-add">➕ 이번에 채움</span><small>누가 무엇을 책임지는지 아래 표로 정했어요.</small>
+          <table class="tw-table"><thead><tr><th>누가</th><th>무엇을 책임지나요</th></tr></thead><tbody>
+            <tr><td>김영숙 (나)</td><td>내 기록(메모·스케줄·사진) 쓰기와 지우기, 바뀐 내용 확인과 동의, 이의 말하기</td></tr>
+            <tr><td>관리자 (전경철)</td><td>문의·에러 신고에 답글 달기, 요청이 바르게 반영됐는지 살피기, PIN 초기화</td></tr>
+            <tr><td>사이트 자동 반영</td><td>보낸 요청을 내 페이지에만 반영하고 결과를 사이트 기록에 남기기</td></tr>
+          </tbody></table></li>
+      </ul>
+    </div>
+    <script>
+    /* 데이터 주권: 이 기기 기록 내려받기·모두 지우기 (웹 프롬프트 Wmxlriqe7) */
+    (function(){
+      var st=document.getElementById('tw-state');
+      function keys(){ var a=[]; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('youngsook-')===0) a.push(k); } }catch(e){} return a; }
+      document.getElementById('tw-export').addEventListener('click',function(){
+        var out={page:'youngsook',at:new Date().toISOString(),local:{}}; keys().forEach(function(k){ try{ var v=localStorage.getItem(k); try{ out.local[k]=JSON.parse(v); }catch(e){ out.local[k]=v; } }catch(e){} });
+        var n=Object.keys(out.local).length;
+        try{ var b=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a'); a.href=u; a.download='youngsook-내기록.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },2000);
+          st.textContent='기록 '+n+'가지를 내려받았어요(사진은 📷 사진 기록에서 크게 보고 저장해 주세요).'; }catch(e){ st.textContent='내려받지 못했어요.'; }
+      });
+      document.getElementById('tw-wipe').addEventListener('click',function(){
+        if(!confirm('이 기기에 남은 메모·스케줄·사진 기록·확인/동의 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
+        keys().forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+        try{ var r=indexedDB.deleteDatabase('youngsook-photos'); r.onsuccess=r.onerror=r.onblocked=function(){ st.textContent='이 기기의 기록을 모두 지웠어요. 페이지를 새로 고치면 빈 상태로 보여요.'; }; }catch(e){ st.textContent='이 기기의 기록을 지웠어요.'; }
+      });
+    })();
+    </script>
+  </section>
   <section class="wrap drive-folder" aria-labelledby="drive-title">
     <h2 id="drive-title">내 Google Drive 폴더</h2>
     <p>김영숙님의 자료 폴더입니다. 링크가 있으면 누구나 파일을 올리고 고칠 수 있어요(편집 권한).</p>
@@ -1415,7 +1488,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 사진 한 묶음 합치기·관리자 답글 칸 (웹 프롬프트 Wmxlrgyd6)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 12가지 항목 점검과 부족한 4개 채움 (웹 프롬프트 Wmxlriqe7)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
