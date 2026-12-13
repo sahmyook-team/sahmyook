@@ -837,15 +837,29 @@
     .pa-tray li{position:relative;width:56px;height:56px;flex:none}
     .pa-tray li img{display:block;width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--line)}
     .pa-tray li button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.7rem;line-height:1;cursor:pointer}
+    /* 한 묶음 표시와 따로 올라간 사진 합치기 (웹 프롬프트 Wmxlrfgkh) */
+    .pa-item{position:relative}
+    .pa-cnt{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;pointer-events:none}
+    .pa-merge{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700}
+    .pa-mbar{margin-top:10px;padding:10px 12px;border:2px solid var(--care);border-radius:12px;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .pa-mbar[hidden]{display:none}
+    .pa-mbar span{font-weight:700;flex:1 1 180px}
+    .pa-mbar button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;font-weight:700}
+    .pa-mbar button.main{background:var(--ai);border-color:var(--ai);color:var(--on-accent)}
+    .pa-pick{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer;padding:6px 8px;border-radius:10px;background:var(--card);border:2px solid var(--care)}
+    .pa-pick input{width:20px;height:20px}
+    .pa-item.picked{outline:3px solid var(--care)}
     .pa-tray .pa-btns button{padding:8px 14px;font-size:.92rem}
     </style>
     <div class="pa-card" aria-labelledby="pa-title">
       <div class="pa-head"><h2 id="pa-title">📷 사진 기록</h2><label class="pa-plus" for="pa-file" title="사진 넣기 (한 번에 20장까지)" role="button" tabindex="0" aria-label="사진 넣기, 한 번에 20장까지">➕</label></div>
-      <p class="pa-state">사진만 넣는 칸이에요. ➕를 눌러 사진을 20장까지 고르면 '고른 사진'에 모여요. 휴대폰에서 한 장씩만 골라지면 '➕ 더 고르기'로 여러 번 골라 모은 뒤 '📤 한 묶음으로 올리기'를 눌러 주세요. 사진 밑에 그날의 기록을 쓸 수 있어요.</p>
+      <p class="pa-state">사진만 넣는 칸이에요. ➕를 눌러 사진을 20장까지 고르면 바로 올라가지 않고 '고른 사진'에 모여요. 휴대폰에서 한 장씩만 골라지면 '➕ 더 고르기'로 여러 번 골라 모은 뒤 '📤 한 묶음으로 올리기'를 누르면 20장이 한 기록(한 묶음)으로 들어가요. 이미 한 장씩 따로 올라간 사진은 '🔗 따로 올라간 사진 합치기'로 한 묶음으로 합칠 수 있어요. 사진 밑에 그날의 기록을 쓸 수 있어요.</p>
       <div class="pa-bar">
         <input type="file" id="pa-file" class="pa-hidden-file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+        <button type="button" class="pa-merge" id="pa-merge" title="한 장씩 따로 올라간 사진 기록을 골라 한 묶음으로 합치기">🔗 따로 올라간 사진 합치기</button>
         <span class="pa-state" id="pa-state" aria-live="polite"></span>
       </div>
+      <div class="pa-mbar" id="pa-mbar" hidden><span id="pa-mbar-n">합칠 사진 기록을 2개 이상 골라 주세요 (합쳐서 20장까지)</span><button type="button" class="main" id="pa-mbar-go" disabled>🔗 한 묶음으로 합치기</button><button type="button" id="pa-mbar-x">취소</button></div>
       <div class="pa-tray" id="pa-tray" hidden>
         <p id="pa-tray-n">고른 사진 0장</p>
         <ul id="pa-tray-list" aria-label="올리기 전 고른 사진"></ul>
@@ -915,7 +929,12 @@
             var mode0=mode; mode=function(edit){ mode0(edit); editing=!nt.hidden?false:true; am.hidden=!editing; [].forEach.call(mr.querySelectorAll('button'),function(b){ b.hidden=!editing; }); };
             bt.appendChild(sv); bt.appendChild(am); bt.appendChild(ed); bt.appendChild(rm); bd.appendChild(s); bd.appendChild(mr); bd.appendChild(nt); bd.appendChild(ta); bd.appendChild(bt);
             more(); mode(false);
-            li.appendChild(img); li.appendChild(bd); grid.appendChild(li);
+            li.appendChild(img); li.appendChild(bd);
+            var cnt=1+((o.more||[]).length); if(cnt>1){ var cb0=document.createElement('span'); cb0.className='pa-cnt'; cb0.textContent='📚 '+cnt+'장 한 묶음'; li.appendChild(cb0); }
+            if(msel){ var pk=document.createElement('label'),pc=document.createElement('input'); pk.className='pa-pick'; pc.type='checkbox'; pc.checked=!!mpick[o.id]; if(pc.checked) li.className+=' picked';
+              pc.addEventListener('change',function(){ if(pc.checked) mpick[o.id]=cnt; else delete mpick[o.id]; li.classList.toggle('picked',pc.checked); mstate(); });
+              pk.appendChild(pc); pk.appendChild(document.createTextNode(' 합칠 기록으로 고르기 ('+cnt+'장)')); bd.insertBefore(pk,bd.firstChild); }
+            grid.appendChild(li);
           });
         });
       }
@@ -950,6 +969,22 @@
             if(i>=fs.length){ tUp.disabled=false; if(!bs.length){ st.textContent='사진을 넣지 못했어요.'; return; } put({id:Date.now(),img:bs[0],more:bs.slice(1),note:''},function(ok){ st.textContent=ok?(bs.length+'장을 한 묶음으로 넣었어요.'):'저장하지 못했어요.'; if(ok){ pend=[]; tray(); } show(); }); return; }
             shrink(fs[i],function(b){ if(b) bs.push(b); next(i+1); });
           })(0);
+        });
+      });
+      /* 따로 올라간 사진 기록 여러 개를 한 묶음으로 합치기 — 가장 먼저 올린 기록에 모음 (웹 프롬프트 Wmxlrfgkh) */
+      var msel=false,mpick={},mBar=document.getElementById('pa-mbar'),mN=document.getElementById('pa-mbar-n'),mGo=document.getElementById('pa-mbar-go');
+      function mstate(){ var ids=Object.keys(mpick),n=ids.reduce(function(a,k){ return a+mpick[k]; },0); mN.textContent=ids.length<2?'합칠 사진 기록을 2개 이상 골라 주세요 (합쳐서 20장까지)':(ids.length+'개 기록 · 사진 '+n+'장'+(n>20?' — 한 묶음은 20장까지예요':'')); mGo.disabled=ids.length<2||n>20; }
+      function mset(on){ msel=on; mpick={}; mBar.hidden=!on; document.getElementById('pa-merge').hidden=on; mstate(); show(); }
+      document.getElementById('pa-merge').addEventListener('click',function(){ mset(true); st.textContent='합칠 사진 기록을 골라 주세요.'; });
+      document.getElementById('pa-mbar-x').addEventListener('click',function(){ mset(false); st.textContent=''; });
+      mGo.addEventListener('click',function(){
+        all(function(v){ if(!v) return; var ids=Object.keys(mpick).map(Number),ps=v.filter(function(o){ return ids.indexOf(o.id)>=0; }).sort(function(a,b){ return a.id-b.id; });
+          if(ps.length<2) return; var base=ps[0],bs=[base.img].concat(base.more||[]),notes=base.note?[base.note]:[];
+          ps.slice(1).forEach(function(o){ bs.push(o.img); (o.more||[]).forEach(function(b){ bs.push(b); }); if(o.note) notes.push(o.note); });
+          if(bs.length>20){ st.textContent='한 묶음은 20장까지예요. 고른 기록을 줄여 주세요.'; return; }
+          var nb={id:base.id,img:bs[0],more:bs.slice(1),note:notes.join('\n').slice(0,1000)};
+          put(nb,function(ok){ if(!ok){ st.textContent='합치지 못했어요.'; return; } var rest=ps.slice(1);
+            (function dn(i){ if(i>=rest.length){ st.textContent=ps.length+'개 기록의 사진 '+bs.length+'장을 한 묶음으로 합쳤어요.'; mset(false); return; } del(rest[i].id,function(){ dn(i+1); }); })(0); });
         });
       });
       view.addEventListener('click',function(){ view.hidden=true; big.removeAttribute('src'); });
@@ -1157,6 +1192,13 @@
     .hc-list li.hc-old p.hc-txt{text-decoration:line-through;color:var(--muted)}
     .hc-editing{display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;border:2px solid var(--ai);background:var(--bg);font-size:.9rem;overflow-wrap:anywhere}
     .hc-editing.on{display:block}
+    /* 문의글 바로 아래 관리자 답글 칸 (웹 프롬프트 Wmxlrgyd6) */
+    .hc-replies{margin:6px 0 0;padding:8px 10px;border-left:4px solid var(--care);border-radius:0 10px 10px 0;background:var(--bg)}
+    .hc-replies b{display:block;font-size:.85rem;margin-bottom:2px}
+    .hc-replies p{margin:4px 0;white-space:pre-wrap}
+    .hc-replies p small{display:block;color:var(--muted);font-size:.78rem}
+    .hc-replies textarea{width:100%;min-height:60px;margin-top:6px}
+    .hc-replies .hc-row{margin:6px 0 0}
     /* 프롬프트 창 파일 넣기 (웹 프롬프트 Wmxkd90jm) */
     .pf-box{margin:10px 0 0;padding:12px 14px;border:2px dashed var(--ai);border-radius:12px;background:var(--card);min-width:0}
     .pf-box.over,.term-input.pf-over{outline:3px solid var(--ai);outline-offset:2px}
@@ -1186,7 +1228,7 @@
         </div>
         <h3 style="font-size:1rem;margin:12px 0 0">내가 보낸 문의와 답</h3>
         <ul class="hc-list" id="hc-asks"><li>불러오는 중…</li></ul>
-        <small class="hc-note">보낸 글 아래 <b>✏️ 수정하기</b>를 누르면 글이 위 칸에 다시 들어와요. 고친 뒤 '수정본 보내기'를 누르면 고친 글이 새로 보내지고, 처음 글은 '수정됨'으로 표시돼요(관리자는 수정본을 기준으로 처리해요. 사이트 기록에는 처음 글도 그대로 남아요). 보내려면 로그인해야 해요. 보낸 문의는 다음 실행(매시 14분 또는 실행 버튼) 때 처리되고, 답이 이 목록에 나타나요. 페이지를 바꿔 달라는 글이 아니면 페이지는 바뀌지 않아요.</small>
+        <small class="hc-note">문의글 바로 아래 <b>💬 관리자 답글</b> 칸에 관리자가 직접 답글을 달 수 있어요(관리자로 로그인하면 답글 쓰는 칸이 보이고, 답글은 바로 이 목록에 나타나요). 보낸 글 아래 <b>✏️ 수정하기</b>를 누르면 글이 위 칸에 다시 들어와요. 고친 뒤 '수정본 보내기'를 누르면 고친 글이 새로 보내지고, 처음 글은 '수정됨'으로 표시돼요(관리자는 수정본을 기준으로 처리해요. 사이트 기록에는 처음 글도 그대로 남아요). 보내려면 로그인해야 해요. 보낸 문의는 다음 실행(매시 14분 또는 실행 버튼) 때 처리되고, 답이 이 목록에 나타나요. 페이지를 바꿔 달라는 글이 아니면 페이지는 바뀌지 않아요.</small>
       </div>
 
       <div class="hc-pane" id="hc-p1" role="tabpanel" aria-labelledby="hc-t1" hidden>
@@ -1237,8 +1279,27 @@
         $('hc-editing-txt').textContent='✏️ '+p.at+'에 보낸 글('+p.id+')을 고치는 중이에요. 고친 뒤 아래 단추를 눌러 주세요.';$('hc-editing').classList.add('on');$('hc-send').textContent='수정본 보내기';$('hc-send-state').textContent='';
         $('hc-msg').focus();$('hc-editing').scrollIntoView({block:'center',behavior:'smooth'});}
       function endEdit(){editId=null;$('hc-editing').classList.remove('on');$('hc-send').textContent='관리자에게 보내기';}
+      /* 관리자 답글: 관리자가 자기 페이지 기록에 '[답글 W…] 내용'으로 남기면 그 문의글 바로 아래에 보여 줌 (웹 프롬프트 Wmxlrgyd6) */
+      var RE=/^\[답글 (W[0-9a-z]+)\] ?([\s\S]*)$/,meP=null,adm={name:null,slug:null};
+      function admInfo(){ if(meP) return meP; meP=fetch('/api/me',{credentials:'same-origin'}).then(function(r){return r.json();}).catch(function(){return {};}).then(function(me){adm.name=me&&me.admin;adm.isMe=!!(me&&me.isAdmin);
+        return fetch('/api/people').then(function(r){return r.json();}).then(function(d){(d.people||[]).forEach(function(q){if(q.name===adm.name)adm.slug=q.slug;});}).catch(function(){});}); return meP; }
+      function replyBox(p,rs){ var box=el('div',null,'hc-replies');box.appendChild(el('b','💬 관리자 답글'+(rs.length?' ('+rs.length+')':'')));
+        if(!rs.length)box.appendChild(el('p','아직 관리자 답글이 없어요.','hc-state'));
+        rs.forEach(function(r){var q=el('p');q.appendChild(el('small',(adm.name||'관리자')+' · '+r.at));q.appendChild(document.createTextNode(r.body));box.appendChild(q);});
+        if(adm.isMe&&adm.slug){ var ta=document.createElement('textarea');ta.maxLength=1400;ta.placeholder='이 문의에 답글 쓰기 (관리자만 보여요)';ta.setAttribute('aria-label','관리자 답글 쓰기');
+          var row=el('div',null,'hc-row'),b=el('button','답글 달기','hc-btn main'),s=el('span','','hc-state');b.type='button';row.appendChild(b);row.appendChild(s);
+          b.addEventListener('click',function(){var t=ta.value.trim();if(!t){s.textContent='답글을 먼저 써 주세요.';ta.focus();return;}b.disabled=true;s.textContent='다는 중…';
+            fetch('/api/prompt',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:adm.slug,text:'[답글 '+p.id+'] '+t})})
+              .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+              .then(function(x){b.disabled=false;if(!x.ok){s.textContent=(x.d&&x.d.error)||'답글을 달지 못했어요.';return;}ta.value='';s.textContent='답글을 달았어요.';setTimeout(loadLog,3000);})
+              .catch(function(){b.disabled=false;s.textContent='답글을 달지 못했어요. 인터넷 연결을 확인해 주세요.';});});
+          box.appendChild(ta);box.appendChild(row);}
+        return box; }
       function loadLog(){
-        fetch('/api/log?person='+SLUG,{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
+        admInfo().then(function(){ return adm.slug?fetch('/api/log?person='+adm.slug).then(function(r){return r.json();}).catch(function(){return {};}):{}; }).then(function(ad){
+          var reps={};((ad&&ad.prompts)||[]).forEach(function(q){var m=q.text.match(RE);if(m&&m[2]){(reps[m[1]]=reps[m[1]]||[]).push({at:q.at,body:m[2]});}});
+          return fetch('/api/log?person='+SLUG,{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){d.__reps=reps;return d;});
+        }).then(function(d){
           var ps=(d&&d.prompts)||[],asks=ps.filter(function(p){return ASK.test(p.text);}),ups=ps.filter(function(p){return !ASK.test(p.text)&&p.result&&p.result.status==='done';});
           var ua=$('hc-asks');ua.textContent='';
           if(!asks.length)ua.appendChild(el('li','아직 보낸 문의가 없어요.'));
@@ -1247,6 +1308,7 @@
             li.appendChild(el('span',p.at+(m?' · ✏️ '+m[2]+' 수정본':'')+(newer[p.id]?' · 수정됨 → '+newer[p.id]:'')));
             li.appendChild(el('p',m?p.text.replace(EDIT,'['+m[1]+'] '):p.text,'hc-txt'));
             var r=p.result;li.appendChild(el('p',r?(r.status==='running'?'⏳ 처리 중':'↳ 답 ('+r.at+'): '+r.note):(newer[p.id]?'↳ 수정본으로 바뀌었어요.':'⏳ 아직 답이 없어요 — 다음 실행 때 처리돼요.'),'hc-ans'));
+            li.appendChild(replyBox(p,(d.__reps||{})[p.id]||[]));
             var eb=el('button','✏️ 수정하기','hc-edit');eb.type='button';eb.addEventListener('click',function(){startEdit(p);});li.appendChild(eb);
             ua.appendChild(li);});
           var chk=ld(CK,{}),uu=$('hc-ups');uu.textContent='';
@@ -1353,7 +1415,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 관리자에게 보낸 글 수정하기 (웹 프롬프트 Wmxlr65wu)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 사진 한 묶음 합치기·관리자 답글 칸 (웹 프롬프트 Wmxlrgyd6)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
