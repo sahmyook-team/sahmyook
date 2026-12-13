@@ -657,6 +657,10 @@
     .ar-mus{list-style:none;margin:0;padding:0;display:grid;gap:10px}
     .ar-mus li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
     .ar-mus b a{color:inherit}
+    .ar-mus .ar-mhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+    .ar-mus .ar-mhead b{min-width:0}
+    .ar-mus .ar-map{flex:0 0 auto;font-size:.88rem;font-weight:700;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
+    .ar-mus .ar-acc{margin:6px 0 0;font-size:.86rem;font-weight:700;color:var(--care)}
     .ar-mus .ar-works{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
     .ar-mus .ar-works a{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:2px 8px;text-decoration:none;color:inherit}
     .ar-card small{display:block;margin-top:10px;color:var(--muted)}
@@ -690,9 +694,10 @@
         <ul class="ar-rel" id="ar-rel"></ul>
       </div>
       <h3 id="ar-mh">🌍 나라별 세계 미술관·박물관과 대표 작품</h3>
+      <p class="hp-a11y ar-a11y-note">♿ 장애인 방문 정보도 함께 적었어요 — 휠체어 대여·엘리베이터·장애인 화장실·경사로가 있는지 미술관마다 표시했고, ‘지도’를 누르면 위치를 볼 수 있어요.</p>
       <div class="ar-tabs" id="ar-tabs" role="tablist" aria-labelledby="ar-mh"></div>
       <ul class="ar-mus" id="ar-mus" role="tabpanel" aria-live="polite"></ul>
-      <small>한국시간으로 날짜가 바뀌면 7점의 명화가 하루에 한 점씩 차례로 나옵니다(오늘의 명언처럼 지난 7일치를 다시 볼 수 있음). 그림 이미지는 위키미디어 공용(Wikimedia Commons)의 저작권이 끝난(퍼블릭 도메인) 자료이고, 설명은 널리 알려진 미술사 내용을 쉽게 옮긴 것입니다. 작품·미술관 이름을 누르면 새 창에서 위키백과 설명이나 미술관 공식 누리집이 열립니다.</small>
+      <small>한국시간으로 날짜가 바뀌면 7점의 명화가 하루에 한 점씩 차례로 나옵니다(오늘의 명언처럼 지난 7일치를 다시 볼 수 있음). 그림 이미지는 위키미디어 공용(Wikimedia Commons)의 저작권이 끝난(퍼블릭 도메인) 자료이고, 설명은 널리 알려진 미술사 내용을 쉽게 옮긴 것입니다. 작품·미술관 이름을 누르면 새 창에서 위키백과 설명이나 미술관 공식 누리집이 열리고, ‘지도’를 누르면 지도에서 위치를 볼 수 있어요(한국은 네이버 지도, 외국은 구글 지도). ♿ 장애인 이용 정보는 바뀔 수 있으니 가기 전에 미술관 누리집이나 전화로 휠체어 출입·예약을 꼭 확인하세요.</small>
     </div>
     <script>
     /* 내 페이지 전용: 오늘의 명화 (웹 프롬프트 Wmxlsp1be) */
@@ -737,16 +742,16 @@
          rel:[['서당 (같은 화첩)','','김홍도 서당'],['인왕제색도 — 정선','','인왕제색도'],['미인도 — 신윤복','','신윤복 미인도'],['국립중앙박물관 둘러보기','','국립중앙박물관']]}
       ];
       var MU=[
-        ['🇰🇷 한국',[['국립중앙박물관 (서울)','https://www.museum.go.kr',['씨름 — 김홍도','인왕제색도 — 정선','반가사유상']],['리움미술관 (서울)','https://www.leeum.org',['고려청자','조선 백자']],['간송미술관 (서울)','https://kansong.org',['미인도 — 신윤복','훈민정음 해례본']]]],
-        ['🇫🇷 프랑스',[['루브르 박물관 (파리)','https://www.louvre.fr',['모나리자 — 다빈치','밀로의 비너스','민중을 이끄는 자유의 여신 — 들라크루아']],['오르세 미술관 (파리)','https://www.musee-orsay.fr',['론강의 별이 빛나는 밤 — 고흐','풀밭 위의 점심 식사 — 마네','이삭 줍는 여인들 — 밀레']],['마르모탕 모네 미술관 (파리)','https://www.marmottan.fr',['인상, 해돋이 — 모네']]]],
-        ['🇮🇹 이탈리아',[['우피치 미술관 (피렌체)','https://www.uffizi.it',['비너스의 탄생 — 보티첼리','프리마베라 — 보티첼리']],['바티칸 박물관 (바티칸)','https://www.museivaticani.va',['시스티나 성당 천장화 — 미켈란젤로','아테네 학당 — 라파엘로']],['산타 마리아 델레 그라치에 (밀라노)','https://cenacolovinciano.org',['최후의 만찬 — 다빈치']]]],
-        ['🇳🇱 네덜란드',[['암스테르담 국립미술관','https://www.rijksmuseum.nl',['야경 — 렘브란트','우유 따르는 여인 — 페르메이르']],['반 고흐 미술관 (암스테르담)','https://www.vangoghmuseum.nl',['해바라기 — 고흐','아를의 침실 — 고흐']],['마우리츠하위스 (헤이그)','https://www.mauritshuis.nl',['진주 귀걸이를 한 소녀 — 페르메이르','델프트 풍경 — 페르메이르']]]],
-        ['🇪🇸 스페인',[['프라도 미술관 (마드리드)','https://www.museodelprado.es',['시녀들 — 벨라스케스','1808년 5월 3일 — 고야','쾌락의 정원 — 보스']],['레이나 소피아 미술관 (마드리드)','https://www.museoreinasofia.es',['게르니카 — 피카소']]]],
-        ['🇬🇧 영국',[['내셔널 갤러리 (런던)','https://www.nationalgallery.org.uk',['해바라기 — 고흐','아르놀피니 부부의 초상 — 얀 반 에이크']],['대영박물관 (런던)','https://www.britishmuseum.org',['로제타석','가나가와 해변의 높은 파도 아래 — 호쿠사이']]]],
-        ['🇺🇸 미국',[['메트로폴리탄 미술관 (뉴욕)','https://www.metmuseum.org',['가나가와 해변의 높은 파도 아래 — 호쿠사이','밀밭과 사이프러스 — 고흐']],['뉴욕 현대미술관 MoMA','https://www.moma.org',['별이 빛나는 밤 — 고흐','기억의 지속 — 달리']]]],
-        ['🇯🇵 일본',[['도쿄국립박물관','https://www.tnm.jp',['가나가와 해변의 높은 파도 아래 — 호쿠사이','송림도 병풍 — 하세가와 도하쿠']]]],
-        ['🇦🇹 오스트리아',[['벨베데레 궁전 미술관 (빈)','https://www.belvedere.at',['키스 — 클림트']],['빈 미술사 박물관','https://www.khm.at',['바벨탑 — 브뤼헐','눈 속의 사냥꾼 — 브뤼헐']]]],
-        ['🇷🇺 러시아',[['에르미타주 박물관 (상트페테르부르크)','https://www.hermitagemuseum.org',['춤 — 마티스','탕자의 귀환 — 렘브란트']]]]
+        ['🇰🇷 한국',[['국립중앙박물관 (서울)','https://www.museum.go.kr',['씨름 — 김홍도','인왕제색도 — 정선','반가사유상'],'휠체어·유모차 무료 대여, 엘리베이터·장애인 화장실, 상설전 무료'],['리움미술관 (서울)','https://www.leeum.org',['고려청자','조선 백자'],'엘리베이터·장애인 화장실, 휠체어 대여'],['간송미술관 (서울)','https://kansong.org',['미인도 — 신윤복','훈민정음 해례본'],'오래된 건물이라 계단이 있어요 — 가기 전에 휠체어 출입을 꼭 전화로 물어보세요']]],
+        ['🇫🇷 프랑스',[['루브르 박물관 (파리)','https://www.louvre.fr',['모나리자 — 다빈치','밀로의 비너스','민중을 이끄는 자유의 여신 — 들라크루아'],'휠체어 무료 대여, 엘리베이터, 장애인과 동반 1명 무료 입장'],['오르세 미술관 (파리)','https://www.musee-orsay.fr',['론강의 별이 빛나는 밤 — 고흐','풀밭 위의 점심 식사 — 마네','이삭 줍는 여인들 — 밀레'],'휠체어 대여, 엘리베이터, 장애인과 동반 1명 무료 입장'],['마르모탕 모네 미술관 (파리)','https://www.marmottan.fr',['인상, 해돋이 — 모네'],'옛 저택이라 층 이동이 불편할 수 있어요 — 가기 전에 문의']]],
+        ['🇮🇹 이탈리아',[['우피치 미술관 (피렌체)','https://www.uffizi.it',['비너스의 탄생 — 보티첼리','프리마베라 — 보티첼리'],'엘리베이터, 휠체어 대여, 장애인과 동반 1명 무료 입장'],['바티칸 박물관 (바티칸)','https://www.museivaticani.va',['시스티나 성당 천장화 — 미켈란젤로','아테네 학당 — 라파엘로'],'휠체어 무료 대여(미리 예약), 장애인 동선 안내, 장애인과 동반 1명 무료'],['산타 마리아 델레 그라치에 (밀라노)','https://cenacolovinciano.org',['최후의 만찬 — 다빈치'],'평지 1층에서 관람, 예약 필수, 장애인 할인']]],
+        ['🇳🇱 네덜란드',[['암스테르담 국립미술관','https://www.rijksmuseum.nl',['야경 — 렘브란트','우유 따르는 여인 — 페르메이르'],'엘리베이터·장애인 화장실, 휠체어 무료 대여'],['반 고흐 미술관 (암스테르담)','https://www.vangoghmuseum.nl',['해바라기 — 고흐','아를의 침실 — 고흐'],'엘리베이터, 휠체어 무료 대여, 장애인 화장실'],['마우리츠하위스 (헤이그)','https://www.mauritshuis.nl',['진주 귀걸이를 한 소녀 — 페르메이르','델프트 풍경 — 페르메이르'],'엘리베이터, 휠체어 대여']]],
+        ['🇪🇸 스페인',[['프라도 미술관 (마드리드)','https://www.museodelprado.es',['시녀들 — 벨라스케스','1808년 5월 3일 — 고야','쾌락의 정원 — 보스'],'휠체어 대여, 엘리베이터, 장애인과 동반 1명 무료 입장'],['레이나 소피아 미술관 (마드리드)','https://www.museoreinasofia.es',['게르니카 — 피카소'],'엘리베이터, 휠체어 대여, 장애인 무료 입장']]],
+        ['🇬🇧 영국',[['내셔널 갤러리 (런던)','https://www.nationalgallery.org.uk',['해바라기 — 고흐','아르놀피니 부부의 초상 — 얀 반 에이크'],'무료 입장, 경사로·엘리베이터, 휠체어 대여'],['대영박물관 (런던)','https://www.britishmuseum.org',['로제타석','가나가와 해변의 높은 파도 아래 — 호쿠사이'],'무료 입장, 휠체어 대여, 엘리베이터·장애인 화장실']]],
+        ['🇺🇸 미국',[['메트로폴리탄 미술관 (뉴욕)','https://www.metmuseum.org',['가나가와 해변의 높은 파도 아래 — 호쿠사이','밀밭과 사이프러스 — 고흐'],'휠체어 무료 대여, 엘리베이터·장애인 화장실'],['뉴욕 현대미술관 MoMA','https://www.moma.org',['별이 빛나는 밤 — 고흐','기억의 지속 — 달리'],'휠체어 무료 대여, 엘리베이터, 장애인 동반 1명 무료']]],
+        ['🇯🇵 일본',[['도쿄국립박물관','https://www.tnm.jp',['가나가와 해변의 높은 파도 아래 — 호쿠사이','송림도 병풍 — 하세가와 도하쿠'],'휠체어 대여, 장애인과 동반 1명 무료(일부 옛 건물은 계단)']]],
+        ['🇦🇹 오스트리아',[['벨베데레 궁전 미술관 (빈)','https://www.belvedere.at',['키스 — 클림트'],'경사로·엘리베이터, 휠체어 대여'],['빈 미술사 박물관','https://www.khm.at',['바벨탑 — 브뤼헐','눈 속의 사냥꾼 — 브뤼헐'],'옆문 경사로 입구, 엘리베이터, 휠체어 대여']]],
+        ['🇷🇺 러시아',[['에르미타주 박물관 (상트페테르부르크)','https://www.hermitagemuseum.org',['춤 — 마티스','탕자의 귀환 — 렘브란트'],'휠체어 대여, 엘리베이터(일부), 궁전이 넓어 이동 거리가 길어요']]]
       ];
       var $=function(i){return document.getElementById(i);};
       var img=$('ar-img'),cap=$('ar-cap'),ti=$('ar-title'),me=$('ar-meta'),li=$('ar-line'),wh=$('ar-who'),dt=$('ar-date'),st=$('ar-story'),ob=$('ar-open'),days=$('ar-days'),off=0;
@@ -782,7 +787,9 @@
       function showMu(i){
         Array.prototype.forEach.call(tabs.children,function(b,j){ b.setAttribute('aria-selected',String(i===j)); });
         mus.innerHTML='';
-        MU[i][1].forEach(function(m){ var li3=el('li'),b=el('b'),a=el('a','🏛️ '+m[0]+' ↗'); a.href=m[1]; a.target='_blank'; a.rel='noopener'; b.appendChild(a); li3.appendChild(b);
+        MU[i][1].forEach(function(m){ var li3=el('li'),b=el('b'),a=el('a','🏛️ '+m[0]+' ↗'); a.href=m[1]; a.target='_blank'; a.rel='noopener'; b.appendChild(a); var hd=el('div'); hd.className='ar-mhead'; hd.appendChild(b);
+          var mp=el('a','지도'); var kr=(i===0); mp.href=kr?'https://map.naver.com/p/search/'+encodeURIComponent(m[0].replace(/ \(.*\)$/,'')):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m[0]); mp.target='_blank'; mp.rel='noopener'; mp.className='ar-map'; mp.setAttribute('aria-label',m[0]+' 지도에서 보기'); hd.appendChild(mp); li3.appendChild(hd);
+          if(m[3]){ var ac=el('p','♿ '+m[3]); ac.className='ar-acc'; li3.appendChild(ac); }
           var w=el('div'); w.className='ar-works'; m[2].forEach(function(s){ var wa=el('a','🖼️ '+s); wa.href=W(s.split(' — ')[0]); wa.target='_blank'; wa.rel='noopener'; w.appendChild(wa); }); li3.appendChild(w); mus.appendChild(li3); });
       }
       MU.forEach(function(c,i){ var b=el('button',c[0]); b.type='button'; b.setAttribute('role','tab'); b.addEventListener('click',function(){ showMu(i); }); tabs.appendChild(b); });
@@ -1803,7 +1810,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 오늘의 명화 제목 옆에 '아는 만큼 보인다 *^^*' 문구 추가 (웹 프롬프트 Wmxltl38f)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 나라별 미술관·박물관에 지도 링크와 ♿ 장애인 이용 정보 추가 (웹 프롬프트 Wmxltua9p)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
