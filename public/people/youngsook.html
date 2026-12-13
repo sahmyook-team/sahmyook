@@ -1510,6 +1510,16 @@
     .pf-box p{margin:0 0 8px;font-size:.92rem}
     .pf-box .hc-btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;font-weight:700}
     .pf-box .hc-btn.main{background:var(--ai);border-color:var(--ai);color:var(--on-accent)}
+    /* 관리자 문의 파일·사진 첨부 (웹 프롬프트 Wmxlw0j93) */
+    .ha-box{margin:8px 0 0;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;min-width:0}
+    .ha-box.over{outline:3px solid var(--ai);outline-offset:2px}
+    .ha-box p{margin:0 0 6px;font-size:.9rem}
+    .ha-list{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+    .ha-list li{border:1px solid var(--line);border-radius:10px;padding:6px;font-size:.8rem;min-width:0;overflow:hidden;word-break:break-all;background:var(--card)}
+    .ha-list img,.ha-list video{display:block;width:100%;height:80px;object-fit:cover;border-radius:6px;margin-bottom:4px}
+    .ha-list .ha-ic{font-size:2rem;text-align:center;height:80px;line-height:80px}
+    .ha-list button{font:inherit;font-size:.75rem;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:2px 8px;margin-top:4px}
+    .hc-att{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
     </style>
     <div class="hc-card">
       <h2 id="hc-title">🛟 관리자와 소통 · 내 정보 확인 · 자료 비교</h2>
@@ -1527,6 +1537,17 @@
         </div>
         <p class="hc-editing" id="hc-editing" aria-live="polite"><span id="hc-editing-txt"></span> <button type="button" class="hc-btn" id="hc-edit-cancel">수정 취소</button></p>
         <textarea id="hc-msg" maxlength="1200" placeholder="예: 사진 기록에서 ➕를 눌러도 사진이 안 올라가요 (휴대폰, 오후 3시쯤)"></textarea>
+        <div class="ha-box" id="ha-box" aria-label="문의에 파일·사진 첨부">
+          <p>📎 <b>파일·사진 첨부</b> — 사진·동영상·PDF·문서 등 어떤 파일이든 여기에 끌어다 놓거나 [첨부하기]로 고르세요(여러 개). 보낼 때 첨부한 파일 이름이 문의글에 함께 적혀요.</p>
+          <div class="hc-row" style="margin:0">
+            <label class="hc-btn" for="ha-files" role="button" tabindex="0" id="ha-pick">📎 첨부하기</label>
+            <input type="file" id="ha-files" multiple hidden>
+            <a class="hc-btn main" id="ha-drive" href="https://drive.google.com/drive/folders/1X9cERGZhjBOJpPtMbdsY1lD3237CJRiB" target="_blank" rel="noopener">⬆️ 관리자에게 파일 전달 (Drive 폴더 열기)</a>
+            <span class="hc-state" id="ha-state" aria-live="polite"></span>
+          </div>
+          <ul class="ha-list" id="ha-list"></ul>
+          <small class="hc-note" style="margin-top:6px">파일 자체는 이 사이트로 보내지지 않아요. 관리자가 파일을 보려면 <b>⬆️ 관리자에게 파일 전달</b>을 눌러 열리는 <a href="https://drive.google.com/drive/folders/1X9cERGZhjBOJpPtMbdsY1lD3237CJRiB" target="_blank" rel="noopener">김영숙 Drive '관리자 문의 첨부' 폴더</a>에 같은 파일을 올려 주세요(관리자가 이 폴더에서 바로 열어 봐요). 첨부 미리보기는 이 기기에서만 보여요.</small>
+        </div>
         <div class="hc-row" style="margin-top:8px">
           <button type="button" class="hc-btn main" id="hc-send">관리자에게 보내기</button>
           <span class="hc-state" id="hc-send-state" aria-live="polite"></span>
@@ -1647,12 +1668,29 @@
       }
       loadLog();
       $('hc-edit-cancel').addEventListener('click',function(){endEdit();$('hc-msg').value='';$('hc-send-state').textContent='수정을 취소했어요.';});
+      /* 관리자 문의 파일·사진 첨부 (웹 프롬프트 Wmxlw0j93) */
+      var haFiles=[],haUrls=[];
+      function haRender(){haUrls.forEach(function(u){try{URL.revokeObjectURL(u);}catch(e){}});haUrls=[];var ul=$('ha-list');ul.textContent='';
+        haFiles.forEach(function(f,i){var li=el('li'),t=f.type||'',u=null;
+          if(/^image\//.test(t)||/^video\//.test(t)){u=URL.createObjectURL(f);haUrls.push(u);var m=document.createElement(/^image/.test(t)?'img':'video');m.src=u;if(m.tagName==='IMG')m.alt=f.name;else{m.muted=true;m.controls=true;}li.appendChild(m);}
+          else li.appendChild(el('div',/pdf/.test(t)?'📄':/^audio/.test(t)?'🎵':/zip|compressed/.test(t)?'🗜️':'📎','ha-ic'));
+          li.appendChild(el('div',f.name+' ('+(f.size<1048576?Math.max(1,Math.round(f.size/1024))+'KB':(f.size/1048576).toFixed(1)+'MB')+')'));
+          var b=el('button','빼기');b.type='button';b.addEventListener('click',function(){haFiles.splice(i,1);haRender();});li.appendChild(b);ul.appendChild(li);});
+        $('ha-state').textContent=haFiles.length?haFiles.length+'개 첨부함':'';}
+      function haAdd(list){haFiles=haFiles.concat([].slice.call(list||[])).slice(0,20);haRender();}
+      $('ha-files').addEventListener('change',function(e){haAdd(e.target.files);e.target.value='';});
+      $('ha-pick').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('ha-files').click();}});
+      [$('ha-box'),$('hc-msg')].forEach(function(t){
+        t.addEventListener('dragover',function(e){e.preventDefault();e.stopPropagation();$('ha-box').classList.add('over');});
+        t.addEventListener('dragleave',function(){$('ha-box').classList.remove('over');});
+        t.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();e.stopPropagation();haAdd(e.dataTransfer.files);}$('ha-box').classList.remove('over');});});
+      $('hc-msg').addEventListener('paste',function(e){var fs=e.clipboardData&&e.clipboardData.files;if(fs&&fs.length){e.preventDefault();e.stopPropagation();haAdd(fs);}});
       $('hc-send').addEventListener('click',function(){
-        var m=$('hc-msg').value.trim(),st=$('hc-send-state');if(!m){st.textContent='내용을 먼저 써 주세요.';$('hc-msg').focus();return;}
+        var m=$('hc-msg').value.trim(),st=$('hc-send-state');if(!m&&haFiles.length)m='첨부 파일을 보내요.';if(!m){st.textContent='내용을 먼저 써 주세요.';$('hc-msg').focus();return;}if(haFiles.length){var tail=' (김영숙 Drive \'관리자 문의 첨부\' 폴더에 올림)',nm=haFiles.map(function(f){return f.name.length>40?f.name.slice(0,37)+'…':f.name;}).join(', '),room=1490-m.length-tail.length-20;if(nm.length>room)nm=nm.slice(0,Math.max(0,room-1))+'…';m+=' 📎 첨부 '+haFiles.length+'개: '+nm+tail;}var sentN=haFiles.length;
         st.textContent='보내는 중…';
         fetch('/api/prompt',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:SLUG,text:'['+$('hc-kind').value+'] '+(editId?'(수정: '+editId+') ':'')+m})})
           .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
-          .then(function(x){if(!x.ok){st.textContent=(x.d&&x.d.error)||'보내지 못했어요.';return;}st.textContent=(editId?'수정본을 보냈어요 (':'보냈어요 (')+x.d.id+'). 답은 아래 목록에 나타나요.';$('hc-msg').value='';endEdit();setTimeout(loadLog,4000);})
+          .then(function(x){if(!x.ok){st.textContent=(x.d&&x.d.error)||'보내지 못했어요.';return;}st.textContent=(editId?'수정본을 보냈어요 (':'보냈어요 (')+x.d.id+'). 답은 아래 목록에 나타나요.'+(sentN?' 첨부 파일은 ⬆️ 관리자에게 파일 전달을 눌러 Drive 폴더에 꼭 올려 주세요.':'');$('hc-msg').value='';haFiles=[];haRender();endEdit();setTimeout(loadLog,4000);})
           .catch(function(){st.textContent='보내지 못했어요. 인터넷 연결을 확인해 주세요.';});
       });
       /* 위 사항 모두 동의: 하나씩 파란 체크 → 눈으로 확인 → 전체 동의 (웹 프롬프트 Wmxls2zwg) */
@@ -1825,7 +1863,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 명화 소리 듣기를 다시 누르면 멈추고, 또 누르면 멈춘 곳부터 이어 듣게 함 (웹 프롬프트 Wmxlvxd8r)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 관리자 문의 칸에 파일·사진 첨부 기능을 넣음 (웹 프롬프트 Wmxlw0j93)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
