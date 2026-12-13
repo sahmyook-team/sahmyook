@@ -13,6 +13,22 @@
 /* 내 페이지 전용: 프롬프트 창 · 터미널 제목 오른쪽 옆 현재 시각 */
 .term h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
 .term-clock{font-size:.95rem;font-weight:500;color:#6b635a;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 내 페이지 전용: 교대 인수인계 메모 */
+.handover{margin-top:28px;padding:22px;border:1px solid #e6dfd4;border-radius:14px;background:#fffdf9}
+.handover h2{margin:4px 0 8px}
+.ho-lead{margin:0 0 14px}
+.ho-form{display:grid;gap:12px}
+.ho-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}
+.ho-field{display:grid;gap:6px;min-width:0;border:0;padding:0;margin:0}
+.ho-field>span,.ho-field legend{font-weight:700}
+.ho-field input[type=date],.ho-field textarea{font:inherit;padding:9px 11px;border:1px solid #d8cfc2;border-radius:10px;background:#fff;width:100%;box-sizing:border-box;max-width:100%}
+.ho-shift{display:flex;flex-wrap:wrap;gap:6px 14px}
+.ho-shift legend{margin-bottom:6px;padding:0}
+.ho-shift label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.ho-actions{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ho-status{font-size:.92rem;color:#3c6e47}
+.ho-preview{white-space:pre-wrap;word-break:break-word;margin:0;padding:12px 14px;background:#f5f1ea;border-radius:10px;font:inherit;font-size:.95rem}
+@media (max-width:480px){.handover{padding:16px}}
 </style>
 </head>
 <body>
@@ -169,6 +185,58 @@
       </ul>
       <p class="imp-note">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(오홍진 폴더 학습일지)를 바탕으로 함. (웹 프롬프트 Wmwnfa9ix)</p>
     </article>
+    <article class="handover" aria-labelledby="handover-title">
+      <p class="sermon-label">중간관리자용 · 교대할 때 쓰는 메모</p>
+      <h2 id="handover-title">📝 교대 인수인계 메모</h2>
+      <p class="ho-lead">다음 근무자에게 전할 내용을 빠르게 정리하는 칸입니다. 적은 뒤 <b>복사하기</b>를 누르면 정리된 문장이 복사됩니다. 이용인 이름은 <b>가명</b>으로 적어 주세요.</p>
+      <form class="ho-form" id="ho-form" autocomplete="off" onsubmit="return false">
+        <div class="ho-row">
+          <label class="ho-field"><span>날짜</span><input type="date" id="ho-date"></label>
+          <fieldset class="ho-field ho-shift"><legend>근무조</legend>
+            <label><input type="radio" name="ho-shift" value="오전" checked> 오전</label>
+            <label><input type="radio" name="ho-shift" value="오후"> 오후</label>
+            <label><input type="radio" name="ho-shift" value="야간"> 야간</label>
+          </fieldset>
+        </div>
+        <label class="ho-field"><span>이용인 특이사항 <small>(이름은 가명)</small></span>
+          <textarea id="ho-notes" rows="4" placeholder="예) 바람님(가명): 점심 뒤 두통 호소, 14:00 물 마시고 휴식 후 나아짐. 저녁 약 10시 복용 확인 필요."></textarea></label>
+        <label class="ho-field"><span>전달사항</span>
+          <textarea id="ho-msg" rows="4" placeholder="예) 내일 오전 병원 동행 있음(09:30 출발). 세탁실 건조기 점검 요청해 두었음."></textarea></label>
+        <div class="ho-actions">
+          <button type="button" class="btn primary" id="ho-copy">📋 복사하기</button>
+          <button type="button" class="btn ghost" id="ho-clear">지우기</button>
+          <span class="ho-status" id="ho-status" role="status" aria-live="polite"></span>
+        </div>
+        <pre class="ho-preview" id="ho-preview" aria-label="복사될 문장 미리보기"></pre>
+      </form>
+      <p class="imp-note">입력한 내용은 어디에도 저장되지 않고 이 브라우저 화면 안에서만 쓰입니다(페이지를 닫거나 새로 고치면 사라짐). (웹 프롬프트 Wmxlbubiq)</p>
+    </article>
+    <script>
+    (function(){
+      var $=function(id){return document.getElementById(id);};
+      var d=$('ho-date');
+      try{ d.value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date()); }catch(e){}
+      function shift(){ var r=document.querySelector('input[name="ho-shift"]:checked'); return r?r.value:''; }
+      function text(){
+        var day='';
+        if(d.value){ var p=d.value.split('-'); var w=['일','월','화','수','목','금','토'][new Date(+p[0],p[1]-1,+p[2]).getDay()]; day=p[0]+'년 '+(+p[1])+'월 '+(+p[2])+'일('+w+')'; }
+        var n=$('ho-notes').value.trim(), m=$('ho-msg').value.trim();
+        return '[교대 인수인계] '+(day||'날짜 미입력')+' · '+shift()+' 근무조\n'+
+          '■ 이용인 특이사항\n'+(n||'- 특이사항 없음')+'\n'+
+          '■ 전달사항\n'+(m||'- 전달사항 없음');
+      }
+      function upd(){ $('ho-preview').textContent=text(); }
+      $('ho-form').addEventListener('input',upd); $('ho-form').addEventListener('change',upd); upd();
+      function done(ok){ $('ho-status').textContent=ok?'✅ 복사했어요. 메신저나 일지에 붙여 넣으세요.':'복사가 안 되면 아래 미리보기 글을 길게 눌러 복사해 주세요.'; }
+      $('ho-copy').addEventListener('click',function(){
+        var t=text();
+        if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(t).then(function(){done(true);},function(){fallback(t);}); }
+        else fallback(t);
+      });
+      function fallback(t){ var a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.left='-9999px'; document.body.appendChild(a); a.select(); var ok=false; try{ok=document.execCommand('copy');}catch(e){} document.body.removeChild(a); done(ok); }
+      $('ho-clear').addEventListener('click',function(){ $('ho-notes').value=''; $('ho-msg').value=''; $('ho-status').textContent=''; upd(); });
+    })();
+    </script>
     <a class="back" href="/#people">← 함께 만든 사람으로 돌아가기</a>
   </section>
   <section class="wrap drive-folder" aria-labelledby="drive-title">
@@ -180,7 +248,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-11-19 내 페이지: 유바람님의 좋은 하루, 나쁜 하루 추가 (웹 프롬프트 Wmwnfa9ix)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 교대 인수인계 메모 추가 (웹 프롬프트 Wmxlbubiq)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
