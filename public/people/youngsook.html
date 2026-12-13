@@ -829,13 +829,27 @@
     .pa-more img{display:block;width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--line);cursor:zoom-in}
     .pa-more button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;min-width:0;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.7rem;line-height:1;cursor:pointer}
     .pa-btns button.pa-addmore{font-size:.8rem;padding:4px 10px}
+    /* 고른 사진 모아 두었다가 한 묶음으로 올리기 — 한 장씩만 골라지는 휴대폰도 여러 번 골라 모을 수 있음 (웹 프롬프트 Wmxlqxonn) */
+    .pa-tray{margin-top:10px;padding:12px;border:2px dashed var(--ai);border-radius:12px;background:var(--bg);min-width:0}
+    .pa-tray[hidden]{display:none}
+    .pa-tray p{margin:0 0 8px;font-weight:700}
+    .pa-tray ul{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+    .pa-tray li{position:relative;width:56px;height:56px;flex:none}
+    .pa-tray li img{display:block;width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--line)}
+    .pa-tray li button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.7rem;line-height:1;cursor:pointer}
+    .pa-tray .pa-btns button{padding:8px 14px;font-size:.92rem}
     </style>
     <div class="pa-card" aria-labelledby="pa-title">
       <div class="pa-head"><h2 id="pa-title">📷 사진 기록</h2><label class="pa-plus" for="pa-file" title="사진 넣기 (한 번에 20장까지)" role="button" tabindex="0" aria-label="사진 넣기, 한 번에 20장까지">➕</label></div>
-      <p class="pa-state">사진만 넣는 칸이에요. ➕를 눌러 사진을 한 번에 20장까지 함께 고를 수 있어요. 한 번에 고른 사진은 한 묶음으로 올라가고, 사진 밑에 그날의 기록을 쓸 수 있어요.</p>
+      <p class="pa-state">사진만 넣는 칸이에요. ➕를 눌러 사진을 20장까지 고르면 '고른 사진'에 모여요. 휴대폰에서 한 장씩만 골라지면 '➕ 더 고르기'로 여러 번 골라 모은 뒤 '📤 한 묶음으로 올리기'를 눌러 주세요. 사진 밑에 그날의 기록을 쓸 수 있어요.</p>
       <div class="pa-bar">
         <input type="file" id="pa-file" class="pa-hidden-file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
         <span class="pa-state" id="pa-state" aria-live="polite"></span>
+      </div>
+      <div class="pa-tray" id="pa-tray" hidden>
+        <p id="pa-tray-n">고른 사진 0장</p>
+        <ul id="pa-tray-list" aria-label="올리기 전 고른 사진"></ul>
+        <div class="pa-btns"><button type="button" id="pa-tray-more">➕ 더 고르기</button><button type="button" class="main" id="pa-tray-up">📤 한 묶음으로 올리기</button><button type="button" id="pa-tray-cancel">취소</button></div>
       </div>
       <ul class="pa-grid" id="pa-grid" aria-label="넣은 사진과 기록"></ul>
       <small>사진만 넣을 수 있습니다(동영상·문서는 안 돼요). 사진과 기록은 이 기기(브라우저)에만 저장되고 다른 사람에게 보내지 않습니다(사진은 크기를 줄여 저장, 최대 100묶음). 다른 기기에서도 보려면 사진을 <a href="https://drive.google.com/drive/folders/1TKxoHdmx1rbH-0B5Vc8cy9P_9YR7gM2x" target="_blank" rel="noopener">김영숙 Drive 폴더</a>에도 올려 두세요.</small>
@@ -844,7 +858,7 @@
     <script>
     /* 내 페이지 전용: 사진 기록 (IndexedDB, 이 기기에만 저장) */
     (function(){
-      var grid=document.getElementById('pa-grid'),st=document.getElementById('pa-state'),file=document.getElementById('pa-file'),view=document.getElementById('pa-view'),big=document.getElementById('pa-big'),db=null,urls=[],fmt,moreFor=null;
+      var grid=document.getElementById('pa-grid'),st=document.getElementById('pa-state'),file=document.getElementById('pa-file'),view=document.getElementById('pa-view'),big=document.getElementById('pa-big'),db=null,urls=[],fmt,moreFor=null,pend=[],tUrls=[],tBox=document.getElementById('pa-tray'),tN=document.getElementById('pa-tray-n'),tList=document.getElementById('pa-tray-list'),tMore=document.getElementById('pa-tray-more'),tUp=document.getElementById('pa-tray-up'),tCancel=document.getElementById('pa-tray-cancel');
       try{ fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}); }catch(e){}
       function open(cb){
         if(db) return cb(db);
@@ -908,17 +922,32 @@
       (function(){ var pl=document.querySelector('.pa-plus'); if(pl) pl.addEventListener('click',function(){ moreFor=null; }); if(pl) pl.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); moreFor=null; file.click(); } }); })();
       file.addEventListener('change',function(){
         if(moreFor){ var mf=moreFor; moreFor=null; var ms=[].slice.call(file.files||[]).filter(function(f){ return /^image\//.test(f.type); }); file.value=''; if(!ms.length){ st.textContent='사진 파일만 넣을 수 있어요.'; return; } if(ms.length>20) ms=ms.slice(0,20); mf(ms); return; }
-        var fs=[].slice.call(file.files||[]).filter(function(f){ return /^image\//.test(f.type); }),skip=(file.files||[]).length-fs.length,n=0,over=0;
-        /* 한 번에 20장까지 (웹 프롬프트 Wmx7ifklf) */
-        if(fs.length>20){ over=fs.length-20; fs=fs.slice(0,20); }
+        /* 고른 사진은 바로 올리지 않고 '고른 사진'에 모음 — 여러 번 골라도 한 묶음 (웹 프롬프트 Wmxlqxonn) */
+        var all0=[].slice.call(file.files||[]),fs=all0.filter(function(f){ return /^image\//.test(f.type)||/\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i.test(f.name||''); }),skip=all0.length-fs.length;
         file.value='';
         if(!fs.length){ st.textContent='사진 파일만 넣을 수 있어요.'; return; }
+        var room=20-pend.length,over=fs.length>room?fs.length-room:0; fs=fs.slice(0,Math.max(0,room));
+        fs.forEach(function(f){ pend.push(f); });
+        tray();
+        st.textContent=(fs.length?fs.length+'장을 골랐어요. 더 고르거나 \'📤 한 묶음으로 올리기\'를 눌러 주세요.':'')+(skip?' 사진이 아닌 파일 '+skip+'개는 뺐어요.':'')+(over?' 한 묶음은 20장까지라 '+over+'장은 넣지 않았어요.':'');
+      });
+      function tray(){
+        tUrls.forEach(function(u){ URL.revokeObjectURL(u); }); tUrls=[]; tList.textContent='';
+        tBox.hidden=!pend.length; tN.textContent='고른 사진 '+pend.length+'장 (20장까지)'; tMore.disabled=pend.length>=20;
+        pend.forEach(function(f,k){ var li=document.createElement('li'),im=document.createElement('img'),x=document.createElement('button'),u=URL.createObjectURL(f); tUrls.push(u); im.src=u; im.alt='고른 사진 '+(k+1);
+          x.type='button'; x.textContent='✕'; x.title='이 사진 빼기'; x.setAttribute('aria-label','고른 사진 '+(k+1)+' 빼기'); x.addEventListener('click',function(){ pend.splice(k,1); tray(); });
+          li.appendChild(im); li.appendChild(x); tList.appendChild(li); });
+      }
+      tMore.addEventListener('click',function(){ moreFor=null; file.click(); });
+      tCancel.addEventListener('click',function(){ pend=[]; tray(); st.textContent='고른 사진을 취소했어요.'; });
+      tUp.addEventListener('click',function(){
+        var fs=pend.slice(); if(!fs.length) return;
         all(function(v){
           var room=100-((v&&v.length)||0); if(room<=0){ st.textContent='사진 묶음은 100개까지예요. 오래된 사진을 지워 주세요.'; return; }
-          /* 한 번에 고른 여러 장은 한 묶음(한 기록)으로 넣기: 첫 장은 크게, 나머지는 그 아래 작은 사진 (웹 프롬프트 Wmxkcjvng) */
-          st.textContent='사진 '+fs.length+'장을 한 묶음으로 넣는 중…'; var bs=[];
+          /* 고른 여러 장은 한 묶음(한 기록)으로 넣기: 첫 장은 크게, 나머지는 그 아래 작은 사진 (웹 프롬프트 Wmxkcjvng) */
+          tUp.disabled=true; st.textContent='사진 '+fs.length+'장을 한 묶음으로 넣는 중…'; var bs=[];
           (function next(i){
-            if(i>=fs.length){ if(!bs.length){ st.textContent='사진을 넣지 못했어요.'; return; } put({id:Date.now(),img:bs[0],more:bs.slice(1),note:''},function(ok){ st.textContent=ok?(bs.length+'장을 한 묶음으로 넣었어요.'+(skip?' 사진이 아닌 파일 '+skip+'개는 뺐어요.':'')+(over?' 한 번에 20장까지라 '+over+'장은 넣지 않았어요. 다시 ➕로 넣어 주세요.':'')):'저장하지 못했어요.'; show(); }); return; }
+            if(i>=fs.length){ tUp.disabled=false; if(!bs.length){ st.textContent='사진을 넣지 못했어요.'; return; } put({id:Date.now(),img:bs[0],more:bs.slice(1),note:''},function(ok){ st.textContent=ok?(bs.length+'장을 한 묶음으로 넣었어요.'):'저장하지 못했어요.'; if(ok){ pend=[]; tray(); } show(); }); return; }
             shrink(fs[i],function(b){ if(b) bs.push(b); next(i+1); });
           })(0);
         });
@@ -1307,7 +1336,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-12 내 페이지: 프롬프트 창에 파일 넣어 통째로 보기 (웹 프롬프트 Wmxkd90jm)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 사진 여러 번 골라 한 묶음으로 올리기 (웹 프롬프트 Wmxlqxonn)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
