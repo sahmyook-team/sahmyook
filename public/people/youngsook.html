@@ -536,7 +536,7 @@
         <button type="button" id="ph-prev">◀ 어제 명언</button>
         <button type="button" id="ph-today">오늘 명언</button>
       </div>
-      <small>한국시간으로 날짜가 바뀌면 매일 하나씩 새 철학 명언이 나옵니다(모두 60개를 차례로 보여 줌). 명언 번역은 널리 알려진 뜻을 쉽게 옮긴 것이고, 명언 바로 아래에 영어 표현(🇬🇧)을 함께 적었습니다. 🔊 스피커 버튼은 한국어 다음에 영어로도 읽어 줍니다.</small>
+      <small>한국시간으로 날짜가 바뀌면 매일 하나씩 새 철학 명언이 나옵니다(모두 60개를 차례로 보여 줌). 명언 번역은 널리 알려진 뜻을 쉽게 옮긴 것이고, 명언 바로 아래에 영어 표현(🇬🇧)을 함께 적었습니다. 🔊 스피커 버튼은 한국어 다음에 영어로도 읽어 주고, 읽는 중에 다시 누르면 멈춥니다.</small>
     </div>
     <script>
     /* 내 페이지 전용: 오늘의 철학이야기 (매일 하루 하나 철학 명언) */
@@ -1810,11 +1810,51 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 나라별 미술관·박물관에 지도 링크와 ♿ 장애인 이용 정보 추가 (웹 프롬프트 Wmxltua9p)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 🔊 스피커 버튼을 다시 누르면 멈추고 안내 표시가 잠깐 보이게 함 (웹 프롬프트 Wmxlvn37g)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
 
+  <style>
+    .spk-on{outline:3px solid #e5533d!important;outline-offset:2px;animation:spkPulse 1.2s ease-in-out infinite}
+    @keyframes spkPulse{50%{outline-color:#f2a093}}
+    .spk-tip{position:fixed;z-index:9999;max-width:min(260px,calc(100vw - 24px));padding:6px 10px;border-radius:10px;background:#222;color:#fff;font-size:14px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .2s}
+    .spk-tip.show{opacity:1}
+    @media (prefers-reduced-motion:reduce){.spk-on{animation:none}}
+  </style>
+  <script>
+  /* 스피커(🔊) 버튼: 한 번 누르면 읽기, 다시 누르면 멈춤 + 잠깐 안내 표시 (웹 프롬프트 Wmxlvn37g) */
+  (function(){
+    var S=window.speechSynthesis; if(!S) return;
+    var cur=null, tip=null, hideT=null, poll=null;
+    function isSpk(b){ return b && b.tagName==='BUTTON' && b.textContent.indexOf('🔊')>-1; }
+    function showTip(b,msg){
+      if(!tip){ tip=document.createElement('div'); tip.className='spk-tip'; tip.setAttribute('role','status'); tip.setAttribute('aria-live','polite'); document.body.appendChild(tip); }
+      tip.textContent=msg; tip.classList.add('show');
+      var r=b.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, vw=document.documentElement.clientWidth;
+      var x=Math.max(12,Math.min(r.left+r.width/2-w/2,vw-w-12)), y=r.top-h-8; if(y<8) y=r.bottom+8;
+      tip.style.left=x+'px'; tip.style.top=y+'px';
+      clearTimeout(hideT); hideT=setTimeout(function(){ tip.classList.remove('show'); },2500);
+    }
+    function clear(){ if(cur){ cur.classList.remove('spk-on'); cur.setAttribute('aria-pressed','false'); } cur=null; clearInterval(poll); poll=null; }
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('button'); if(!isSpk(b)) return;
+      if(cur===b && (S.speaking||S.pending)){
+        e.preventDefault(); e.stopImmediatePropagation();
+        var ns=document.getElementById('nw-stop'); if(ns && b.closest('#nw-list, #nw-all')) ns.click();
+        S.cancel(); clear(); showTip(b,'⏹ 멈췄어요 · 다시 누르면 처음부터 들려줘요'); return;
+      }
+      clear();
+      setTimeout(function(){
+        if(!(S.speaking||S.pending)) return;
+        cur=b; b.classList.add('spk-on'); b.setAttribute('aria-pressed','true');
+        showTip(b,'🔊 읽는 중 · 다시 누르면 멈춰요');
+        poll=setInterval(function(){ if(!(S.speaking||S.pending)) clear(); },400);
+      },60);
+    },true);
+    window.addEventListener('pagehide',function(){ S.cancel(); clear(); });
+  })();
+  </script>
 <script src="/app.js" defer></script>
 </body>
 </html>
