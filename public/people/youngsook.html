@@ -1199,6 +1199,8 @@
     .hc-replies p small{display:block;color:var(--muted);font-size:.78rem}
     .hc-replies textarea{width:100%;min-height:60px;margin-top:6px}
     .hc-replies .hc-row{margin:6px 0 0}
+    .hc-replies p.hc-mine{border-top:1px dashed var(--line);padding-top:4px}
+    .hc-replies textarea{box-sizing:border-box;display:block;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);resize:vertical;pointer-events:auto}
     /* 프롬프트 창 파일 넣기 (웹 프롬프트 Wmxkd90jm) */
     .pf-box{margin:10px 0 0;padding:12px 14px;border:2px dashed var(--ai);border-radius:12px;background:var(--card);min-width:0}
     .pf-box.over,.term-input.pf-over{outline:3px solid var(--ai);outline-offset:2px}
@@ -1280,27 +1282,33 @@
         $('hc-msg').focus();$('hc-editing').scrollIntoView({block:'center',behavior:'smooth'});}
       function endEdit(){editId=null;$('hc-editing').classList.remove('on');$('hc-send').textContent='관리자에게 보내기';}
       /* 관리자 답글: 관리자가 자기 페이지 기록에 '[답글 W…] 내용'으로 남기면 그 문의글 바로 아래에 보여 줌 (웹 프롬프트 Wmxlrgyd6) */
-      var RE=/^\[답글 (W[0-9a-z]+)\] ?([\s\S]*)$/,meP=null,adm={name:null,slug:null};
-      function admInfo(){ if(meP) return meP; meP=fetch('/api/me',{credentials:'same-origin'}).then(function(r){return r.json();}).catch(function(){return {};}).then(function(me){adm.name=me&&me.admin;adm.isMe=!!(me&&me.isAdmin);
+      var RE=/^\[답글 (W[0-9a-z]+)\] ?([\s\S]*)$/,RE2=/^\[덧글 (W[0-9a-z]+)\] ?([\s\S]*)$/,meP=null,adm={name:null,slug:null,me:null,meSlug:null};
+      /* 답글 칸에 글 쓰기 (웹 프롬프트 Wmxlrqyx6): 관리자는 '관리자 답글', 페이지 주인(나)은 같은 칸에 '내 덧글'을 바로 쓸 수 있게 함 */
+      function admInfo(){ if(meP) return meP; meP=fetch('/api/me',{credentials:'same-origin'}).then(function(r){return r.json();}).catch(function(){return {};}).then(function(me){adm.name=me&&me.admin;adm.isMe=!!(me&&me.isAdmin);adm.me=me&&me.name;adm.meSlug=me&&me.slug;
         return fetch('/api/people').then(function(r){return r.json();}).then(function(d){(d.people||[]).forEach(function(q){if(q.name===adm.name)adm.slug=q.slug;});}).catch(function(){});}); return meP; }
-      function replyBox(p,rs){ var box=el('div',null,'hc-replies');box.appendChild(el('b','💬 관리자 답글'+(rs.length?' ('+rs.length+')':'')));
+      var drafts={};
+      function replyBox(p,rs){ var box=el('div',null,'hc-replies');var nA=rs.filter(function(r){return r.who==='admin';}).length;box.appendChild(el('b','💬 관리자 답글'+(nA?' ('+nA+')':'')+(rs.length>nA?' · 내 덧글 '+(rs.length-nA):'')));
         if(!rs.length)box.appendChild(el('p','아직 관리자 답글이 없어요.','hc-state'));
-        rs.forEach(function(r){var q=el('p');q.appendChild(el('small',(adm.name||'관리자')+' · '+r.at));q.appendChild(document.createTextNode(r.body));box.appendChild(q);});
-        if(adm.isMe&&adm.slug){ var ta=document.createElement('textarea');ta.maxLength=1400;ta.placeholder='이 문의에 답글 쓰기 (관리자만 보여요)';ta.setAttribute('aria-label','관리자 답글 쓰기');
-          var row=el('div',null,'hc-row'),b=el('button','답글 달기','hc-btn main'),s=el('span','','hc-state');b.type='button';row.appendChild(b);row.appendChild(s);
-          b.addEventListener('click',function(){var t=ta.value.trim();if(!t){s.textContent='답글을 먼저 써 주세요.';ta.focus();return;}b.disabled=true;s.textContent='다는 중…';
-            fetch('/api/prompt',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:adm.slug,text:'[답글 '+p.id+'] '+t})})
+        rs.forEach(function(r){var q=el('p');if(r.who==='me')q.className='hc-mine';q.appendChild(el('small',(r.who==='admin'?'💬 '+(adm.name||'관리자'):'🙋 나(김영숙) 덧글')+' · '+r.at));q.appendChild(document.createTextNode(r.body));box.appendChild(q);});
+        var mode=adm.isMe&&adm.slug?'admin':(adm.meSlug===SLUG?'me':null);
+        if(mode){ var ta=document.createElement('textarea');ta.maxLength=1400;ta.rows=3;ta.value=drafts[p.id]||'';
+          ta.placeholder=mode==='admin'?'이 문의에 관리자 답글 쓰기':'여기에 덧글을 쓸 수 있어요 (관리자 답글 아래에 함께 보여요)';ta.setAttribute('aria-label',mode==='admin'?'관리자 답글 쓰기':'내 덧글 쓰기');
+          ta.addEventListener('input',function(){drafts[p.id]=ta.value;});
+          var row=el('div',null,'hc-row'),b=el('button',mode==='admin'?'답글 달기':'덧글 달기','hc-btn main'),s=el('span','','hc-state');b.type='button';row.appendChild(b);row.appendChild(s);
+          b.addEventListener('click',function(){var t=ta.value.trim();if(!t){s.textContent='글을 먼저 써 주세요.';ta.focus();return;}b.disabled=true;s.textContent='다는 중…';
+            fetch('/api/prompt',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:mode==='admin'?adm.slug:SLUG,text:(mode==='admin'?'[답글 ':'[덧글 ')+p.id+'] '+t})})
               .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
-              .then(function(x){b.disabled=false;if(!x.ok){s.textContent=(x.d&&x.d.error)||'답글을 달지 못했어요.';return;}ta.value='';s.textContent='답글을 달았어요.';setTimeout(loadLog,3000);})
-              .catch(function(){b.disabled=false;s.textContent='답글을 달지 못했어요. 인터넷 연결을 확인해 주세요.';});});
+              .then(function(x){b.disabled=false;if(!x.ok){s.textContent=(x.d&&x.d.error)||'글을 달지 못했어요.';return;}ta.value='';delete drafts[p.id];s.textContent='달았어요. 잠시 뒤 목록에 나타나요.';setTimeout(loadLog,3000);})
+              .catch(function(){b.disabled=false;s.textContent='글을 달지 못했어요. 인터넷 연결을 확인해 주세요.';});});
           box.appendChild(ta);box.appendChild(row);}
+        else box.appendChild(el('p','✍️ 이 칸에 글을 쓰려면 먼저 로그인해 주세요 (관리자는 답글, 김영숙님은 덧글을 쓸 수 있어요).','hc-state'));
         return box; }
       function loadLog(){
         admInfo().then(function(){ return adm.slug?fetch('/api/log?person='+adm.slug).then(function(r){return r.json();}).catch(function(){return {};}):{}; }).then(function(ad){
-          var reps={};((ad&&ad.prompts)||[]).forEach(function(q){var m=q.text.match(RE);if(m&&m[2]){(reps[m[1]]=reps[m[1]]||[]).push({at:q.at,body:m[2]});}});
-          return fetch('/api/log?person='+SLUG,{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){d.__reps=reps;return d;});
+          var reps={};((ad&&ad.prompts)||[]).forEach(function(q){var m=q.text.match(RE);if(m&&m[2]){(reps[m[1]]=reps[m[1]]||[]).push({at:q.at,body:m[2],who:'admin'});}});
+          return fetch('/api/log?person='+SLUG,{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){((d&&d.prompts)||[]).forEach(function(q){var m=q.text.match(RE2);if(m&&m[2]){(reps[m[1]]=reps[m[1]]||[]).push({at:q.at,body:m[2],who:'me'});}});Object.keys(reps).forEach(function(k){reps[k].sort(function(a,b){return a.at<b.at?-1:a.at>b.at?1:0;});});d.__reps=reps;return d;});
         }).then(function(d){
-          var ps=(d&&d.prompts)||[],asks=ps.filter(function(p){return ASK.test(p.text);}),ups=ps.filter(function(p){return !ASK.test(p.text)&&p.result&&p.result.status==='done';});
+          var ps=(d&&d.prompts)||[],asks=ps.filter(function(p){return ASK.test(p.text);}),ups=ps.filter(function(p){return !ASK.test(p.text)&&!RE2.test(p.text)&&p.result&&p.result.status==='done';});
           var ua=$('hc-asks');ua.textContent='';
           if(!asks.length)ua.appendChild(el('li','아직 보낸 문의가 없어요.'));
           var newer={};asks.forEach(function(p){var m=p.text.match(EDIT);if(m)newer[m[2]]=p.id;});
@@ -1488,7 +1496,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 12가지 항목 점검과 부족한 4개 채움 (웹 프롬프트 Wmxlriqe7)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 관리자 답글 칸에 글 쓰기 (웹 프롬프트 Wmxlrqyx6)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
