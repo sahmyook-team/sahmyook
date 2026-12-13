@@ -358,6 +358,17 @@
         .rmap .rm-list img,.rmap .rm-list .ph{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:800;border:1px solid var(--line)}
         .rmap .rm-x{min-height:40px;padding:4px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
         .rmap .rm-msg{min-height:1.4em;margin:8px 0 0;font-weight:700}
+        .rmap .rm-act{margin:0 auto 14px;max-width:560px;padding:14px;border:3px solid var(--care);border-radius:16px;background:var(--card);box-sizing:border-box}
+        .rmap .rm-act h3{margin:0 0 4px;font-size:1.15rem;overflow-wrap:anywhere}
+        .rmap .rm-act p{margin:0 0 10px;color:var(--muted);overflow-wrap:anywhere}
+        .rmap .rm-act-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+        .rmap .rm-go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;padding:8px 10px;border:2px solid var(--care);border-radius:14px;background:var(--care);color:#fff;font:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;cursor:pointer;text-align:center;box-sizing:border-box}
+        .rmap .rm-go.sms{background:var(--ai);border-color:var(--ai)}
+        .rmap .rm-go.help{background:#d93025;border-color:#d93025}
+        .rmap .rm-go.off{opacity:.45;pointer-events:none}
+        .rmap .rm-go.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+        .rmap .rm-card{margin:10px 0 0;padding:12px;border:2px dashed #d93025;border-radius:12px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere;font-weight:700}
+        .rmap .rm-node.has-tel .rm-face{box-shadow:0 0 0 3px var(--care-soft)}
       </style>
       <p class="sermon-label">내가 만드는 관계지도</p>
       <h2 id="relmap-title">나의 관계지도</h2>
@@ -375,6 +386,9 @@
           <datalist id="rm-rel-list"><option value="가족"><option value="엄마"><option value="아빠"><option value="형제·자매"><option value="친구"><option value="선생님"><option value="지원인"><option value="이웃"><option value="동료"></datalist>
           <div class="rm-chips" id="rm-relchips"></div>
         </label>
+        <label>전화번호(없어도 돼요)
+          <input type="tel" id="rm-tel" maxlength="20" inputmode="tel" placeholder="예: 010-1234-5678" autocomplete="off">
+        </label>
         <label>얼마나 가까워요?
           <select id="rm-close"><option value="1">❤️ 아주 가까워요</option><option value="2" selected>🙂 가까워요</option><option value="3">👋 가끔 만나요</option></select>
         </label>
@@ -384,6 +398,8 @@
         </div>
       </div>
       <p class="rm-msg" id="rm-msg" aria-live="polite"></p>
+      <p class="rm-help" style="margin-top:10px">👆 지도의 사람 아이콘을 누르면 바로 <b>📞 전화</b>, <b>💬 문자</b>, <b>🆘 도움 요청 카드 보내기</b> 버튼이 나와요.</p>
+      <div class="rm-act" id="rm-act" hidden aria-live="polite"></div>
       <div class="rm-board" id="rm-board" aria-label="관계지도 그림"></div>
       <div class="rm-legend"><span>안쪽 원 ❤️ 아주 가까워요</span><span>가운데 원 🙂 가까워요</span><span>바깥 원 👋 가끔 만나요</span></div>
       <ul class="rm-list" id="rm-list" aria-label="관계지도에 넣은 사람"></ul>
@@ -405,10 +421,10 @@
         function chips(){rc.querySelectorAll('.rm-chip').forEach(function(b){b.setAttribute('aria-pressed',b.textContent===$('rm-rel').value.trim()?'true':'false');});}
         $('rm-rel').oninput=chips;
         $('rm-img').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),s=160,m=Math.min(im.width,im.height);c.width=c.height=s;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);img=c.toDataURL('image/jpeg',0.75);$('rm-prev').src=img;$('rm-prev').style.display='block';};im.src=r.result;};r.readAsDataURL(f);};
-        function resetForm(){img='';edit=-1;$('rm-img').value='';$('rm-prev').style.display='none';$('rm-name').value='';$('rm-rel').value='';$('rm-close').value='2';$('rm-add').textContent='➕ 지도에 넣기';$('rm-cancel').hidden=true;chips();}
+        function resetForm(){img='';edit=-1;$('rm-tel').value='';$('rm-img').value='';$('rm-prev').style.display='none';$('rm-name').value='';$('rm-rel').value='';$('rm-close').value='2';$('rm-add').textContent='➕ 지도에 넣기';$('rm-cancel').hidden=true;chips();}
         $('rm-add').onclick=function(){var n=$('rm-name').value.trim(),r=$('rm-rel').value.trim();
           if(!n){msg('이름을 써 주세요.');$('rm-name').focus();return;}if(!r){msg('관계명을 써 주세요. 예: 친구');$('rm-rel').focus();return;}
-          var p={n:n,r:r,c:+$('rm-close').value,i:img};
+          var tel=$('rm-tel').value.replace(/[^0-9+]/g,'');var p={n:n,r:r,c:+$('rm-close').value,i:img,t:tel};
           if(edit>=0){if(!img)p.i=S[edit].i;S[edit]=p;}else{if(S.length>=16){msg('관계지도에는 16명까지 넣을 수 있어요.');return;}S.push(p);}
           if(save()){msg('✅ '+n+'('+r+') 님을 관계지도에 넣었어요.');say(n+', '+r+'. 관계지도에 넣었어요.');resetForm();render();}else{if(edit<0)S.pop();}};
         $('rm-cancel').onclick=function(){resetForm();msg('');};
@@ -416,21 +432,35 @@
           var g={1:[],2:[],3:[]};S.forEach(function(p,i){(g[p.c]||g[2]).push(i);});
           var pos={};[1,2,3].forEach(function(c){var a=g[c],off=c*0.6;a.forEach(function(i,k){var t=off+2*Math.PI*k/a.length-Math.PI/2;pos[i]=[50+50*rad[c]*Math.cos(t),50+50*rad[c]*Math.sin(t)];});});
           S.forEach(function(p,i){var x=pos[i][0],y=pos[i][1];ln+='<line x1="50" y1="50" x2="'+x+'" y2="'+y+'" stroke="currentColor" stroke-opacity=".35" stroke-width="'+(p.c==1?.9:p.c==2?.6:.35)+'"'+(p.c==3?' stroke-dasharray="1.5 1.2"':'')+'/>';
-            h+='<button type="button" class="rm-node" data-i="'+i+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+esc(p.n+', '+p.r)+'">'+(p.i?'<img class="rm-face" src="'+p.i+'" alt="">':'<span class="rm-face">'+esc(p.n.charAt(0))+'</span>')+'<b>'+esc(p.n)+'</b><span class="rm-rel">'+esc(p.r)+'</span></button>';});
+            h+='<button type="button" class="rm-node'+(p.t?' has-tel':'')+'" data-i="'+i+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+esc(p.n+', '+p.r+' — 눌러서 연락하기')+'">'+(p.i?'<img class="rm-face" src="'+p.i+'" alt="">':'<span class="rm-face">'+esc(p.n.charAt(0))+'</span>')+'<b>'+esc(p.n)+'</b><span class="rm-rel">'+esc(p.r)+'</span></button>';});
           b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="14" fill="var(--care-soft)"/>'+[1,2,3].map(function(c){return '<circle cx="50" cy="50" r="'+(50*rad[c])+'" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width=".3"/>'}).join('')+ln+'</svg><div class="rm-node me" style="left:50%;top:50%"><span class="rm-face">나</span><b>박아름</b></div>'+h;
-          b.querySelectorAll('[data-i]').forEach(function(e){e.onclick=function(){var p=S[+e.getAttribute('data-i')];say(p.n+', '+p.r+'. '+['','아주 가까워요','가까워요','가끔 만나요'][p.c]);};});
+          b.querySelectorAll('[data-i]').forEach(function(e){e.onclick=function(){act(+e.getAttribute('data-i'));};});
           var l=$('rm-list');l.innerHTML=S.length?'':'<li><span>아직 넣은 사람이 없어요. 위에서 사진과 이름, 관계명을 넣어 보세요.</span></li>';
-          S.forEach(function(p,i){var li=document.createElement('li');li.innerHTML=(p.i?'<img src="'+p.i+'" alt="">':'<span class="ph" style="flex:0 0 36px">'+esc(p.n.charAt(0))+'</span>')+'<span><b>'+esc(p.n)+'</b> · '+esc(p.r)+' · '+['','❤️ 아주 가까워요','🙂 가까워요','👋 가끔 만나요'][p.c]+'</span><button type="button" class="rm-x" data-e>✏️ 고치기</button><button type="button" class="rm-x" data-d>빼기</button>';
+          S.forEach(function(p,i){var li=document.createElement('li');li.innerHTML=(p.i?'<img src="'+p.i+'" alt="">':'<span class="ph" style="flex:0 0 36px">'+esc(p.n.charAt(0))+'</span>')+'<span><b>'+esc(p.n)+'</b> · '+esc(p.r)+(p.t?' · 📞 '+esc(p.t):'')+' · '+['','❤️ 아주 가까워요','🙂 가까워요','👋 가끔 만나요'][p.c]+'</span><button type="button" class="rm-x" data-e>✏️ 고치기</button><button type="button" class="rm-x" data-d>빼기</button>';
             li.querySelector('[data-d]').onclick=function(){S.splice(i,1);save();msg(p.n+' 님을 뺐어요.');resetForm();render();};
-            li.querySelector('[data-e]').onclick=function(){edit=i;img='';$('rm-name').value=p.n;$('rm-rel').value=p.r;$('rm-close').value=String(p.c);if(p.i){$('rm-prev').src=p.i;$('rm-prev').style.display='block';}$('rm-add').textContent='💾 고친 것 저장';$('rm-cancel').hidden=false;chips();msg('✏️ '+p.n+' 님을 고치고 있어요. 다 고치면 저장을 눌러 주세요.');$('rm-name').focus();};
+            li.querySelector('[data-e]').onclick=function(){edit=i;img='';$('rm-name').value=p.n;$('rm-rel').value=p.r;$('rm-close').value=String(p.c);$('rm-tel').value=p.t||'';if(p.i){$('rm-prev').src=p.i;$('rm-prev').style.display='block';}$('rm-add').textContent='💾 고친 것 저장';$('rm-cancel').hidden=false;chips();msg('✏️ '+p.n+' 님을 고치고 있어요. 다 고치면 저장을 눌러 주세요.');$('rm-name').focus();};
             l.appendChild(li);});}
+        function helpText(){var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,16).replace('T',' ');return '🆘 도움 요청 카드\n저는 박아름이에요. 지금 도움이 필요해요.\n전화나 문자로 연락해 주세요. 가능하면 저에게 와 주세요.\n보낸 시각: '+d+' (한국시간)';}
+        function act(i){var p=S[i],box=$('rm-act');if(!p){box.hidden=true;return;}
+          var t=p.t||'',ht=helpText(),q=encodeURIComponent(ht),sp=/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?';
+          box.innerHTML='<h3>'+esc(p.n)+' <span class="rm-rel">'+esc(p.r)+'</span> 님에게 연락하기</h3>'+(t?'<p>📞 '+esc(t)+' · 버튼을 누르면 바로 이어져요.</p>':'<p>⚠️ 아직 전화번호가 없어요. 아래 목록의 ✏️ 고치기에서 전화번호를 넣으면 전화·문자가 바로 돼요. 도움 요청 카드는 지금도 보낼 수 있어요.</p>')
+            +'<div class="rm-act-btns"><a class="rm-go'+(t?'':' off')+'" '+(t?'href="tel:'+esc(t)+'"':'aria-disabled="true"')+' data-k="tel">📞 전화하기</a><a class="rm-go sms'+(t?'':' off')+'" '+(t?'href="sms:'+esc(t)+'"':'aria-disabled="true"')+' data-k="sms">💬 문자 보내기</a><button type="button" class="rm-go help" data-k="help">🆘 도움 요청 카드 보내기</button><button type="button" class="rm-go ghost" data-k="close">✖ 닫기</button></div><div class="rm-card" id="rm-card" hidden></div>';
+          box.hidden=false;say(p.n+', '+p.r+'. 전화, 문자, 도움 요청 중에서 골라 주세요.');
+          box.querySelector('[data-k=tel]').onclick=function(){if(t)msg('📞 '+p.n+' 님에게 전화를 걸어요.');};
+          box.querySelector('[data-k=sms]').onclick=function(){if(t)msg('💬 '+p.n+' 님에게 문자를 써요.');};
+          box.querySelector('[data-k=close]').onclick=function(){box.hidden=true;};
+          box.querySelector('[data-k=help]').onclick=function(){var c=$('rm-card');c.textContent=ht;c.hidden=false;say('도움 요청 카드를 '+p.n+' 님에게 보내요.');
+            if(t){msg('🆘 '+p.n+' 님에게 도움 요청 카드를 문자로 보내요. 문자 창에서 보내기를 눌러 주세요.');location.href='sms:'+t+sp+'body='+q;}
+            else if(navigator.share){navigator.share({title:'도움 요청 카드',text:ht}).then(function(){msg('🆘 도움 요청 카드를 보냈어요.');}).catch(function(){});}
+            else{try{navigator.clipboard.writeText(ht);msg('🆘 도움 요청 카드를 복사했어요. 카카오톡이나 문자에 붙여 넣어 보내 주세요.');}catch(e){msg('🆘 아래 카드 글을 보여 주거나 보내 주세요.');}}};
+          box.scrollIntoView({behavior:'smooth',block:'nearest'});}
         $('rm-say').onclick=function(){say(S.length?'나의 관계지도. '+S.map(function(p){return p.n+', '+p.r}).join('. '):'아직 넣은 사람이 없어요');};
         $('rm-print').onclick=function(){window.print();};
         $('rm-clear').onclick=function(){if(!S.length)return;if(confirm('관계지도의 사람을 모두 지울까요?')){S=[];save();resetForm();render();msg('모두 지웠어요.');}};
         render();
       })();
       </script>
-      <p class="imp-note">넣은 사진과 이름, 관계명은 이 기기(브라우저)에만 저장돼요. 다른 사람에게 보내지 않아요. 사람 이름은 가명으로 써도 돼요. (웹 프롬프트 Wmxgt2zo6)</p>
+      <p class="imp-note">넣은 사진과 이름, 관계명, 전화번호는 이 기기(브라우저)에만 저장돼요. 전화·문자·도움 요청 카드는 이 기기의 전화·문자 앱으로 보내요. 다른 사람에게 보내지 않아요. 사람 이름은 가명으로 써도 돼요. (웹 프롬프트 Wmxgt2zo6, Wmxlxa2vd)</p>
     </article>
     <article class="sermon bud" id="budget" aria-labelledby="budget-title">
       <style>
@@ -703,7 +733,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 맨 위에 페이지 소개 글을 넣음 (웹 프롬프트 Wmxlx5q3m)</span>
+    <span>현재 사이트 버전 · 2026-12-13 내 페이지: 관계지도 인물을 누르면 전화·문자·도움 요청 카드 보내기 버튼 (웹 프롬프트 Wmxlxa2vd)</span>
     <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
