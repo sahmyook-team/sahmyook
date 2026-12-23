@@ -907,3 +907,11 @@
 [approval] Amxznk0fe | 2026-12-23 13:48 | 시작 | 결재 파일 13건 발견
 [approval] Amxznk0fe | 2026-12-23 13:49 | 준비 | 검토 도구 준비 완료
 [approval] Amxznk0fe | 2026-12-23 13:49 | 검토 | 1/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 2/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 3/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 4/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 5/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 6/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 7/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 8/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 9/13건 검토 중
