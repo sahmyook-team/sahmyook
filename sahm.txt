@@ -919,3 +919,4 @@
 [approval] Amxznk0fe | 2026-12-23 13:52 | 검토 | 11/13건 검토 중
 [approval] Amxznk0fe | 2026-12-23 13:52 | 검토 | 12/13건 검토 중
 [approval] Amxznk0fe | 2026-12-23 13:52 | 검토 | 13/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:52 | 보고서 | 보고서 작성 완료 https://docs.google.com/document/d/1gzkeWdtGS9J3AOIAuhlTWr7UnSVolykeJIunzIRsBT8/edit
