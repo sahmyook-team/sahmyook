@@ -921,3 +921,4 @@
 [approval] Amxznk0fe | 2026-12-23 13:52 | 검토 | 13/13건 검토 중
 [approval] Amxznk0fe | 2026-12-23 13:52 | 보고서 | 보고서 작성 완료 https://docs.google.com/document/d/1gzkeWdtGS9J3AOIAuhlTWr7UnSVolykeJIunzIRsBT8/edit
 [approval] Amxznk0fe | 2026-12-23 13:52 | 정리 | 검토 끝난 파일 0개 삭제(Drive 삭제 권한 없음 13개), 실패 0건 남김
+[approval] Amxznk0fe | 2026-12-23 13:52 | 완료 | 13건 중 확인 필요 10건
