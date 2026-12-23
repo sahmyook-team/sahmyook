@@ -915,3 +915,7 @@
 [approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 7/13건 검토 중
 [approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 8/13건 검토 중
 [approval] Amxznk0fe | 2026-12-23 13:51 | 검토 | 9/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:52 | 검토 | 10/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:52 | 검토 | 11/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:52 | 검토 | 12/13건 검토 중
+[approval] Amxznk0fe | 2026-12-23 13:52 | 검토 | 13/13건 검토 중
