@@ -906,3 +906,4 @@
 [approval] Amxznk0fe | 2026-12-23 13:48 | 요청 | 전경철님이 검토 실행
 [approval] Amxznk0fe | 2026-12-23 13:48 | 시작 | 결재 파일 13건 발견
 [approval] Amxznk0fe | 2026-12-23 13:49 | 준비 | 검토 도구 준비 완료
+[approval] Amxznk0fe | 2026-12-23 13:49 | 검토 | 1/13건 검토 중
