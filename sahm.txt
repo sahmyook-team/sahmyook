@@ -935,3 +935,4 @@
 [approval] Amy9s1qw0 | 2026-12-30 15:53 | 검토 | 8/10건 검토 중
 [approval] Amy9s1qw0 | 2026-12-30 15:53 | 검토 | 9/10건 검토 중
 [approval] Amy9s1qw0 | 2026-12-30 15:53 | 검토 | 10/10건 검토 중
+[approval] Amy9s1qw0 | 2026-12-30 15:55 | 보고서 | 보고서 작성 완료 https://docs.google.com/document/d/1NJbYjcgM1LJcfFfG9fhsgv_DKF8B4neWJLZyUaTdRYU/edit
