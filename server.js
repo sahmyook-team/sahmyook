@@ -8,16 +8,26 @@ const pub = (...p) => fs.readFileSync(path.join(__dirname, 'public', ...p));
 const HTML = 'text/html; charset=utf-8';
 
 // ── 사람 페이지 (메인페이지 "사람" 메뉴의 순서) ─────────────────────────
-const PEOPLE = [
+const PEOPLE_LIST = [
   ['kyungcheol', '전경철'], ['gyuwan', '임규완'], ['hongjin', '오홍진'],
   ['juyeon', '김주연'], ['jeongmin', '이정민'], ['youngsook', '김영숙'],
   ['yongju', '김용주'], ['seongwon', '왕성원'], ['kyunghee', '김경희'],
   ['areum', '박아름'], ['hyejin', '김혜진'], ['dongseok', '최동석'],
   ['hyunju', '이현주'],
-].map(([slug, name]) => ({ slug, name }));
+];
 const ADMIN = process.env.SAHM_ADMIN || '전경철'; // 새 사람 가입은 이 사람 페이지에서만
+// ── 학기(카테고리) — 새 학기는 아래에 한 줄만 추가. from: 이 날부터 가입한 사람은 이 학기로 들어감 ──
+// 사람 페이지 주소(/people/영문주소)·로그인·PIN·프롬프트는 학기가 바뀌어도 그대로. 관리자(전경철)는 학기 밖의 따로 된 카테고리
+const TERMS = [
+  { id: '2026-2', label: '2026-2학기', from: '2026-07-01' },
+  { id: '2027-1', label: '2027-1학기', from: '2027-01-01' },
+];
+const termById = (id) => TERMS.find((t) => t.id === id);
+const termOn = (date) => [...TERMS].reverse().find((t) => t.from <= date) || TERMS[0]; // date: YYYY-MM-DD
+const currentTerm = () => termOn(kst().slice(0, 10));
+const PEOPLE = PEOPLE_LIST.map(([slug, name]) => ({ slug, name, term: name === ADMIN ? null : '2026-2' }));
 const SHARED = { slug: 'careworld-in', name: 'careworld-in' }; // 메인페이지(공동 공간) 이름
-// 가입한 사람:  [member] slug | 이름 | YYYY-MM-DD HH:MM | 가입시킨 사람   (sahm.txt)
+// 가입한 사람:  [member] slug | 이름 | YYYY-MM-DD HH:MM | 가입시킨 사람 | 학기   (sahm.txt — 학기가 없는 예전 줄은 가입 날짜로 학기를 정함)
 let members = [];
 const allPeople = () => [...PEOPLE, ...members];
 const bySlug = (slug) => allPeople().find((p) => p.slug === slug);
@@ -26,8 +36,12 @@ function loadMembers(text) {
   const seen = new Set(PEOPLE.flatMap((p) => [p.slug, p.name]));
   const list = [];
   for (const raw of text.split('\n')) {
-    const m = raw.trim().match(/^\[member\]\s+([a-z0-9-]+)\s*\|\s*([^|]+?)\s*\|/);
-    if (m && !seen.has(m[1]) && !seen.has(m[2])) { seen.add(m[1]); seen.add(m[2]); list.push({ slug: m[1], name: m[2], member: true }); }
+    const m = raw.trim().match(/^\[member\]\s+([a-z0-9-]+)\s*\|\s*([^|]+?)\s*\|(.*)$/);
+    if (m && !seen.has(m[1]) && !seen.has(m[2])) {
+      const rest = m[3].split('|').map((x) => x.trim()); // [가입 시각, 가입시킨 사람, 학기]
+      const term = termById(rest[2]) ? rest[2] : termOn((rest[0] || '').slice(0, 10)).id;
+      seen.add(m[1]); seen.add(m[2]); list.push({ slug: m[1], name: m[2], member: true, term });
+    }
   }
   members = list;
 }
@@ -365,6 +379,182 @@ async function music(req, res, me, id) {
   require('stream').Readable.fromWeb(up.body).on('error', () => res.destroy()).pipe(res);
 }
 
+// ── 카테고리 메뉴: 전경철 · 학기들 · 공지사항 · 문의사항 (v7.0) ──────────
+// 모든 HTML 의 <nav class="people-nav">…</nav> 를 보낼 때 이 메뉴로 바꿔 넣음 → 페이지 파일은 고치지 않아도 메뉴가 항상 같음
+const NAV_RE = /<nav class="people-nav"[\s\S]*?<\/nav>/;
+function navHtml(url) {
+  const admin = byNameFn(ADMIN);
+  const slug = (url.match(/^\/people\/([a-z0-9-]+)$/) || [])[1];
+  const here = slug ? bySlug(slug) : null;
+  const termId = here ? here.term : (url.match(/^\/(\d{4}-\d)$/) || [])[1];
+  const a = (href, text, exact, inside) => `<li><a href="${href}"${exact ? ' aria-current="page"' : inside ? ' class="on"' : ''}>${esc(text)}</a></li>`;
+  let out = '<nav class="people-nav" aria-label="카테고리"><div class="wrap"><span class="people-nav-label">카테고리</span><ul class="cat-nav">';
+  if (admin) out += a(`/people/${admin.slug}`, admin.name, here === admin);
+  for (const t of TERMS) out += a(`/${t.id}`, t.label, url === `/${t.id}`, termId === t.id);
+  out += a('/notice', '공지사항', url === '/notice') + a('/qna', '문의사항', url === '/qna') + '</ul></div>';
+  const t = termById(termId);
+  if (t) {
+    const list = allPeople().filter((p) => p.term === t.id);
+    out += `<div class="wrap term-people"><span class="people-nav-label">${esc(t.label)}</span><ul>`
+      + (list.map((p) => a(`/people/${p.slug}`, p.name, p.slug === slug)).join('') || '<li class="term-empty">아직 없음</li>') + '</ul></div>';
+  }
+  return out + '</nav>';
+}
+async function sendHtml(res, body, url, code = 200) {
+  await readSahm().catch(() => {}); // 가입한 사람 목록(메뉴용) — 못 읽어도 페이지는 보냄
+  res.writeHead(code, { 'Content-Type': HTML });
+  res.end(String(body).replace(NAV_RE, () => navHtml(url)));
+}
+
+// 공통 틀(public/page.html)로 만드는 페이지: 학기 페이지, 공지사항, 문의사항
+const PAGE = pub('page.html').toString('utf8');
+const page = (title, desc, main, scripts = '') => PAGE.replaceAll('{{TITLE}}', esc(title)).replaceAll('{{DESC}}', esc(desc))
+  .replace('{{MAIN}}', () => main).replace('{{SCRIPTS}}', () => scripts);
+function termPage(t) {
+  const list = allPeople().filter((p) => p.term === t.id);
+  const now = currentTerm().id === t.id;
+  const admin = byNameFn(ADMIN);
+  const sub = now
+    ? `이번 학기에 함께하는 사람들의 페이지입니다. 새 참여자는 ${esc(ADMIN)}님 페이지의 [새 사람 가입]에서 추가하면 이 학기에 들어옵니다.`
+    : `${esc(t.label)}에 함께한 ${list.length}명의 페이지입니다. 학기가 끝난 뒤에도 페이지 주소와 로그인(PIN)은 그대로이고, 본인 페이지는 계속 프롬프트로 고칠 수 있습니다.`;
+  const cards = list.map((p) => `<li><a class="person" href="/people/${p.slug}"><span class="avatar" aria-hidden="true">${esc([...p.name][0])}</span>${esc(p.name)}</a></li>`).join('');
+  const main = `<section class="wrap profile" aria-labelledby="term-title">
+    <h1 id="term-title">${esc(t.label)}</h1>
+    <p class="section-sub">${sub}</p>
+    ${list.length ? `<ul class="people">${cards}</ul>` : `<div class="empty-note"><p>아직 이 학기에 가입한 사람이 없습니다.${admin ? ` <a href="/people/${admin.slug}">${esc(ADMIN)}님 페이지</a>에서 가입시키면 여기에 나타납니다.` : ''}</p></div>`}
+    <p class="term-links"><a href="/login">로그인</a> · <a href="/notice">공지사항</a> · <a href="/qna">문의사항</a></p>
+  </section>`;
+  return page(`${t.label} · sahmyook`, `sahmyook ${t.label} 참여자 페이지 모음`, main);
+}
+const BOARDS = {
+  notice: { label: '공지사항', sub: `수업과 사이트에 관한 알림입니다. 글은 ${ADMIN}님이 올리고, 누구나 읽을 수 있습니다.` },
+  qna: { label: '문의사항', sub: `궁금한 점이나 안 되는 점을 적어 주세요. 로그인한 참여자는 누구나 글과 답글을 쓸 수 있고, 누구나 읽을 수 있습니다.` },
+};
+function boardPage(kind) {
+  const b = BOARDS[kind];
+  const main = `<section class="wrap board" id="board" data-board="${kind}" aria-labelledby="board-title">
+    <h1 id="board-title">${b.label}</h1>
+    <p class="section-sub">${esc(b.sub)}</p>
+    <div id="board-form"></div>
+    <p class="term-status" id="board-msg" role="status" aria-live="polite"></p>
+    <ul class="board-list" id="board-list" aria-label="${b.label} 글 목록"></ul>
+    <noscript><p>게시판을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+  </section>`;
+  return page(`${b.label} · sahmyook`, `sahmyook ${b.label} 게시판`, main, '<script src="/board.js" defer></script>');
+}
+
+// ── 게시판 저장 (board.json — sahm.txt·pins.json 과 같은 방식: Cloud Run 은 GitHub, 로컬은 data/board.json) ──
+// { notice: [{ id, at, by, title, body }], qna: [{ id, at, by, title, body, replies: [{ id, at, by, body }] }] }  (새 글이 뒤에 붙음)
+const LOCAL_BOARD = path.join(path.dirname(LOCAL_FILE), 'board.json');
+let boardCache = { data: null, sha: null, at: 0 };
+const normBoard = (d) => ({ notice: Array.isArray(d && d.notice) ? d.notice : [], qna: Array.isArray(d && d.qna) ? d.qna : [] });
+const readJsonFile = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8') || '{}') : null);
+async function readBoard(fresh = false) {
+  const mode = storageMode();
+  if (mode === 'local') return { data: normBoard(readJsonFile(LOCAL_BOARD)), sha: null };
+  if (mode === 'none') return { data: normBoard(readJsonFile(path.join(__dirname, 'board.json'))), sha: null };
+  if (!fresh && boardCache.data && Date.now() - boardCache.at < 15e3) return boardCache;
+  const r = await gh(`board.json?ref=${BRANCH}`);
+  if (r.status === 404) { boardCache = { data: normBoard(null), sha: null, at: Date.now() }; return boardCache; }
+  if (!r.ok) throw new Error(`GitHub 읽기 실패 (${r.status})`);
+  const j = await r.json();
+  boardCache = { data: normBoard(JSON.parse(Buffer.from(j.content, 'base64').toString('utf8') || '{}')), sha: j.sha, at: Date.now() };
+  return boardCache;
+}
+async function writeBoard(change, message) { // change(data) 가 data 를 고침 (겹치면 최신본으로 다시 시도)
+  const mode = storageMode();
+  if (mode === 'none') throw Object.assign(new Error('저장소 연결(GITHUB_TOKEN)이 아직 설정되지 않아 글을 저장할 수 없습니다. 관리자에게 알려 주세요.'), { code: 503 });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { data, sha } = await readBoard(true);
+    const next = JSON.parse(JSON.stringify(data));
+    change(next);
+    const text = JSON.stringify(next, null, 2) + '\n';
+    if (mode === 'local') {
+      fs.mkdirSync(path.dirname(LOCAL_BOARD), { recursive: true });
+      fs.writeFileSync(LOCAL_BOARD, text);
+      return;
+    }
+    const r = await gh('board.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, content: Buffer.from(text).toString('base64'), ...(sha ? { sha } : {}), branch: BRANCH }),
+    });
+    if (r.ok) { boardCache.at = 0; return; }
+    if (r.status !== 409 && r.status !== 422) throw new Error(`GitHub 저장 실패 (${r.status})`);
+  }
+  throw new Error('다른 저장과 겹쳐 저장하지 못했습니다. 잠시 뒤 다시 해 주세요.');
+}
+const tidy = (s, max) => String(s || '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
+const lastPost = new Map(); // 이름별 마지막 글 시각 (연달아 올리기 막기)
+function postGap(me, ms = 10e3) {
+  const wait = ms - (Date.now() - (lastPost.get(me) || 0));
+  if (wait > 0) throw Object.assign(new Error(`방금 글을 올렸습니다. ${Math.ceil(wait / 1000)}초 뒤에 다시 해 주세요.`), { code: 429 });
+}
+const noPost = () => Object.assign(new Error('글을 찾을 수 없습니다. 이미 지워졌을 수 있어요.'), { code: 404 });
+async function boardApi(req, res, url, me) {
+  const isAdmin = me === ADMIN;
+  if (url === '/api/board' && req.method === 'GET') {
+    const kind = new URL(req.url, 'http://x').searchParams.get('kind');
+    if (!BOARDS[kind]) return send(res, 404, { error: '없는 게시판입니다.' });
+    const { data } = await readBoard();
+    return send(res, 200, {
+      kind, label: BOARDS[kind].label, me, isAdmin, admin: ADMIN, storage: storageMode(),
+      canWrite: kind === 'notice' ? isAdmin : !!me, canReply: kind === 'qna' && !!me,
+      posts: [...data[kind]].reverse(),
+    });
+  }
+  if (req.method !== 'POST') return send(res, 404, { error: 'Not found' });
+  if (!me) return send(res, 401, { error: '먼저 로그인해 주세요.' });
+  const b = await readBody(req);
+  const kind = b.kind;
+  if (!BOARDS[kind]) return send(res, 404, { error: '없는 게시판입니다.' });
+  if (url === '/api/board') { // 새 글
+    if (kind === 'notice' && !isAdmin) return send(res, 403, { error: `공지사항은 ${ADMIN}님만 올릴 수 있습니다.` });
+    const title = clean(b.title, 80);
+    const body = tidy(b.body, 3000);
+    if (!title) return send(res, 400, { error: '제목을 적어 주세요.' });
+    if (!body) return send(res, 400, { error: '내용을 적어 주세요.' });
+    postGap(me);
+    const id = `${kind === 'notice' ? 'N' : 'Q'}${Date.now().toString(36)}`;
+    await writeBoard((d) => { d[kind].push({ id, at: kst(), by: me, title, body, ...(kind === 'qna' ? { replies: [] } : {}) }); }, `board ${kind} ${id}`);
+    lastPost.set(me, Date.now());
+    return send(res, 200, { id });
+  }
+  if (url === '/api/board/reply') { // 문의사항 답글
+    if (kind !== 'qna') return send(res, 400, { error: '답글은 문의사항에만 달 수 있습니다.' });
+    const body = tidy(b.body, 2000);
+    if (!body) return send(res, 400, { error: '답글 내용을 적어 주세요.' });
+    postGap(`reply:${me}`, 3e3);
+    const id = `R${Date.now().toString(36)}`;
+    await writeBoard((d) => {
+      const post = d.qna.find((x) => x.id === b.id);
+      if (!post) throw noPost();
+      (post.replies = post.replies || []).push({ id, at: kst(), by: me, body });
+    }, `board qna reply ${id}`);
+    lastPost.set(`reply:${me}`, Date.now());
+    return send(res, 200, { id });
+  }
+  if (url === '/api/board/delete') { // 글·답글 지우기 — 쓴 사람이나 관리자
+    await writeBoard((d) => {
+      const i = d[kind].findIndex((x) => x.id === b.id);
+      if (i < 0) throw noPost();
+      const post = d[kind][i];
+      const mine = (x) => isAdmin || x.by === me;
+      if (b.replyId) {
+        const j = (post.replies || []).findIndex((x) => x.id === b.replyId);
+        if (j < 0) throw noPost();
+        if (!mine(post.replies[j])) throw Object.assign(new Error('내가 쓴 답글만 지울 수 있습니다.'), { code: 403 });
+        post.replies.splice(j, 1);
+      } else {
+        if (!mine(post)) throw Object.assign(new Error('내가 쓴 글만 지울 수 있습니다.'), { code: 403 });
+        d[kind].splice(i, 1);
+      }
+    }, `board ${kind} delete`);
+    return send(res, 200, { ok: true });
+  }
+  return send(res, 404, { error: 'Not found' });
+}
+
 // ── API ─────────────────────────────────────────────────────────────────
 async function api(req, res, url) {
   let me = readSession(req);
@@ -372,15 +562,17 @@ async function api(req, res, url) {
     if (me && !byNameFn(me)) { await readSahm(); if (!byNameFn(me)) me = null; }
     const mu = url.match(/^\/api\/music\/([A-Za-z0-9_-]{10,80})$/);
     if (mu) return await music(req, res, me, mu[1]);
+    if (url === '/api/board' || url.startsWith('/api/board/')) return await boardApi(req, res, url, me);
     if (url === '/api/people' && req.method === 'GET') {
       await readSahm();
       const { data } = await readPins();
-      return send(res, 200, { people: allPeople().map((p) => ({ ...p, hasPin: !!data[p.name] })), admin: ADMIN, shared: SHARED });
+      return send(res, 200, { people: allPeople().map((p) => ({ ...p, hasPin: !!data[p.name] })), admin: ADMIN, shared: SHARED, terms: TERMS.map(({ id, label }) => ({ id, label })) });
     }
     if (url === '/api/me' && req.method === 'GET') {
       return send(res, 200, {
         name: me, slug: me ? byNameFn(me).slug : null, isAdmin: me === ADMIN, admin: ADMIN,
         storage: storageMode(), canRun: !!process.env.ROUTINE_TOKEN,
+        terms: TERMS.map(({ id, label }) => ({ id, label })), term: currentTerm().id,
       });
     }
     if (url === '/api/login' && req.method === 'POST') {
@@ -528,9 +720,10 @@ async function api(req, res, url) {
       await readSahm(true);
       if (byNameFn(name)) return send(res, 409, { error: `${name}님은 이미 가입되어 있습니다.` });
       if (bySlug(slug)) return send(res, 409, { error: `/people/${slug} 주소는 이미 쓰이고 있습니다.` });
-      await appendSahm(`[member] ${slug} | ${name} | ${kst()} | ${me}`, `add member ${slug}`);
+      const term = termById(b.term) ? b.term : currentTerm().id; // 가입하는 학기 (기본: 지금 학기)
+      await appendSahm(`[member] ${slug} | ${name} | ${kst()} | ${me} | ${term}`, `add member ${slug}`);
       await readSahm(true);
-      return send(res, 200, { slug, name, url: `/people/${slug}` });
+      return send(res, 200, { slug, name, term, termLabel: termById(term).label, url: `/people/${slug}` });
     }
     if (url === '/api/approval/run' && req.method === 'POST') { // 결재검토 [검토 실행] — 관리자만
       if (!me) return send(res, 401, { error: '먼저 로그인해 주세요.' });
@@ -566,6 +759,7 @@ routes['/music.webmanifest'] = { type: 'application/manifest+json; charset=utf-8
 routes['/music-icon-192.png'] = { type: 'image/png', body: pub('music-icon-192.png') };
 routes['/music-icon-512.png'] = { type: 'image/png', body: pub('music-icon-512.png') };
 
+routes['/board.js'] = { type: 'text/javascript; charset=utf-8', body: pub('board.js') };
 routes['/approval'] = { type: HTML, body: pub('approval', 'index.html') };
 routes['/approval/style.css'] = { type: 'text/css; charset=utf-8', body: pub('approval', 'approval.css') };
 routes['/approval/app.js'] = { type: 'text/javascript; charset=utf-8', body: pub('approval', 'approval.js') };
@@ -576,20 +770,26 @@ http.createServer((req, res) => {
   if (url === '/healthz') { res.writeHead(200); return res.end('ok'); }
   if (url.startsWith('/api/')) return api(req, res, url);
   if (url === '/music') { res.writeHead(302, { Location: '/people/kyungcheol#music', 'Cache-Control': 'no-store' }); return res.end(); }
+  const notFound = () => { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('페이지를 찾을 수 없습니다. / Not found'); };
+  const fail = (e) => { console.error(e); if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('잠시 뒤 다시 열어 주세요.'); };
   const r = routes[url];
-  const mm = !r && url.match(/^\/people\/([a-z0-9-]+)$/);
-  if (mm) {
+  if (r && r.type === HTML) return sendHtml(res, r.body, url).catch(fail);
+  if (r) { res.writeHead(200, { 'Content-Type': r.type }); return res.end(r.body); }
+  if (BOARDS[url.slice(1)]) return sendHtml(res, boardPage(url.slice(1)), url).catch(fail); // /notice, /qna
+  const tm = url.match(/^\/(\d{4}-\d)(?:\/([a-z0-9-]+))?$/); // 학기 페이지 /2026-2, 학기 주소로 들어온 사람 /2026-2/영문주소
+  const mm = url.match(/^\/people\/([a-z0-9-]+)$/);
+  if ((tm && termById(tm[1])) || mm) {
     return readSahm().catch(() => {}).then(() => {
+      if (tm && !tm[2]) return sendHtml(res, termPage(termById(tm[1])), url);
+      if (tm) { // 학기 주소는 원래 주소(/people/영문주소)로 보냄 — 주소는 하나로 유지
+        if (!bySlug(tm[2])) return notFound();
+        res.writeHead(302, { Location: `/people/${tm[2]}`, 'Cache-Control': 'no-store' });
+        return res.end();
+      }
       const p = members.find((x) => x.slug === mm[1]);
-      if (!p) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('페이지를 찾을 수 없습니다. / Not found'); }
-      res.writeHead(200, { 'Content-Type': HTML });
-      res.end(memberPage(p));
-    });
+      if (!p) return notFound();
+      return sendHtml(res, memberPage(p), url);
+    }).catch(fail);
   }
-  if (!r) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('페이지를 찾을 수 없습니다. / Not found');
-  }
-  res.writeHead(200, { 'Content-Type': r.type });
-  res.end(r.body);
+  notFound();
 }).listen(port, () => console.log(`sahmyook listening on ${port} (storage: ${storageMode()})`));

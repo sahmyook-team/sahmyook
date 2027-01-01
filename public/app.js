@@ -1,4 +1,4 @@
-// sahmyook v4.9 — 로그인 표시, 로그인 페이지, 사람 페이지 프롬프트 창·실행 버튼·터미널
+// sahmyook v7.0 — 로그인 표시, 로그인 페이지, 사람 페이지 프롬프트 창·실행 버튼·터미널 (카테고리 메뉴는 server.js 가 만듦)
 (() => {
   const $ = (sel, el = document) => el.querySelector(sel);
   const h = (tag, attrs = {}, ...kids) => {
@@ -84,8 +84,15 @@
       $('#pin-change').hidden = false;
     }
     if (notReady()) { form.before(readyNote()); }
-    const { people } = await api('/api/people');
+    const { people, terms = [] } = await api('/api/people');
+    const order = (p) => (p.term ? terms.findIndex((t) => t.id === p.term) + 1 : 0); // 관리자 → 학기 순서
+    people.sort((a, b) => order(a) - order(b));
+    let group = null;
     for (const p of people) {
+      if (p.term && p.term !== group) { // 학기 이름 한 줄
+        group = p.term;
+        list.append(h('li', { class: 'login-group' }, (terms.find((t) => t.id === p.term) || {}).label || p.term));
+      }
       list.append(h('li', {}, h('button', {
         type: 'button', class: 'login-name', 'data-name': p.name, 'aria-pressed': 'false',
         onclick: (e) => {
@@ -181,6 +188,8 @@
     const name = h('input', { type: 'text', maxlength: '20', placeholder: '이름 (예: 홍길동)', 'aria-label': '새 사람 이름', class: 'term-input join-input' });
     const slug = h('input', { type: 'text', maxlength: '20', placeholder: '페이지 주소 영문 (예: gildong)', 'aria-label': '페이지 주소', class: 'term-input join-input', autocapitalize: 'off', spellcheck: 'false' });
     const msg = h('p', { class: 'term-status', role: 'status' });
+    const term = h('select', { class: 'term-input join-input join-term', 'aria-label': '가입할 학기' },
+      (me.terms || []).map((t) => h('option', { value: t.id, selected: t.id === me.term }, t.label)));
     const btn = h('button', { type: 'button', class: 'btn primary' }, '가입시키기');
     slug.addEventListener('input', () => { slug.value = slug.value.toLowerCase().replace(/[^a-z0-9-]/g, ''); });
     btn.addEventListener('click', async () => {
@@ -188,17 +197,17 @@
       msg.classList.remove('bad');
       msg.textContent = 'sahm.txt에 저장하는 중…';
       try {
-        const r = await api('/api/member', { method: 'POST', body: { name: name.value.trim(), slug: slug.value.trim() } });
+        const r = await api('/api/member', { method: 'POST', body: { name: name.value.trim(), slug: slug.value.trim(), term: term.value } });
         msg.textContent = '';
-        msg.append(`${r.name}님을 가입시켰습니다. 페이지: `, h('a', { href: r.url }, r.url), ` — ${r.name}님이 로그인 페이지에서 처음 PIN을 정하면 바로 쓸 수 있습니다.`);
+        msg.append(`${r.name}님을 ${r.termLabel || ''}에 가입시켰습니다. 페이지: `, h('a', { href: r.url }, r.url), ` — ${r.name}님이 로그인 페이지에서 처음 PIN을 정하면 바로 쓸 수 있습니다.`);
         name.value = slug.value = '';
       } catch (e) { msg.textContent = e.message; msg.classList.add('bad'); }
       btn.disabled = false;
     });
     return h('section', { class: 'wrap term join', 'aria-labelledby': 'join-title' },
       h('h2', { id: 'join-title' }, '새 사람 가입'),
-      h('p', { class: 'term-note' }, `가입은 ${me.admin}님 페이지에서만 할 수 있습니다. 이름과 페이지 주소(영문)를 넣으면 sahm.txt에 [member] 한 줄이 저장되고, 그 사람의 페이지와 로그인이 바로 생깁니다.`),
-      h('div', { class: 'join-form' }, name, slug, btn),
+      h('p', { class: 'term-note' }, `가입은 ${me.admin}님 페이지에서만 할 수 있습니다. 이름과 페이지 주소(영문)를 넣고 학기를 고르면 sahm.txt에 [member] 한 줄이 저장되고, 그 사람의 페이지와 로그인이 바로 생기며 그 학기 메뉴에 나타납니다.`),
+      h('div', { class: 'join-form' }, name, slug, term, btn),
       msg);
   }
 
@@ -242,21 +251,6 @@
       h('p', { class: 'term-note' }, 'PIN을 잊은 사람이 로그인 페이지에서 [초기화 요청 보내기]를 누르면 여기에 🔔 표시가 생깁니다. [초기화 코드 만들기]로 6자리 코드를 만들어 본인에게 직접 알려 주세요. 본인이 그 코드로 새 PIN을 정하기 전까지는 예전 PIN도 그대로 쓸 수 있습니다.'),
       h('p', {}, h('button', { type: 'button', class: 'btn ghost', onclick: () => { msg.textContent = ''; load(); } }, '새로고침')),
       list, msg);
-  }
-
-  // ── 사람 메뉴에 새로 가입한 사람 추가 ────────────────────────────────
-  async function addMembersToNav() {
-    const ul = $('.people-nav ul');
-    if (!ul) return;
-    try {
-      const { people } = await api('/api/people');
-      const have = new Set([...ul.querySelectorAll('a')].map((a) => a.getAttribute('href')));
-      for (const p of people) {
-        const href = `/people/${p.slug}`;
-        if (have.has(href)) continue;
-        ul.append(h('li', {}, h('a', { href, 'aria-current': location.pathname === href ? 'page' : false }, p.name)));
-      }
-    } catch { /* 메뉴는 없어도 페이지는 동작 */ }
   }
 
   function initConsole() {
@@ -388,7 +382,6 @@
   (async () => {
     try { me = await api('/api/me'); } catch { me = { name: null }; }
     renderNav();
-    addMembersToNav();
     initLogin().catch((e) => { const m = $('#login-msg'); if (m) m.textContent = e.message; });
     initConsole();
   })();

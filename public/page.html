@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 27s-10-6.2-10-13.2A5.6 5.6 0 0 1 16 10a5.6 5.6 0 0 1 10 3.8C26 20.8 16 27 16 27z" fill="var(--care)"/>
+        <circle cx="16" cy="16" r="3" fill="var(--bg)"/><circle cx="16" cy="16" r="1.6" fill="var(--ai)"/>
+      </svg>
+      sahmyook <small>돌봄 × 인공지능</small>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="/">careworld-in</a></li>
+        <li><a href="/#values">우리가 만드는 것</a></li>
+        <li><a href="/#join">참여 방법</a></li>
+        <li><a href="/#how">만드는 과정</a></li>
+        <li><a href="/#people">함께 만든 사람</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<nav class="people-nav" aria-label="카테고리"></nav>
+
+<main>
+{{MAIN}}
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>v7.0 · 2027-01-01 학기별 카테고리(2026-2학기·2027-1학기)와 공지사항·문의사항 게시판 추가. 사람 페이지 주소·로그인·프롬프트는 그대로</span>
+    <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+{{SCRIPTS}}
+</body>
+</html>
