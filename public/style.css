@@ -460,3 +460,26 @@ body.home{--ink:#1c2541;--accent:#b8492f;--teal:#256d68;--soft:#454a59;--bg:#fff
 .home-facts b{font-family:var(--serif);font-size:1.6rem;color:var(--ink)}
 .home-foot{background:#1c2541;color:#d5d9e6;border-top:0}
 .home-foot a{color:#ffffff}.home-foot b{color:#ffffff;font-family:var(--serif)}
+
+/* v7.3 평점 (신선함·기술·사용가능성) */
+.rating,.rating-board{padding-top:40px;padding-bottom:24px}
+.rating-sum{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.rating-sum>div{flex:1 1 130px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.rating-sum dt{font-size:.82rem;color:var(--muted)}
+.rating-sum dd{margin:2px 0 0;font-size:1.5rem;font-weight:800}
+.rating-sum .total{border-color:var(--ai);background:var(--ai-soft)}
+.rating-why{margin:0;color:var(--muted)}
+.rating-form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px}
+.rating-form h3{margin:0;font-size:1.05rem}
+.rating-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.rating-label{flex:0 0 6.5em;font-weight:700}
+.rating-scale{display:flex;flex-wrap:wrap;gap:6px}
+.rating-scale button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+.rating-scale button:hover{border-color:var(--care)}
+.rating-scale button[aria-checked="true"]{background:var(--care);border-color:var(--care);color:var(--on-accent)}
+.rating-form .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.rating-scroll{overflow-x:auto}
+.rating-table{width:100%;border-collapse:collapse;min-width:560px}
+.rating-table th,.rating-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.rating-table th:nth-child(2),.rating-table td:nth-child(2),.rating-table tbody th{text-align:left}
+.rating-table thead th{font-size:.85rem;color:var(--muted);font-weight:700}

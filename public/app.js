@@ -253,6 +253,57 @@
       list, msg);
   }
 
+  // ── 평점 (v7.3): 평점을 쓰는 학기(2027-1~) 사람 페이지에 [평점] 칸 ──────────
+  function initRating() {
+    const m = location.pathname.match(/^\/people\/([a-z0-9-]+)\/?$/);
+    const main = $('main');
+    if (!m || !main) return;
+    const box = h('section', { class: 'wrap rating', id: 'rating', 'aria-labelledby': 'rating-h', hidden: true });
+    main.append(box);
+    const pick = {};
+    const draw = (r) => {
+      box.textContent = '';
+      box.hidden = false;
+      const msg = h('p', { class: 'term-status', role: 'status', 'aria-live': 'polite' });
+      const one = (n) => (r.count ? Number(n).toFixed(1) : '–');
+      box.append(
+        h('h2', { class: 'section-title', id: 'rating-h' }, '평점'),
+        h('p', { class: 'section-sub' }, `${r.term} 참여자가 이 페이지에 주는 점수입니다. 항목마다 1~10점, 한 사람이 한 번 줄 수 있고 다시 보내면 고쳐집니다.`),
+        h('dl', { class: 'rating-sum' },
+          r.items.map((it) => h('div', {}, h('dt', {}, `${it.label} 평균`), h('dd', {}, one(r.avg[it.key])))),
+          h('div', { class: 'total' }, h('dt', {}, '합계 (30점 만점)'), h('dd', {}, one(r.total))),
+          h('div', {}, h('dt', {}, '받은 점수 모두 더한 값'), h('dd', {}, r.count ? String(r.points) : '–')),
+          h('div', {}, h('dt', {}, '평가한 사람'), h('dd', {}, `${r.count}명`))));
+      if (!r.canRate) { box.append(h('p', { class: 'rating-why' }, r.why, me.name ? null : h('a', { href: '/login' }, ' 로그인'))); return; }
+      for (const it of r.items) if (pick[it.key] == null && r.mine) pick[it.key] = r.mine[it.key];
+      const btn = h('button', { type: 'button', class: 'btn primary' }, r.mine ? '점수 고쳐 보내기' : '점수 보내기');
+      const rows = r.items.map((it) => {
+        const group = h('div', { class: 'rating-scale', role: 'radiogroup', 'aria-label': `${it.label} 점수 (1~10)` });
+        for (let n = 1; n <= 10; n++) {
+          group.append(h('button', { type: 'button', role: 'radio', 'aria-checked': pick[it.key] === n ? 'true' : 'false', onclick: () => {
+            pick[it.key] = n;
+            for (const b of group.children) b.setAttribute('aria-checked', b.textContent === String(n) ? 'true' : 'false');
+          } }, String(n)));
+        }
+        return h('div', { class: 'rating-row' }, h('span', { class: 'rating-label' }, it.label), group);
+      });
+      btn.addEventListener('click', async () => {
+        const miss = r.items.find((it) => pick[it.key] == null);
+        if (miss) { msg.textContent = `${miss.label} 점수를 골라 주세요.`; msg.classList.add('bad'); return; }
+        btn.disabled = true;
+        msg.classList.remove('bad');
+        msg.textContent = '저장하는 중…';
+        try {
+          const saved = await api('/api/rating', { method: 'POST', body: { person: m[1], ...pick } });
+          draw({ ...r, ...saved });
+          $('#rating .term-status').textContent = '점수를 보냈습니다. 합계에 반영됐어요.';
+        } catch (e) { msg.textContent = e.message; msg.classList.add('bad'); btn.disabled = false; }
+      });
+      box.append(h('div', { class: 'rating-form' }, h('h3', {}, r.mine ? '내가 준 점수' : `${r.name}님 페이지에 점수 주기`), rows, h('div', { class: 'term-actions' }, btn), msg));
+    };
+    api(`/api/rating?person=${m[1]}`).then((r) => { if (r.enabled) draw(r); else box.remove(); }).catch(() => box.remove());
+  }
+
   function initConsole() {
     const m = location.pathname.match(/^\/people\/([a-z0-9-]+)\/?$/);
     const isShared = location.pathname === '/' || location.pathname === '/index.html'; // careworld-in (메인페이지)
@@ -383,6 +434,7 @@
     try { me = await api('/api/me'); } catch { me = { name: null }; }
     renderNav();
     initLogin().catch((e) => { const m = $('#login-msg'); if (m) m.textContent = e.message; });
+    initRating();
     initConsole();
   })();
 })();

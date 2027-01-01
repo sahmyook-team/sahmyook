@@ -20,7 +20,7 @@ const ADMIN = process.env.SAHM_ADMIN || '전경철'; // 새 사람 가입은 이
 // 사람 페이지 주소(/people/영문주소)·로그인·PIN·프롬프트는 학기가 바뀌어도 그대로. 관리자(전경철)는 학기 밖의 따로 된 카테고리
 const TERMS = [
   { id: '2026-2', label: '2026-2학기', from: '2026-07-01' },
-  { id: '2027-1', label: '2027-1학기', from: '2027-01-01' },
+  { id: '2027-1', label: '2027-1학기', from: '2027-01-01', rating: true }, // rating: 참여자끼리 평점(신선함·기술·사용가능성)
 ];
 const termById = (id) => TERMS.find((t) => t.id === id);
 const termOn = (date) => [...TERMS].reverse().find((t) => t.from <= date) || TERMS[0]; // date: YYYY-MM-DD
@@ -410,7 +410,7 @@ async function sendHtml(res, body, url, code = 200) {
 const PAGE = pub('page.html').toString('utf8');
 const page = (title, desc, main, scripts = '') => PAGE.replaceAll('{{TITLE}}', esc(title)).replaceAll('{{DESC}}', esc(desc))
   .replace('{{MAIN}}', () => main).replace('{{SCRIPTS}}', () => scripts);
-function termPage(t) {
+async function termPage(t) {
   const list = allPeople().filter((p) => p.term === t.id);
   const now = currentTerm().id === t.id;
   const admin = byNameFn(ADMIN);
@@ -428,7 +428,7 @@ function termPage(t) {
     ${list.length ? `<ul class="people">${cards}</ul>` : `<div class="empty-note"><p>아직 이 학기에 가입한 사람이 없습니다.${admin ? ` <a href="/people/${admin.slug}">${esc(ADMIN)}님 페이지</a>에서 가입시키면 여기에 나타납니다.` : ''}</p></div>`}
     <p class="term-links">${t.id === '2026-2' ? '<a href="/eval">12항목 평가</a> · ' : ''}<a href="/login">로그인</a> · <a href="/notice">공지사항</a> · <a href="/qna">문의사항</a></p>
   </section>
-${extra}`;
+${t.rating && list.length ? await ratingTable(t, list) : ''}${extra}`;
   return page(`${t.label} · sahmyook`, `sahmyook ${t.label} 참여자 페이지 모음`, main);
 }
 const BOARDS = {
@@ -560,6 +560,100 @@ async function boardApi(req, res, url, me) {
   return send(res, 404, { error: 'Not found' });
 }
 
+// ── 평점 (v7.3) — rating: true 인 학기의 참여자끼리 서로의 페이지에 점수를 줌 ──────────
+// 항목 A 신선함 · B 기술 · C 사용가능성, 각 1~10점. 한 사람이 한 페이지에 한 번(다시 누르면 고쳐짐), 자기 페이지는 못 줌
+// ratings.json: { "<페이지 영문주소>": { "<평가자 표시>": { a, b, c, at } } } — 평가자 표시는 이름이 아니라 비밀값으로 만든 값(누가 몇 점 줬는지 파일에 이름으로 남지 않음)
+const RATE_ITEMS = [['a', '신선함'], ['b', '기술'], ['c', '사용가능성']];
+const LOCAL_RATINGS = path.join(path.dirname(LOCAL_FILE), 'ratings.json');
+let rateCache = { data: null, sha: null, at: 0 };
+const raterKey = (name) => crypto.createHmac('sha256', SECRET).update(`rater:${name}`).digest('hex').slice(0, 16);
+async function readRatings(fresh = false) {
+  const mode = storageMode();
+  const norm = (d) => (d && typeof d === 'object' && !Array.isArray(d) ? d : {});
+  if (mode === 'local') return { data: norm(readJsonFile(LOCAL_RATINGS)), sha: null };
+  if (mode === 'none') return { data: norm(readJsonFile(path.join(__dirname, 'ratings.json'))), sha: null };
+  if (!fresh && rateCache.data && Date.now() - rateCache.at < 15e3) return rateCache;
+  const r = await gh(`ratings.json?ref=${BRANCH}`);
+  if (r.status === 404) { rateCache = { data: {}, sha: null, at: Date.now() }; return rateCache; }
+  if (!r.ok) throw new Error(`GitHub 읽기 실패 (${r.status})`);
+  const j = await r.json();
+  rateCache = { data: norm(JSON.parse(Buffer.from(j.content, 'base64').toString('utf8') || '{}')), sha: j.sha, at: Date.now() };
+  return rateCache;
+}
+async function writeRatings(change, message) {
+  const mode = storageMode();
+  if (mode === 'none' || (mode === 'github' && !SECRET_OK)) throw Object.assign(new Error('저장 설정이 아직 되어 있지 않아 점수를 저장할 수 없습니다. 관리자에게 알려 주세요.'), { code: 503 });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { data, sha } = await readRatings(true);
+    const next = JSON.parse(JSON.stringify(data));
+    change(next);
+    const text = JSON.stringify(next, null, 1) + '\n';
+    if (mode === 'local') { fs.mkdirSync(path.dirname(LOCAL_RATINGS), { recursive: true }); fs.writeFileSync(LOCAL_RATINGS, text); return; }
+    const r = await gh('ratings.json', {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, content: Buffer.from(text).toString('base64'), ...(sha ? { sha } : {}), branch: BRANCH }),
+    });
+    if (r.ok) { rateCache.at = 0; return; }
+    if (r.status !== 409 && r.status !== 422) throw new Error(`GitHub 저장 실패 (${r.status})`);
+  }
+  throw new Error('다른 저장과 겹쳐 저장하지 못했습니다. 잠시 뒤 다시 해 주세요.');
+}
+const round1 = (n) => Math.round(n * 10) / 10;
+function rateSummary(votes) { // votes: { 평가자 표시: { a, b, c } }
+  const list = Object.values(votes || {});
+  const sum = {}, avg = {};
+  for (const [k] of RATE_ITEMS) { sum[k] = list.reduce((t, v) => t + (v[k] || 0), 0); avg[k] = list.length ? round1(sum[k] / list.length) : 0; }
+  return { count: list.length, sum, avg, points: sum.a + sum.b + sum.c, total: list.length ? round1((sum.a + sum.b + sum.c) / list.length) : 0 }; // points: 받은 점수 전부 더한 값, total: 한 사람당 평균 합계(30점 만점)
+}
+const ratingTerm = (p) => (p && p.term && (termById(p.term) || {}).rating ? termById(p.term) : null);
+async function ratingApi(req, res, url, me) {
+  await readSahm().catch(() => {});
+  const items = RATE_ITEMS.map(([key, label]) => ({ key, label }));
+  if (url === '/api/rating' && req.method === 'GET') {
+    const p = bySlug(new URL(req.url, 'http://x').searchParams.get('person') || '');
+    const t = ratingTerm(p);
+    if (!t) return send(res, 200, { enabled: false });
+    const { data } = await readRatings();
+    const meP = me && byNameFn(me);
+    const why = !me ? '로그인하면 점수를 줄 수 있습니다.' : me === p.name ? '내 페이지에는 점수를 줄 수 없습니다. 받은 점수만 볼 수 있어요.'
+      : !(meP && meP.term === t.id) ? `${t.label} 참여자만 점수를 줄 수 있습니다.` : '';
+    const mine = me ? (data[p.slug] || {})[raterKey(me)] : null;
+    return send(res, 200, { enabled: true, term: t.label, name: p.name, items, canRate: !why, why, mine: mine ? { a: mine.a, b: mine.b, c: mine.c } : null, ...rateSummary(data[p.slug]) });
+  }
+  if (url === '/api/rating' && req.method === 'POST') {
+    if (!me) return send(res, 401, { error: '먼저 로그인해 주세요.' });
+    const b = await readBody(req);
+    const p = bySlug(String(b.person || ''));
+    const t = ratingTerm(p);
+    if (!t) return send(res, 400, { error: '점수를 줄 수 없는 페이지입니다.' });
+    if (me === p.name) return send(res, 403, { error: '내 페이지에는 점수를 줄 수 없습니다.' });
+    const meP = byNameFn(me);
+    if (!(meP && meP.term === t.id)) return send(res, 403, { error: `${t.label} 참여자만 점수를 줄 수 있습니다.` });
+    const v = {};
+    for (const [k, label] of RATE_ITEMS) {
+      v[k] = Number(b[k]);
+      if (!Number.isInteger(v[k]) || v[k] < 1 || v[k] > 10) return send(res, 400, { error: `${label} 점수를 1~10 에서 골라 주세요.` });
+    }
+    const key = raterKey(me);
+    await writeRatings((d) => { (d[p.slug] = d[p.slug] || {})[key] = { ...v, at: kst() }; }, `rating ${p.slug}`);
+    const { data } = await readRatings(true);
+    return send(res, 200, { ok: true, mine: v, ...rateSummary(data[p.slug]) });
+  }
+  return send(res, 404, { error: 'Not found' });
+}
+async function ratingTable(t, list) { // 학기 페이지에 넣는 평점 표 (합계 높은 순)
+  const { data } = await readRatings().catch(() => ({ data: {} }));
+  const rows = list.map((p) => ({ p, s: rateSummary(data[p.slug]) })).sort((x, y) => y.s.total - x.s.total || y.s.count - x.s.count);
+  const any = rows.some((r) => r.s.count);
+  return `<section class="wrap rating-board" id="rating" aria-labelledby="rating-title">
+    <h2 class="section-title" id="rating-title">평점</h2>
+    <p class="section-sub">${esc(t.label)} 참여자가 로그인해서 서로의 페이지에 신선함·기술·사용가능성 점수(각 1~10점)를 줍니다. 합계는 세 항목 평균을 더한 값(30점 만점)이고, 점수가 들어올 때마다 바뀝니다.</p>
+    ${any ? `<div class="rating-scroll"><table class="rating-table"><thead><tr><th scope="col">순위</th><th scope="col">이름</th>${RATE_ITEMS.map(([, l]) => `<th scope="col">${l}</th>`).join('')}<th scope="col">합계</th><th scope="col">받은 점수</th><th scope="col">평가한 사람</th></tr></thead><tbody>${
+      rows.map((r, i) => `<tr><td>${r.s.count ? i + 1 : '–'}</td><th scope="row"><a href="/people/${r.p.slug}#rating">${esc(r.p.name)}</a></th>${RATE_ITEMS.map(([k]) => `<td>${r.s.count ? r.s.avg[k].toFixed(1) : '–'}</td>`).join('')}<td><b>${r.s.count ? r.s.total.toFixed(1) : '–'}</b></td><td>${r.s.count ? r.s.points : '–'}</td><td>${r.s.count}명</td></tr>`).join('')
+    }</tbody></table></div>` : `<div class="empty-note"><p>아직 들어온 점수가 없습니다. 참여자 페이지 아래의 [평점] 칸에서 점수를 줄 수 있습니다.</p></div>`}
+  </section>`;
+}
+
 // ── API ─────────────────────────────────────────────────────────────────
 async function api(req, res, url) {
   let me = readSession(req);
@@ -567,6 +661,7 @@ async function api(req, res, url) {
     if (me && !byNameFn(me)) { await readSahm(); if (!byNameFn(me)) me = null; }
     const mu = url.match(/^\/api\/music\/([A-Za-z0-9_-]{10,80})$/);
     if (mu) return await music(req, res, me, mu[1]);
+    if (url === '/api/rating') return await ratingApi(req, res, url, me);
     if (url === '/api/board' || url.startsWith('/api/board/')) return await boardApi(req, res, url, me);
     if (url === '/api/people' && req.method === 'GET') {
       await readSahm();
@@ -787,7 +882,7 @@ http.createServer((req, res) => {
   const mm = url.match(/^\/people\/([a-z0-9-]+)$/);
   if ((tm && termById(tm[1])) || mm) {
     return readSahm().catch(() => {}).then(() => {
-      if (tm && !tm[2]) return sendHtml(res, termPage(termById(tm[1])), url);
+      if (tm && !tm[2]) return termPage(termById(tm[1])).then((body) => sendHtml(res, body, url));
       if (tm) { // 학기 주소는 원래 주소(/people/영문주소)로 보냄 — 주소는 하나로 유지
         if (!bySlug(tm[2])) return notFound();
         res.writeHead(302, { Location: `/people/${tm[2]}`, 'Cache-Control': 'no-store' });
