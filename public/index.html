@@ -7,10 +7,10 @@
 <meta name="description" content="삼육대학교 구성원이 함께 아이디어를 적고, AI와 함께 만들어 가는 돌봄 공동 플랫폼">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="home">
 
 <header class="site-header">
   <div class="wrap">
@@ -55,140 +55,106 @@
 </nav>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <span class="eyebrow"><span class="dot"></span>돌봄 <span class="dot ai"></span>인공지능</span>
-      <h1><span class="care">돌봄</span>과 <span class="ai">인공지능</span><span class="h1-sub">사람중심 돌봄테크놀로지의 이론과 실천</span></h1>
+  <script>if(/^#(eval|target-)/.test(location.hash))location.replace('/2026-2'+location.hash);</script>
+  <section class="wrap home-hero" aria-labelledby="home-title">
+    <div class="home-hero-text">
+      <p class="home-eyebrow">삼육대학교 · 공동학습 플랫폼</p>
+      <h1 id="home-title">돌봄과 인공지능<span class="h1-sub">사람중심 돌봄테크놀로지의 이론과 실천</span></h1>
       <p class="lead">삼육대학교 구성원이 함께 아이디어를 적고, AI와 함께 만들어 가는 공동 플랫폼입니다. 사람을 향한 돌봄의 마음을 기술로 이어 갑니다.</p>
       <div class="actions">
-        <a class="btn primary" href="https://docs.google.com/document/d/1tJDne4SayMP-kPmeWIrXVFBN_VoGfY7hZAsKZJZHMSY/edit" target="_blank" rel="noopener">아이디어 적으러 가기 →</a>
-        <a class="btn ghost" href="#how">어떻게 만들어지나요?</a>
-      </div>
-      <div class="card-row">
-        <div class="slide-link survey-card">
-          <a class="survey-main" href="https://drive.google.com/file/d/1Wvf5Pt0KftfEuyL-X6ypj1osL2i5Db-U/view" target="_blank" rel="noopener">
-            <span class="slide-link-badge">설문지</span>
-            <span class="slide-link-text"><b>돌봄과 인공지능 설문지</b> <span aria-hidden="true">↗</span>
-            <small>3축 12개 항목 평가 설문지 (PDF)</small></span>
-            <span class="sr-only">(새 창으로 열림)</span>
-          </a>
-          <a class="btn ghost survey-dl" href="https://drive.google.com/uc?export=download&amp;id=1Wvf5Pt0KftfEuyL-X6ypj1osL2i5Db-U" target="_blank" rel="noopener">⬇ 다운로드</a>
-        </div>
+        <a class="home-btn solid" href="/2026-2">2026-2학기 결과물 보기</a>
+        <a class="home-btn" href="/notice">공지사항 보기</a>
       </div>
     </div>
+    <figure class="home-cover">
+      <!-- 책 「돌봄과 인공지능」 표지 그림 (전경철 폴더의 책표지) -->
+      <img src="/book-cover.jpg" width="882" height="1260" alt="책 『돌봄과 인공지능 — 사람 중심 돌봄테크놀로지의 이론과 실천』 표지. 저자 윤재영·전경철·임성희, 에스디에스 네트워크 코리아">
+      <figcaption>교재 『돌봄과 인공지능』 표지</figcaption>
+    </figure>
+  </section>
 
-    <!-- 책 「돌봄과 인공지능」 표지 그림 (전경철 폴더의 책표지) -->
-    <img class="hero-art hero-cover" src="/book-cover.jpg" width="882" height="1260" alt="책 『돌봄과 인공지능 — 사람 중심 돌봄테크놀로지의 이론과 실천』 표지. 저자 윤재영·전경철·임성희, 에스디에스 네트워크 코리아">
-  </div>
-
-  <section class="wrap" id="values" aria-labelledby="values-title">
-    <h2 class="section-title" id="values-title">우리가 만드는 것</h2>
-    <p class="section-sub">돌봄이 필요한 사람과 돌보는 사람 모두를 위한 도구를 함께 만듭니다.</p>
-    <div class="values">
-      <div class="value">
-        <div class="icon care"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
-        <h3>사람 중심 돌봄</h3>
-        <p>어르신, 환자, 가족, 돌봄 종사자의 실제 필요에서 출발합니다.</p>
+  <div class="home-rule"></div>
+  <section class="wrap home-cols" id="join">
+    <div class="home-col-wide" aria-labelledby="home-notice-title">
+      <div class="home-head"><h2 id="home-notice-title">공지사항</h2><a href="/notice">전체 보기</a></div>
+      <ul class="home-notices" id="home-notices"><li class="home-empty">공지사항을 불러오는 중…</li></ul>
+      <p class="home-small">궁금한 점은 <a href="/qna">문의사항</a>에 남겨 주세요.</p>
+    </div>
+    <div class="home-col" aria-labelledby="home-terms-title">
+      <div class="home-head"><h2 id="home-terms-title">학기</h2></div>
+      <div class="home-term">
+        <p class="home-tag ai" id="home-count-2026-2">학생 13명</p>
+        <h3>2026-2학기</h3>
+        <p>2026년 2학기 학생들이 만든 결과물입니다. 주소와 로그인은 그대로이고, 본인 페이지는 계속 고칠 수 있습니다.</p>
+        <a href="/2026-2">결과물 보기</a>
       </div>
-      <div class="value">
-        <div class="icon ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 15h6"/></svg></div>
-        <h3>AI와 함께 만들기</h3>
-        <p>아이디어를 글로 적으면 AI가 코드로 옮기고, 사람이 확인합니다.</p>
-      </div>
-      <div class="value">
-        <div class="icon mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/></svg></div>
-        <h3>모두의 공동 작업</h3>
-        <p>개발을 몰라도 누구나 한 줄의 아이디어로 참여할 수 있습니다.</p>
+      <div class="home-term">
+        <p class="home-tag" id="home-count-2027-1">준비 중</p>
+        <h3>2027-1학기</h3>
+        <p id="home-text-2027-1">아직 들어온 학생이 없습니다. 학생이 가입하면 각자의 페이지가 이곳에 나타납니다.</p>
+        <a href="/2027-1">2027-1학기 페이지</a>
       </div>
     </div>
   </section>
 
-  <section class="wrap" id="join" aria-labelledby="cta-title">
-    <div class="cta">
-      <div>
-        <h2 id="cta-title">참여 방법</h2>
-        <p>참여자가 Google 문서 <b>sahm_all</b>에 원하는 기능을 적으면 반영이 됩니다.</p>
+  <section class="home-band" id="values" aria-labelledby="values-title">
+    <div class="wrap">
+      <h2 class="home-h2" id="values-title">소개</h2>
+      <p class="home-sub">돌봄이 필요한 사람과 돌보는 사람 모두를 위한 도구를 함께 만듭니다.</p>
+      <div class="home-three">
+        <div><p class="home-no">01</p><h3>사람 중심 돌봄</h3><p>어르신, 환자, 가족, 돌봄 종사자의 실제 필요에서 출발합니다.</p></div>
+        <div><p class="home-no">02</p><h3>AI와 함께 만들기</h3><p>아이디어를 글로 적으면 AI가 코드로 옮기고, 사람이 확인합니다.</p></div>
+        <div><p class="home-no">03</p><h3>모두의 공동 작업</h3><p>개발을 몰라도 누구나 한 줄의 아이디어로 참여할 수 있습니다.</p></div>
       </div>
-      <a class="btn primary" href="https://docs.google.com/document/d/1tJDne4SayMP-kPmeWIrXVFBN_VoGfY7hZAsKZJZHMSY/edit" target="_blank" rel="noopener">sahm_all 문서 열기 →</a>
     </div>
   </section>
 
-  <section class="wrap" id="how" aria-labelledby="how-title">
-    <h2 class="section-title" id="how-title">어떻게 만들어지나요?</h2>
-    <p class="section-sub">아이디어 한 줄이 서비스가 되기까지</p>
-    <ol class="steps">
-      <li class="step"><h3>아이디어 적기</h3><p>Google 문서 sahm_all에 원하는 기능을 적습니다.</p></li>
-      <li class="step"><h3>작업 지시로 정리</h3><p>내용이 GitHub 저장소의 sahm.txt로 옮겨집니다.</p></li>
-      <li class="step"><h3>AI가 만들고 사람이 확인</h3><p>AI가 코드를 만들어 PR을 올리고, 사람이 검토·승인합니다.</p></li>
-      <li class="step"><h3>서비스에 반영</h3><p>승인된 내용이 이 페이지(Google Cloud Run)에 반영됩니다.</p></li>
+  <section class="wrap home-sec" id="how" aria-labelledby="how-title">
+    <h2 class="home-h2" id="how-title">수업 방식</h2>
+    <p class="home-sub">아이디어 한 줄이 내 페이지가 되기까지</p>
+    <ol class="home-steps">
+      <li><p class="home-step">STEP 1</p><h3>로그인</h3><p>이름을 고르고 내가 쓸 4자리 PIN을 정하면 내 페이지가 열립니다.</p></li>
+      <li><p class="home-step">STEP 2</p><h3>프롬프트 쓰기</h3><p>내 페이지의 프롬프트 창에 만들고 싶은 것을 글로 적습니다.</p></li>
+      <li><p class="home-step">STEP 3</p><h3>AI가 만들고 내가 확인</h3><p>AI가 페이지에 반영하고, 진행 상황은 터미널에 기록으로 남습니다.</p></li>
+      <li><p class="home-step">STEP 4</p><h3>둘러보고 평가</h3><p>서로의 페이지를 써 보고 12개 항목 기준으로 평가합니다.</p></li>
     </ol>
+    <p class="home-small"><a href="/login">로그인하러 가기</a> · Google 문서 <a href="https://docs.google.com/document/d/1tJDne4SayMP-kPmeWIrXVFBN_VoGfY7hZAsKZJZHMSY/edit" target="_blank" rel="noopener">sahm_all</a>에 요청을 적는 방법도 그대로 쓸 수 있습니다.</p>
   </section>
-  <section class="wrap" id="eval" aria-labelledby="eval-title">
-    <h2 class="section-title" id="eval-title">12개 항목 평가설문 — 누가 누구를 평가하나요?</h2>
-    <p class="section-sub">「사람 중심 검증 기준 12개 항목」 평가설문은 12명이 너무 많다는 의견에 따라 <b>전경철을 뺀 12명</b>이 자기를 뺀 <b>2명씩만</b> 평가합니다. 무작위로 짝을 지었고, 12명 모두 <b>정확히 2명에게</b> 평가를 받습니다(12명 × 2 = 24건, 서로 맞평가 없음).</p>
-    <div class="eval-how">
-      <p><b>설문지 표시 방법</b> — 설문을 낼 때마다 맨 앞(이름·메모 칸)에 <b>“평가 대상 번호·이름 / 평가자 이름”</b>을 적어 주세요. 예: <span class="eval-tag">대상 03 오홍진 / 평가자 임규완</span></p>
-      <a class="btn ghost" href="https://claude.ai/artifact/7HwGiNhJa3B6sFxs9J8AHW" target="_blank" rel="noopener">12개 항목 슬라이드·설문(QR) 열기 ↗</a>
+
+  <div class="home-rule"></div>
+  <section class="wrap home-cols">
+    <div class="home-col-half" id="book" aria-labelledby="book-title">
+      <div class="home-head"><h2 id="book-title">교재</h2></div>
+      <p class="home-book">『돌봄과 인공지능 — 사람 중심 돌봄테크놀로지의 이론과 실천』</p>
+      <p>윤재영 · 전경철 · 임성희 지음<br>에스디에스 네트워크 코리아</p>
     </div>
-    <h3 class="eval-h3">① 평가 대상 12명 — 번호·평가할 페이지·나를 평가하는 2명</h3>
-    <p class="eval-note">평가 대상은 <b>02~13 열두 명</b>의 사람 페이지(결과물)입니다. 각 대상은 아래 적힌 <b>평가자 2명</b>에게만 평가를 받습니다. 로그인하면 내가 평가할 2명의 카드가 강조됩니다.</p>
-    <ol class="eval-targets">
-      <li class="eval-off"><span class="eval-target-head"><span class="eval-no">01</span><a href="/people/kyungcheol">전경철</a></span><small>이번 평가 대상 아님 · 진행 맡음</small></li>
-      <li id="target-gyuwan" data-slug="gyuwan"><span class="eval-target-head"><span class="eval-no">02</span><a href="/people/gyuwan">임규완</a></span><small>평가자: <b>이정민·왕성원</b></small><a class="eval-target-page" href="/people/gyuwan">평가할 페이지 보기 →</a></li>
-      <li id="target-hongjin" data-slug="hongjin"><span class="eval-target-head"><span class="eval-no">03</span><a href="/people/hongjin">오홍진</a></span><small>평가자: <b>임규완·왕성원</b></small><a class="eval-target-page" href="/people/hongjin">평가할 페이지 보기 →</a></li>
-      <li id="target-juyeon" data-slug="juyeon"><span class="eval-target-head"><span class="eval-no">04</span><a href="/people/juyeon">김주연</a></span><small>평가자: <b>임규완·오홍진</b></small><a class="eval-target-page" href="/people/juyeon">평가할 페이지 보기 →</a></li>
-      <li id="target-jeongmin" data-slug="jeongmin"><span class="eval-target-head"><span class="eval-no">05</span><a href="/people/jeongmin">이정민</a></span><small>평가자: <b>이현주·김혜진</b></small><a class="eval-target-page" href="/people/jeongmin">평가할 페이지 보기 →</a></li>
-      <li id="target-youngsook" data-slug="youngsook"><span class="eval-target-head"><span class="eval-no">06</span><a href="/people/youngsook">김영숙</a></span><small>평가자: <b>최동석·김용주</b></small><a class="eval-target-page" href="/people/youngsook">평가할 페이지 보기 →</a></li>
-      <li id="target-yongju" data-slug="yongju"><span class="eval-target-head"><span class="eval-no">07</span><a href="/people/yongju">김용주</a></span><small>평가자: <b>박아름·최동석</b></small><a class="eval-target-page" href="/people/yongju">평가할 페이지 보기 →</a></li>
-      <li id="target-seongwon" data-slug="seongwon"><span class="eval-target-head"><span class="eval-no">08</span><a href="/people/seongwon">왕성원</a></span><small>평가자: <b>김혜진·이정민</b></small><a class="eval-target-page" href="/people/seongwon">평가할 페이지 보기 →</a></li>
-      <li id="target-kyunghee" data-slug="kyunghee"><span class="eval-target-head"><span class="eval-no">09</span><a href="/people/kyunghee">김경희</a></span><small>평가자: <b>오홍진·김주연</b></small><a class="eval-target-page" href="/people/kyunghee">평가할 페이지 보기 →</a></li>
-      <li id="target-areum" data-slug="areum"><span class="eval-target-head"><span class="eval-no">10</span><a href="/people/areum">박아름</a></span><small>평가자: <b>김주연·김경희</b></small><a class="eval-target-page" href="/people/areum">평가할 페이지 보기 →</a></li>
-      <li id="target-hyejin" data-slug="hyejin"><span class="eval-target-head"><span class="eval-no">11</span><a href="/people/hyejin">김혜진</a></span><small>평가자: <b>김영숙·이현주</b></small><a class="eval-target-page" href="/people/hyejin">평가할 페이지 보기 →</a></li>
-      <li id="target-dongseok" data-slug="dongseok"><span class="eval-target-head"><span class="eval-no">12</span><a href="/people/dongseok">최동석</a></span><small>평가자: <b>김경희·박아름</b></small><a class="eval-target-page" href="/people/dongseok">평가할 페이지 보기 →</a></li>
-      <li id="target-hyunju" data-slug="hyunju"><span class="eval-target-head"><span class="eval-no">13</span><a href="/people/hyunju">이현주</a></span><small>평가자: <b>김용주·김영숙</b></small><a class="eval-target-page" href="/people/hyunju">평가할 페이지 보기 →</a></li>
-    </ol>
-    <h3 class="eval-h3">② 평가자별 평가할 2명 (무작위 매칭)</h3>
-    <p class="eval-note" id="eval-me-note">로그인하면 내 줄이 강조됩니다. 이름 옆 번호를 설문지에 함께 적어 주세요.</p>
-    <div class="eval-table-wrap">
-      <table class="eval-table">
-        <caption class="sr-only">평가자별 평가 대상 2명 목록</caption>
-        <thead><tr><th scope="col">평가자</th><th scope="col">평가할 2명 (대상 번호·이름)</th></tr></thead>
-        <tbody>
-          <tr id="eval-kyungcheol" data-name="전경철" class="eval-off"><th scope="row"><a href="/people/kyungcheol">전경철</a><small>평가 진행(평가하지 않음)</small></th><td><span class="eval-off-note">이번 평가는 하지 않고 진행만 맡습니다.</span></td></tr>
-          <tr id="eval-gyuwan" data-name="임규완"><th scope="row"><a href="/people/gyuwan">임규완</a><small>대상 02 · 나를 평가: 이정민·왕성원</small></th><td><ul class="eval-chips"><li><span class="eval-no">03</span>오홍진</li><li><span class="eval-no">04</span>김주연</li></ul></td></tr>
-          <tr id="eval-hongjin" data-name="오홍진"><th scope="row"><a href="/people/hongjin">오홍진</a><small>대상 03 · 나를 평가: 임규완·왕성원</small></th><td><ul class="eval-chips"><li><span class="eval-no">04</span>김주연</li><li><span class="eval-no">09</span>김경희</li></ul></td></tr>
-          <tr id="eval-juyeon" data-name="김주연"><th scope="row"><a href="/people/juyeon">김주연</a><small>대상 04 · 나를 평가: 임규완·오홍진</small></th><td><ul class="eval-chips"><li><span class="eval-no">09</span>김경희</li><li><span class="eval-no">10</span>박아름</li></ul></td></tr>
-          <tr id="eval-jeongmin" data-name="이정민"><th scope="row"><a href="/people/jeongmin">이정민</a><small>대상 05 · 나를 평가: 이현주·김혜진</small></th><td><ul class="eval-chips"><li><span class="eval-no">02</span>임규완</li><li><span class="eval-no">08</span>왕성원</li></ul></td></tr>
-          <tr id="eval-youngsook" data-name="김영숙"><th scope="row"><a href="/people/youngsook">김영숙</a><small>대상 06 · 나를 평가: 최동석·김용주</small></th><td><ul class="eval-chips"><li><span class="eval-no">11</span>김혜진</li><li><span class="eval-no">13</span>이현주</li></ul></td></tr>
-          <tr id="eval-yongju" data-name="김용주"><th scope="row"><a href="/people/yongju">김용주</a><small>대상 07 · 나를 평가: 박아름·최동석</small></th><td><ul class="eval-chips"><li><span class="eval-no">06</span>김영숙</li><li><span class="eval-no">13</span>이현주</li></ul></td></tr>
-          <tr id="eval-seongwon" data-name="왕성원"><th scope="row"><a href="/people/seongwon">왕성원</a><small>대상 08 · 나를 평가: 김혜진·이정민</small></th><td><ul class="eval-chips"><li><span class="eval-no">02</span>임규완</li><li><span class="eval-no">03</span>오홍진</li></ul></td></tr>
-          <tr id="eval-kyunghee" data-name="김경희"><th scope="row"><a href="/people/kyunghee">김경희</a><small>대상 09 · 나를 평가: 오홍진·김주연</small></th><td><ul class="eval-chips"><li><span class="eval-no">10</span>박아름</li><li><span class="eval-no">12</span>최동석</li></ul></td></tr>
-          <tr id="eval-areum" data-name="박아름"><th scope="row"><a href="/people/areum">박아름</a><small>대상 10 · 나를 평가: 김주연·김경희</small></th><td><ul class="eval-chips"><li><span class="eval-no">07</span>김용주</li><li><span class="eval-no">12</span>최동석</li></ul></td></tr>
-          <tr id="eval-hyejin" data-name="김혜진"><th scope="row"><a href="/people/hyejin">김혜진</a><small>대상 11 · 나를 평가: 김영숙·이현주</small></th><td><ul class="eval-chips"><li><span class="eval-no">05</span>이정민</li><li><span class="eval-no">08</span>왕성원</li></ul></td></tr>
-          <tr id="eval-dongseok" data-name="최동석"><th scope="row"><a href="/people/dongseok">최동석</a><small>대상 12 · 나를 평가: 김경희·박아름</small></th><td><ul class="eval-chips"><li><span class="eval-no">06</span>김영숙</li><li><span class="eval-no">07</span>김용주</li></ul></td></tr>
-          <tr id="eval-hyunju" data-name="이현주"><th scope="row"><a href="/people/hyunju">이현주</a><small>대상 13 · 나를 평가: 김용주·김영숙</small></th><td><ul class="eval-chips"><li><span class="eval-no">05</span>이정민</li><li><span class="eval-no">11</span>김혜진</li></ul></td></tr>
-        </tbody>
-      </table>
+    <div class="home-col-half" id="tools" aria-labelledby="tools-title">
+      <div class="home-head"><h2 id="tools-title">평가 도구</h2></div>
+      <p>「사람 중심 검증 기준 12개 항목」으로 서로의 결과물을 평가합니다.</p>
+      <ul class="home-links">
+        <li><a href="https://drive.google.com/file/d/1Wvf5Pt0KftfEuyL-X6ypj1osL2i5Db-U/view" target="_blank" rel="noopener">돌봄과 인공지능 설문지 (3축 12개 항목, PDF) <span class="sr-only">(새 창으로 열림)</span></a> · <a href="https://drive.google.com/uc?export=download&amp;id=1Wvf5Pt0KftfEuyL-X6ypj1osL2i5Db-U" target="_blank" rel="noopener">다운로드</a></li>
+        <li><a href="https://claude.ai/artifact/7HwGiNhJa3B6sFxs9J8AHW" target="_blank" rel="noopener">12개 항목 슬라이드 · 설문(QR) <span class="sr-only">(새 창으로 열림)</span></a></li>
+        <li><a href="/2026-2#eval">2026-2학기 평가 매칭표</a></li>
+      </ul>
     </div>
-    <p class="eval-note">각 사람 페이지에서는 이 표의 자기 줄로 바로 갈 수 있습니다: 주소 끝에 <code>/#eval-영문주소</code> (예: <a href="/#eval-kyungcheol">/#eval-kyungcheol</a>).</p>
-    <script>
-    (function(){
-      fetch('/api/me',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(me){
-        if(!me||!me.slug) return;
-        var row=document.getElementById('eval-'+me.slug); if(!row) return;
-        row.classList.add('is-me');
-        var n=document.getElementById('eval-me-note');
-        if(n) n.innerHTML='<b>'+me.name+'</b>님의 평가 목록(색칠된 줄)입니다. 이 2명을 평가해 주세요.';
-        var t=document.getElementById('target-'+me.slug); if(t) t.classList.add('is-self');
-        row.querySelectorAll('.eval-chips li').forEach(function(li){
-          var no=(li.querySelector('.eval-no')||{}).textContent;
-          document.querySelectorAll('.eval-targets li[data-slug]').forEach(function(c){
-            var cn=c.querySelector('.eval-no'); if(cn&&cn.textContent===no) c.classList.add('is-mine');
-          });
-        });
-      }).catch(function(){});
-    })();
-    </script>
+  </section>
+
+  <section class="home-band" id="people" aria-labelledby="people-title">
+    <div class="wrap">
+      <h2 class="home-h2" id="people-title">함께 만든 사람</h2>
+      <p class="home-sub">모든 사람 페이지는 누구나 들어가서 둘러보고 기능을 써 볼 수 있습니다. 다만 페이지를 바꾸는 프롬프트는 그 페이지 주인만 보낼 수 있어요. careworld-in은 로그인한 누구나 함께 고칩니다.</p>
+      <ul class="home-links row">
+        <li><a href="/people/kyungcheol">전경철 (진행)</a></li>
+        <li><a href="/2026-2">2026-2학기 학생 페이지</a></li>
+        <li><a href="/2027-1">2027-1학기 (준비 중)</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- careworld-in 공동 공간: 공동 프롬프트로 만든 내용은 이 아래에 둡니다. 위쪽(소개·수업 방식·교재 등) 구성은 그대로 둡니다. -->
+  <section class="wrap home-sec" id="careworld" aria-labelledby="careworld-title">
+    <h2 class="home-h2" id="careworld-title">careworld-in 공동 공간</h2>
+    <p class="home-sub">로그인한 참여자가 함께 고치는 공간입니다. 공동 프롬프트로 만든 내용이 아래에 이어지고, 맨 아래 프롬프트 창에서 새 요청을 보낼 수 있습니다.</p>
   </section>
   <section class="wrap" id="baram-newyear" aria-labelledby="newyear-title">
     <h2 class="section-title" id="newyear-title">유바람님은 새해에 무슨 각오나 계획이 있나요?</h2>
@@ -213,35 +179,25 @@
     </div>
     <p class="section-sub" style="margin:16px 0 0;font-size:.9rem">이 내용은 가명으로 작성되었으며 본인 동의를 받은 자료(kyoung 폴더 학습일지)를 바탕으로 함. (careworld-in 프롬프트 Cmxhpqj2u)</p>
   </section>
-  <section class="wrap" id="people" aria-labelledby="people-title">
-    <h2 class="section-title" id="people-title">함께 만든 사람</h2>
-    <p class="section-sub">sahm_all에 이름을 남겨 주신 분들입니다.</p>
-    <p class="section-sub">모든 사람 페이지는 누구나 들어가서 둘러보고 기능을 써 볼 수 있습니다. 다만 페이지를 바꾸는 프롬프트는 그 페이지 주인만 보낼 수 있어요(예: 임규완님 페이지는 임규완님만 고칠 수 있음). careworld-in은 로그인한 누구나 함께 고칩니다.</p>
-    <ul class="people">
-      <li><a class="person" href="/people/kyungcheol"><span class="avatar" aria-hidden="true">전</span>전경철</a></li>
-      <li><a class="person" href="/people/gyuwan"><span class="avatar" aria-hidden="true">임</span>임규완</a></li>
-      <li><a class="person" href="/people/hongjin"><span class="avatar" aria-hidden="true">오</span>오홍진</a></li>
-      <li><a class="person" href="/people/juyeon"><span class="avatar" aria-hidden="true">김</span>김주연</a></li>
-      <li><a class="person" href="/people/jeongmin"><span class="avatar" aria-hidden="true">이</span>이정민</a></li>
-      <li><a class="person" href="/people/youngsook"><span class="avatar" aria-hidden="true">김</span>김영숙</a></li>
-      <li><a class="person" href="/people/yongju"><span class="avatar" aria-hidden="true">김</span>김용주</a></li>
-      <li><a class="person" href="/people/seongwon"><span class="avatar" aria-hidden="true">왕</span>왕성원</a></li>
-      <li><a class="person" href="/people/kyunghee"><span class="avatar" aria-hidden="true">김</span>김경희</a></li>
-      <li><a class="person" href="/people/areum"><span class="avatar" aria-hidden="true">박</span>박아름</a></li>
-      <li><a class="person" href="/people/hyejin"><span class="avatar" aria-hidden="true">김</span>김혜진</a></li>
-      <li><a class="person" href="/people/dongseok"><span class="avatar" aria-hidden="true">최</span>최동석</a></li>
-      <li><a class="person" href="/people/hyunju"><span class="avatar" aria-hidden="true">이</span>이현주</a></li>
-    </ul>
-  </section>
 </main>
 
-<footer>
+<section class="home-facts" aria-label="한눈에 보기">
+  <div class="wrap">
+    <div><p>2026-2학기 참여 학생</p><b id="home-fact-2026-2">13명</b></div>
+    <div><p>2027-1학기</p><b id="home-fact-2027-1">준비 중</b></div>
+    <div><p>사람 중심 검증 기준</p><b>3축 12개 항목</b></div>
+    <div><p>진행</p><b>전경철</b></div>
+  </div>
+</section>
+
+<footer class="home-foot">
   <div class="wrap foot">
-    <span>v6.2 · 2026-12-12 모든 사람 페이지를 누구나 둘러보고 써 볼 수 있다는 안내 추가, 페이지 바꾸기는 주인만 (careworld-in 프롬프트 Cmxjtab0e)</span>
-    <span>개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
+    <span><b>돌봄과 인공지능</b> · 삼육대학교 · 사람중심 돌봄테크놀로지의 이론과 실천<br>v7.1 · 2027-01-01 홈페이지를 과목 홈페이지 형식으로 개편, 학기별 메뉴와 공지사항·문의사항 게시판 추가</span>
+    <span><a href="/notice">공지사항</a> · <a href="/qna">문의사항</a> · 개발자용 코드 저장소: <a href="https://github.com/sahmyook-team/sahmyook">github.com/sahmyook-team/sahmyook</a></span>
   </div>
 </footer>
 
 <script src="/app.js" defer></script>
+<script src="/home.js" defer></script>
 </body>
 </html>

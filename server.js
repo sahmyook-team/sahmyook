@@ -414,7 +414,11 @@ function termPage(t) {
   const list = allPeople().filter((p) => p.term === t.id);
   const now = currentTerm().id === t.id;
   const admin = byNameFn(ADMIN);
-  const sub = now
+  const extraFile = path.join(__dirname, 'public', `term-${t.id}.html`); // 학기 페이지에 덧붙이는 내용 (예: 2026-2 평가 매칭표)
+  const extra = fs.existsSync(extraFile) ? fs.readFileSync(extraFile, 'utf8') : '';
+  const sub = !list.length
+    ? `준비 중입니다. 아직 들어온 학생이 없습니다. 새 참여자는 ${esc(ADMIN)}님 페이지의 [새 사람 가입]에서 추가하면 이 학기에 들어옵니다.`
+    : now
     ? `이번 학기에 함께하는 사람들의 페이지입니다. 새 참여자는 ${esc(ADMIN)}님 페이지의 [새 사람 가입]에서 추가하면 이 학기에 들어옵니다.`
     : `${esc(t.label)}에 함께한 ${list.length}명의 페이지입니다. 학기가 끝난 뒤에도 페이지 주소와 로그인(PIN)은 그대로이고, 본인 페이지는 계속 프롬프트로 고칠 수 있습니다.`;
   const cards = list.map((p) => `<li><a class="person" href="/people/${p.slug}"><span class="avatar" aria-hidden="true">${esc([...p.name][0])}</span>${esc(p.name)}</a></li>`).join('');
@@ -423,7 +427,8 @@ function termPage(t) {
     <p class="section-sub">${sub}</p>
     ${list.length ? `<ul class="people">${cards}</ul>` : `<div class="empty-note"><p>아직 이 학기에 가입한 사람이 없습니다.${admin ? ` <a href="/people/${admin.slug}">${esc(ADMIN)}님 페이지</a>에서 가입시키면 여기에 나타납니다.` : ''}</p></div>`}
     <p class="term-links"><a href="/login">로그인</a> · <a href="/notice">공지사항</a> · <a href="/qna">문의사항</a></p>
-  </section>`;
+  </section>
+${extra}`;
   return page(`${t.label} · sahmyook`, `sahmyook ${t.label} 참여자 페이지 모음`, main);
 }
 const BOARDS = {
@@ -759,6 +764,7 @@ routes['/music.webmanifest'] = { type: 'application/manifest+json; charset=utf-8
 routes['/music-icon-192.png'] = { type: 'image/png', body: pub('music-icon-192.png') };
 routes['/music-icon-512.png'] = { type: 'image/png', body: pub('music-icon-512.png') };
 
+routes['/home.js'] = { type: 'text/javascript; charset=utf-8', body: pub('home.js') };
 routes['/board.js'] = { type: 'text/javascript; charset=utf-8', body: pub('board.js') };
 routes['/approval'] = { type: HTML, body: pub('approval', 'index.html') };
 routes['/approval/style.css'] = { type: 'text/css; charset=utf-8', body: pub('approval', 'approval.css') };
