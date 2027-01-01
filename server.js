@@ -391,7 +391,7 @@ function navHtml(url) {
   let out = '<nav class="people-nav" aria-label="카테고리"><div class="wrap"><span class="people-nav-label">카테고리</span><ul class="cat-nav">';
   if (admin) out += a(`/people/${admin.slug}`, admin.name, here === admin);
   for (const t of TERMS) out += a(`/${t.id}`, t.label, url === `/${t.id}`, termId === t.id);
-  out += a('/notice', '공지사항', url === '/notice') + a('/qna', '문의사항', url === '/qna') + '</ul></div>';
+  out += a('/eval', '12항목 평가', url === '/eval') + a('/notice', '공지사항', url === '/notice') + a('/qna', '문의사항', url === '/qna') + '</ul></div>';
   const t = termById(termId);
   if (t) {
     const list = allPeople().filter((p) => p.term === t.id);
@@ -426,7 +426,7 @@ function termPage(t) {
     <h1 id="term-title">${esc(t.label)}</h1>
     <p class="section-sub">${sub}</p>
     ${list.length ? `<ul class="people">${cards}</ul>` : `<div class="empty-note"><p>아직 이 학기에 가입한 사람이 없습니다.${admin ? ` <a href="/people/${admin.slug}">${esc(ADMIN)}님 페이지</a>에서 가입시키면 여기에 나타납니다.` : ''}</p></div>`}
-    <p class="term-links"><a href="/login">로그인</a> · <a href="/notice">공지사항</a> · <a href="/qna">문의사항</a></p>
+    <p class="term-links">${t.id === '2026-2' ? '<a href="/eval">12항목 평가</a> · ' : ''}<a href="/login">로그인</a> · <a href="/notice">공지사항</a> · <a href="/qna">문의사항</a></p>
   </section>
 ${extra}`;
   return page(`${t.label} · sahmyook`, `sahmyook ${t.label} 참여자 페이지 모음`, main);
@@ -781,6 +781,7 @@ http.createServer((req, res) => {
   const r = routes[url];
   if (r && r.type === HTML) return sendHtml(res, r.body, url).catch(fail);
   if (r) { res.writeHead(200, { 'Content-Type': r.type }); return res.end(r.body); }
+  if (url === '/eval') return sendHtml(res, page('12항목 평가 · sahmyook', 'sahmyook 사람 중심 검증 기준 12개 항목 평가 — 2026-2학기 평가 매칭표', pub('eval.html').toString('utf8')), url).catch(fail); // 12항목 평가 페이지
   if (BOARDS[url.slice(1)]) return sendHtml(res, boardPage(url.slice(1)), url).catch(fail); // /notice, /qna
   const tm = url.match(/^\/(\d{4}-\d)(?:\/([a-z0-9-]+))?$/); // 학기 페이지 /2026-2, 학기 주소로 들어온 사람 /2026-2/영문주소
   const mm = url.match(/^\/people\/([a-z0-9-]+)$/);
